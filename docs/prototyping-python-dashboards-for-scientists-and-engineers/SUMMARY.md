@@ -1,0 +1,7 @@
++   [科学家与工程师的 Python 仪表盘原型设计指南](README.md)
++   [第 8 章 将项目部署为 Unix 服务](prototyping-python-dashboards-for-scientists-and-engineers_1.md)
++   [第 8 章 将项目部署为 Unix 服务](prototyping-python-dashboards-for-scientists-and-engineers_2.md)
++   [第 8 章 将项目部署为 Unix 服务](prototyping-python-dashboards-for-scientists-and-engineers_3.md)
++   [第 8 章 将项目部署为 Unix 服务 **保护您的服务器**](prototyping-python-dashboards-for-scientists-and-engineers_4.md)
++   [第 8 章 将项目部署为 Unix 服务 接下来，确保您的防火墙只允许访问尽可能少的端口：主要是 SSH、HTTPS、DNS 和 FTP。](prototyping-python-dashboards-for-scientists-and-engineers_5.md)
++   [文档大纲](prototyping-python-dashboards-for-scientists-and-engineers_6.md)

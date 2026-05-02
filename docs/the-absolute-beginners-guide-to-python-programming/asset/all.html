@@ -1,0 +1,6786 @@
+<p><img src="images/978-1-4842-8716-3_CoverFigure.jpg"/></p>
+<p></p>
+
+
+
+
+
+
+
+
+
+
+ ISBN 978-1-4842-8715-6e-ISBN 978-1-4842-8716-3
+
+
+<a href="https://doi.org/10.1007/978-1-4842-8716-3">https://doi.org/10.1007/978-1-4842-8716-3</a>
+
+
+© Kevin Wilson 2022
+
+
+Apress Standard
+
+
+The use of general descriptive names, registered names, trademarks,
+service marks, etc. in this publication does not imply, even in the
+absence of a specific statement, that such names are exempt from the
+relevant protective laws and regulations and therefore free for general
+use.
+
+
+The publisher, the authors and the editors are safe to assume that the
+advice and information in this book are believed to be true and accurate
+at the date of publication. Neither the publisher nor the authors or the
+editors give a warranty, expressed or implied, with respect to the
+material contained herein or for any errors or omissions that may have
+been made. The publisher remains neutral with regard to jurisdictional
+claims in published maps and institutional affiliations.
+
+
+<p>This Apress imprint is published by the registered company APress
+Media, LLC, part of Springer Nature.</p>
+<p>The registered company address is: 1 New York Plaza, New York, NY
+10004, U.S.A.</p>
+
+
+
+
+Introduction
+
+
+<p>The aim of this book is to provide a first course in the use of
+Python to develop programs.</p>
+<p>It provides a foundation for those who wish to write computer
+programs based on sound programming principles, and because the book is
+intended to be a primer, it allows the beginner to become comfortable
+with basic programming tasks.</p>
+<p>As it is a first course, no previous experience of computer
+programming is assumed.</p>
+<p>Throughout the book, we’ll explore the Python programming language
+with worked examples and lab exercises for you to complete yourself. For
+this purpose, we’ve included all the source code for this book in the
+following repository:
+github.com/apress/absolute-beginners-guide-python</p>
+
+
+<aside aria-label="Article Note 1" class="ArticleNote ArticleNoteMisc BookFrontmatterArticleNote">
+<p>Any source code or other supplementary material referenced by the
+author in this book is available to readers on GitHub
+(https://github.com/Apress). For more detailed information, please visit
+http://www.apress.com/source-code.</p>
+</aside>
+
+
+
+
+
+About the Author
+
+
+
+
+
+
+
+About the Technical Reviewer
+
+
+
+
+
+
+
+
+<p></p>
+
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">1. Introduction to Computer
+Programming</h1>
+
+
+<!--End Abstract-->
+
+<p>What is a computer program? A computer is a device that processes
+instructions to achieve a task. This set of instructions is called a
+computer program.</p>
+<p>A computer program usually takes some data such as a string or a
+number and performs calculations to produce results. We usually refer to
+the data as the program’s input and the results as the program’s
+output.</p>
+<p>To write computer programs, we use a computer programming language.
+There are many different languages  such as BASIC,
+C, C++, and Python. In this guide, we are going to concentrate on the
+Python programming language.</p>
+<p>Every computer program manipulates data to produce a result, so most
+languages allow the programmer to choose names for each item of data.
+These items are called variables or constants . A variable,
+as the name suggests, is an item that can contain different values as
+the program is executed. A constant stays the same.</p>
+<p>For example, if we wrote a program to calculate the volume of a
+sphere, we could have variables for the radius and one for the result.
+We can also have a constant for the value of Pi as it never changes.</p>
+<p>In larger programs, we often need to make decisions based on user
+input, a calculated result, or condition. In this case, we use an if
+statement. This is called selection.</p>
+<p>Some blocks of code might also need to be repeated; in this case, we
+use a loop. This is called repetition.</p>
+<p>The Python programming language has specific facilities to enable us
+to implement the concepts outlined earlier. Many of these will be
+introduced throughout this book.</p>
+
+<h2 class="Heading">What Is Python</h2>
+<p>Python    is a high-level
+language developed by Guido van Rossum in the late 1980s and is used in
+web development, scientific applications, gaming, AI, and is well suited
+to education for teaching computer programming.</p>
+<p>Python is designed to be an easily readable language. Therefore, it
+uses an uncluttered formatting style and often uses English keywords
+where other languages use a symbol.</p>
+<p>Python is an interpreted programming language, meaning Python
+programs are written in a text editor and then put through a Python
+interpreter to be executed.</p>
+<p>Python is used 
+  in the field of
+artificial intelligence and can be found in many day-to-day
+applications. Streaming
+services  such as Spotify use Python for data analysis,
+particularly users’ listening habits in order to offer suggestions on
+which artist to follow, other music a particular user might be
+interested in, and so on. Python is also used within Netflix’s
+machine-learning algorithms for recommending relevant content to users,
+monitoring browsing habits, and marketing.</p>
+<p>In the world of games development, Python is used as a companion
+language, meaning Python scripts are used to add customizations to the
+core gaming engine, script AI behaviors, or server side elements. The
+performance of Python isn’t fast enough for coding graphics-intensive,
+higher-end games; however, you can create simple games with Python using
+the pygame module.</p>
+<p>Python is used in web development and allows a web developer to
+develop dynamic web apps very quickly.</p>
+<p>Python is a multi-platform    language and is
+available for Windows, MacOS, Linux, and the Raspberry Pi.</p>
+
+<p>
+<img src="images/533819_1_En_1_Chapter/533819_1_En_1_Figa_HTML.jpg" style="width:35.62em" aria-describedby="d64e231"/>
+
+<p>A photograph of a programmer typing computer codes in a software
+window on his laptop.</p>
+
+</p>
+
+<p>To start coding, you’ll need a computer – either Windows, MacOS, or
+Linux – and an integrated
+development environment (IDE)      with the Python
+interpreter.</p>
+
+
+<h2 class="Heading">Getting Started</h2>
+<p>In this section, we’ll take a look at how to install the Python
+interpreter and development environment. You can install Python on
+Windows, Mac, or Linux.</p>
+
+<h3 class="Heading">Setting Up</h3>
+<p>Before we start writing programs, we need to set up our development
+environment. We’ll take a look at installing Python on Windows, Mac, and
+Linux.</p>
+
+
+<h3 class="Heading">Install on Windows</h3>
+<p>In our lab, we’re using  Windows
+workstations, so we’ll need to install the Python integrated development
+environment for Windows.</p>
+<p>Open your web browser and navigate to the following website:</p>
+<p><a href="https://www.python.org/downloads/windows">www.​python.​org/​downloads/​windows</a></p>
+<p>From the Downloads page, select the “executable installer” of the
+latest stable release.</p>
+
+<p>
+<img src="images/533819_1_En_1_Chapter/533819_1_En_1_Figb_HTML.jpg" style="width:35.62em" aria-describedby="d64e295"/>
+
+<p>A section of the downloads webpage labeled Python releases for
+windows highlights the executable installer under stable releases.</p>
+
+</p>
+
+<p>Click “run” when prompted by your browser. Or click
+“python-x.x.x-amd64.exe” if you’re using Chrome.</p>
+
+<p>
+<img src="images/533819_1_En_1_Chapter/533819_1_En_1_Figc_HTML.jpg" style="width:35.62em" aria-describedby="d64e303"/>
+
+<p>A section of the downloads webpage labeled Python releases for
+windows depicts the downloaded file at the bottom of the browser
+window.</p>
+
+</p>
+
+<p>Once the installer starts, make sure “Add Python 3.x to PATH” is
+selected , and
+then click “Customize installation” to run through the steps to complete
+the installation.</p>
+
+<p>
+<img src="images/533819_1_En_1_Chapter/533819_1_En_1_Figd_HTML.jpg" style="width:35.62em" aria-describedby="d64e320"/>
+
+<p>A software installer dialog box labeled Python 3.8.1, 64-bit setup
+depicts the instructions to install the software.</p>
+
+</p>
+
+<p>Make sure you 
+select all the tick boxes for all the optional features.</p>
+
+<p>
+<img src="images/533819_1_En_1_Chapter/533819_1_En_1_Fige_HTML.jpg" style="width:35.62em" aria-describedby="d64e338"/>
+
+<p>A software installer dialog box labeled Python 3.8.1, 64-bit setup
+depicts the tick boxes for the optional features.</p>
+
+</p>
+
+<p>Click “Next.”</p>
+<p>Make sure “Install
+ for all users” is selected at the top of the dialog box. Click
+“Install” to begin.</p>
+
+<p>
+<img src="images/533819_1_En_1_Chapter/533819_1_En_1_Figf_HTML.jpg" style="width:35.62em" aria-describedby="d64e357"/>
+
+<p>A dialog box labeled Python 3.8.1, 64-bit setup depicts the tick
+boxes for the advanced options, at the top of the list is installed for
+all users.</p>
+
+</p>
+
+<p>Click “Disable path length limit” to make sure Python runs  smoothly on
+Windows and allow long filenames.</p>
+
+<p>
+<img src="images/533819_1_En_1_Chapter/533819_1_En_1_Figg_HTML.jpg" style="width:35.62em" aria-describedby="d64e374"/>
+
+<p>A setup complete dialog box labeled Python 3.8.1, 64-bit setup has
+hyperlinks to tutorial and documentation, and the disable path length
+limit option.</p>
+
+</p>
+
+<p>Click “Close” to finish the installation.</p>
+<p>You’ll find the Python integrated development
+environment (IDLE)    and the Python
+interpreter in the Python folder on your start menu.</p>
+
+<p>
+<img src="images/533819_1_En_1_Chapter/533819_1_En_1_Figh_HTML.jpg" style="width:35.62em" aria-describedby="d64e399"/>
+
+<p>A Windows start menu depicts the expanded Python 3.7 folder,
+containing I D L E, Python 3.7, manuals, and module docs, on the list of
+applications.</p>
+
+</p>
+
+<p>To write our programs, we’ll use IDLE Python. This is Python’s
+integrated development environment.</p>
+
+<p>
+<img src="images/533819_1_En_1_Chapter/533819_1_En_1_Figi_HTML.jpg" style="width:35.62em" aria-describedby="d64e407"/>
+
+<p>A shell and code editor windows labeled Python 3.7.3 shell and
+starter dot p y depict the user interface and the options at the top of
+each window.</p>
+
+</p>
+
+<p>Here, you can write your code in the editor and then execute and
+debug your code. You’ll also notice the code editor provides syntax
+highlighting, meaning keywords  and text are
+highlighted in different colors, making code easier to read.</p>
+
+
+<h3 class="Heading">Install on MacOS</h3>
+<p>To install Python 3
+ with the official installer, open your web browser and navigate
+to the following website:</p>
+<p><a href="https://www.python.org/downloads/macos">www.​python.​org/​downloads/​macos</a></p>
+<p>Click Download Python.</p>
+
+<p>
+<img src="images/533819_1_En_1_Chapter/533819_1_En_1_Figj_HTML.png" style="width:35.68em" aria-describedby="d64e448"/>
+
+<p>The image contains a section of the downloads webpage labeled
+download the latest version for mac O S highlights the button, download
+Python 3.10.5.</p>
+
+</p>
+
+<p>You’ll find the package in your Downloads folder. Double-click  on the
+package to begin the installation.</p>
+
+<p>
+<img src="images/533819_1_En_1_Chapter/533819_1_En_1_Figk_HTML.png" style="width:35.6em" aria-describedby="d64e465"/>
+
+<p>A downloads folder window highlights the Python 3.10.5 installer
+package for mac OS.</p>
+
+</p>
+
+<p>Run through the installation wizard. Click “Continue.”</p>
+
+<p>
+<img src="images/533819_1_En_1_Chapter/533819_1_En_1_Figl_HTML.jpg" style="width:35.62em" aria-describedby="d64e473"/>
+
+<p>A software installer dialog box labeled install Python depicts the
+welcome page of the installation wizard, with an introduction to the
+software.</p>
+
+</p>
+
+<p>Once the installation is complete, you’ll find Python in the
+Applications 
+folder in Finder or on the launchpad.</p>
+
+
+<h3 class="Heading">Install on Linux</h3>
+<p>If you are running
+ a Linux distribution such as Ubuntu or have a Raspberry Pi, you
+can install Python using the terminal. You’ll find the terminal app in
+your applications. You can also press <strong>Control+Alt+T</strong> on
+your keyboard.</p>
+
+<p>
+<img src="images/533819_1_En_1_Chapter/533819_1_En_1_Figm_HTML.jpg" style="width:35.62em" aria-describedby="d64e507"/>
+
+<p>A Linux terminal command prompt window depicts the field to enter the
+commands to install Python.</p>
+
+</p>
+
+<p>
+At the terminal command prompt, type the following commands. Press Enter
+after each line.
+
+</p>
+<pre>sudo apt update
+sudo apt upgrade</pre>
+<p>
+Type the following
+ command to install Python:
+
+</p>
+<pre>sudo apt install python3 -y</pre>
+<p>
+Once the Python is installed, we need to install IDLE, the development
+environment. To do this, type the following command at the prompt:
+
+</p>
+<pre>sudo apt-get install idle3 -y</pre>
+<p>Once installed, you’ll find IDLE in your applications.</p>
+
+<p>
+<img src="images/533819_1_En_1_Chapter/533819_1_En_1_Fign_HTML.png" style="width:35.62em" aria-describedby="d64e547"/>
+
+<p>A Linux application menu highlights I D L E on the applications list
+opened via the grid button on the vertical dock on the left side of the
+screen.</p>
+
+</p>
+
+<p>
+Or you can type the following command at the prompt:
+
+</p>
+<pre>idle</pre>
+<p>Arrange your 
+windows so you can see your code window and the shell.</p>
+
+<p>
+<img src="images/533819_1_En_1_Chapter/533819_1_En_1_Figo_HTML.png" style="width:35.62em" aria-describedby="d64e571"/>
+
+<p>A code editor and shell windows labeled untitled and I D L E shell
+3.10.4 depict the user interface and the options at the top of each
+window.</p>
+
+</p>
+
+
+
+
+<h2 class="Heading">Summary</h2>
+<p>
+
+</p>
+
+<ul>
+<li><p>Python  is
+a high-level language whose code is executed by an interpreter to
+produce output.</p></li>
+<li><p>Python is a multi-platform language and is available for Windows,
+MacOS, Linux, and the Raspberry Pi.</p></li>
+<li><p>To write our programs, we use IDLE Python. This is Python’s
+integrated development environment.</p></li>
+</ul>
+
+
+
+
+<p></p>
+
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">2. The Basics</h1>
+
+
+<!--End Abstract-->
+
+<p>Python programs are written in a text editor, such as Notepad,
+PyCharm, or the code editor in Python’s integrated development
+environment (IDLE), and saved with a .py file extension.</p>
+<p>You then use the Python interpreter to execute the code saved in the
+file.</p>
+<p>Let’s start at the beginning.</p>
+
+<h2 class="Heading">Language Classification</h2>
+<p>There are different levels of programming language: low-level
+languages and high-level languages.</p>
+
+<h3 class="Heading">Low-Level Language</h3>
+<p>A low-level 
+  language is a
+programming language whose functions often refer directly to the
+processor’s instructions and is commonly written in machine code or
+assembly language. Assembly language is known as a second-generation
+programming language
+, machine code being the first generation.</p>
+<p>
+Let’s take a look at a simple program. Here, we have a little    adder program written
+in assembly language for our processor, and might look something like
+this:
+
+</p>
+<pre>LDA 12H
+ADD 07H
+STA 09H
+STP</pre>
+<p>
+Code is written in assembly language and then assembled into machine
+code using an assembler before it is executed.
+
+</p>
+
+<p>
+<img src="images/533819_1_En_2_Chapter/533819_1_En_2_Fig1_HTML.jpg" style="width:35.62em" aria-describedby="d64e214"/>
+
+<p>A diagram exhibits the role of an assembler in turning a 4-line code
+into a sequence of binary numbers.</p>
+
+</p>
+
+<p>Figure 2-1</p>
+<p>Code assembled into machine code by assembler</p>
+
+
+<p>Each assembly language instruction corresponds to a sequence of
+binary numbers in machine code. The numbers, characters, addresses, and
+other data are converted into their machine code equivalents.</p>
+<p>So, LDA could be represented by the binary code 11000011; the number
+12<sub>10</sub> is 00001100 in binary.</p>
+<p>The assembled 
+  machine code is
+then executed by the processor.</p>
+
+
+<h3 class="Heading">High-Level Language</h3>
+<p>Python is an example of a high-level language 
+ . Rather than
+dealing directly with processor registers and memory addresses,
+high-level languages deal with variables, human-readable statements,
+loops, and functions.</p>
+<p>
+High-level language code is either compiled into a machine code
+executable program or interpreted. Languages such as C or C++ are often
+compiled, meaning the code is written and then converted into an
+executable file. This makes them ideal for software development to write
+applications such as Microsoft Word that run on a computer.
+
+</p>
+
+<p>
+<img src="images/533819_1_En_2_Chapter/533819_1_En_2_Fig2_HTML.jpg" style="width:35.62em" aria-describedby="d64e273"/>
+
+<p>A diagram exhibits the role of a compiler in turning a 16-line code
+into an E X E file.</p>
+
+</p>
+
+<p>Figure 2-2</p>
+<p>Code compiled into machine code by compiler</p>
+
+
+<p>Python is an interpreted language, meaning the code you write is
+translated into machine code directly, making it well suited to web
+development.</p>
+<p>
+Here, you can see the interpreter executes the code line by line while    accessing any data
+required by the program and then displays the output directly onto the
+screen.
+
+</p>
+
+<p>
+<img src="images/533819_1_En_2_Chapter/533819_1_En_2_Fig3_HTML.jpg" style="width:35.62em" aria-describedby="d64e305"/>
+
+<p>A diagram exhibits the role of an interpreter in turning a 15-line
+code into a program output. The interpreter has an interrelationship
+with data.</p>
+
+</p>
+
+<p>Figure 2-3</p>
+<p>Code interpreted by interpreter for execution</p>
+
+
+<p>When you attempt to run your program, the interpreter will    convert and execute
+your code, but will only do this if it doesn’t contain any errors.</p>
+<p>If there are syntax errors, an error in the Python grammar, the
+interpreter will stop and highlight the error.</p>
+
+<p>
+<img src="images/533819_1_En_2_Chapter/533819_1_En_2_Figa_HTML.png" style="width:35.45em" aria-describedby="d64e331"/>
+
+<p>The first window page highlights a python grammar error. It stops
+interpreting and displays the message 'invalid syntax'. The date and
+other information are displayed on the second window page.</p>
+
+</p>
+
+<p>If your program runs, there could still be errors. These could be
+logical errors and can produce unexpected results and are sometimes
+called bugs in the program. This could be a divide by 0 error which can
+cause the program to crash.</p>
+<p>The process 
+  of eliminating
+these errors is called debugging.</p>
+
+
+
+<h2 class="Heading">Python Language Syntax</h2>
+<p>The syntax defines how a program is written and interpreted and forms
+the basis of writing code.</p>
+
+<h3 class="Heading">Reserved Words</h3>
+<p>These are words reserved  by the
+programming language that define the syntax and structure. Here are some
+of the most common ones:</p>
+
+<p>
+<img src="images/533819_1_En_2_Chapter/533819_1_En_2_Figb_HTML.jpg" style="width:32.5em" aria-describedby="d64e375"/>
+
+<p>A table of reserved programming words in two columns and 33 rows. The
+words are arranged alphabetically on the left with their definitions on
+the right.</p>
+
+</p>
+
+<p>For example ,
+the word “while” indicates a while loop. The word “if” defines an “if
+statement.” You can’t use a reserved word as a variable name or function
+name.</p>
+
+
+<h3 class="Heading">Identifiers</h3>
+<p>
+An identifier  is
+a name given to a class, function, or a variable. Identifiers can be a
+combination of uppercase or lowercase letters, numbers, or an underscore
+(_). Try to keep the identifiers meaningful, so that they describe what
+they’re used for.
+
+</p>
+<pre>printData, firstVariable, _count, userCount</pre>
+
+
+<h3 class="Heading">Indentation</h3>
+<p>Most other programming languages such as C and C++ use braces { } to
+define a block of code. Python uses indentation . Use the
+tab key.</p>
+
+<p>
+<img src="images/533819_1_En_2_Chapter/533819_1_En_2_Figc_HTML.png" style="width:35.45em" aria-describedby="d64e428"/>
+
+<p>A table compares the programming languages C plus plus and Python.
+Python uses indentation to interpret a block of code, whereas C plus
+plus uses braces.</p>
+
+</p>
+
+
+
+<h3 class="Heading">Comments</h3>
+<p>A comment  is
+an explanation or annotation in the source code of a computer program
+for the purpose of making the source code easier for other programmers
+to understand. Comments are intended to be human readable for the
+programmer’s benefit and are ignored by the Python interpreter during
+execution.</p>
+<p>Comments  are
+very important while writing a program. You should clearly document all
+your code using comments, so other developers working on a project can
+better understand what your code is doing.</p>
+<p>
+Use the hash character (#) to write single-line comments:
+
+</p>
+<pre># Prompt user for two numbers
+a = input ('Enter first number: ')
+b = input ('Enter second number: ')</pre>
+<p>If you need to write a block describing the functionality, then use a
+triple quote before and after the comment  block.</p>
+<p>
+For example:
+
+</p>
+<pre>""" Prompt user for two numbers
+one after the other using a text input """
+a = input ('Enter first number: ')
+b = input ('Enter second number: ')</pre>
+
+
+<h3 class="Heading">Input</h3>
+<p>
+You can obtain input
+ from the user using the input( ) function. This function prompts
+the user to type in some data.
+
+</p>
+<pre>number = input ('Enter a number: ')</pre>
+
+
+<h3 class="Heading">Output</h3>
+<p>
+You can display 
+information on the screen with the print( ) function. You can print the
+contents of a variable or enclose a string within the parameters of the
+print( ) function. For example:
+
+</p>
+<pre>print (number)</pre>
+
+
+<h3 class="Heading">Escape Characters</h3>
+<p>An escape character
+ tells the interpreter to perform a specific operation such as a
+line break or tab or a reserved character such as a quote mark or
+apostrophe.</p>
+<p>
+Escape characters start with the a backslash (\) and are used to format
+a string. Table <a href="#533819_1_En_2_Chapter.xhtml#Tab1">2-1</a> lists escape
+characters and their function.
+
+</p>
+
+
+
+<p>Table 2-1</p>
+<p>Escape characters</p>
+
+
+<table style="border-collapse: collapse;border-top: 0.5pt solid ; border-bottom: 0.5pt solid ; border-left: 0.5pt solid ; border-right: 0.5pt solid ; ">
+<thead>
+<tr class="header">
+<th style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>Escape
+Character</p></th>
+<th style="text-align: left; border-bottom: 0.5pt solid;"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>\n</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Line
+break</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>\t</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Tab
+(horizontal indentation)</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>\</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>New line in
+a multiline string</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>\\</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Backslash </p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>\’</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Apostrophe
+or single quote</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; border-right: 0.5pt solid;"><p>\”</p></td>
+<td style="text-align: left;"><p>Double quote</p></td>
+</tr>
+</tbody>
+</table>
+
+<p>
+For example, you could use the tab escape and break line character to
+format some text:
+
+</p>
+<pre>print("John \t 45 \nJoanne \t 15")</pre>
+<p>
+The output to this line would look something like this:
+
+</p>
+<pre>John        45
+Joanne      15</pre>
+
+
+
+<h2 class="Heading">Writing a Program</h2>
+<p>
+To write a program
+, open IDLE Python from the start menu. Select the File menu and
+then click “New File.”
+
+</p>
+
+<p>
+<img src="images/533819_1_En_2_Chapter/533819_1_En_2_Figd_HTML.jpg" style="width:32.5em" aria-describedby="d64e688"/>
+
+<p>A window labeled Python Shell exhibits the four-part context menu for
+the File option in the menu bar. New File is highlighted.</p>
+
+</p>
+
+<p>A new blank 
+window will appear. This is the code editor. Here, you can write all
+your Python code.</p>
+
+<p>
+<img src="images/533819_1_En_2_Chapter/533819_1_En_2_Fige_HTML.png" style="width:35.62em" aria-describedby="d64e706"/>
+
+<p>A blank untitled window for editing lines of code is on the right
+side of a Python Shell window with several lines of code.</p>
+
+</p>
+
+<p>Arrange your windows as shown here, with the Python Shell  on the left-hand
+side (or right if you prefer) – this is where you’ll see the results of
+your programs. Put the code editor window next to the Python Shell
+window.</p>
+<p>For our first program, we’re going to write something that adds two
+numbers together and then displays the result.</p>
+<p>
+First, we need two variables to store the numbers. We’ll use “a” and
+“b.” We’ll assign the number 5 to each variable.
+
+</p>
+<pre>a = 5
+b = 5</pre>
+<p>
+Next, we need a piece of code that will add the two numbers together and
+store the result. In this case, the values  assigned to the
+variables “a” and “b” will be added together and stored in the variable
+“result.”
+
+</p>
+<pre>result = a + b</pre>
+<p>
+Next, we’ll need a function to print the result on the screen:
+
+</p>
+<pre>print (result)</pre>
+<p>Let’s put it all together in a program.</p>
+
+<p>
+<img src="images/533819_1_En_2_Chapter/533819_1_En_2_Figf_HTML.jpg" style="width:25em" aria-describedby="d64e771"/>
+
+<p>A starter dot p y window exhibits three lines of variables with a
+print function at the bottom.</p>
+
+</p>
+
+<p>To run the program
+, press F5, or go to the “Run” menu in your code editor and click
+“Run Module.”</p>
+
+<p>
+<img src="images/533819_1_En_2_Chapter/533819_1_En_2_Figg_HTML.jpg" style="width:25em" aria-describedby="d64e789"/>
+
+<p>An untitled code editor window exhibits the context menu for the Run
+option in the menu bar with four functions under it. Run Module is
+highlighted.</p>
+
+</p>
+
+<p>You can see  in
+the following image the output of the program, in this case “10.”</p>
+
+<p>
+<img src="images/533819_1_En_2_Chapter/533819_1_En_2_Figh_HTML.png" style="width:35.62em" aria-describedby="d64e806"/>
+
+<p>Two windows show the python code with output.</p>
+
+</p>
+
+<p>This particular program isn’t very useful. It would be much better if
+we could allow the user to enter the numbers  they want to
+add together. To do this, we’ll need to add a function that will prompt
+the user for a value.</p>
+<p>
+We’ll use the <strong>input</strong> function. We can replace the
+variables “a” and “b” from the previous program with the input function.
+
+</p>
+<pre>a = input ('Enter first number: ')
+b = input ('Enter second number: ')</pre>
+<p>
+Now, because the input function reads the values entered as text (called
+a string), we need to convert these to numbers. So we need to modify the
+code that adds the two numbers together. We can use the
+<strong>int</strong> function – this converts the text to an integer
+which is a fancy name for a whole number.
+
+</p>
+<pre>result = int(a) + int(b)</pre>
+<p>
+Let’s put it all together in a program.
+
+</p>
+
+<p>
+<img src="images/533819_1_En_2_Chapter/533819_1_En_2_Figi_HTML.png" style="width:35.62em" aria-describedby="d64e856"/>
+
+<p>Two windows show the python code with output. The print function for
+the result is observed.</p>
+
+</p>
+
+<p>You can see in the following image the output of the program . The program
+prompted the user for two numbers, added them together, and then
+displayed the result underneath.</p>
+
+<p>
+<img src="images/533819_1_En_2_Chapter/533819_1_En_2_Figj_HTML.png" style="width:35.62em" aria-describedby="d64e874"/>
+
+<p>Two windows show the python code with output.</p>
+
+</p>
+
+
+
+<h2 class="Heading">Lab Exercises</h2>
+<p>
+What is the output produced by the following code fragment ?
+
+</p>
+<pre>num1 = 2
+num2 = 3
+print (num1 + num2)</pre>
+<p>
+What is the output produced by the following code fragment?
+
+</p>
+<pre>num1 = 2
+num2 = 3
+print ("num 1 + num 2 = ", num1 + num2)</pre>
+<p>
+Find the errors in the following program:
+
+</p>
+<pre>Num1 = 2
+num2 := 3
+Sum = num1 + num2;
+printf(sum)</pre>
+<p>
+Which of the following identifiers  are valid
+and which are invalid? Why?
+
+</p>
+<pre>Num1
+time-of-day
+tax_rate
+x5
+int
+7th_Rec
+yield</pre>
+<p>How do you write comments in your code? Explain with an example.</p>
+<p>Why should you include comments?</p>
+
+
+<h2 class="Heading">Summary</h2>
+<p>
+
+</p>
+
+<ul>
+<li><p>Python programs are written in a text editor, such as Notepad,
+PyCharm, or the code editor in Python’s development environment (IDLE),
+and saved with a .py file extension.</p></li>
+<li><p>Python is an example of a high-level language.</p></li>
+<li><p>Python is an interpreted language, meaning the code you write is
+translated into machine code directly, making it well suited to web
+development.</p></li>
+<li><p>An identifier is a name given to a class, function, or a
+variable.</p></li>
+<li><p>Python uses indentation to mark a block of code. Use the tab key
+to indent.</p></li>
+<li><p>A comment is an explanation or annotation in the source code of a
+computer program for the purpose of making the source code easier for
+other programmers to understand.</p></li>
+<li><p>You can obtain input from the user using the input( )
+function.</p></li>
+<li><p>You can display information on the screen with the print( )
+function.</p></li>
+</ul>
+
+
+
+
+<p></p>
+
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">3. Working with Data</h1>
+
+
+<!--End Abstract-->
+
+<p>You can store and manipulate all different types of data: a number, a
+string, list, and so on. With Python, you don't need to declare all your
+variables before you use them.</p>
+
+<h2 class="Heading">Variables</h2>
+<p>A variable  is a
+labeled location in memory that is used to store values within a
+computer program. There are two types of variables: local and
+global.</p>
+
+<h3 class="Heading">Local Variables</h3>
+<p>
+Variables defined within a function are called local variables   , as they are local to
+that particular function. These variables can only be seen by the
+function in which they are defined. These variables have local scope.
+Figure <a href="#533819_1_En_3_Chapter.xhtml#Fig1">3-1</a> shows an example
+of local variables.
+
+</p>
+
+<p>
+<img src="images/533819_1_En_3_Chapter/533819_1_En_3_Fig1_HTML.jpg" style="width:32.5em" aria-describedby="d64e186"/>
+
+<p>A diagram depicts three rectangular boxes with labels on top that
+reads first num, second num, and total.</p>
+
+</p>
+
+<p>Figure 3-1</p>
+<p>An example of local
+variables  
+</p>
+
+
+
+
+<h3 class="Heading">Global Variables</h3>
+<p>Global variables
+   are
+defined in the main body of the program outside any particular
+functions. These variables can be seen by any function and are said to
+have global scope.</p>
+<p>Here in the example below, “a” and “b” are global variables, while
+“firstnum,” “secondnum,” and “sum” are local variables.</p>
+
+<p>
+<img src="images/533819_1_En_3_Chapter/533819_1_En_3_Figa_HTML.jpg" style="width:22.5em" aria-describedby="d64e215"/>
+
+<p>A 5-line code reads a, equals i n t 2, b, equals i n t 3, def add
+sum, first num, the second num, the sum equals first num plus second
+num, return the sum.</p>
+
+</p>
+
+<p>You would not be able to access the variables “firstnum,”
+“secondnum,” and “sum” from outside the “addnum” function.</p>
+
+
+
+<h2 class="Heading">Basic Data Types</h2>
+<p>A variable can store various types of data, called a data type . Let’s
+introduce some of the basic types we'll be looking at.</p>
+
+<h3 class="Heading">Integers</h3>
+<p>
+An integer  is a
+whole number and can be positive or negative. Integers can usually be of
+unlimited length.
+
+</p>
+<pre>score = 45</pre>
+
+
+<h3 class="Heading">Floating Point Numbers</h3>
+<p>
+A floating point number
+, sometimes called a real number, is a number that has a decimal
+point:
+
+</p>
+<pre>temperature = 44.7</pre>
+
+
+<h3 class="Heading">Strings</h3>
+<p>
+In Python code , a
+string  must be
+enclosed in quotes “...” or ‘...’:
+
+</p>
+<pre>name = "John Myers"</pre>
+
+
+<h3 class="Heading">Lists</h3>
+<p>A list  is an
+ordered sequence of data items usually of the same type, each identified
+by an index (shown in the circles). This is known as a one-dimensional
+list.</p>
+
+<p>
+<img src="images/533819_1_En_3_Chapter/533819_1_En_3_Figb_HTML.jpg" style="width:35.62em" aria-describedby="d64e311"/>
+
+<p>A diagram depicts 4 numbered rectangles marked 0 to 3 and labeled
+bread, milk, coffee, and cereal.</p>
+
+</p>
+
+<p>
+Lists  are known
+as arrays in other programming languages, and you can create one like
+this – list elements are enclosed in square brackets [ ]:
+
+</p>
+<pre>shoppingList = ['bread', 'milk', 'coffee', 'cereal']</pre>
+<p>
+To reference an item in a list, put the reference in square brackets :
+
+</p>
+<pre>print (shoppingList[1])</pre>
+<p>
+You can assign another value to an item in the list (e.g., change
+cereal):
+
+</p>
+<pre>shoppingList[3] = "chocolate"</pre>
+<p>You would end up with something like this:</p>
+
+<p>
+<img src="images/533819_1_En_3_Chapter/533819_1_En_3_Figc_HTML.jpg" style="width:35.62em" aria-describedby="d64e361"/>
+
+<p>A diagram depicts 4 numbered rectangles marked 0 to 3 and labeled
+bread, milk, coffee, and chocolate.</p>
+
+</p>
+
+<p>Let's look at a program. Open the file list1.py. Here, we've created
+a list and initialized it with some data.</p>
+
+<p>
+<img src="images/533819_1_En_3_Chapter/533819_1_En_3_Figd_HTML.jpg" style="width:35.62em" aria-describedby="d64e369"/>
+
+<p>A window of list 1 dot p y with 17 lines of code that creates a
+shopping list for Bread, Milk, Coffee, and Cereal. It also adds a fourth
+item to the list for Pizza.</p>
+
+</p>
+
+<p>
+We can output data from the list using a print statement and a reference
+to the item in the shopping list:
+
+</p>
+<pre>print (shoppingList[3])</pre>
+<p>
+We can also update an item in the list using the reference :
+
+</p>
+<pre>shoppingList[3] = 'pizza'</pre>
+
+
+<h3 class="Heading">Two-Dimensional Lists</h3>
+<p>Two-dimensional lists
+ are visualized as a grid similar to a table with rows and
+columns. Each column in the grid is numbered starting with 0. Similarly,
+each row is numbered starting with 0. Each cell in the grid is
+identified by an index – the row index followed by the column index
+(shown in the circles).</p>
+
+<p>
+<img src="images/533819_1_En_3_Chapter/533819_1_En_3_Fige_HTML.jpg" style="width:35.62em" aria-describedby="d64e410"/>
+
+<p>A 4 by 4 grid with indexes. The grid on the second row, third column,
+labeled 9 is highlighted.</p>
+
+</p>
+
+<p>
+You could declare the earlier list as
+
+</p>
+<pre>scoreSheet = [
+[ 21, 8, 17, 4 ],
+[ 2, 16, 9, 19 ],
+[ 8, 21, 14, 3 ],
+[ 3, 18, 15, 5 ]
+]</pre>
+<p>
+To reference an item
+ in a two-dimensional list, put both the references in square
+brackets (first the row index, then the column index):
+
+</p>
+<pre>print (scoreSheet[1][2]) #circled above</pre>
+<p>
+You can change items in the list, put both the references in square
+brackets (first the row index, then the column index), and then assign
+the value:
+
+</p>
+<pre>scoreSheet [0][3] = 21</pre>
+<p>Let’s take a look at a program. Open the file list2d.py. Here, we've
+declared our shoreSheet list and initialized it with some data .</p>
+
+<p>
+<img src="images/533819_1_En_3_Chapter/533819_1_En_3_Figf_HTML.jpg" style="width:35.62em" aria-describedby="d64e464"/>
+
+<p>A window of list 2 d dot p y with 15 lines of code references an item
+in a two-dimensional list.</p>
+
+</p>
+
+<p>
+We can add an item to a particular location in the list:
+
+</p>
+<pre>scoreSheet [1][2] = 21</pre>
+<p>
+We can also output data stored at a particular location :
+
+</p>
+<pre>print (scoreSheet[1][2])</pre>
+
+
+<h3 class="Heading">Sets</h3>
+<p>A set is an unordered collection of unique items enclosed in curly
+braces { }. Sets 
+  can contain
+different types.</p>
+<p>
+You can create a set like this:
+
+</p>
+<pre>setName = {1, 6, 2, 9}</pre>
+<p>
+Two things to note about sets. Firstly, you can’t index individual
+elements in the set as it is an unordered data type. Secondly, you can’t
+change individual values in the set like you can with lists. However,
+you can add or remove items. Use the .add()method, and type the data to
+add, in the parentheses
+  .
+
+</p>
+<pre>setName.add('item to add')</pre>
+<p>Let’s take a look at a program. Open the file sets.py. Here, we've
+created a set with some animal names. We can output the data in the
+set.</p>
+
+<p>
+<img src="images/533819_1_En_3_Chapter/533819_1_En_3_Figg_HTML.jpg" style="width:35.62em" aria-describedby="d64e541"/>
+
+<p>A window of sets dot p y with 7 lines of code lets you add and remove
+items in a set. The sample provided lists lion, cheetah, and elephant in
+a set labeled animal and adds mouse.</p>
+
+</p>
+
+<p>We can also add an item to the set using the .add() method   .</p>
+
+
+<h3 class="Heading">Tuples</h3>
+<p>A tuple  is
+similar to a list and is a sequence of items each identified by an
+index. As with lists, the index starts with 0 not 1.</p>
+<p>In contrast to lists, items in a tuple can’t be changed once
+assigned, and tuples can contain different types of data.</p>
+<p>
+To create a tuple, enclose the items inside parentheses ( ):
+
+</p>
+<pre>userDetails = (1, 'John', '123 May Road')</pre>
+<p>Use a tuple when you want to store a data of a different  type, such a
+sign in details for your website.</p>
+<p>Let’s take a look at a program. Open the file tuple.py. Here, we've
+created a tuple with some colors.</p>
+
+<p>
+<img src="images/533819_1_En_3_Chapter/533819_1_En_3_Figh_HTML.jpg" style="width:35.62em" aria-describedby="d64e600"/>
+
+<p>A window of tuple dot p y with 5 lines of codes lists a palette of
+colors namely, red, orange, yellow, green, and blue and is outputted
+using the print statement.</p>
+
+</p>
+
+<p>
+We can output the data in the tuple using a print statement :
+
+</p>
+<pre>print (Palette[2])</pre>
+
+
+<h3 class="Heading">Dictionaries</h3>
+<p>A dictionary 
+is an unordered collection of items, each identified by a key.</p>
+<p>
+To create a dictionary, enclose the items inside braces { }. Identify
+each item with a key using a colon.
+
+</p>
+<pre>dictionary = { 1: 'Dave',
+2: 'Jo'
+3: 'Jane'
+}</pre>
+<p>
+To read a value, put the key in square brackets:
+
+</p>
+<pre>print (dictionary[1])</pre>
+<p>
+To change or add a value, put the key in square brackets. For example,
+change “jo” to “mike.”
+
+</p>
+<pre>dictionary[2] = 'Mike'</pre>
+<p>Let’s take a look at a program. Open the file dictionary.py. Here,
+we've created a dictionary with some user data .</p>
+
+<p>
+<img src="images/533819_1_En_3_Chapter/533819_1_En_3_Figi_HTML.jpg" style="width:35.62em" aria-describedby="d64e674"/>
+
+<p>A window of dictionary dot p y with 12 lines of code references data
+for I D, surname, and name. The value for the surname is changed in line
+9.</p>
+
+</p>
+
+<p>
+We can reference the data using the key, for example, “ID”:
+
+</p>
+<pre>print (userData['ID'])</pre>
+
+
+
+<h2 class="Heading">Program Input</h2>
+<p>One of the main reasons for writing a program is so you can run it
+multiple times with various different data.</p>
+<p>Instead of hard coding the input data  into a
+variable as we’ve done previously, it would be better to prompt the user
+for the input or retrieve it from a file (see later).</p>
+<p>
+Instead of writing
+
+</p>
+<pre>a = 7</pre>
+<p>
+we can use the <strong>input()</strong> function to prompt the user for
+a number:
+
+</p>
+<pre>a = input ('Enter a number: ')</pre>
+<p>
+It’s a good idea to separate your data from the actual program.
+
+</p>
+
+<p>
+<img src="images/533819_1_En_3_Chapter/533819_1_En_3_Fig2_HTML.jpg" style="width:30em" aria-describedby="d64e731"/>
+
+<p>A diagram depicts input data converted into an actual program that
+reads a equals input, open parenthesis, quote, enter a number, colon,
+quote, and close parenthesis.</p>
+
+</p>
+
+<p>Figure 3-2</p>
+<p>Input data into a program </p>
+
+
+
+
+<h2 class="Heading">Program Output</h2>
+<p>
+Any result 
+calculated by the program needs to be displayed to the user in a
+meaningful way. We can either output the data to the screen using the
+print() function, or we can write the data to a file (see later).
+
+</p>
+
+<p>
+<img src="images/533819_1_En_3_Chapter/533819_1_En_3_Fig3_HTML.jpg" style="width:30em" aria-describedby="d64e761"/>
+
+<p>A diagram displays a function, print a, as a method to output
+data.</p>
+
+</p>
+
+<p>Figure 3-3</p>
+<p>Data output from program </p>
+
+
+
+
+<h2 class="Heading">Casting Data Types</h2>
+<p>Variables can contain various types of data such as text (called a
+string), a whole number (called an integer), or a floating point number
+(numbers with decimal points).</p>
+<p>With Python, you don’t have to declare all your variables before you
+use them. However, you might need to convert variables to different
+types. This is known as type casting .</p>
+<p>Python has two types of type conversion: implicit and explicit.</p>
+<p>With implicit type conversion, Python automatically converts one data
+type to another.</p>
+<p>With explicit type conversion, the programmer converts the data type
+to the required data type using a specific function. You can use the
+following functions to cast your data types:</p>
+<p>int( ) converts data to an integer</p>
+<p>long( ) converts data to a long integer</p>
+<p>float( ) converts data to a floating point number</p>
+<p>str( ) converts data to a string</p>
+<p>
+For example, we use the <strong>input( )</strong> function to prompt the
+user for some data
+:
+
+</p>
+<pre>a = input ('Enter first number: ')</pre>
+<p>This example would prompt the user for some data and then store the
+data in the “a” variable as a string.</p>
+<p>
+This might sound ok, but what if we wanted to perform some arithmetic on
+the data? We can't do that if the data is stored as a string. We’d have
+to type cast the data in the variable as an integer or a float.
+
+</p>
+<pre>int(a)</pre>
+<p>
+or
+
+</p>
+<pre>float(a)</pre>
+
+
+<h2 class="Heading">Arithmetic Operators</h2>
+<p>Within the Python language, there are some arithmetic operators 
+you can use.</p>
+
+<p>
+<img src="images/533819_1_En_3_Chapter/533819_1_En_3_Figj_HTML.jpg" style="width:17.5em" aria-describedby="d64e845"/>
+
+<p>A table has 2 columns and 5 rows. The column headers are operator and
+description with row entries, double asterisk, forward slash, single
+asterisk, plus sign, and minus sign.</p>
+
+</p>
+
+
+<h3 class="Heading">Operator Precedence</h3>
+<p>
+BIDMAS  (sometimes
+called BODMAS ) is
+an acronym commonly used to remember mathematical operator precedence  – that is,
+the order in which you evaluate each operator:
+
+</p>
+
+<ol>
+<li>
+
+<p>Brackets ( )</p>
+
+
+ 
+</li>
+<li>
+
+<p>Indices (sqrt, power, squared<sup>2</sup>, cubed<sup>3</sup>, etc.)
+**</p>
+
+
+ 
+</li>
+<li>
+
+<p>Divide /</p>
+
+
+ 
+</li>
+<li>
+
+<p>Multiply *</p>
+
+
+ 
+</li>
+<li>
+
+<p>Add +</p>
+
+
+ 
+</li>
+<li>
+
+<p>Subtract -</p>
+
+
+ 
+</li>
+</ol>
+
+
+
+<h3 class="Heading">Performing Arithmetic</h3>
+<p>
+If you wanted to add 20% sales tax to a price of £12.95, you could do
+something  like
+this:
+
+</p>
+<pre>total = 12.95 + 12.95 * 20 / 100</pre>
+<p>
+According to the precedence list given earlier, you would first evaluate
+the “divide” operator:
+
+</p>
+<pre>20 / 100 = 0.2</pre>
+<p>
+Next is multiply:
+
+</p>
+<pre>12.95 * 0.2 = 2.59</pre>
+<p>
+Finally addition:
+
+</p>
+<pre>12.95 + 2.59 = 15.54</pre>
+
+
+
+<h2 class="Heading">Comparison Operators</h2>
+<p>These are  used
+to compare values and are commonly used in conditional statements or
+constructing loops.</p>
+
+<p>
+<img src="images/533819_1_En_3_Chapter/533819_1_En_3_Figk_HTML.jpg" style="width:17.5em" aria-describedby="d64e972"/>
+
+<p>A table has 2 columns labeled operator and description. There are 5
+operator sign row entries, from double equal sign to left angle bracket,
+equal sign.</p>
+
+</p>
+
+<p>
+For example, comparing two values in an “if” statement, you could write
+something like this:
+
+</p>
+<pre>if a &gt; 10:
+print ("You've gone over 10...")</pre>
+
+
+<h2 class="Heading">Boolean Operators</h2>
+<p>Also known as logical
+operators  
+ and are commonly used in conditional statements (if...) or
+constructing loops (while... for...).</p>
+
+<p>
+<img src="images/533819_1_En_3_Chapter/533819_1_En_3_Figl_HTML.jpg" style="width:30em" aria-describedby="d64e1004"/>
+
+<p>A table has 2 columns and 3 rows. The column headers are operator and
+description with the row entries and, or, and not, with their
+descriptions.</p>
+
+</p>
+
+<p>
+For example, you could join two comparisons in an “if” statement using
+“and,” like this:
+
+</p>
+<pre>if a &gt;= 0 and a = 0) and
+(a &lt;= 10) must be true .</pre>
+
+
+<h2 class="Heading">Bitwise Operators</h2>
+<p>Bitwise operators
+ are used to compare binary numbers:</p>
+
+<p>
+<img src="images/533819_1_En_3_Chapter/533819_1_En_3_Figm_HTML.jpg" style="width:35.62em" aria-describedby="d64e1053"/>
+
+<p>A table has 3 columns labeled operator, name, and description. There
+are 6 operator symbol row entries, from the ampersand symbol to the
+double right angle bracket symbol.</p>
+
+</p>
+
+<p>
+You can apply the bitwise operators:
+
+</p>
+<pre>a &gt;&gt; 2 #shift bits of 'a' left by 2 units
+a &lt;&lt; 2 #shift bits of 'a' right by 2 units
+a &amp; b #perform AND operation on bits</pre>
+
+
+<h2 class="Heading">Lab Exercises</h2>
+<p>Write a program that accepts a length in inches and prints the length
+in centimeters (1 inch = 2.54cm).</p>
+<p>Write a program that accepts your forename, surname, and year of
+birth and adds them to an array.</p>
+<p>
+Write a program that converts temperatures from Celsius to Fahrenheit:
+
+</p>
+<pre>F = C × 9/5 + 32</pre>
+<p>
+Write a program that calculates the volume of a sphere:
+
+</p>
+<pre>V = 4/3 πr3</pre>
+<p>Write a program to calculate and display an employee’s gross and net
+pay. In this scenario, tax is deducted from the gross pay at a rate of
+20% to give the net pay.</p>
+<p>Write a program that stores a shopping list of ten items. Print the
+whole list to the screen, and then print items 2 and 8.</p>
+<p>Extend the previous program, to insert an item into the list.</p>
+<p>What is a Boolean operator? Write a program to demonstrate.</p>
+<p>What is a comparison operator? Write a program to demonstrate.</p>
+<p>What is data type casting? Why do we need it? Write a program to
+demonstrate.</p>
+
+
+<h2 class="Heading">Summary</h2>
+<p>
+
+</p>
+
+<ul>
+<li><p>A variable is a labeled location in memory that is used to store
+values within a computer program</p></li>
+<li><p>Variables defined within a function are called local variables,
+as they are local to that particular function.</p></li>
+<li><p>Global variables are defined in the main body of the program
+outside any particular functions.</p></li>
+<li><p>An integer is a whole number and can be positive or negative.
+Integers can usually be of unlimited length.</p></li>
+<li><p>A floating point number, sometimes called a real number, is a
+number that has a decimal point.</p></li>
+<li><p>A string must be enclosed in quotes.</p></li>
+<li><p>A list is an ordered sequence of data items usually of the same
+type, each identified by an index.</p></li>
+<li><p>A set is an unordered collection of unique items enclosed in
+curly braces.</p></li>
+<li><p>A tuple is similar to a list and is a sequence of items each
+identified by an index. Items in a tuple can’t be changed once assigned
+and tuples can contain different types of data.</p></li>
+<li><p>A dictionary is an unordered collection of items, each identified
+by a key.</p></li>
+<li><p>We can use the input() function to prompt the user for a
+number.</p></li>
+<li><p>Converting variables to different types is known as type
+casting.</p></li>
+</ul>
+
+
+
+
+<p></p>
+
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">4. Flow Control</h1>
+
+
+<!--End Abstract-->
+
+<p>Flow control  is
+controlling the order in which statements or function calls of a program
+are executed.</p>
+<p>There are three control structures: sequence, selection, and
+iteration.</p>
+<p>Python has various control structures such as while loops, for loops,
+and if statements, which are used to determine which section of code is
+executed according to certain conditions.</p>
+
+<h2 class="Heading">Sequence</h2>
+<p>
+A computer program is a set of step-by-step instructions that are
+carried out in sequence
+ to achieve a task or solve a problem. The sequence can contain
+any number of instructions, but no instruction can be skipped in the
+sequence. Figure <a href="#533819_1_En_4_Chapter.xhtml#Fig1">4-1</a> illustrates
+this.
+
+</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Fig1_HTML.jpg" style="width:17.5em" aria-describedby="d64e167"/>
+
+<p>A workflow diagram of the step-by-step sequence of a computer program
+depicts executing the first line to the third line of code.</p>
+
+</p>
+
+<p>Figure 4-1</p>
+<p>A computer program’s step-by-step sequence </p>
+
+
+<p>The interpreter will follow and execute each line of code in sequence
+until the end of the program.</p>
+<p>Let’s have a look at a program. Open adder.py. This program has four
+statements.</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Figa_HTML.jpg" style="width:35.62em" aria-describedby="d64e178"/>
+
+<p>Two windows have a series of codes. The Python 3.8.1 Shell window
+carried out the instructions in sequence.</p>
+
+</p>
+
+<p>Once you execute the program, the instructions are carried out in
+sequence .</p>
+<p>Let’s try another example. Open inchestocm.py.</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Figb_HTML.jpg" style="width:35.62em" aria-describedby="d64e194"/>
+
+<p>Two windows have a series of codes. The Python 3.8.1 Shell window
+carried out the instructions of length in centimeters and centimeters to
+inches.</p>
+
+</p>
+
+
+
+<h2 class="Heading">Selection</h2>
+<p>In most computer programs, there are certain points where a decision
+must be made. This decision is based on a condition, and that condition
+can be either true or false.</p>
+
+<h3 class="Heading">if... else</h3>
+<p>
+If statements 
+    are used if a decision
+is to be made. If the condition is true, then the if statement will
+execute the first block of code; if the condition is false, the if
+statement will execute the “else” block of code if included.
+
+</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Fig2_HTML.jpg" style="width:20em" aria-describedby="d64e258"/>
+
+<p>A workflow diagram depicts if the stated condition is false, execute
+the else block of code and if the stated condition is true, execute the
+first block of code.</p>
+
+</p>
+
+<p>Figure 4-2</p>
+<p>An if… else statement
+    </p>
+
+
+<p>
+So, for example:
+
+</p>
+<pre>if num &gt;= 0: #condition
+print("Positive or Zero") #first block
+else:
+print("Negative number") #else block</pre>
+<p>Let’s have a look at a program. Open selection.py. Here, we can see a
+very simple if statement to determine whether a test score is a pass or
+fail. The pass mark is 70, so we need an if statement to return a pass
+message if the value entered is greater than 70. Remember that we also
+need to cast the variable “mark” as an integer (int).</p>
+<p>If you enter a value greater than 70, the Python interpreter will
+execute the first block of the “if statement     .”</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Figc_HTML.jpg" style="width:35.62em" aria-describedby="d64e312"/>
+
+<p>Two windows have a series of codes. The highlighted second line code
+is the result, You've passed the statement since the value entered is
+greater than 70.</p>
+
+</p>
+
+<p>If you enter a value below 70, the Python interpreter will execute
+the “else block” of the “if statement     .”</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Figd_HTML.jpg" style="width:35.62em" aria-describedby="d64e341"/>
+
+<p>Two windows have a series of codes. The third line code, You've
+failed, try again statement is highlighted since the value entered is
+lower than 70.</p>
+
+</p>
+
+
+
+<h3 class="Heading">elif</h3>
+<p>
+Use the <code>elif</code>
+statement    if multiple decisions
+are to be made. Each decision (or condition) will have a set of
+instructions to be executed.
+
+</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Fig3_HTML.jpg" style="width:32.5em" aria-describedby="d64e379"/>
+
+<p>A workflow diagram of Elif statement conditions depicts each decision
+or condition whether true or false, has a set of instructions to be
+executed.</p>
+
+</p>
+
+<p>Figure 4-3</p>
+<p>An elif statement</p>
+
+
+<p>
+So, for example:
+
+</p>
+<pre>if condition:    #if condition
+[statements]    #first block of code
+elif condition:  #first elif statement
+[statements]    #second block of code
+elif condition:  #second elif statement
+[statements]    #third block of code
+else:
+[statements] #else block of code</pre>
+<p>Let’s have a look at a program. Open multiselection.py   .</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Fige_HTML.jpg" style="width:35.62em" aria-describedby="d64e448"/>
+
+<p>Two windows have a series of codes. The code is for executing
+different grades depending on the value entered.</p>
+
+</p>
+
+<p>If we analyze the elif statement, we can see how it works. For the
+first condition, any number entered above 70 will execute the first
+block   .</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Figf_HTML.jpg" style="width:34.58em" aria-describedby="d64e474"/>
+
+<p>A process flow of the elif statement first condition. if the number
+entered above 70 the first block will be executed.</p>
+
+</p>
+
+<p>Any number between 60 and 69, the interpreter will execute the second
+block.</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Figg_HTML.jpg" style="width:34.58em" aria-describedby="d64e482"/>
+
+<p>A flow model of the second condition of the elif statement. The
+second block will be executed if the number entered is between 60 and
+69.</p>
+
+</p>
+
+<p>Similarly for the other conditions, 50–59 and 40–49.</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Figh_HTML.jpg" style="width:34.58em" aria-describedby="d64e490"/>
+
+<p>A model of the third condition of the elif statement. The third block
+will be executed if the number entered above falls between 50 and 59 and
+40 and 49.</p>
+
+</p>
+
+<p>If any condition is not met by the above “elif” statements, the
+interpreter will execute the “else” block at the end   .</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Figi_HTML.jpg" style="width:34.58em" aria-describedby="d64e517"/>
+
+<p>An illustration of an elif statement that did not meet any of the
+conditions. In the end, the else block will be executed.</p>
+
+</p>
+
+
+
+
+<h2 class="Heading">Iteration (Loops)</h2>
+<p>A loop is a set of statements that are repeated until a specific
+condition is met. We will look at two types of loops: the for loop and
+the while loop.</p>
+
+<h3 class="Heading">For Loop</h3>
+<p>
+A for loop    executes a set of
+statements for each item in a sequence such as a list or string or a
+range. It allows a code block to be repeated a specific number of times.
+
+</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Fig4_HTML.jpg" style="width:20em" aria-describedby="d64e569"/>
+
+<p>A workflow diagram depicts that each item in the sequence has to
+execute a block of code in the loop.</p>
+
+</p>
+
+<p>Figure 4-4</p>
+<p>A for loop 
+ </p>
+
+
+<p>
+This particular loop will print out each name in the list on a new line:
+
+</p>
+<pre>list = ['john', 'lucy', 'kate', 'mike']
+for val in list:
+print (val) #block of code in loop</pre>
+<p>Let’s have a look at a program. Open forloop.py. The for loop
+contains a loop condition. In this example, the loop will execute for
+each item in the fruitlist [sequence].</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Figj_HTML.png" style="width:35.62em" aria-describedby="d64e592"/>
+
+<p>Two windows have a series of codes. The code in the Python 3.8.1
+Shell window is creating the sequence for the list of fruits in for loop
+dot p y window.</p>
+
+</p>
+
+<p>The “item” variable in the “for loop” statement is a pointer or
+counter to the current value or item in the sequence   .</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Figk_HTML.jpg" style="width:35.62em" aria-describedby="d64e615"/>
+
+<p>A line of code for creating a for loop statement has the item banana
+highlighted with an arrow in the fruit list.</p>
+
+</p>
+
+<p>
+For each of these “items,” the interpreter will execute everything
+inside the loop, in this example the “print” statement:
+
+</p>
+<pre>print (item, end='\n')</pre>
+<p>The interpreter will test the condition in the for loop again, and if
+it is true, the interpreter will execute everything inside the loop
+again. In each iteration of the loop, the counter moves to the next
+value or item.</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Figl_HTML.jpg" style="width:35.62em" aria-describedby="d64e630"/>
+
+<p>A line of code for creating a for loop statement has the item orange
+highlighted with an arrow in the fruit list.</p>
+
+</p>
+
+<p>At the end of the sequence, the loop condition becomes false, so the
+loop terminates 
+ .</p>
+<p>Let’s look at another example. Open forloop2.py.</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Figm_HTML.png" style="width:35.62em" aria-describedby="d64e656"/>
+
+<p>Two windows have a series of codes. The Python 3.8.1 shell window
+executes the for loop statement from 1 to 9.</p>
+
+</p>
+
+<p>When you run through the program, you can see what it’s doing.</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Fign_HTML.jpg" style="width:25em" aria-describedby="d64e664"/>
+
+<p>A workflow diagram of the counter in range, 1 to 10. If yes, print,
+counter, end equals single quote, backslash n, single quote, and if no,
+End loop.</p>
+
+</p>
+
+
+
+<h3 class="Heading">While Loop</h3>
+<p>
+A while loop 
+  executes a set
+of statements while a certain condition is true. It allows the set of
+statements in the code block to be repeated an unknown number of times
+and will continue to repeat while the condition is true.
+
+</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Fig5_HTML.jpg" style="width:20em" aria-describedby="d64e696"/>
+
+<p>A workflow diagram for a while loop depicts a true or false
+condition. If true, execute a block of code in the loop.</p>
+
+</p>
+
+<p>Figure 4-5</p>
+<p>A while loop</p>
+
+
+<p>
+This particular loop will keep prompting the user for a string until the
+user enters the word “fire”:
+
+</p>
+<pre>userInput = ''
+while userInput != 'fire':
+userInput = input ('Enter passcode: ')</pre>
+<p>Let’s have a look at a program. Open whileloop.py. The while loop
+contains a loop condition
+  .</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Figo_HTML.png" style="width:35.62em" aria-describedby="d64e731"/>
+
+<p>Two windows have a series of codes. The Python 3.8.1 shell window
+contains a loop condition of the current temperature in Celsius.</p>
+
+</p>
+
+<p>When you run through the program, you can see what it’s doing:</p>
+
+<p>
+<img src="images/533819_1_En_4_Chapter/533819_1_En_4_Figp_HTML.jpg" style="width:25em" aria-describedby="d64e739"/>
+
+<p>A workflow diagram of a while loop statement is a temperature lower
+than 26. If yes, print, temp, temp equals temp plus 1, and if no, then
+end loop.</p>
+
+</p>
+
+
+
+
+<h2 class="Heading">Break and Continue</h2>
+<p>
+The <code>break</code> statement  breaks out of
+a loop. In this example, the loop breaks when the counter is equal to 5.
+
+</p>
+<pre>while (counter &lt; 10):
+if counter == 5:
+break
+counter = counter + 1</pre>
+<p>
+The <code>continue</code>
+statement  jumps
+back to the top of the loop without executing the rest of the code after
+the continue keyword. In this example, the loop restarts when “number”
+is even.
+
+</p>
+<pre>myList = [1, 2, 3, 4, 5, 6, 7, 8]
+for number in myList:
+if number % 2 == 0: #if number even
+continue
+print(number)</pre>
+
+
+<h2 class="Heading">Lab Exercises</h2>
+<p>
+Take a look at the following exercises and use what you’ve learned to
+solve the problems.
+
+</p>
+
+<ol>
+<li>
+
+<p>Write a program to print the numbers 1–10 to the screen.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Write a program to print a list of names to the screen.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Write a program to calculate and print the squares of the numbers
+from 1 to 10. Use tabs to display them in a table.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Write a program that accepts a number from the user until a negative
+number is entered.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Write a program that accepts an integer and prints the specified
+range it belongs to:</p>
+
+
+ 
+</li>
+</ol>
+
+<p><strong>Range 1</strong>: 0 to 10</p>
+<p><strong>Range 2</strong>: 11 to 20</p>
+<p><strong>Range 3</strong>: 21 to 30</p>
+<p><strong>Range 4</strong>: 31 to 40</p>
+
+
+<h2 class="Heading">Summary</h2>
+<p>
+
+</p>
+
+<ul>
+<li><p>Flow control is controlling the order in which statements or
+function calls of a program are executed.</p></li>
+<li><p>Sequence is the set of step-by-step instructions carried out in
+order to achieve a task or solve a problem.</p></li>
+<li><p>Selection is the point at which a decision is to be made. For
+this, we use IF statements.</p></li>
+<li><p>Iteration is where we need to repeat several lines of code
+multiple times. For this, we use WHILE and FOR loops.</p></li>
+<li><p>Use FOR loop if you know how many times you’re going to execute
+the loop, such as processing a range or list.</p></li>
+<li><p>If you need to repeat code until a condition is to be met, use a
+WHILE loop.</p></li>
+<li><p>The break statement breaks out of a loop.</p></li>
+</ul>
+
+
+
+
+<p></p>
+
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">5. Handling Files</h1>
+
+
+<!--End Abstract-->
+
+<p>Since the computer’s memory (RAM) is volatile, it loses any stored
+data when the power is turned off. So any data that needs to be stored
+permanently must be saved in a file.</p>
+<p>A file is a named location on a disk drive that is used to store
+data. Each file is identified by its filename.</p>
+<p>Python contains inbuilt functions for reading data from files, as
+well as creating and writing to files.</p>
+<p>In this chapter, we’ll take a look at how to open files, how to read
+from a file, and how to write to a file.</p>
+<p>We’ll take a look at the difference between text files and binary
+files, as well as random access.</p>
+
+<h2 class="Heading">File Types</h2>
+<p>There are two types of files: text files and binary files. By
+default, Python reads and writes data in a text file.</p>
+
+<h3 class="Heading">Text File</h3>
+<p>A text file stores sequences of characters: plain text files, HTML
+files, and program source code.</p>
+<p>Use these file modes
+ when opening a file in text mode:</p>
+<p>“r” opens a file for reading, error if the file does not exist.</p>
+<p>“a” opens a file for appending, creates the file if it does not
+exist.</p>
+<p>“w” opens a file for writing, creates the file if it does not
+exist.</p>
+<p>“r+” opens a file for both reading and writing.</p>
+
+
+<h3 class="Heading">Binary</h3>
+<p>A binary file 
+is stored in the same format as the computer’s memory (RAM): any images
+such as jpeg, audio, or program executable files.</p>
+<p>Use these file modes when opening a file in binary mode:</p>
+<p>“rb” opens a file for binary reading, error if the file does not
+exist.</p>
+<p>“ab” opens a file for binary appending, creates the file if it does
+not exist.</p>
+<p>“wb” opens a file for writing, creates the file if it does not
+exist.</p>
+<p>“rb+” opens a file for both reading and writing.</p>
+
+
+
+<h2 class="Heading">Text File Operations</h2>
+<p>
+By default, Python opens files as text files. Text files contain
+readable characters
+ as shown in the following example:
+
+</p>
+
+<p>
+<img src="images/533819_1_En_5_Chapter/533819_1_En_5_Fig1_HTML.jpg" style="width:17.5em" aria-describedby="d64e212"/>
+
+<p>The Notepad window shows the filename with four test server
+names.</p>
+
+</p>
+
+<p>Figure 5-1</p>
+<p>Example of a text file</p>
+
+
+
+<h3 class="Heading">Open Files</h3>
+<p>
+To open a file, use the <code>open( )</code> method :
+
+</p>
+<pre>file = open('filename.txt', 'file mode')</pre>
+<p>
+When you open a file, put the filename and the file mode in the
+parameters of the open( ) method.
+
+</p>
+
+<p>
+<img src="images/533819_1_En_5_Chapter/533819_1_En_5_Fig2_HTML.jpg" style="width:35.62em" aria-describedby="d64e252"/>
+
+<p>A diagram exhibits a process of a file going to the Python
+Interpreter through write or read.</p>
+
+</p>
+
+<p>Figure 5-2</p>
+<p>How a file is accessed in Python</p>
+
+
+<p>The file mode 
+tells the Python interpreter what you intend to do with the file, that
+is, read, write, or append:</p>
+<p>“r” opens a file for reading, error if the file does not exist.</p>
+<p>“a” opens a file for appending, creates the file if it does not
+exist.</p>
+<p>“w” opens a file for writing, creates the file if it does not
+exist.</p>
+<p>“r+” opens a file for both reading and writing.</p>
+<p>This depends on the purpose of your program. It’s good practice to
+open your file, perform your operations, and then close the file.</p>
+
+
+<h3 class="Heading">Write to a File</h3>
+<p>
+To write data to a file, use the <code>.write( )</code> method :
+
+</p>
+<pre>file.write("Data to write to the file...")</pre>
+<p>When opening a file for writing, use either of the following:</p>
+<p>“a” opens a file for appending, creates the file if it does not
+exist. Adds new data to the end of file.</p>
+<p>“w” opens a file for writing, creates the file if it does not exist.
+Overwrites any existing data in file.</p>
+<p>Let’s take a look at a program. Open file.py.</p>
+
+<p>
+<img src="images/533819_1_En_5_Chapter/533819_1_En_5_Figa_HTML.jpg" style="width:35.62em" aria-describedby="d64e316"/>
+
+<p>Python file consists of seven lines of programming code.</p>
+
+</p>
+
+<p>
+Here, we get some information from the user (a username and an email
+address):
+
+</p>
+<pre>username = input('Enter your name: ')
+useremail = input('Enter your email: ')</pre>
+<p>
+Next, we open a file
+ called “data.txt” for writing and assign it to an object called
+“file.”
+
+</p>
+<pre>file = open('data.txt', 'w')</pre>
+
+<p>
+<img src="images/533819_1_En_5_Chapter/533819_1_En_5_Figb_HTML.jpg" style="width:12.5em" aria-describedby="d64e350"/>
+
+<p>A diagram illustrates a file labeled data dot t x t assigned to a
+file.</p>
+
+</p>
+
+<p>We then write the username and email address to the file using the
+file object’s <code>.write</code> method .</p>
+
+<p>
+<img src="images/533819_1_En_5_Chapter/533819_1_En_5_Figc_HTML.png" style="width:35.62em" aria-describedby="d64e374"/>
+
+<p>A window of a file dot p y with a boxed 3-line code for username and
+user email points to another notepad file with texts, john, john at ele
+dot com.</p>
+
+</p>
+
+<p>Now remember, the ‘w’ file mode opens a file for writing. This also
+means any new data will overwrite any data already stored in the
+file.</p>
+<p>
+After we’ve completed our file operations, we close the file :
+
+</p>
+<pre>file.close()</pre>
+
+
+<h3 class="Heading">Read from a File</h3>
+<p>
+To read data from a file, use the <code>.read()</code> method  to read the
+whole file:
+
+</p>
+<pre>fileContent = fileName.read( )</pre>
+<p>
+Use the <code>.readline()</code> method to
+read a line at a time:
+
+</p>
+<pre>nextLine = fileName.readline( )</pre>
+<p>When opening a file for writing, use either of the following:</p>
+<p>“r” opens a file for reading, error if the file does not exist.</p>
+<p>“r+” opens a file for both reading and writing.</p>
+<p>Let’s take a look at a program. Open fileread.py.</p>
+
+<p>
+<img src="images/533819_1_En_5_Chapter/533819_1_En_5_Figd_HTML.png" style="width:35.62em" aria-describedby="d64e450"/>
+
+<p>A file read dot p y window has a 1-line code for data reading points
+to another notepad file with a list of four emails.</p>
+
+</p>
+
+<p>Here, we open a file called “data.txt” and assign it to an object
+called “file.”</p>
+<p>Next , we read
+the data using the “file” object’s <code>.read</code> method and
+finally close the file.</p>
+
+
+
+<h2 class="Heading">Binary File Operations</h2>
+<p>Most digital data is stored in binary files as they are much smaller
+and faster than text files.</p>
+<p>
+Binary files  are
+not readable by humans as shown in the following example.
+
+</p>
+
+<p>
+<img src="images/533819_1_En_5_Chapter/533819_1_En_5_Fig3_HTML.jpg" style="width:22.5em" aria-describedby="d64e500"/>
+
+<p>The Notepad window shows a file titled data dot d a t has a 10-line
+code of a binary.</p>
+
+</p>
+
+<p>Figure 5-3</p>
+<p>Example of a binary
+file </p>
+
+
+
+<h3 class="Heading">Open Files</h3>
+<p>
+To open a file, use the <code>open()</code> method :
+
+</p>
+<pre>file = open('filename.dat', 'file mode')</pre>
+<p>When you open a file, put the filename and the file mode in the
+parameters of the <code>open()</code>method.</p>
+<p>The file mode tells the Python interpreter what you intend to do with
+the file, that is, read, write, or append:</p>
+<p>“rb” opens a file for reading, error if the file does not exist.</p>
+<p>“ab” opens a file for appending, creates the file if it does not
+exist.</p>
+<p>“wb” opens a file for writing, creates the file if it does not
+exist.</p>
+<p>“rb+” opens a file for both reading and writing.</p>
+<p>This depends on the purpose of your program.</p>
+<p>It’s good practice to open your file, perform your operations , and then
+close the file.</p>
+
+
+<h3 class="Heading">Write to a File</h3>
+<p>The <code>.write()</code>
+method  writes
+data in text format, and if you try to write data in binary mode using
+this method, you’ll get an error message when you run your program.</p>
+<p>To write your data in binary format, first we need to convert it to a
+sequence of bytes. We can do this with the pickle module using a process
+called pickling. Pickling is the process where data objects such as
+integers, strings, lists, and dictionaries are converted into a byte
+stream.</p>
+<p>
+To write to a file, use the <code>pickle.dump()</code> method:
+
+</p>
+<pre>pickle.dump (data-to-be-written, file-to-write-to)</pre>
+<p>Let’s take a look at a program. Open filewritebin.py. First, we need
+to include the pickle module. You can do this by using an import
+command.</p>
+
+<p>
+<img src="images/533819_1_En_5_Chapter/533819_1_En_5_Fige_HTML.png" style="width:35.62em" aria-describedby="d64e597"/>
+
+<p>A window has a 5-line code with parts labeled import pickle module,
+file to write data to, and data to write to file.</p>
+
+</p>
+
+<p>Next, we open a file
+ in the usual way, except we set the file mode to binary write
+(wb).</p>
+<p>Now, to write the data to the file, we pickle the “text” object using
+the <code>pickle.dump()</code> method  and finally
+close the file.</p>
+
+
+<h3 class="Heading">Read a File</h3>
+<p>Remember when we wrote our data to our binary file, we used a process
+called pickling. Well, to read the data from the file, we use a similar
+process.</p>
+<p>
+To read a file, use the <code>pickle.read()</code> method :
+
+</p>
+<pre>pickle.read (file-to-read-from)</pre>
+<p>Let’s take a look at a program. Open filereadbin.py. First, we need
+to include the pickle module. You can do this using an import
+command.</p>
+
+<p>
+<img src="images/533819_1_En_5_Chapter/533819_1_En_5_Figf_HTML.jpg" style="width:20em" aria-describedby="d64e663"/>
+
+<p>A file read bin dot p y window depicts a 5-line code about pickle
+import.</p>
+
+</p>
+
+<p>When your run the program , the data is
+read and assigned to the “data” variable.</p>
+
+<p>
+<img src="images/533819_1_En_5_Chapter/533819_1_En_5_Figg_HTML.jpg" style="width:20em" aria-describedby="d64e683"/>
+
+<p>A Python 3 point 8 point 1 shell window depicts a 7-line code to run
+a program of a file.</p>
+
+</p>
+
+
+
+
+<h2 class="Heading">Random File Access</h2>
+<p>When a file is opened, the Python interpreter allocates a pointer
+within the file. This pointer determines the position in the file from
+where reading or writing will take place. The pointer can be moved to
+any location in the file.</p>
+<p>
+To move the file pointer, use the <code>.seek()</code> method :
+
+</p>
+<pre>file.seek(position-in-file, whence)</pre>
+<p>The first parameter (position-in-file) determines how many bytes to
+move. A positive value will move the pointer forward; a negative value
+will move the pointer backward. The position in the file is called an
+offset. In a file, each position could contain one byte or one
+character. Remember, the numbering system starts with 0.</p>
+<p>Using our text file
+ as an example <code>file.seek(5)</code> would
+move the file pointer to the sixth byte:</p>
+
+<p>
+<img src="images/533819_1_En_5_Chapter/533819_1_En_5_Figh_HTML.png" style="width:20em" aria-describedby="d64e738"/>
+
+<p>A window with the number label 012345, has a list of four names,
+Jack, Pete, Jill, and Mike, each with a username and a user email.</p>
+
+</p>
+
+<p>The second parameter (whence) determines where in the file to start
+from and accepts one of the three values :</p>
+<p>0 <code>–</code> Sets the
+start point to the beginning of the file (the default)</p>
+<p>1 <code>–</code> Sets the
+start point to the current position</p>
+<p>2 <code>–</code> Sets the
+start point to the end of the file</p>
+<p>
+To find the current position of the file pointer in the file, use the
+<code>.tell</code>() method:
+
+</p>
+<pre>file.tell()</pre>
+<p>Let’s take a look at a program. Here, we’re going to start reading
+the first line of the data.txt file starting from the sixth byte or
+character.</p>
+
+<p>
+<img src="images/533819_1_En_5_Chapter/533819_1_En_5_Figi_HTML.png" style="width:35.62em" aria-describedby="d64e786"/>
+
+<p>A file seek dot p y window with a boxed 2-line code to point to the
+sixth character of input points to email, jack at test dot com on a
+notepad window.</p>
+
+</p>
+
+
+
+<h2 class="Heading">Lab Exercises</h2>
+<p>
+Take a look at the following exercises and use what you’ve learned to
+solve the problems.
+
+</p>
+
+<ol>
+<li>
+
+<p>Write a program that gets a string from the user and then writes it
+to a file along with the user’s name.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Modify the program from exercise 1 so that it appends the data to the
+file rather than overwriting.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Write a program to write a list of names to a file.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Write a program to read a file line by line and store it in a
+list.</p>
+
+
+ 
+</li>
+<li>
+
+<p>What is the difference between a text file and a binary file?</p>
+
+
+ 
+</li>
+</ol>
+
+
+
+<h2 class="Heading">Summary</h2>
+<p>
+
+</p>
+
+<ul>
+<li><p>A file is a named location on a disk drive that is used to store
+data. Each file is identified by its filename.</p></li>
+<li><p>There are two types of files: text files and binary files. By
+default, Python reads and writes data in a text file.</p></li>
+<li><p>A text file stores sequences of characters.</p></li>
+<li><p>A binary file is stored in the same format as the computer’s
+memory (RAM).</p></li>
+<li><p>Use the open( ) method to open a file.</p></li>
+<li><p>To write data to a file, use the .write( ) method.</p></li>
+<li><p>To read data from a file, use the .read() method to read the
+whole file.</p></li>
+<li><p>To write to a binary file, first we need to convert it to a
+sequence of bytes. This is called pickling.</p></li>
+</ul>
+
+
+
+
+<p></p>
+
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">6. Using Functions</h1>
+
+
+<!--End Abstract-->
+
+<p>Functions help break a program into smaller pieces. This avoids
+repetition of code, making larger programs more efficient and easier to
+maintain.</p>
+<p>A function  is a
+block of code that is only executed when called within a program.</p>
+<p>You can pass data to the function. This data is known as a parameter
+or argument.</p>
+<p>
+Arguments or parameters are specified inside parentheses after the
+function name, for example:
+
+</p>
+<pre>functionName(parameters)</pre>
+<p>A function can return data as a result.</p>
+
+<h2 class="Heading">Declaring Functions</h2>
+<p>
+You can declare  a
+new function using the def keyword followed by the function name:
+
+</p>
+<pre>def functionName(parameters):
+code to be executed in function</pre>
+<p>If the function takes parameters, you can include these in
+parenthesis next to the function name.</p>
+<p>
+So, for example, if we wrote a function to add two numbers together, we
+could write something like this:
+
+</p>
+<pre>def addNum(num_1, num_2):
+return num_1 + num_2</pre>
+<p>This function takes two numbers as parameters, adds them together,
+and returns the result.</p>
+
+<p>
+<img src="images/533819_1_En_6_Chapter/533819_1_En_6_Figa_HTML.jpg" style="width:35.62em" aria-describedby="d64e187"/>
+
+<p>A diagram indicates the system accepts two integers as input
+arguments, then performs addition on those numbers before returning the
+total.</p>
+
+</p>
+
+<p>
+You can call the function like this:
+
+</p>
+<pre>result = addNum(6, 5)</pre>
+<p>For smaller programs
+, you can declare your functions in the same file <code>–</code> usually at the top,
+but as programs become larger and more complex, you should declare your
+functions in a separate file and then include the file in your main
+script. This allows you to modularize and reuse code – it is good
+programming practice for larger projects.</p>
+<p>
+We can declare our addNum function in our myfunctions.py file and
+include it in our functionsmain.py file. To include functions in another
+script, use the import keyword:
+
+</p>
+<pre>import myfunctions</pre>
+<p>Let’s have a look at a program. Open functions.py. Here, at the top
+of the script, we’ve defined a simple function to add two numbers
+together.</p>
+
+<p>
+<img src="images/533819_1_En_6_Chapter/533819_1_En_6_Figb_HTML.jpg" style="width:25em" aria-describedby="d64e223"/>
+
+<p>A window indicates the declaration of a function and the call to that
+function both take up two lines of code.</p>
+
+</p>
+
+<p>At the bottom of the script , we call our
+function addNum and pass two values (4, 4). We use the “return” keyword
+to return the result.</p>
+
+<p>
+<img src="images/533819_1_En_6_Chapter/533819_1_En_6_Figc_HTML.jpg" style="width:25em" aria-describedby="d64e241"/>
+
+<p>A window indicates the add Num function at the very end of the
+script. It accepts two numbers, both of which are 4.</p>
+
+</p>
+
+<p>The result from the function  is then
+assigned to the variable “result.” Finally, we print the contents of the
+variable “result” to the screen, so we can see what is happening.</p>
+
+
+<h2 class="Heading">Scope</h2>
+<p>The part of a program where a variable is accessible is called its
+scope. In this section, we’re going to take a look at the local  scope and the
+global scope .</p>
+<p>If a variable is only available from inside the region it is created,
+for example, a variable created inside a function, it belongs to the
+local scope of that function and can only be used inside that function.
+This is called local scope
+.</p>
+<p>A variable created in the main body of the Python code is a global
+variable and belongs to the global scope . Global variables
+are available from within any scope, global and local.</p>
+
+
+<h2 class="Heading">Recursion</h2>
+<p>A recursive function
+   is a
+function that can call itself. This enables the function to repeat
+itself several times.</p>
+<p>Recursive programs can also be written using iteration, so why bother
+with recursion? Recursive programs allow programmers to write efficient
+code using a minimal amount of code.</p>
+<p>Recursion works well for algorithms such as traversing a binary tree
+or a sort algorithm and generating fractals. However, if performance is
+vital, it is better to use iteration, as recursion can be a lot
+slower.</p>
+<p>
+Open the file recursion1.py. Here, we have a recursive function that
+calculates the factorial of a number. Remember, to calculate the
+factorial, you multiply all the numbers from 1 to the given number.
+
+</p>
+<pre>def factorial(n):
+if n &lt;= 1:
+return 1
+else:
+a = n * factorial(n-1)
+return a
+factorial(4)</pre>
+<p>When we call the factorial function and pass a positive integer, it
+will recursively call itself by decreasing the number by one each
+time.</p>
+<p>For example 
+ , if we entered
+4, the program will call factorial(3), factorial(2), and
+factorial(1).</p>
+<p>Each time the factorial function is called, it pushes another entry
+onto the call stack.</p>
+<p>The recursion ends when the number reduces to 1. This is called the
+base condition.</p>
+<p>
+When the functions return, each call is popped off the stack and
+evaluated.
+
+</p>
+
+<p>
+<img src="images/533819_1_En_6_Chapter/533819_1_En_6_Fig1_HTML.png" style="width:35.45em" aria-describedby="d64e381"/>
+
+<p>A window page displays the performance of a recursive program. The
+recursive function computes a number's factorial.</p>
+
+</p>
+
+<p>Figure 6-1</p>
+<p>An example of a recursive program during execution</p>
+
+
+<p>Here’s another example
+  , a
+recursive function to print out the Fibonacci numbers.</p>
+
+<p>
+<img src="images/533819_1_En_6_Chapter/533819_1_En_6_Figd_HTML.png" style="width:35.62em" aria-describedby="d64e406"/>
+
+<p>The python file window shows the set of codes and the Python 3.8.1
+shell window indicates the recursive Fibonacci function in various
+numbers.</p>
+
+</p>
+
+
+<h3 class="Heading">Lab Exercises</h3>
+<p>
+
+</p>
+
+<ol>
+<li>
+
+<p>Write a program that accepts a number from the user and uses a
+function to square the number and then return the result. Print the
+result to the screen.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Write a function that returns the larger of two numbers. Test the
+function and print the results to the screen.</p>
+
+
+ 
+</li>
+<li>
+
+<p>What is the difference between a local and a global variable?</p>
+
+
+ 
+</li>
+<li>
+
+<p>What makes a function recursive?</p>
+
+
+ 
+</li>
+<li>
+
+<p>Write a program that prints first ten positive numbers using a
+recursive function.</p>
+
+
+ 
+</li>
+</ol>
+
+
+
+
+<h2 class="Heading">Summary</h2>
+<p>
+
+</p>
+
+<ul>
+<li><p>Functions help break a program into smaller pieces.</p></li>
+<li><p>You can declare a new function using the def keyword.</p></li>
+<li><p>Parameters or arguments are data passed to the function.</p></li>
+<li><p>The part of a program where a variable is accessible is called
+its scope. We have taken a look at the local scope and the global
+scope.</p></li>
+<li><p>Local scope variables are only accessible to the function in
+which they’re defined.</p></li>
+<li><p>Global scope variables are available anywhere.</p></li>
+<li><p>A recursive function is a function that can call itself.</p></li>
+</ul>
+
+
+
+
+<p></p>
+
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">7. Using Modules</h1>
+
+
+<!--End Abstract-->
+
+<p>
+When developing more complex Python applications, as the program grows
+in size, it's a good idea to split it up into several files for easier
+maintenance and reusability of the code. To do this, we use modules.
+
+</p>
+
+<p>
+<img src="images/533819_1_En_7_Chapter/533819_1_En_7_Fig1_HTML.jpg" style="width:17.5em" aria-describedby="d64e137"/>
+
+<p>A diagram illustrates the modules of the main program code, which are
+computation functions, user interface functions, and network
+functions.</p>
+
+</p>
+
+<p>Figure 7-1</p>
+<p>An example of how a large program can be broken down into modules</p>
+
+
+<p>Modules  are
+simply files with the .py extension, containing code that can be
+imported into another program.</p>
+<p>In doing this, we can build up a code library that contains a set of
+functions that you want to include when developing larger
+applications.</p>
+<p>In this section, we'll take a look at how to create modules and
+include them in our Python programs.</p>
+
+<h2 class="Heading">Importing Modules</h2>
+<p>
+Python has a whole library of modules you can import into your programs.
+Here are some common built-in modules  you can use:
+
+</p>
+
+<ul>
+<li><p><strong>math</strong> <code>–</code> Mathematical
+functions</p></li>
+<li><p><strong>turtle</strong> <code>–</code> Turtle
+graphics</p></li>
+<li><p><strong>tkinter</strong> <code>–</code> GUI interface
+toolkit</p></li>
+<li><p><strong>pygame</strong> <code>–</code> Toolkit for
+creating games and other multimedia applications.</p></li>
+</ul>
+
+<p>
+To import the modules into your code, use the import keyword. In this
+example, I’m going to use the import keyword  to import
+the turtle graphics module into a Python program. To do this, we enter
+the following line at the top of the program:
+
+</p>
+<pre>import turtle</pre>
+<p>
+This statement imports all the turtle graphics functions into the
+program.
+
+</p>
+
+<p>
+<img src="images/533819_1_En_7_Chapter/533819_1_En_7_Fig2_HTML.jpg" style="width:17.5em" aria-describedby="d64e247"/>
+
+<p>A diagram illustrates turtle namespace with forward, left, and right
+turtles, imported into a program.</p>
+
+</p>
+
+<p>Figure 7-2</p>
+<p>How to import a module into a program </p>
+
+
+<p>Turtle graphics operate much like a drawing board, in which you can
+execute various commands to move a turtle around. We can use functions
+like <code>forward()</code>
+  and <code>right()</code>  . The turtle will travel
+along the path that you define using these functions, leaving a pen mark
+behind it.</p>
+<p>
+When we import a module, we are making it available in our program as a
+separate namespace. In other words, each module has its own private
+namespace  which
+usually has the same name as the module. This namespace holds all the
+names of functions and variables declared in that module. This means
+that we have to refer to the function in a particular module using the
+dot notation .
+
+</p>
+<pre>moduleName.functionName()</pre>
+<p>
+For example:
+
+</p>
+<pre>turtle.forward(100)</pre>
+<p><code>turtle</code> is
+the name of the module we imported earlier, and <code>forward()</code> is a
+function defined within the module.</p>
+<p>Let’s put this into a program. In the following, we have our import
+statement to import all the turtle graphics modules. Below that, we have
+a statement that moves the turtle forward and one to finish the
+program.</p>
+
+<p>
+<img src="images/533819_1_En_7_Chapter/533819_1_En_7_Figa_HTML.jpg" style="width:20em" aria-describedby="d64e340"/>
+
+<p>A 3-line code of the turtle import in the turtle 1 dot p y
+window.</p>
+
+</p>
+
+<p>
+Notice that we use the dot
+notation  to access the functions in the turtle module:
+
+</p>
+<pre>moduleName.functionName()</pre>
+<p>
+We want to access the forward function , so we specify
+the module name it’s in (turtle), followed by a dot, and then the name
+of the function we want (forward). So we get
+
+</p>
+<pre>turtle.forward(100)</pre>
+<p>This will move the turtle 100 pixels forward.</p>
+<p>Here, we can see the output  to the program:
+the turtle has moved 100 pixels to the right.</p>
+
+<p>
+<img src="images/533819_1_En_7_Chapter/533819_1_En_7_Figb_HTML.jpg" style="width:22.5em" aria-describedby="d64e404"/>
+
+<p>A window of Python Turtle Graphics has a horizontal arrow line placed
+near the center.</p>
+
+</p>
+
+<p>We can complete the program to draw a square.</p>
+
+<p>
+<img src="images/533819_1_En_7_Chapter/533819_1_En_7_Figc_HTML.png" style="width:35.62em" aria-describedby="d64e412"/>
+
+<p>A nine-line code in the turtle 1 dot p y window creates a box shape
+on the Python Turtle Graphics window.</p>
+
+</p>
+
+<p>Try out some of the other turtle commands .</p>
+
+<p>
+<img src="images/533819_1_En_7_Chapter/533819_1_En_7_Figd_HTML.jpg" style="width:32.5em" aria-describedby="d64e432"/>
+
+<p>A table has ten rows and two columns labeled command and description.
+In column 1, each command starts with the turtle, followed by
+attributes.</p>
+
+</p>
+
+
+
+<h2 class="Heading">Creating Your Own Modules</h2>
+<p>You can declare
+ and store your functions in a separate file and import them into
+your main program.</p>
+<p>All function definitions can be stored in a file, for example,
+myfunctions.py.</p>
+
+<p>
+<img src="images/533819_1_En_7_Chapter/533819_1_En_7_Fige_HTML.jpg" style="width:27.5em" aria-describedby="d64e454"/>
+
+<p>A two-line code of functions definition, in my functions dot p y
+window.</p>
+
+</p>
+
+<p>The main program
+ could be called functionmain.py. At the top of the main program
+script, you’ll need to import your functions stored in the other file
+(myfunctions.py). Strip off the file extension (.py).</p>
+
+<p>
+<img src="images/533819_1_En_7_Chapter/533819_1_En_7_Figf_HTML.jpg" style="width:27.5em" aria-describedby="d64e471"/>
+
+<p>A code reads import my functions in the functions main dot p y
+window.</p>
+
+</p>
+
+<p>This is called a module . Any functions
+declared will be included in the main program. You can include these
+functions in any program you need to. This makes maintenance easier.</p>
+
+<p>
+<img src="images/533819_1_En_7_Chapter/533819_1_En_7_Figg_HTML.jpg" style="width:32.5em" aria-describedby="d64e488"/>
+
+<p>My functions dot p y window points to functions main dot p y window
+with a boxed code that reads my functions dot add num, 4, 4.</p>
+
+</p>
+
+<p>Now, to call any functions from that module, you need to specify the
+module name followed by the function name.</p>
+
+<p>
+<img src="images/533819_1_En_7_Chapter/533819_1_En_7_Figh_HTML.jpg" style="width:27.5em" aria-describedby="d64e496"/>
+
+<p>A three-line code of my functions imports in the functions main dot p
+y window. The code, my functions dot add num is underlined.</p>
+
+</p>
+
+
+
+<h2 class="Heading">Lab Exercises</h2>
+<p>
+
+</p>
+
+<ol>
+<li>
+
+<p>Write a function that accepts a number from the user and uses a
+function to square the number and then return the result.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Save this file as a module.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Import the module you just created into a new program.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Call the function in the module.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Create a new program and import the turtle graphics module.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Experiment with drawing different shapes using some of the turtle
+graphics methods.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Use the turtle commands to draw some shapes.</p>
+
+
+ 
+</li>
+</ol>
+
+
+
+<h2 class="Heading">Summary</h2>
+<p>
+
+</p>
+
+<ul>
+<li><p>Modules are simply files with the .py extension, containing code
+that can be imported into another program.</p></li>
+<li><p>You can import modules using the import keyword.</p></li>
+<li><p>When we import a module, we are making it available in our
+program as a separate namespace. This means that we have to refer to the
+function in a particular module using the dot notation.</p></li>
+</ul>
+
+
+
+
+<p></p>
+
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">8. Exception Handling</h1>
+
+
+<!--End Abstract-->
+
+<p>An exception  is
+an error that occurs during execution of a program, sometimes called a
+runtime error. This could be a “file not found” error if you are trying
+to load a file that doesn’t exist, or a “type error” if you type text
+into a field when the program is expecting a number.</p>
+<p>Exceptions  are
+useful for handling errors encountered with file handling, network
+access, and data input.</p>
+<p>These errors can be handled gracefully using Python’s exception
+handling procedures.</p>
+
+<h2 class="Heading">Types of Exception</h2>
+<p>
+Here’s a list of built-in exceptions  according to
+the Python documentation.
+
+</p>
+
+
+
+<p>Table 8-1</p>
+<p>Built in Python Exceptions</p>
+
+
+<table style="border-collapse: collapse;border-top: 0.5pt solid ; border-bottom: 0.5pt solid ; border-left: 0.5pt solid ; border-right: 0.5pt solid ; ">
+<thead>
+<tr class="header">
+<th style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>Exception</p></th>
+<th style="text-align: left; border-bottom: 0.5pt solid;"><p>Cause</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>AssertionError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+assert statement fails</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>AttributeError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+attribute assignment or reference fails</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>EOFError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+the input() function hits end-of-file condition</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>FileNotFoundError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+a file or directory is requested but doesn’t exist. Corresponds to errno
+ENOENT</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>FloatingPointError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+a floating point operation fails</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>GeneratorExit</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+a generator's close() method is called</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>ImportError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+the imported module is not found</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>IndexError </p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+index of a sequence is out of range</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>KeyError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+a key is not found in a dictionary</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>KeyboardInterrupt</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+the user hits interrupt key (Ctrl+C or delete)</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>MemoryError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+an operation runs out of memory</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>NameError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+a variable is not found in local or global scope</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>NotImplementedError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised by
+abstract methods</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>OSError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+system operation causes system-related error</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>OverflowError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+result of an arithmetic operation is too large to be
+represented</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>ReferenceError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+a weak reference proxy is used to access a garbage collected
+referent</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>RuntimeError </p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+an error does not fall under any other category</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>StopIteration</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised by
+next() function to indicate that there is no further item to be returned
+by iterator</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>SyntaxError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised by
+parser when syntax error is encountered</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>IndentationError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+there is incorrect indentation</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>TabError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+indentation consists of inconsistent tabs and spaces</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>SystemError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+interpreter detects internal error</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>SystemExit</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised by
+sys.exit() function</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>TypeError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+a function or operation is applied to an object of incorrect
+type</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>UnboundLocalError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+a reference is made to a local variable in a function or method, but no
+value has been bound to that variable</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>UnicodeError </p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+a Unicode-related encoding or decoding error occurs</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>UnicodeEncodeError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+a Unicode-related error occurs during encoding</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>UnicodeDecodeError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+a Unicode-related error occurs during decoding</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>UnicodeTranslateError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+a Unicode-related error occurs during translating</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; border-right: 0.5pt solid; border-bottom: 0.5pt solid;"><p>ValueError</p></td>
+<td style="text-align: left; border-bottom: 0.5pt solid;"><p>Raised when
+a function gets argument of correct type but improper value</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; border-right: 0.5pt solid;"><p>ZeroDivisionError</p></td>
+<td style="text-align: left;"><p>Raised when second operand of division
+or modulo operation is zero</p></td>
+</tr>
+</tbody>
+</table>
+
+<p>Whenever an exception occurs, the interpreter halts the execution of
+the program and raises an exception error as shown in the table.</p>
+<p>You can catch these exceptions using the <code>try</code> and <code>except</code> keywords  and provide
+code to handle the error.</p>
+
+
+<h2 class="Heading">Catching Exceptions</h2>
+<p>If we run the following code , the Python
+interpreter will raise a <code>FileNotFoundError</code>
+exception because there is no file called “file.txt”. This will cause
+the program to crash.</p>
+
+<p>
+<img src="images/533819_1_En_8_Chapter/533819_1_En_8_Figa_HTML.jpg" style="width:35.62em" aria-describedby="d64e469"/>
+
+<p>The python file window shows the set of codes depicting having a File
+Not Found Error in the window of Python 3.8.1 Shell.</p>
+
+</p>
+
+<p>
+You can catch exceptions using the <code>try</code> and <code>except</code> keywords. Just
+put your code in the “try” block and your error handling code for each
+exception in the “exception” block as shown here:
+
+</p>
+<pre>try:
+# Code to execute as normal
+except [exception (see table above)]:
+# Code to deal with exception</pre>
+<p>The <code>try</code>
+block contains the code to execute. The <code>except</code> block contains
+the code to handle the error.</p>
+<p>Let’s take a look at the program again. We can take our code  and place it in the
+“try’” block. Then add an “except” block to deal with the error. If we
+look at the error message in the shell, we see this is a <code>FileNotFoundError</code>. We
+can add this after the “except” keyword.</p>
+<p>Now, when we run the program, we get a simple message rather than an
+ugly error.</p>
+
+<p>
+<img src="images/533819_1_En_8_Chapter/533819_1_En_8_Figb_HTML.jpg" style="width:35.62em" aria-describedby="d64e518"/>
+
+<p>The python file window shows the set of codes highlighting the
+keywords try and except and depicts a File Not Found error in the window
+of Python.</p>
+
+</p>
+
+<p>
+Use the <code>finally</code>
+block to perform any clean up. The <code>finally</code> statement  runs
+regardless of whether the <code>try</code> statement
+produces an exception or not.
+
+</p>
+<pre>try:
+file = open("file.txt", "r") data = file.read()
+except FileNotFoundError: print("File not found")
+finally: f.close()</pre>
+
+
+<h2 class="Heading">Raising Your Own Exceptions</h2>
+<p>
+Use the <code>raise</code>
+keyword  to force
+a specified exception to occur followed by the type of error using the
+table in Table <a href="#533819_1_En_8_Chapter.xhtml#Tab1">8-1</a> at the beginning
+of this chapter.
+
+</p>
+<pre>if number &lt; 0:
+raise ValueError ("Negative numbers only.")</pre>
+<p>Here in the file raise.py, we’ve raised a ValueError exception .</p>
+
+<p>
+<img src="images/533819_1_En_8_Chapter/533819_1_En_8_Figc_HTML.png" style="width:35.62em" aria-describedby="d64e596"/>
+
+<p>The python file window shows the set of code depicts a highlighted
+line that reads raise value error, negative numbers are now allowed.</p>
+
+</p>
+
+
+
+<h2 class="Heading">Summary</h2>
+<p>
+
+</p>
+
+<ul>
+<li><p>An exception is an error that occurs during execution of a
+program, sometimes called a runtime error.</p></li>
+<li><p>You can catch exceptions using the <strong>try</strong> and
+<strong>except</strong> keywords.</p></li>
+</ul>
+
+
+
+
+<p></p>
+
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">9. Object-Oriented Programming</h1>
+
+
+<!--End Abstract-->
+
+<p>Python is an object-oriented programming language. This means that
+the program design is based around objects, rather than functions and
+logic.</p>
+<p>Each object is created using a blueprint known as a class . Each class has
+attributes to contain the data an object needs to work with.</p>
+<p>Each class also contains functions, called methods that perform
+operations on objects.</p>
+<p>An object  is an
+instance of a class. So, you could have a class called “car” and use it
+to define an object called “merc.”</p>
+<p>You’ll need the source files in the directory Chapter08.</p>
+
+<h2 class="Heading">Principles of OOP</h2>
+<p>The four principles of OOP are encapsulation, inheritance,
+polymorphism, and abstraction.</p>
+
+<h3 class="Heading">Encapsulation</h3>
+<p>With encapsulation
+, you restrict access to methods and attributes within a certain
+class. This prevents accidental modification of data and unwanted
+changes to other objects.</p>
+
+
+<h3 class="Heading">Inheritance</h3>
+<p>A class  can
+inherit all the methods and attributes from another class. If a class
+called “person” had the attributes name, age, and dob, we could use this
+class to define two other child classes called “student” and “staff.”
+Both inherit the methods and attributes from the “person” class.</p>
+
+
+<h3 class="Heading">Polymorphism</h3>
+<p>Polymorphism 
+  allows us to
+define methods in the child class with the same name as defined in the
+parent class. This is known as method overriding.</p>
+<p>Polymorphism also allows us to define methods that can take many
+forms.</p>
+
+
+<h3 class="Heading">Abstraction</h3>
+<p>Abstraction  is
+the process of reducing objects to their essence so that only the
+necessary elements are represented. In other words, you remove all
+irrelevant information about an object  in order to
+reduce its complexity.</p>
+
+
+
+<h2 class="Heading">Classes and Objects</h2>
+<p>
+You can define a class
+ using the <code>class</code> keyword:
+
+</p>
+<pre>class  :
+</pre>
+<p>
+Here, we have created a class called Person:
+
+</p>
+<pre>class Person :</pre>
+<p>
+All classes have a function called <code>init ()</code> which is
+automatically executed when the class is initiated. Use the <code>init ()</code> function to
+initialize attributes.
+
+</p>
+<pre>def   init   (self, name, dob, email):
+self.name = name
+self.dob = dob
+self.email = email</pre>
+<p>The <code>self</code>
+keyword represents the current instance of the class (i.e., the object
+created from the class). By using the <code>self</code> keyword, you can
+access the attributes of the object itself.</p>
+<p>
+When you declare a method, you pass the current instance of the class
+(i.e., the object itself), along with any other parameters required, to
+the method:
+
+</p>
+<pre>def getAge(self):
+currentDate = date.today()
+age = currentDate.year - self.dob.year
+return age</pre>
+<p>
+When you need to use any attribute, you use <code>self</code> followed by the
+attribute name :
+
+</p>
+<pre>self.attribute-name</pre>
+<p>
+So, for example:
+
+</p>
+<pre>self.email</pre>
+<p>Let’s take a look at a program. Open the file class.py. Here, we’ve
+defined our “Person” class.</p>
+
+<p>
+<img src="images/533819_1_En_9_Chapter/533819_1_En_9_Figa_HTML.jpg" style="width:35.62em" aria-describedby="d64e322"/>
+
+<p>The python window with 15 lines of code calls the class Person
+followed by codes, defines the initializations, and defines class
+methods.</p>
+
+</p>
+
+<p>To create an object
+ from the class, call the class <code>Person(...)</code> and pass
+any data using parenthesis ( ). Assign the new object to a variable, for
+example, <code>person</code>.</p>
+
+<p>
+<img src="images/533819_1_En_9_Chapter/533819_1_En_9_Figb_HTML.jpg" style="width:27.5em" aria-describedby="d64e343"/>
+
+<p>Five-line code to create an object from the class to call a
+person.</p>
+
+</p>
+
+<p>
+To use the object
+, use the dot notation:
+
+</p>
+<pre>classname.method()</pre>
+<p>
+or
+
+</p>
+<pre>classname.attribute</pre>
+<p>So in our example, to use the attributes we use the dot notation,
+with the object name followed by the attribute name as we can see
+here:</p>
+
+<p>
+<img src="images/533819_1_En_9_Chapter/533819_1_En_9_Figc_HTML.jpg" style="width:12.5em" aria-describedby="d64e371"/>
+
+<p>Two-line code to use attributes reads print, person dot name, and
+print, person dot email both in open and close parenthesis.</p>
+
+</p>
+
+<p>Similarly, if we want to use the methods of an object, we use the dot
+notation, with the object name followed by the method name as we can see
+here:</p>
+
+<p>
+<img src="images/533819_1_En_9_Chapter/533819_1_En_9_Figd_HTML.jpg" style="width:12.5em" aria-describedby="d64e379"/>
+
+<p>A line of code reads print, open parenthesis, person dot get age,
+open and close parenthesis, close parenthesis.</p>
+
+</p>
+
+
+
+<h2 class="Heading">Class Inheritance</h2>
+<p>We mentioned earlier that inheritance  means a
+class can inherit all the methods and attributes from another class.</p>
+<p>
+As we can see in Figure <a href="#533819_1_En_9_Chapter.xhtml#Fig1">9-1</a>, we have a
+parent or super class called Person  and two child
+(or sub) classes called Student and Staff.
+
+</p>
+
+<p>
+<img src="images/533819_1_En_9_Chapter/533819_1_En_9_Fig1_HTML.jpg" style="width:35.62em" aria-describedby="d64e419"/>
+
+<p>A branching diagram presents the interconnection of the parent class
+labeled person to its 2 subclasses, student and staff. Underneath each
+class are lines of codes.</p>
+
+</p>
+
+<p>Figure 9-1</p>
+<p>How a class inherits properties from its parent</p>
+
+
+<p>The child classes
+ inherit all the attributes and methods of the parent classes.
+Child classes can include any additional attributes and methods that are
+not accessible from other classes.</p>
+<p>
+To create a child class
+, declare the class as normal, except include the parent class in
+parenthesis after the class name. So
+
+</p>
+<pre>class child-class(parent-class):</pre>
+<p>
+If you want to inherit all the methods and properties from the parent,
+use <code>super()</code>
+ :
+
+</p>
+<pre>super(). init (name, dob, email)</pre>
+<p>Open the file inherit.py. Here, we’ve created a class called <code>person</code>  . We’ve also created
+two child classes called <code>student</code> and <code>staff</code>.</p>
+
+<p>
+<img src="images/533819_1_En_9_Chapter/533819_1_En_9_Fige_HTML.png" style="width:35.62em" aria-describedby="d64e495"/>
+
+<p>Python window with 37 lines of code that inherit the methods and
+properties from a parent class and add any methods for the child
+class.</p>
+
+</p>
+
+<p>We can create a lecturer object  from
+the class Staff.</p>
+
+<p>
+<img src="images/533819_1_En_9_Chapter/533819_1_En_9_Figf_HTML.jpg" style="width:27.5em" aria-describedby="d64e512"/>
+
+<p>Six-line code for generating a lecturer object from the class
+staff.</p>
+
+</p>
+
+<p>To reference our attributes, we use the dot notation .</p>
+
+<p>
+<img src="images/533819_1_En_9_Chapter/533819_1_En_9_Figg_HTML.jpg" style="width:25em" aria-describedby="d64e530"/>
+
+<p>Two-line code to print attributes, lecturer name, and salary.</p>
+
+</p>
+
+
+
+<h2 class="Heading">Polymorphic Classes</h2>
+<p>
+In this example, we’re going to create two classes. To be polymorphic , each of
+these classes needs to have an interface in common. So we define methods
+for each class that have the same name. In this case, we can define a
+method that calculates the area in each class (triangle, square, and
+circle as we can see in Figure <a href="#533819_1_En_9_Chapter.xhtml#Fig2">9-2</a>).
+
+
+</p>
+
+<p>
+<img src="images/533819_1_En_9_Chapter/533819_1_En_9_Fig3_HTML.jpg" style="width:35.62em" aria-describedby="d64e569"/>
+
+<p>A branching diagram presents the polygon parent class with two child
+classes, triangle, and square below. An arrow compares a method in the
+child class overriding method in the parent class.</p>
+
+</p>
+
+<p>Figure 9-3</p>
+<p>How a method in a child class can override the method defined in the
+parent class</p>
+
+
+
+<p>
+<img src="images/533819_1_En_9_Chapter/533819_1_En_9_Fig2_HTML.jpg" style="width:35.62em" aria-describedby="d64e556"/>
+
+<p>A diagram depicts three squares labeled triangle, square, and circle,
+with two lines of code calculating the area of each shape.</p>
+
+</p>
+
+<p>Figure 9-2</p>
+<p>An example of how classes can contain the same method</p>
+
+
+<p>Open the file polyclass.py. Here, we’ve defined a class for triangle,
+square, and circle. Notice each class has a method called <code>getArea()</code>.</p>
+
+<p>
+<img src="images/533819_1_En_9_Chapter/533819_1_En_9_Figh_HTML.jpg" style="width:35.62em" aria-describedby="d64e581"/>
+
+<p>The Python window with 19 lines of code defines a class for triangle,
+square, and circle with a get area method for each class that returns
+data of measurements.</p>
+
+</p>
+
+<p>This means  we
+can call the <code>.getArea()</code> method for
+each object created.</p>
+
+<p>
+<img src="images/533819_1_En_9_Chapter/533819_1_En_9_Figi_HTML.jpg" style="width:14.92em" aria-describedby="d64e598"/>
+
+<p>Three-line code to print the area of a square, triangle, and
+circle.</p>
+
+</p>
+
+
+
+<h2 class="Heading">Method Overriding</h2>
+<p>With method overriding
+, you can define a method with the same name in the child class
+as in the parent class. The method in the child class overrides the
+method in its parent class.****</p>
+<p>Have a look at methodoverride.py. Here, we’ve defined the classes  discussed
+earlier. The methods in the child classes have the same name as in the
+parent class. Each method is redefined and specific to the class. Let’s
+see what happens when we create our objects and call the methods.</p>
+
+<p>
+<img src="images/533819_1_En_9_Chapter/533819_1_En_9_Figj_HTML.jpg" style="width:20em" aria-describedby="d64e623"/>
+
+<p>Eleven-line code that creates a triangle object, calls the get area
+method, creates a pentagon object and calls get area method for
+pentagon.</p>
+
+</p>
+
+<p>Give it a try
+.</p>
+
+
+<h2 class="Heading">Lab Exercises</h2>
+<p>
+
+</p>
+
+<ol>
+<li>
+
+<p>Declare a new class called Vehicle without any attributes and
+methods.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Add some attributes to the Vehicle class such as</p>
+<p>Name</p>
+<p>Speed</p>
+<p>Mileage</p>
+
+
+ 
+</li>
+<li>
+
+<p>Add a method to the Vehicle class to return the vehicle name.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Create a child class called Car that will inherit all the variables
+and methods of the Vehicle class.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Create a child class called Taxi.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Add a method to the Taxi class to collect the fair.</p>
+
+
+ 
+</li>
+</ol>
+
+
+
+<h2 class="Heading">Summary</h2>
+<p>
+
+</p>
+
+<ul>
+<li><p>Python is an object-oriented programming language.</p></li>
+<li><p>A class is a blueprint for an object.</p></li>
+<li><p>Each class has attributes to contain the data an object needs to
+work with.</p></li>
+<li><p>Each class contains functions, called methods that perform
+operations on objects.</p></li>
+<li><p>Encapsulation restrict access to methods and attributes within a
+certain class.</p></li>
+<li><p>A class can inherit all the methods and attributes from another
+class. Child classes inherit methods and attributes from the
+parent.</p></li>
+<li><p>Polymorphism allows us to define methods in the child class with
+the same name as defined in the parent class.</p></li>
+<li><p>Abstraction is the process of reducing objects to their essence
+so that only the necessary elements are represented.</p></li>
+<li><p>You can define a class using the class keyword.</p></li>
+<li><p>To use methods defined in an object, use the dot
+notation.</p></li>
+<li><p>Method overriding allows you to define a method with the same
+name in the child class as in the parent class.</p></li>
+</ul>
+
+
+
+
+<p></p>
+
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">10. Building an Interface</h1>
+
+
+<!--End Abstract-->
+
+<p>Modern computer applications are built with graphical user interfaces
+in mind. The user interacts with the application using windows, icons,
+menus, and a mouse pointer rather than console-based I/O.</p>
+<p>To create a graphical user interface using Python, you’ll need to use
+Tkinter (Tk interface). This module is bundled with standard
+distributions of Python for all platforms.</p>
+
+<h2 class="Heading">Creating a Window</h2>
+<p>
+The first thing you need to do is import  the Tkinter
+module into your program. To do this, use
+
+</p>
+<pre>from tkinter import *</pre>
+<p>
+To create a window
+, use the <code>Tk()</code> method:
+
+</p>
+<pre>window = Tk()</pre>
+<p>
+Add a title:
+
+</p>
+<pre>window.title('Window Title')</pre>
+<p>
+Set the initial size and position of the window. Use the .geometry() method .
+
+</p>
+<pre>window.geometry("800x600+50+20")</pre>
+<p>The first two numbers, in this case “800x600,” set the window size . Set this to the
+desired window size in pixels. This could be 1280x720, 1920x1080, and so
+on.</p>
+<p>The second two numbers, in this case “50+20,” set the initial position  of the window
+on the screen using <em>x</em> and <em>y</em> coordinates.</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Figa_HTML.jpg" style="width:35.62em" aria-describedby="d64e234"/>
+
+<p>A module depicts how to create a window. The window size is given as
+800 by 600, and its left indention position is 50, and the top at
+20.</p>
+
+</p>
+
+<p>Let’s take a look at a program. Open window.py. Here, we’ve created a
+window. You can do this using the <code>Tk()</code> function  and assign it
+to a window object.</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Figb_HTML.png" style="width:35.62em" aria-describedby="d64e257"/>
+
+<p>A window has a code for creating a window that includes its initial
+size, position, and title. An untitled and blank window is also
+included.</p>
+
+</p>
+
+<p>We’ve sized the window, so that is 640 pixels wide by 480 pixels
+high. We’ve also positioned the window 500 pixels across from the top
+left by 20 pixels down. You can do this using the <code>.geometry()</code> method . This is the
+initial size and position of the window on screen.</p>
+<p>We’ve also added a window title. You can do this using the <code>.title()</code> method . This helps to
+identify your app.</p>
+<p>
+Finally, to make the window appear, we need to enter the Tkinter event
+loop. You can do this with the <code>.mainloop()</code> method :
+
+</p>
+<pre>window.mainloop()</pre>
+<p>This is an infinite loop used to run the application and is called an
+event loop. The .<code>mainloop()</code> method
+waits for an event such as a keypress or mouse click events from the
+window system and dispatches them to the application widgets (frames,
+buttons, menus, etc.).</p>
+
+
+<h2 class="Heading">Adding Widgets</h2>
+<p>Widgets  are
+standard items for building a graphical user interface using
+Tkinter.</p>
+
+<h3 class="Heading">Menus</h3>
+<p>Let’s add a menu
+. You can create a menu bar using the <code>Menu()</code> function.
+Assign it to an object (e.g., menubar) and attach it to your main
+window.</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Figc_HTML.jpg" style="width:35.62em" aria-describedby="d64e365"/>
+
+<p>A window has the menu bar indicated on top. Below are the file menu
+and menu commands.</p>
+
+</p>
+
+<p>
+Now you need to create the individual menus (such as “file,” “edit,”
+etc.) on the menubar.
+
+</p>
+<pre>filemenu = Menu(menubar-to-add-to, menu-style)</pre>
+<p>
+Add the menus  to
+the menubar:
+
+</p>
+<pre>menubar.add_cascade(menu-label, menu-to-add-to)</pre>
+<p>
+For each menu you create (e.g., filemenu), you need to create each menu
+command (such as “new,” “save,” “exit,” etc.):
+
+</p>
+<pre>filemenu.add_command(command-label, function)</pre>
+<p>
+Finally, add the menubar you’ve created to the main window:
+
+</p>
+<pre>window.config(menu-to-add)</pre>
+<p>Let’s take a look at a program. Open the file menu.py. Here, we’ve
+written the program as described earlier.</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Figd_HTML.png" style="width:35.62em" aria-describedby="d64e410"/>
+
+<p>A window has a program for creating a window, menu bar, menu, menu
+commands, and adding a menu. A window pop-up has a file given on a menu
+bar.</p>
+
+</p>
+
+
+
+<h3 class="Heading">The Canvas</h3>
+<p>The canvas  is
+used to draw and create graphics and layouts. This is where you place
+your graphics, text, buttons, and other widgets to create your
+interface.</p>
+<p>
+To create a canvas, use
+
+</p>
+<pre>myCanvas = Tkinter.Canvas (parent-window, bg="sky blue", height=300, width=300)</pre>
+<p>Use <code>parent-window</code> to
+attach the canvas to your window. Use <code>height</code> and <code>width</code> to size your
+canvas.</p>
+<p>Use <code>bg</code> to
+set the background color. Open <code>colorchart.py</code> and run
+the program. This will create the color chart shown here.</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Fige_HTML.png" style="width:35.62em" aria-describedby="d64e456"/>
+
+<p>A window depicts a color chart. The palette includes the color names
+and their corresponding numbers.</p>
+
+</p>
+
+<p>Select the name of the color from the chart to use in the <code>bg</code> parameter .</p>
+<p>
+Let’s draw a shape on the canvas:
+
+</p>
+<pre>rect = myCanvas.create_rectangle
+(100, 100, 25, 50, fill="yellow")</pre>
+<p>The first two numbers are the x and y coordinates on the canvas. The
+second two numbers are the length and width.</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Figf_HTML.jpg" style="width:20em" aria-describedby="d64e487"/>
+
+<p>A canvas has a yellow rectangle on its upper left-hand side.</p>
+
+</p>
+
+<p>You can also draw a polygon.</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Figg_HTML.jpg" style="width:35.62em" aria-describedby="d64e496"/>
+
+<p>A two-line code for creating a triangle includes three sets of
+numbers corresponding to the three lines to be drawn.</p>
+
+</p>
+
+<p>In this example
+, we’re creating a triangle. A triangle has three sides, so we
+need to draw three lines. The first two numbers indicate the start point
+of the first line; the second two numbers indicate the end point of the
+first line, and so on. Let’s take a look.</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Figh_HTML.jpg" style="width:25em" aria-describedby="d64e513"/>
+
+<p>A canvas has measurement bars on the top and left. A triangle on it
+has an apex with starting points 100, 150, and legs at 57, 255, and 143,
+255.</p>
+
+</p>
+
+<p>
+Try drawing a pentagon
+. A pentagon has five sides, so you need to draw five lines:
+
+</p>
+<pre>pent = myCanvas.create_polygon
+(100,150, 52,185, 71,240, 129,240, 148,185,
+fill="lime green")</pre>
+
+
+<h3 class="Heading">Images</h3>
+<p>You can add images
+ to your canvas. Have a look at images.py. To load the image, use
+the <code>PhotoImage()</code>
+function.</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Figi_HTML.png" style="width:35.62em" aria-describedby="d64e556"/>
+
+<p>A window has a code on the left panel for adding images to a canvas.
+On the right panel is a canvas with an image of a rocket ship on it.</p>
+
+</p>
+
+<p>To paste  the
+image on your canvas, use the <code>.create_image()</code>
+method.</p>
+
+
+<h3 class="Heading">Buttons</h3>
+<p>You can add command buttons  to your
+canvas. To do this, use the <code>Button()</code>
+function.</p>
+<p>
+Have a look at buttons.py:
+
+</p>
+<pre>myButton = Button(window, text="label", command)</pre>
+<p>Use <code>window</code>
+to specify the name of the window the button is to go on.</p>
+<p>Use <code>command</code>
+to specify the function you want to call to handle what the button does.
+You can call existing functions or define your own functions to do
+this.</p>
+<p>
+Use the <code>.pack</code>
+method to add the button to your window:
+
+</p>
+<pre>myButton.pack()</pre>
+
+
+<h3 class="Heading">Message Boxes</h3>
+<p>
+You can add message
+boxes  to your programs. To do this, you will need to import the
+message box functions from the Tkinter module. You can do this using the
+import command:
+
+</p>
+<pre>from tkinter import messagebox</pre>
+<p>You can create different types of message boxes: an info box, a
+warning box, an error box, and a box that asks for a yes/no
+response.</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Figj_HTML.jpg" style="width:35.62em" aria-describedby="d64e641"/>
+
+<p>Four examples of message boxes and their corresponding icons. The
+first 3 have the ok button, and the fourth has the yes and no
+buttons.</p>
+
+</p>
+
+<p>
+
+</p>
+<pre>messagebox.showinfo('Message Title', 'Message')</pre>
+<p>
+If you’re asking the user for a yes/no response, you’ll need to process
+this:
+
+</p>
+<pre>response = messagebox.askquestion
+('Message Box' , 'Question...')
+if response == 'yes' :
+executed if user clicks 'yes'
+else :
+executed if user clicks 'no'</pre>
+<p>Let’s have  a
+look at messagebox.py.</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Figk_HTML.png" style="width:35.62em" aria-describedby="d64e682"/>
+
+<p>A window has a code on the left for processing yes and no responses.
+On the right are two message boxes indicating the highlighted yes and ok
+buttons.</p>
+
+</p>
+
+
+
+<h3 class="Heading">Text Field</h3>
+<p>
+Use the <code>Entry()</code>
+function to create your text field :
+
+</p>
+<pre>userInput = Entry( window )</pre>
+<p>
+Use the <code>.pack()</code>
+method to add the field to your window:
+
+</p>
+<pre>userInput.pack()</pre>
+<p>
+To get the data from the text field, use the <code>.get()</code> method:
+
+</p>
+<pre>userInput.get()</pre>
+<p>Let’s add these to the program. Have a look at textfield.py. Here,
+we’ve added a text field to the canvas under the command button.</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Figl_HTML.png" style="width:35.62em" aria-describedby="d64e732"/>
+
+<p>A window has a code on the left panel. On the right is a canvas with
+a text field, a click me button and a text message box with an ok
+button.</p>
+
+</p>
+
+<p>We’ve also added code in the <code>dialog()</code> function to
+get the data from the text field and display it in a message box.</p>
+<p>The <code>dialog() f</code> unction 
+is called when the “Click Me” button is clicked.</p>
+<p>Run the program and see what it does.</p>
+
+
+<h3 class="Heading">Listbox</h3>
+<p>
+Use the <code>Listbox()</code> function to
+create your listbox
+:
+
+</p>
+<pre>list = Listbox(window)</pre>
+<p>
+Use the <code>.insert()</code> method to
+add items to the listbox:
+
+</p>
+<pre>list.insert(1, 'Item One')</pre>
+<p>
+Use the <code>.pack()</code>
+method to add the listbox to your window. Use the padx and pady
+parameters to add some padding to space out your listbox in the window.
+
+</p>
+<pre>list.pack(padx=20, pady=20)</pre>
+<p>
+Use the <code>.curselection()</code> method  to get the
+index of the item selected by the user. Remember, the first item’s index
+is 0.
+
+</p>
+<pre>selectedItem = list.curselection()</pre>
+<p>
+Use the <code>.get()</code>
+method to return the item:
+
+</p>
+<pre>list.get (selectedItem)</pre>
+<p>Let’s take a look at a program. Open listbox.py.</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Figm_HTML.png" style="width:35.62em" aria-describedby="d64e832"/>
+
+<p>A window has a code for creating a list box. On the right is a canvas
+with a list box, a click me button, and a message box with an ok button
+selected.</p>
+
+</p>
+
+
+
+<h3 class="Heading">Checkbox</h3>
+<p>
+Use the <code>Checkbutton()</code>function
+to create each of your checkboxes :
+
+</p>
+<pre>box1 = Checkbutton(window, text="Red",
+variable=box1Checked, onvalue=1)</pre>
+<p>
+You’ll need to create a variable for each checkbox to assign its
+“onvalue” if the user clicks the checkbox:
+
+</p>
+<pre>box1Checked = IntVar()</pre>
+<p>
+The variables you created will either be 1 or 0. Onvalue is set to 1, so
+the variable will be set to 1 when the user clicks the checkbox. Use the
+<code>.get()</code> method
+to get the value.
+
+</p>
+<pre>if box1Checked.get() == 1:
+messagebox.showinfo( 'Msg' , "Red" )</pre>
+<p>
+Use the <code>.pack()</code>
+method  to add
+each of your checkboxes to your window:
+
+</p>
+<pre>box1.pack()</pre>
+<p>Let’s take a look at a program. Open checkbox.py.</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Fign_HTML.png" style="width:32.5em" aria-describedby="d64e902"/>
+
+<p>A window has a code for getting the value when a checkbox is clicked
+and for creating and adding checkboxes to a window.</p>
+
+</p>
+
+<p>When you run the program , you can
+select any of the checkboxes. When you click the button, the function
+reads which checkbox is selected and returns the value.</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Figo_HTML.jpg" style="width:22.5em" aria-describedby="d64e919"/>
+
+<p>A canvas has the variables red, green, and blue, where the checkbox
+beside green is ticked, a click me button and a message box for
+green.</p>
+
+</p>
+
+
+
+<h3 class="Heading">Labels</h3>
+<p>
+You can create labels
+ to label text fields and other items on your interface. To do
+this, use Label():
+
+</p>
+<pre>textLabel = Label(window, text="Enter Name:")</pre>
+<p>
+Use pack() to add the label to your window:
+
+</p>
+<pre>textLabel.pack()</pre>
+
+
+<h3 class="Heading">Label Frame</h3>
+<p>The LabelFrame
+ is used to group related widgets, such as checkboxes, radio
+buttons, or text fields.</p>
+<p>
+First, you need to create your label frame group. You can do this with
+<code>LabelFrame()</code> as
+follows:
+
+</p>
+<pre>group1 = LabelFrame(window, text="label", padx=5, pady=5)</pre>
+<p>
+Use the first parameter <code>window</code> to attach the
+group to your main window. Next, you need to add your widgets to your
+group. You can do this in the usual way, except you need to specify in
+the widget functions which widget to attach to. So to add our text
+label, specify the widget to attach to using the first parameter (our
+labelframe defined earlier is called group1, so use group1 underlined in
+the following).
+
+</p>
+<pre>textLabel = Label(group1, text="Name: ")</pre>
+<p>
+Add your widgets to your window in the usual way:
+
+</p>
+<pre>textLabel.pack(side=LEFT)</pre>
+<p>Let’s take a look at a program. Open labelframe.py.</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Figp_HTML.jpg" style="width:35.62em" aria-describedby="d64e995"/>
+
+<p>A window has a code for creating a label frame-group. On the right
+panel is a text label titled contact details, and a text field for
+name.</p>
+
+</p>
+
+<p>Here, we’ve created a text label  and a text field
+inside the labelframe group (group1).</p>
+
+
+
+<h2 class="Heading">Interface Design</h2>
+<p>Now that we know how to create a window, menus, and add different
+types of widgets, we’ll take a look at how to lay them out in the window
+to create a usable interface.</p>
+<p>You can do this using the grid layout manager. Let’s take a look at
+an example. Open the file gridlayout.py.</p>
+<p>Use the <code>.grid()</code> method  to place the
+widgets in the window according to the grid layout. Use <code>row</code> and <code>column</code> parameters  to specify
+which cell in the grid to place the widget. Use the <code>padx</code> and <code>pady</code> parameters to
+add some spacing around your widgets in the grid.</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Figq_HTML.png" style="width:35.62em" aria-describedby="d64e1058"/>
+
+<p>A window has a code where some lines are boxed with arrows pointed at
+widgets on a grid on the right. The grid has two columns and two
+rows.</p>
+
+</p>
+
+<p>Here, we’ve placed a text label in row 1, column 1. There is a text
+field in row 1, column 2. We’ve placed a command button in row 2, column
+2.</p>
+<p>When you run the program, you’ll see the result  as shown
+here:</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Figr_HTML.jpg" style="width:20em" aria-describedby="d64e1077"/>
+
+<p>A grid layout has two columns and two rows. On the top row is a text
+field titled enter name, and below is an ok button.</p>
+
+</p>
+
+<p>Let’s design a simple interface for a unit converter app. To design
+this interface, we’ll divide the window  up into three
+rows and five columns.</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Figs_HTML.jpg" style="width:30em" aria-describedby="d64e1097"/>
+
+<p>A window has five columns and three rows, which contains a
+geometrical image with labels on the right.</p>
+
+</p>
+
+<p>
+Now, we’ll place a logo
+ on the left-hand side and span it across two columns and down
+three rows:
+
+</p>
+<pre>img = PhotoImage(file="logo.png")
+imgLbl = Label(window, image=img)
+imgLbl.grid( row = 1, column = 1, padx = 10,
+pady=10, columnspan=2, rowspan=3)</pre>
+<p>
+We’ll also place a label
+ in row 1, column 3:
+
+</p>
+<pre>textLabel = Label(window, text="Convert:")
+textLabel.grid( row = 1, column = 3,
+padx = 10, pady=10)</pre>
+<p>
+A drop-down box in row 1, column 4:
+
+</p>
+<pre>conversions.grid( row = 1, column = 4, padx = 10, pady=10)</pre>
+<p>
+A text field  in
+row 2, column 4, with a button in row 2, column 5:
+
+</p>
+<pre>userInput.grid( row = 2, column = 4, padx = 10, pady=10)</pre>
+<p>
+A label at the bottom in row 3, column 4, to show the result:
+
+</p>
+<pre>textLabel.grid( row = 3, column = 4, padx = 10, pady=5)</pre>
+<p>
+Add a command button
+ to row 2, column 6:
+
+</p>
+<pre>myButton.grid( row = 2, column = 6,
+padx = 10, pady=10)</pre>
+<p>Let’s take a look at the program. Open the file converter.py. Here,
+we’re adding the widgets to the grid using the <code>.grid()</code> method .</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Figt_HTML.png" style="width:35.62em" aria-describedby="d64e1226"/>
+
+<p>A code for adding widgets to a grid. It includes adding an image,
+label, combo box, text field, and creating a label, and a button, among
+others.</p>
+
+</p>
+
+<p>We’ve used the padx and pady parameters to space out the widgets in
+the grid layout.</p>
+<p>That’s the interface sorted. As it stands, the program won’t do
+anything if you click the button or enter a number into the text
+field.</p>
+<p>We need to write a function to take care of this and call it when the
+button is clicked.</p>
+<p>Declare the function in the usual way. We’ll call this one <code>convert()</code>  .</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Figu_HTML.jpg" style="width:35.62em" aria-describedby="d64e1259"/>
+
+<p>A 17-line code for an outcome or result when a button is clicked or
+an entry is made in a text field on an interface.</p>
+
+</p>
+
+<p>
+You’ll need to read the selection from the combo box. You can do this
+with the <code>.current()</code> method . The first item
+in the combo box has an index of 0, the second is 1, and so on. Use an
+if statement to separate the calculations for each selection in the
+combo box.
+
+</p>
+<pre>if conversions.current() == 0:</pre>
+<p>
+Next, you’ll need to get the data from the text field. You can do this
+with a <code>.get()</code>
+method  on the
+text field. Remember to cast the data type to a float, as the data from
+a text field is a string.
+
+</p>
+<pre>n = float (userInput.get())</pre>
+<p>Perform the calculation and return the result to the blank text label
+in row 3, column 4, of the grid.</p>
+<p>Now, when you run the program , you’ll get a
+nicely laid out interface.</p>
+
+<p>
+<img src="images/533819_1_En_10_Chapter/533819_1_En_10_Figv_HTML.jpg" style="width:35.62em" aria-describedby="d64e1331"/>
+
+<p>A unit converter window has a logo on the left. On the right is a
+text field labeled convert, a dropdown menu, an entry box, and an ok
+button.</p>
+
+</p>
+
+
+
+<h2 class="Heading">Summary</h2>
+<p>
+In this chapter, you learned the following:
+
+</p>
+
+<ul>
+<li><p>To create a graphical user interface using Python, you’ll need to
+use Tkinter (Tk interface).</p></li>
+<li><p>Widgets are standard items for building a graphical user
+interface using Tkinter.</p></li>
+<li><p>The canvas is used to draw and create graphics and layouts. This
+is where you place your graphics, text, buttons, and other widgets to
+create your interface.</p></li>
+</ul>
+
+
+
+
+<p></p>
+
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">11. Developing a Game</h1>
+
+
+<!--End Abstract-->
+
+<p>To start creating your own games using Python, you’ll need to use the
+pygame module. This module isn’t bundled with standard distributions of
+Python, so you’ll need to install it before you start.</p>
+<p>Pygame is a library of Python modules designed for writing computer
+games. Pygame adds functionality to create fully featured games and
+multimedia applications using the Python language.</p>
+<p>This chapter will cover the basic modules and functions that Pygame
+provides. We’ll use these functions to create a very simple interactive
+game</p>
+
+<h2 class="Heading">Installing Pygame</h2>
+<p>
+To install  the
+module, open a command prompt. Make sure you run this as an
+administrator. On the command prompt, type
+
+</p>
+<pre>pip install pygame</pre>
+<p>Once you press Enter, the install will begin.</p>
+
+<p>
+<img src="images/533819_1_En_11_Chapter/533819_1_En_11_Figa_HTML.jpg" style="width:35.62em" aria-describedby="d64e156"/>
+
+<p>A command prompt indicates the Microsoft windows version. Pip install
+pygame is typed in the C drive line.</p>
+
+</p>
+
+<p>Allow the pip utility
+ to download and install the module.</p>
+
+<p>
+<img src="images/533819_1_En_11_Chapter/533819_1_En_11_Figb_HTML.jpg" style="width:35.62em" aria-describedby="d64e173"/>
+
+<p>A command prompt depicts the Microsoft windows version and indicates
+that the pip utility is being downloaded and the pygame module
+installed.</p>
+
+</p>
+
+<p>Once the process is complete, you can start using pygame.</p>
+
+
+<h2 class="Heading">Opening a Window</h2>
+<p>
+The first thing you’ll need to do is import the pygame module :
+
+</p>
+<pre>import pygame</pre>
+<p>
+Initialize pygame using the <code>.init()</code> method:
+
+</p>
+<pre>pygame.init()</pre>
+<p>
+Open a window. This sets the window size 640 pixels wide by 480 pixels
+high. This could also be 800x600, 1920x1080, and so on.
+
+</p>
+<pre>gamewindow = pygame.display.set_mode((640,480))</pre>
+<p>
+Set the window’s title. This is the title that appears in the title bar
+of the window.
+
+</p>
+<pre>pygame.display.set_caption("Game Window")</pre>
+<p>
+You should always end your pygame scripts with the <code>.quit()</code> method:
+
+</p>
+<pre>pygame.quit()</pre>
+<p>Let’s take a look at the program so far.</p>
+
+<p>
+<img src="images/533819_1_En_11_Chapter/533819_1_En_11_Figc_HTML.jpg" style="width:35.62em" aria-describedby="d64e236"/>
+
+<p>A window has a code for importing pygame. The lines indicating the
+creation of the game window and the setting of the window title are
+boxed.</p>
+
+</p>
+
+<p>If you run this program , the game
+window will initialize, open, and then immediately close. This is fine
+since there is no other code to execute.</p>
+
+
+<h2 class="Heading">Adding an Image</h2>
+<p>
+Let’s add an image
+ to the game window. This is going to be our character in the
+game. In this case, we’re going to use a space rocket. We can add the
+image load statement to our program.
+
+</p>
+<pre>sprite = pygame.image.load('rocket.png')</pre>
+<p>
+Paste the image (sprite) onto the game window using the <code>.blit()</code> method, and
+assign the initial position on the screen (x, y):
+
+</p>
+<pre>gamewindow.blit(sprite, (x,y))</pre>
+<p>
+Update the display to show the image:
+
+</p>
+<pre>pygame.display.update()</pre>
+<p>Let’s take a look at the program .</p>
+
+<p>
+<img src="images/533819_1_En_11_Chapter/533819_1_En_11_Figd_HTML.jpg" style="width:35.62em" aria-describedby="d64e300"/>
+
+<p>A window has a code for adding an image to a game window. Lines for
+loading and assigning to sprite, and updating the game window display
+are boxed.</p>
+
+</p>
+
+
+
+<h2 class="Heading">The Game Loop</h2>
+<p>Now, let’s get our rocket  ship to actually
+do something. To do this, we need to create a game loop to draw our
+sprites, update the screen, and keep the program running.</p>
+<p>
+We can take the following two statements and add them to our game loop.
+For this bit, we’ll use a while loop.
+
+</p>
+<pre>gamewindow.blit(sprite, (x,y))</pre>
+<p>
+Update the display to show the image:
+
+</p>
+<pre>pygame.display.update()</pre>
+<p>
+Put these inside the while loop:
+
+</p>
+<pre>while running == 1:
+gamewindow.blit(sprite, (x,y))
+pygame.display.update()</pre>
+<p>
+We’ll also need to initialize some variables – x and y<code>,</code> the initial position  on the screen,
+and running – to indicate whether the program is running or not:
+
+</p>
+<pre>running = 1
+x = 250
+y = 280</pre>
+<p>Let’s take a look at the program.</p>
+
+<p>
+<img src="images/533819_1_En_11_Chapter/533819_1_En_11_Fige_HTML.jpg" style="width:35.62em" aria-describedby="d64e370"/>
+
+<p>A code for creating a game loop. The lines for initializing
+variables, adding images to a game window, and updating the game window
+display are boxed.</p>
+
+</p>
+
+
+
+<h2 class="Heading">The Event Loop</h2>
+<p>In this simple game, we want the rocket ship to move left and right
+when the user presses the left and right arrow keys on the keyboard. To
+do this, we need something to handle these events.</p>
+<p>
+To do this, we can put a for loop inside our while loop (the game loop).
+We’re monitoring for each event that occurs. You can use the <code>.get()</code> method  to read each
+event.
+
+</p>
+<pre>for event in pygame.event.get():</pre>
+<p>Now inside the for loop, we need some selection depending on which
+key is pressed. We can use an <code>if</code> statement  for
+this.</p>
+<p>
+First, we need to check whether a key has been pressed:
+
+</p>
+<pre>if event.type == pygame.KEYDOWN:</pre>
+<p>
+Inside this if statement, we need to identify which key has been
+pressed. You can use another if statement.
+
+</p>
+<pre>if event.key == pygame.K_LEFT:</pre>
+<p>We do the same for all other keys we’re going to use. Just add <code>elif</code> statements  to the if
+statement.</p>
+<p>Let’s take a look.</p>
+
+<p>
+<img src="images/533819_1_En_11_Chapter/533819_1_En_11_Figf_HTML.jpg" style="width:35.62em" aria-describedby="d64e459"/>
+
+<p>A code for setting movements for an image. Some lines are boxed which
+include for, if, and elif event statements for image movements.</p>
+
+</p>
+
+<p>Now, when we run the program , you’ll see
+your rocket move left when you press the left key and right when you
+press the right key.</p>
+
+<p>
+<img src="images/533819_1_En_11_Chapter/533819_1_En_11_Figg_HTML.jpg" style="width:35.62em" aria-describedby="d64e479"/>
+
+<p>A game window has an image of a rocket ship on top, and upward,
+downward, leftward, and rightward arrow keys below.</p>
+
+</p>
+
+<p>
+You’ll also notice something else. The image repeats on the screen. To
+fix this, you need to clear the screen (refresh) each time you move the
+object. You can use
+
+</p>
+<pre>gamewindow.fill((0,0,0))</pre>
+<p>This returns the screen to black at the end of each iteration of the
+game loop (while loop).</p>
+<p>
+It is also good practice to include a quit event in your event loop, so
+the program terminates
+ gracefully:
+
+</p>
+<pre>if event.type == pygame.QUIT:
+running = 0</pre>
+<p>This will set our running variable to 0, meaning the game loop will
+terminate and the program will close. This event will happen when you
+click the close icon on the top right of the window.</p>
+<p>Let’s take a look at the program  so far.</p>
+
+<p>
+<img src="images/533819_1_En_11_Chapter/533819_1_En_11_Figh_HTML.jpg" style="width:35.62em" aria-describedby="d64e532"/>
+
+<p>A window has a code for an event loop. It includes lines for
+initializing variables, for, if, and elif event statements for image
+movements.</p>
+
+</p>
+
+<p>
+You’ll also notice that the rocket doesn’t move when you hold the key
+down. This is because the key-repeat feature is turned off. To turn this
+on, add the following line before your game loop:
+
+</p>
+<pre>pygame.key.set_repeat(1, 25)</pre>
+<p>The first parameter
+ is the delay before the key event is repeated. The second
+parameter is the interval between repeats.</p>
+
+
+<h2 class="Heading">Shapes</h2>
+<p>You can add shapes
+ such as circles, ellipses, rectangles, and other polygons.</p>
+<p>
+To draw a rectangle, use the <code>.rect()</code> method.
+Specify the surface or window you want to draw on, the color, and then
+specify the x and y position, followed by the width and length of the
+rectangle.
+
+</p>
+<pre>pygame.draw.rect(gamewindow, colour,
+(x, y, width, length), thickness)</pre>
+<p>
+To draw an ellipse, use the <code>.ellipse()</code> method.
+When drawing an ellipse, you’re actually drawing it inside an invisible
+rectangle. This is why you specify width and length when drawing your
+ellipse.
+
+</p>
+<pre>pygame.draw.ellipse(gamewindow, colour,
+(x, y, width, length), thickness)</pre>
+<p>
+To draw a circle, use the <code>.circle()</code> method.
+Specify the surface or window you want to draw on, the color, and then
+specify the x and y position, followed by the radius of the circle.
+
+</p>
+<pre>pygame.draw.circle(gamewindow, colour,
+(x, y), radius, thickness)</pre>
+<p>Have a look at shapes.py.</p>
+
+<p>
+<img src="images/533819_1_En_11_Chapter/533819_1_En_11_Figi_HTML.png" style="width:35.62em" aria-describedby="d64e608"/>
+
+<p>A window has a code for adding shapes with lines for drawing a
+circle, ellipse, and rectangle, boxed. A game window has images of the
+shapes mentioned.</p>
+
+</p>
+
+
+
+<h2 class="Heading">Basic Animation</h2>
+<p>To demonstrate basic animation, we’re going to move our ufo object on
+the screen.</p>
+<p>
+First, we need to load in our image. You can do this using the <code>.load()</code> method  as we’ve done
+before.
+
+</p>
+<pre>ufo = pygame.image.load('ufo.png')</pre>
+<p>
+Now, because an image is loaded onto a surface object by default, we
+can’t move it or manipulate it. To get around this, we assign the image
+to a rectangle. You can do this using the <code>.rect()</code> method .
+
+</p>
+<pre>ufo_rect = ufo.get_rect()</pre>
+<p>
+We also need to define some speed  and direction
+variables. We can do this with a list. This is a list containing the
+<code>[x, y]</code>
+coordinates on the screen <em>(speed[0] is x, speed[1] is y)</em>.
+
+</p>
+<pre>speed = [10, 0]</pre>
+<p>
+To move the object, use the <code>.move_ip()</code> method :
+
+</p>
+<pre>ufo_rect.move_ip(speed)</pre>
+<p>Let’s take a look at the program. Have a look at anim02.py.</p>
+
+<p>
+<img src="images/533819_1_En_11_Chapter/533819_1_En_11_Figj_HTML.jpg" style="width:35.62em" aria-describedby="d64e709"/>
+
+<p>A code for basic animation. Boxed lines include set horizontal by
+vertical list, load u f o image, assign an image to a rectangle for
+positioning, and move u f o.</p>
+
+</p>
+
+<p>Now, when you run this program, the ufo will fly from left to right
+across the screen.</p>
+
+<p>
+<img src="images/533819_1_En_11_Chapter/533819_1_En_11_Figk_HTML.jpg" style="width:35.62em" aria-describedby="d64e717"/>
+
+<p>A game window has an image of a boxed u f o on the upper left. A
+rightward arrow is labeled, speed, 0, and a downward arrow, speed,
+1.</p>
+
+</p>
+
+<p>Because we set <code>speed = [10, 0]</code>, this
+means  we move
+our ufo ten pixels along the x axis each time we execute <code>ufo_rect.move_ ip(speed)</code> in the game loop.</p>
+<p>If we set <code>speed = [0, 10]</code>, this means we move our ufo ten pixels along the y axis
+each time we execute <code>ufo_rect.move_ ip(speed)</code> in the game loop.</p>
+<p>
+Try changing the values
+ in the program anim02.py and see what happens:
+
+</p>
+<pre>speed = [??, ??]</pre>
+<p>Try larger values.</p>
+<p>Let’s take our program a step further. Let’s make the ufo bounce
+around the screen.</p>
+<p>To do this, we need to check whether the left edge, right edge, top
+edge, and bottom edge of the ufo_rect go beyond the edges  of the screen.
+We can use if statements for this.</p>
+<p>If the left edge of the ufo goes off left edge, reverse x
+direction.</p>
+
+<p>
+<img src="images/533819_1_En_11_Chapter/533819_1_En_11_Figl_HTML.jpg" style="width:35.62em" aria-describedby="d64e782"/>
+
+<p>A game window has an image of a boxed u f o on the extreme left with
+the number 0 on top of it.</p>
+
+</p>
+
+<p>
+To reverse the direction
+, all you need to do is change the speed[0] to a negative number:
+
+</p>
+<pre>if ufo_rect.left &lt; 0: speed[0] = -speed[0]</pre>
+<p>If the right edge
+ of the ufo goes off right edge, reverse x direction.</p>
+
+<p>
+<img src="images/533819_1_En_11_Chapter/533819_1_En_11_Figm_HTML.jpg" style="width:35.62em" aria-describedby="d64e815"/>
+
+<p>A game window has an image of a boxed u f o on the extreme right with
+the number 640 on top of it, and 0 on the opposite side.</p>
+
+</p>
+
+<p>
+Again, change the speed[0] to a negative number:
+
+</p>
+<pre>if ufo_rect.right &gt; 640: speed[0] = -speed[0]</pre>
+<p>Do the same with the top and bottom. Give it a try.</p>
+<p>Let’s take a look at the program . Open
+anim03.py. Here, you’ll see the ufo bounce around the screen.</p>
+
+<p>
+<img src="images/533819_1_En_11_Chapter/533819_1_En_11_Fign_HTML.jpg" style="width:35.62em" aria-describedby="d64e842"/>
+
+<p>A window has a code for bouncing u f o around the screen. The line,
+if u f o goes off right edge reverse x direction, is boxed.</p>
+
+</p>
+
+<p>When the ufo moves toward the right wall, x (speed[0]) is increasing
+and y (speed[1]) is increasing.</p>
+
+<p>
+<img src="images/533819_1_En_11_Chapter/533819_1_En_11_Figo_HTML.jpg" style="width:35.62em" aria-describedby="d64e850"/>
+
+<p>A game window has an image of u f o on the upper right with an
+oblique arrow, a rightward arrow labeled positive x, and a downward
+arrow, positive y.</p>
+
+</p>
+
+<p>When the ufo hits the right wall, we change the direction  of x
+(speed[0]), but not y (speed[1]).</p>
+
+<p>
+<img src="images/533819_1_En_11_Chapter/533819_1_En_11_Figp_HTML.jpg" style="width:35.62em" aria-describedby="d64e867"/>
+
+<p>A game window has an image of u f o on the upper right with an
+oblique arrow, a leftward arrow labeled negative x, and a downward
+arrow, positive y.</p>
+
+</p>
+
+<p>Now x (speed[0]) is decreasing, but y (speed[1]) is still increasing.
+Similarly for the other three sides.</p>
+<p>
+What happens  if
+you change the <code>speed[ ]</code> variables?
+
+</p>
+<pre>speed = [??, ??]</pre>
+<p>How would we add another ufo?</p>
+<p>How would we add our rocket ship from the previous section?</p>
+<p>
+To animate a character, you need to load your frames  into a list:
+
+</p>
+<pre>frames = [pygame.image.load('frame1.png'),
+pygame.image.load('frame2.png'),
+pygame.image.load('frame3.png')]</pre>
+<p>
+Now, inside your main game loop, you can draw the frame using the <code>.blit()</code> method  to draw the
+frame from the frames list:
+
+</p>
+<pre>gamewindow.blit(frames[counter], (x,y))</pre>
+<p>
+Select next frame in list, and loop back to first frame at the end of
+the list. We can do this with the <code>len()</code> function  to return the
+number of frames in the list and modulus division.
+
+</p>
+<pre>counter = (counter + 1) % len(frames)</pre>
+<p>Let’s take a look at the program . Open
+spriteanim.py.</p>
+
+<p>
+<img src="images/533819_1_En_11_Chapter/533819_1_En_11_Figq_HTML.jpg" style="width:35.62em" aria-describedby="d64e974"/>
+
+<p>A window has a code for animating a character. The lines, load
+animation frames into a list, redraw sprite in a new position, and move
+to next frame in frames list, are boxed.</p>
+
+</p>
+
+<p>With this particular animation, we have three frames to animate the
+flame effect on the rocket.</p>
+
+<p>
+<img src="images/533819_1_En_11_Chapter/533819_1_En_11_Figr_HTML.jpg" style="width:35.62em" aria-describedby="d64e982"/>
+
+<p>A game window has an image of a rocket on the upper left.</p>
+
+</p>
+
+
+
+<h2 class="Heading">Summary</h2>
+<p>
+In this chapter, you learned that
+
+</p>
+
+<ul>
+<li><p>Pygame is a library of Python modules designed for writing
+computer games. Pygame adds functionality to create fully featured games
+and multimedia applications using the Python language.</p></li>
+<li><p>The game loop is used to draw our sprites, update the screen, and
+keep the program running.</p></li>
+<li><p>The event loop checks for events such as a keypress.</p></li>
+<li><p>The refresh rate is how fast the screen is redrawn.</p></li>
+</ul>
+
+
+
+
+<p></p>
+
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">12. Python Web Development</h1>
+
+
+<!--End Abstract-->
+
+<p>Python is widely used for developing large-scale web applications
+that are not possible to build using .NET and PHP.</p>
+<p>Python supports
+ features that are executed with different frameworks such as
+Django, Flask, Pyramid, and CherryPy commonly used in sites such Spotify
+and Mozilla.</p>
+<p>You’ll also need the source files in the directory Chapter11.</p>
+
+<h2 class="Heading">Web Servers</h2>
+<p>Most Python web applications are executed on a web server through an
+interface called WSGI (web server gateway interface ). Other
+Python scripts are executed through CGI (common gateway interface ).</p>
+<p>
+Here, we’ve installed the Python interpreter and enabled the WSGI
+adapter module for the Apache web server.
+
+</p>
+
+<p>
+<img src="images/533819_1_En_12_Chapter/533819_1_En_12_Fig1_HTML.png" style="width:35.62em" aria-describedby="d64e175"/>
+
+<p>A diagram exhibits an image of a laptop labeled client web browser
+connecting to a desktop computer labeled server 192.168.1.3.</p>
+
+</p>
+
+<p>Figure 12-1</p>
+<p>An example of connecting to a web server on another machine </p>
+
+
+<p>For this section, you’ll need access to a web server with Python
+support.</p>
+<p>There is a free web server available from Aprelium called Abyss Web Server X1 
+that you can install on your computer to develop and test websites:</p>
+<p>
+aprelium.com/downloads/
+
+</p>
+
+<p>
+<img src="images/533819_1_En_12_Chapter/533819_1_En_12_Fig2_HTML.png" style="width:35.45em" aria-describedby="d64e212"/>
+
+<p>A screenshot of the abyss web server console demonstrates a host
+table. It includes server and console configurations, S S T / T L S
+certificates, server statistics, server activity, help and support, and
+information about the server options.</p>
+
+</p>
+
+<p>Figure 12-2</p>
+<p>The Aprelium web server running on a local computer </p>
+
+
+
+
+<h2 class="Heading">Install the Web Server</h2>
+<p>
+
+</p>
+
+<ol>
+<li>
+
+<p>Open the directory
+ where you have saved the software package.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Double-click the software package icon.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Deselect components you do not want to install. Auto start enables
+Abyss Web Server auto starting when a Windows session starts – deselect
+this. Start Menu Shortcuts enables adding Abyss Web Server shortcuts in
+the Start Menu. Documentation installs help files.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Click Next.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Choose a directory
+ where you want to install Abyss Web Server files. From now on,
+&lt;Abyss Web Server directory&gt; will refer to this directory.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Click Install.</p>
+
+
+ 
+</li>
+</ol>
+
+
+
+<h2 class="Heading">Set Up Python Support</h2>
+<p>
+
+</p>
+
+<ol>
+<li>
+
+<p>Open the Abyss Web Server’s  Console. Make
+sure the web server is running, then open your web browser, then enter
+the following in the address field at the top: 127.0.0.1:9999.</p>
+<p>Type in the admin password you created when you installed the
+server.</p>
+
+
+ 
+</li>
+<li>
+
+<p>In the Hosts table, click Configure in the row corresponding to the
+host to which you want to add Python support.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Select Scripting Parameters.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Check Enable Scripts Execution.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Click Add in the Interpreters table.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Set Interface to CGI/ISAPI.</p>
+
+
+ 
+</li>
+<li>
+
+<p>In the Interpreter field, click Browse..., go to the directory where
+you have installed Python, and click on python.exe.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Check Use the associated extensions to automatically update the
+Script Paths
+.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Click Add in the Associated Extensions table.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Enter py in the Extension field and click OK.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Click OK on interpreters screen.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Click OK in the Scripting Parameters screen.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Select Index Files.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Click Add in the Index Files table.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Enter index.pj in the File Name field, click OK. Then click OK in the
+index files screen.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Click Restart to restart the server.</p>
+
+
+ 
+</li>
+</ol>
+
+<p>Upload your scripts to your public_html directory on the server; then
+on your computer, open a web browser and enter the URL to your
+script:</p>
+<p><a href="http://www.server-name/script-name.py">
+<code>http://server-name/script-name.py</code>
+</a></p>
+<p>For example:</p>
+<p><a href="http://www.titan/script.py"> <code>http://titan/script.py</code>
+</a></p>
+<p>
+If you’re using aprelium personal server on your own computer you can
+use
+
+</p>
+<pre>http://localhost/script.py</pre>
+<p>
+To start writing your Python scripts , you’ll need
+to tell the web server where to find the Python interpreter. This is
+usually
+
+</p>
+<pre>#!/python/python</pre>
+<p>
+or on a Linux server
+
+</p>
+<pre>#!/usr/bin/python</pre>
+<p>This is the first line of your script.</p>
+
+
+<h2 class="Heading">Executing a Script</h2>
+<p>Let’s take a look at an example. Have a look at script.py. Here,
+we’ve written a script to output a simple HTML  page.</p>
+
+<p>
+<img src="images/533819_1_En_12_Chapter/533819_1_En_12_Figa_HTML.jpg" style="width:25em" aria-describedby="d64e465"/>
+
+<p>A script dot p y window has a 12-line code of outputs for an H T M L
+page.</p>
+
+</p>
+
+<p>This page simply outputs the heading “It works!!.” Upload the script  into your
+public_html directory on your web server, and then navigate to the
+script URL using your web browser on your computer.</p>
+
+<p>
+<img src="images/533819_1_En_12_Chapter/533819_1_En_12_Figb_HTML.jpg" style="width:25em" aria-describedby="d64e482"/>
+
+<p>A window of a Python tab has text input that reads it works, with two
+exclamation marks.</p>
+
+</p>
+
+<p>In our lab URL
+, this would be</p>
+<p><a href="http://www.titan/script.py"> <code>http://titan/script.py</code>
+</a></p>
+<p>Let’s take a look at a practical example. Here, we’re creating a
+simple contact form
+. The user is presented with an HTML form that asks for their
+name, email address, and a message.</p>
+
+<p>
+<img src="images/533819_1_En_12_Chapter/533819_1_En_12_Figc_HTML.png" style="width:35.62em" aria-describedby="d64e520"/>
+
+<p>A 29-line code window has a boxed 9-line code that creates a contact
+form, with details to fill out, such as name, email, and message.</p>
+
+</p>
+
+<p>When the user clicks the “Submit” button, the HTML form calls a
+Python script called contactus.py .</p>
+
+<p>
+<img src="images/533819_1_En_12_Chapter/533819_1_En_12_Figd_HTML.jpg" style="width:35.62em" aria-describedby="d64e537"/>
+
+<p>A window of a browser with personal details boxed points to a boxed
+3-line code of contact form on the contact us dot p y window.</p>
+
+</p>
+
+<p>The Python script processes the data passed from the HTML form and
+stores it in a form object.</p>
+<p>We can then get the values passed from the HTML form and store them
+in this object.</p>
+<p>The Python script generates another HTML page using print statements  for the
+response to the user.</p>
+
+<p>
+<img src="images/533819_1_En_12_Chapter/533819_1_En_12_Fige_HTML.jpg" style="width:27.5em" aria-describedby="d64e559"/>
+
+<p>A contact us dot p y window has a boxed 14-line code for generating a
+response page.</p>
+
+</p>
+
+<p>You can see the output  in the
+following browser.</p>
+
+<p>
+<img src="images/533819_1_En_12_Chapter/533819_1_En_12_Figf_HTML.jpg" style="width:25em" aria-describedby="d64e576"/>
+
+<p>A window of a browser in the contact us tab of Titan with output from
+a code, about a message.</p>
+
+</p>
+
+
+
+<h2 class="Heading">Python Web Frameworks</h2>
+<p>If you are using Python in web development, you’ll more than likely
+be using a Python web framework rather than the old CGI we looked at in
+the previous section.</p>
+<p>A Python web framework  is a
+collection of tools, libraries, and technologies that allow you to build
+a web application.</p>
+<p>One example of a Python web framework is Django  (pronounced
+“Jango”).</p>
+
+<p>
+<img src="images/533819_1_En_12_Chapter/533819_1_En_12_Figg_HTML.png" style="width:35.62em" aria-describedby="d64e609"/>
+
+<p>A window of Django administration has a navigation pane with
+features, shop, firma, test-pages, and meta as titles, each with details
+in columns.</p>
+
+</p>
+
+<p>Another example is Flask . Let’s take a
+look at how to create a simple web app using this framework.</p>
+<p>
+The first thing you’ll need to do is install the Flask module  if you
+haven’t already done so. Use the following command in the admin command
+prompt:
+
+</p>
+<pre>pip install Flask</pre>
+<p>
+Use this if you’re on a Linux-based machine:
+
+</p>
+<pre>sudo pip install Flask</pre>
+<p>Let’s create an app. First thing we need to do is create our main
+program. To do this, we create a new file called app.py . We’ve included
+all these files in the Flask directory in the resource files.</p>
+
+<p>
+<img src="images/533819_1_En_12_Chapter/533819_1_En_12_Figh_HTML.jpg" style="width:35.62em" aria-describedby="d64e666"/>
+
+<p>A 7-line code about Flask web application, on the app dot p y
+window.</p>
+
+</p>
+
+<p>Here, we’ve imported our Flask module.</p>
+<p>
+Modern web apps use a technique called routing . This means
+instead of having a URL to a page
+
+</p>
+<pre>localhost/resources.php</pre>
+<p>
+we use a route
+
+</p>
+<pre>localhost/resources/</pre>
+<p>So our first route is the root of our website and is usually the
+index page. We use <code>@app.route('/')</code> to
+determine this.</p>
+<p>
+The “/” means the root of the website:
+
+</p>
+<pre>http://localhost:5000/</pre>
+<p> <code>def index()</code> 
+is the name you give to the route defined earlier. This one is called
+index, because it’s the index (or home page) of the website.</p>
+<p><code>host='0.0.0.0'</code> means
+the app is accessible from any machine on the network.</p>
+<p>To run and test the app , we need to open
+it using the development environment. This is a simple web server that
+allows you to open the app in a web browser for testing.</p>
+<p>To do this, open your app directory in the command prompt. In this
+particular example, the app files are in OneDrive/Documents/Flask.</p>
+
+<p>
+<img src="images/533819_1_En_12_Chapter/533819_1_En_12_Figi_HTML.jpg" style="width:35.62em" aria-describedby="d64e754"/>
+
+<p>A code in the command prompt window reads D, colon, backslash, one
+drive, backslash, documents, backslash, flask, and close angle
+bracket.</p>
+
+</p>
+
+<p>
+To start the app, type
+
+</p>
+<pre>python app.py</pre>
+<p>Once you press Enter, the server will start.</p>
+
+<p>
+<img src="images/533819_1_En_12_Chapter/533819_1_En_12_Figj_HTML.jpg" style="width:35.62em" aria-describedby="d64e770"/>
+
+<p>A command prompt, python app dot p y window depicts an 8-line code of
+a Python application in a run.</p>
+
+</p>
+
+<p>You can open the app in a web browser. On your own workstation, you
+can use <code>localhost:</code>  <code>5000</code> :</p>
+
+<p>
+<img src="images/533819_1_En_12_Chapter/533819_1_En_12_Figk_HTML.jpg" style="width:35.62em" aria-describedby="d64e805"/>
+
+<p>A window of a browser with a text that reads this is a Flask web app.
+An arrow points to a text in the address bar that reads local host,
+5000.</p>
+
+</p>
+
+<p>To add another page, add another route.</p>
+
+<p>
+<img src="images/533819_1_En_12_Chapter/533819_1_En_12_Figl_HTML.jpg" style="width:17.5em" aria-describedby="d64e813"/>
+
+<p>A 3-line code of adding another route for the addition of a page.</p>
+
+</p>
+
+<p>
+Now in the web browser, you can use
+
+</p>
+<pre>localhost:5000/shop</pre>
+<p>Now that we have our base app, we can develop web pages for the app
+to call. These web pages are called templates  and we store
+these in a template directory. Here’s a simple HTML page we’ve created
+and saved in the templates directory.</p>
+
+<p>
+<img src="images/533819_1_En_12_Chapter/533819_1_En_12_Figm_HTML.jpg" style="width:27.5em" aria-describedby="d64e837"/>
+
+<p>A 10-line code of an H T M L page with details about Elluminet Press,
+on the index dot h t m l window.</p>
+
+</p>
+
+<p>Let’s call our HTML page from our app. We can use the <code>render_ template()</code>
+function .</p>
+
+<p>
+<img src="images/533819_1_En_12_Chapter/533819_1_En_12_Fign_HTML.jpg" style="width:27.5em" aria-describedby="d64e860"/>
+
+<p>A 7-line code for a template in Flask, on the app 02 dot p y
+window.</p>
+
+</p>
+
+<p>When we view the page in a browser, we’ll see a rendered version of
+the HTML page.</p>
+
+<p>
+<img src="images/533819_1_En_12_Chapter/533819_1_En_12_Figo_HTML.jpg" style="width:27.5em" aria-describedby="d64e869"/>
+
+<p>A browser window on the Elluminet Press page has text input with a
+header that reads Welcome to Elluminate Press L t d.</p>
+
+</p>
+
+<p>You can pass variables to your HTML templates. To do this, embed the
+variable using <code>{{variable-name}}</code> in
+your HTML.</p>
+<p>
+Then add the variable
+ as a parameter to the <code>render_template()</code>
+function:
+
+</p>
+<pre>render_template('index.html', variable-name = "...")</pre>
+<p>Let’s take a look at an example. Open the file app3.py and index2.html .</p>
+
+<p>
+<img src="images/533819_1_En_12_Chapter/533819_1_En_12_Figp_HTML.png" style="width:35.62em" aria-describedby="d64e910"/>
+
+<p>An app 03 dot p y window code points to the title and price code in
+the index 2 dot h t m l window. Also depicted is the window of Elluminet
+Press welcome page.</p>
+
+</p>
+
+<p>Here , we’ve
+passed the title and price as variables to the HTML template.</p>
+<p>You can add images to your templates using HTML and CSS code. You can
+also embed Python code.</p>
+
+
+<h2 class="Heading">Summary</h2>
+<p>
+In this chapter, you learned that
+
+</p>
+
+<ul>
+<li><p>Django, Flask, Pyramid, and CherryPy are common Python web
+development frameworks.</p></li>
+<li><p>Most Python web applications are executed on a web server through
+an interface called WSGI (web server gateway interface).</p></li>
+</ul>
+
+
+
+
+<p></p>
+
+
+<aside aria-labelledby="App1Heading" class="Appendix" id="App1">
+
+
+<h2 class="Heading" id="533819_1_En_BookBackmatter_OnlinePDF.xhtml#App1Heading">Appendix A:
+Quick Reference</h2>
+<p>Some of the most commonly used data types, operators, methods,
+functions, and loop constructs to help you when writing your
+programs.</p>
+
+<h3 class="Heading">Data Types</h3>
+<p>
+
+</p>
+<pre>int = 45
+float = 45.2123
+str = "this is a string"
+list = [ item1, item2, ... ]
+tuple = ( item1, item2, ... )
+dict = { key1:item1, key2:item2, ...}
+bool = True / False</pre>
+
+
+<h3 class="Heading">Numeric Operators</h3>
+<p>
+
+</p>
+<pre>Division             /
+Modulus Division     %
+Multiplication       *
+Exponent            **
+Addition             +
+Subtraction          -</pre>
+
+
+<h3 class="Heading">Comparison Operators</h3>
+<p>
+
+</p>
+<pre>Equal to                     ==
+Not equal to                 !=
+Greater than                  &gt;
+Greater than or equal to     &gt;=
+Less than                     &lt;
+Less than or equal to        &lt;=</pre>
+
+
+<h3 class="Heading">Boolean Operators</h3>
+<p>
+
+</p>
+<pre>not
+and
+or</pre>
+
+
+<h3 class="Heading">String Operators</h3>
+<p>
+
+</p>
+<pre>retrieve char at index     string[index]
+retrieve char in range     string[a:b]</pre>
+
+
+<h3 class="Heading">List Operators</h3>
+<p>
+
+</p>
+<pre>define list               list = []
+assign x to list          list[index] = x
+retrieve from list        list[index]
+retrieve last item        list[-1]
+return items in range     list[a:b]</pre>
+
+
+<h3 class="Heading">Dictionary Operators</h3>
+<p>
+
+</p>
+<pre>define dictionary            dict = {}
+assign x to key in dict     dict[key] = x
+retrieve item at key        dict[key]</pre>
+
+
+<h3 class="Heading">String Methods</h3>
+<p>
+
+</p>
+<pre>convert to uppercase     .upper()
+convert to lowercase     .lower()
+return length of x       .len(x)
+Count times x occurs     .count(x)</pre>
+
+
+<h3 class="Heading">List Methods</h3>
+<p>
+
+</p>
+<pre>add x to end of list      .append(x)
+insert x at y             .insert(y,x)
+pop item at x off list     .pop(x)
+clear all items           .clear()
+remove x from list        .remove(x)</pre>
+
+
+<h3 class="Heading">Dictionary Methods</h3>
+<p>
+
+</p>
+<pre>return value at key     .get(key)
+remove item             .pop(item)
+display all values      .values()</pre>
+
+
+<h3 class="Heading">Functions</h3>
+<p>
+
+</p>
+<pre>def function():
+
+return </pre>
+
+
+<h3 class="Heading">Files</h3>
+<p>
+
+</p>
+<pre>open file                  open(,)
+read file                  .read()
+read 1 line at a time     .readline()
+close file                 .close()
+write data to file         .write()
+loop through lines         for line in file:
+</pre>
+
+
+<h3 class="Heading">Conditional</h3>
+<p>
+
+</p>
+<pre>if  :
+
+else:
+</pre>
+
+
+<h3 class="Heading">Multi-conditional</h3>
+<p>
+
+</p>
+<pre>if  :
+
+elif  :
+</pre>
+
+
+<h3 class="Heading">While Loop</h3>
+<p>
+
+</p>
+<pre>while :
+</pre>
+
+
+<h3 class="Heading">For Loop</h3>
+<p>
+
+</p>
+<pre>for  in range:
+</pre>
+
+
+<h3 class="Heading">Loop Control</h3>
+<p>
+
+</p>
+<pre>break current loop             break
+continue to next iteration     continue</pre>
+
+
+<h3 class="Heading">Modules</h3>
+<p>
+
+</p>
+<pre>import module
+from module import *</pre>
+
+
+<h3 class="Heading">Built-In Functions</h3>
+<p>
+
+</p>
+<pre>get input from console        input()
+print data to console         print(x)
+convert x to integer          int(x)
+convert x to float            float(x)
+convert x to string           str(x)
+convert x to list             list(x)
+range a-b increments of c     range(a,b,c)</pre>
+
+
+<h3 class="Heading">Declare a Class</h3>
+<p>
+
+</p>
+<pre>class class-name:
+def_____init_____(self, ):
+
+</pre>
+
+
+<h3 class="Heading">Child Class</h3>
+<p>
+
+</p>
+<pre>class child-class(parent-class):</pre>
+
+
+<h3 class="Heading">Create Object</h3>
+<p>
+
+</p>
+<pre>object = class-name()</pre>
+
+
+<h3 class="Heading">Call Object Method</h3>
+<p>
+
+</p>
+<pre>object.method-name()</pre>
+
+
+<h3 class="Heading">Access Object Attributes</h3>
+<p>
+
+</p>
+<pre>object-name.attribute-name</pre>
+
+
+<h3 class="Heading">Exceptions</h3>
+<p>
+
+</p>
+<pre>try:
+# Code to execute as normal except
+exception (exception name]:
+# Code to deal with exception</pre>
+
+
+
+</aside>
+
+
+
+Index
+
+
+
+
+
+A
+
+
+
+
+Animation
+
+
+.blit() method
+
+
+direction
+
+
+edges
+
+
+frames
+
+
+len() function
+
+
+.load() method
+
+
+.move_ip() method
+
+
+program
+
+
+.rect () method
+
+
+speed
+
+
+values
+
+
+
+
+Arithmetic operators
+
+
+performing
+
+
+precedence
+
+
+
+
+
+
+B
+
+
+
+
+BIDMAS
+
+
+
+
+Binary file
+
+
+file modes
+
+
+open() method
+
+
+pickle.dump() method
+
+
+pickle.read() method
+
+
+.write() method
+
+
+
+
+Bitwise operators
+
+
+
+
+BODMAS
+
+
+
+
+Boolean operators
+
+
+
+
+break statement
+
+
+
+
+
+
+C
+
+
+
+
+Classes
+
+
+
+
+Class inheritance
+
+
+child class
+
+
+definition
+
+
+dot notation
+
+
+lecturer object
+
+
+Person class
+
+
+super() class
+
+
+
+
+Common gateway interface (CGI)
+
+
+
+
+Comparison operators
+
+
+
+
+Computer programming
+
+
+install on Linux
+
+
+install on MacOS
+
+
+install on windows
+
+
+languages
+
+
+Python
+
+
+variables/constants
+
+
+
+
+continue statement
+
+
+
+
+
+
+D
+
+
+
+
+Data type
+
+
+casting
+
+
+dictionary
+
+
+floating point number
+
+
+integer
+
+
+lists
+
+
+sets
+
+
+strings
+
+
+tuples
+
+
+
+
+
+
+E
+
+
+
+
+elif statement
+
+
+
+
+else statements
+
+
+
+
+Exceptions
+
+
+catching
+
+
+definition
+
+
+raising
+
+
+types
+
+
+uses
+
+
+
+
+
+
+F
+
+
+
+
+File access
+
+
+.seek() method
+
+
+text file
+
+
+values
+
+
+
+
+Flow control
+
+
+
+
+for loop
+
+
+
+
+Functions
+
+
+declaration
+
+
+definition
+
+
+recursive
+
+
+
+
+
+
+G
+
+
+
+
+Global variables
+
+
+
+
+Graphical user interface
+
+
+designing
+
+
+command button
+
+
+convert() function
+
+
+.current() method
+
+
+.get() method
+
+
+.grid() method
+
+
+label
+
+
+logo
+
+
+Program, run
+
+
+text field
+
+
+window
+
+
+.geometry() method
+
+
+.grid() method
+
+
+parameters
+
+
+result
+
+
+Tk() function
+
+
+Tkinter
+
+
+widgets
+
+
+SeeWidgets
+
+
+window
+
+
+creation
+
+
+.mainloop() method
+
+
+position
+
+
+size
+
+
+.title() method
+
+
+
+
+
+
+H
+
+
+
+
+High-level language
+
+
+
+
+
+
+I, J, K
+
+
+
+
+if statements
+
+
+
+
+Input data
+
+
+
+
+Integrated development environment (IDE)
+
+
+
+
+Integrated development environment (IDLE)
+
+
+
+
+Iteration
+
+
+for loop
+
+
+while loop
+
+
+
+
+
+
+L
+
+
+
+
+Language classification
+
+
+high-level
+
+
+low-level
+
+
+
+
+Lists
+
+
+
+
+Local variables
+
+
+
+
+Logical operators
+
+
+
+
+Low-level language
+
+
+
+
+
+
+M, N
+
+
+
+
+Method overriding
+
+
+
+
+Modules
+
+
+creation
+
+
+definition
+
+
+importing
+
+
+dot notation
+
+
+forward() function
+
+
+import keyword
+
+
+namespace
+
+
+output
+
+
+right () function
+
+
+turtle commands
+
+
+
+
+
+
+O
+
+
+
+
+Object-oriented programming (OOP)
+
+
+abstraction
+
+
+encapsulation
+
+
+inheritance
+
+
+polymorphism
+
+
+
+
+Objects
+
+
+
+
+Output data
+
+
+
+
+
+
+P, Q
+
+
+
+
+Polymorphic classes
+
+
+
+
+Polymorphism
+
+
+
+
+Pygame
+
+
+event loop
+
+
+elif statements
+
+
+.get() method
+
+
+if statement
+
+
+parameters
+
+
+program
+
+
+termination
+
+
+game loop
+
+
+image, adding
+
+
+installation
+
+
+window, opening
+
+
+
+
+Python
+
+
+
+
+Python language syntax
+
+
+code fragment
+
+
+comments
+
+
+escape character
+
+
+identifiers
+
+
+indentation
+
+
+input
+
+
+output
+
+
+reserved words
+
+
+write a program
+
+
+
+
+Python supports
+
+
+
+
+
+
+R
+
+
+
+
+Recursive function
+
+
+
+
+
+
+S
+
+
+
+
+Scope
+
+
+global
+
+
+local
+
+
+
+
+script.py
+
+
+contact form
+
+
+contactus.py
+
+
+HTML
+
+
+output
+
+
+uploading
+
+
+URL
+
+
+
+
+Selection
+
+
+elif statements
+
+
+if/else statements
+
+
+
+
+Sequence
+
+
+
+
+Sets
+
+
+
+
+Second-generation programming language
+
+
+
+
+Shapes
+
+
+
+
+Streaming services
+
+
+
+
+Strings
+
+
+
+
+
+
+T, U
+
+
+
+
+Text file
+
+
+characters
+
+
+.close( ) method
+
+
+file modes
+
+
+open( ) method
+
+
+.read() method
+
+
+.write ( ) method
+
+
+
+
+Two-dimensional lists
+
+
+
+
+
+
+V
+
+
+
+
+Variables
+
+
+global
+
+
+local
+
+
+
+
+
+
+W, X, Y, Z
+
+
+
+
+Web frameworks
+
+
+app3.py/index2.html
+
+
+definition
+
+
+Django
+
+
+Flask
+
+
+render_ template() function
+
+
+templates
+
+
+variable, adding
+
+
+web app
+
+
+app.py
+
+
+def index()
+
+
+Flask module
+
+
+localhost
+
+
+routing
+
+
+run/test
+
+
+
+
+Web server gateway interface (WSGI)
+
+
+
+
+Web servers
+
+
+Abyss Web Server X1
+
+
+connections
+
+
+installation
+
+
+
+
+while loop
+
+
+
+
+Widgets
+
+
+buttons
+
+
+canvas
+
+
+checkboxes
+
+
+images
+
+
+LabelFrame
+
+
+labels
+
+
+listbox
+
+
+menus
+
+
+message boxes
+
+
+text field
+
+
+
+
+
+
