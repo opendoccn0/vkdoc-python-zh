@@ -1,0 +1,8 @@
++   [Google Cloud SQL 和 Cloud Spanner 实用指南](README.md)
++   [引言](hands-on-google-cloud-sql-and-cloud-spanner_0.md)
++   [1. GCP 入门](hands-on-google-cloud-sql-and-cloud-spanner_1.md)
++   [2. Cloud SQL](hands-on-google-cloud-sql-and-cloud-spanner_2.md)
++   [3. 使用 CloudSQL](hands-on-google-cloud-sql-and-cloud-spanner_3.md)
++   [instance_id = input("Enter the Instance Id of Spanner:  ")](hands-on-google-cloud-sql-and-cloud-spanner_4.md)
++   [database_id = input("Enter the Database Id of Spanner Instacne:  ")](hands-on-google-cloud-sql-and-cloud-spanner_5.md)
++   [8. 最佳实践](hands-on-google-cloud-sql-and-cloud-spanner_6.md)
