@@ -1,0 +1,4 @@
+# 获取 html_lib 目录的文档基础路径
+
+html_lib_path = os.getenv('DOCUMENT_ROOT') + '/html_lib/'
+

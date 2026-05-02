@@ -1,0 +1,2 @@
+# via requests
+click==8.1.7

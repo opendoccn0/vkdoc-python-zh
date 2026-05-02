@@ -1,0 +1,2142 @@
+- '
+
+  ![](img/cover.jpg)
+
+
+  ![images/A978-1-4842-3360-3_CoverFigure.jpg](img/A978-1-4842-3360-3_CoverFigure.jpg)Pradeeka Seneviratne
+  开始使用 BBC micro:bit
+
+  微:bit 开发实用入门
+
+
+  ![images/A454859_1_En_BookFrontmatter_Figa_HTML.png](img/A454859_1_En_BookFrontmatter_Figa_HTML.png)
+
+
+  本书作者在书中引用的任何源代码或其他补充材料，读者均可通过 GitHub 在本书的产品页面找到，页面地址为[`www.apress.com/978-1-4842-3359-7`](http://www.apress.com/978-1-4842-3359-7)。更多详细信息，请访问[`http://www.apress.com/source-code`](http://www.apress.com/source-code)。ISBN
+  978-1-4842-3359-7e-ISBN 978-1-4842-3360-3 [`doi.org/10.1007/978-1-4842-3360-3`](https://doi.org/10.1007/978-1-4842-3360-3)
+  美国国会图书馆控制号：2018930256 © Pradeeka Seneviratne 2018 本作品受版权保护。无论整个作品还是部分内容，版权均由出版社所有，具体包括翻译权、重印权、插图的使用权、朗诵权、广播权、在胶片或任何其他物理方式上的复制权，以及传输或信息存储和检索权、电子改编、计算机软件或通过类似或不同的方法现在已知或将来开发的方法。商标名称、标志和图像可能出现在本书中。我们不会在每个商标名称、标志或图像出现时都使用商标符号，我们仅以编辑方式使用名称、标志和图像，以商标所有者的利益为出发点，无意侵犯商标权。在本出版物中使用商标名称、标志、服务标志和类似术语，即使它们未被识别为此类，也不应被视为对它们是否受专有权利约束的意见表达。虽然本书中的建议和信息在出版时被认为是真实和准确的，但作者、编辑和出版社均不对可能出现的任何错误或遗漏承担任何法律责任。出版社对本书中包含的材料不提供任何明示或暗示的保证。本书采用无酸纸印刷，由
+  Springer Science+Business Media 在全球范围内向书店发行。地址：纽约 Springer Science+Business Media，233
+  Spring Street，6th Floor，New York, NY 10013。电话：1-800-SPRINGER，传真：(201) 348-4505，电子邮件：orders-ny@springer-sbm.com，或访问
+  www.springeronline.com。Apress Media, LLC 是加利福尼亚州有限责任公司，唯一成员（所有者）是 Springer Science
+  + Business Media Finance Inc (SSBM Finance Inc)。SSBM Finance Inc 是特拉华州公司。前言
+
+
+  教育工作者和教育体系如何为不确定的未来就业市场做好准备？
+
+
+  这正是 BBC 在 2012 年选择承担的挑战。
+
+
+  在英国，BBC 不仅制作优秀的电视和广播内容，BBC 学习部门还在为英国学校儿童和所有年龄段的学习者提供与课程相关的教育内容和支持方面发挥着重要作用。20 世纪
+  80 年代 BBC 微电脑的引入对英国 IT 行业产生了深远和变革性的影响，至今仍有所感，BBC 看到，一个更新的计划可以对当前一代年轻学习者产生类似变革性的影响。
+
+
+  制定了一个大胆和雄心勃勃的计划，BBC micro:bit 项目应运而生！
+
+
+  该项目在 2016 年达到高潮，当时 BBC 与 30 个组织（包括 ARM、三星和微软）合作，将 100 万台 BBC micro:bit 迷你电脑分发给英国的中学。然后在
+  2016 年 10 月，成立了 Micro:bit 教育基金会，以承担 micro:bit 并将其带给全球观众。编码革命开始了！
+
+
+  BBC micro:bit 是一种小型可编程设备。它介于一个非常小的电脑和可编程嵌入式板之间。它易于编程，非常灵活，专为年轻学习者设计。特别是，它旨在让从未编程过的人容易上手。
+
+
+  BBC micro:bit 在英国（以及世界上越来越多的其他国家）的成功不仅仅是因为创新的硬件设备。是 micro:bit 生态系统使 micro:bit 成为教育工作者、儿童以及任何希望以创新和有趣的方式使用技术的人的绝佳工具！我们的生态系统包括硬件、繁荣的外设和附加组件市场、不断增长的优秀书籍库（包括本书）以及我们出色的代码编辑器。还有
+  1000 多个惊人的项目、课程和有趣的想法，这些内容免费在线提供，以及充满活力的爱好者社区。Micro:bit 教育基金会致力于支持和开发这个生态系统。
+
+
+  但我们的生态系统最重要的组成部分是使用它的人们。
+
+
+  因此，感谢您拿起这本书。我们 Micro:bit 教育基金会祝愿您在 micro:bit 之旅中好运！
+
+
+  此致
+
+
+  ——Micro:bit 教育基金会
+
+
+
+
+  请注意，这本书不是 Micro:bit 教育基金会的官方或认证出版物。目录
+
+
+  第 1 章：准备就绪 1 什么是 BBC micro:bit? 1 micro:bit 上有什么? 3 购买 micro:bit 10 购买入门套件 11 micro:bit
+  配件 15 为 micro:bit 供电 18 使用电池为 micro:bit 供电 19 使用 USB 为 micro:bit 供电 21 micro:bit
+  的替代供电方式 24 通过 3v 引脚供电 27 使用在线 Python 编辑器创建第一个程序 28 使用在线 Python 编辑器进行编码 28 使用 Mu
+  进行编码 33 使用 Mu 的 REPL 36 总结 38 第 2 章：与显示屏和图像一起工作 39 micro:bit 内置 LED 显示屏 39 打开和关闭
+  LED 41 设置和获取 LED 的亮度 43 清除显示屏 44 打开和关闭显示屏 45 使用内置图像 47 创建自己的图像 50 列表和动画 54 自定义动画
+  58 总结 60 第 3 章：与按钮一起工作 61 内置按钮 61 使用按钮处理用户输入 62 连接外部按钮 66 瞬态按钮 66 使用外部按钮 68 将按钮连接到
+  GPIO 70 总结 73 第 4 章：使用输入和输出 75 边缘连接器 75 使用边缘连接器扩展板 76 在 I/O 引脚上进行实验 79 触摸 82 模拟输入和输出
+  85 数字输入和输出 87 I2C（集成电路间） 90 SPI（串行外围设备接口） 96 UART（通用异步收发传输器） 103 总结 107 第 5 章：使用加速度计和指南针
+  109 加速度计 109 读取加速度 110 构建水平仪 114 计算总加速度 115 手势检测 116 检测当前手势 118 获取手势历史 121 指南针 122
+  校准指南针 123 读取指南针值 124 获取指南针航向 126 总结 131 第 6 章：与音乐一起工作 133 连接扬声器 133 使用耳机 141 内置旋律
+  143 制作自己的旋律 146 使用八度 148 节拍 150 设置速度 151 获取速度 152 重置属性 153 播放音高 153 总结 154 第 7 章：与语音一起工作
+  155 连接扬声器 155 音色 157 示例：创建机器人声音 161 标点符号 162 音素 162 重音标记 167 用音素唱歌 168 总结 169 第
+  8 章：存储和管理文件 171 创建文件 171 读取文件 172 在文件中写入多行 174 将文本追加到文件中 175 创建具有. py 扩展名的文件 176
+  创建自己的库 178 文件操作 179 列出文件 179 删除文件 180 获取文件大小 181 使用 MicroFS 进行文件传输 181 安装 MicroFS
+  181 升级 MicroFS 182 总结 187 第 9 章：网络和无线电 189 构建有线网络 189 缓冲传入数据 192 使用无线电 193 打开和关闭无线电
+  193 发送和接收消息 194 配置无线电 195 远程控制 LED 197 构建无线赛车 200 总结 206 附录 A：更新 DAPLink 固件和使用 Tera
+  Term 的 REPL207 DAPLink 固件 207 更新 DAPLink 固件 208 维护模式 209 使用 Tera Term 的 REPL211
+  下载 mbed 串行端口 Windows 驱动程序 212 下载 Tera Term212 配置 Tera Term213 在 Tera Term 上编写 MicroPython
+  代码 215 附录 B：在移动设备上使用 micro:bit 和 micro:bit Blue 应用 219 使用 micro:bit 应用 219 与 micro:bit
+  配对 220 使用 micro:bit 应用编写代码 228 使用 micro:bit Blue 应用 240 安装 micro:bit Blue240 进入配对模式
+  241 将您的 micro:bit 与 Android 手机或平板电脑配对 241 使用应用 244 索引 251 关于作者和关于技术审稿人 关于作者 关于技术审稿人
+
+
+
+
+  '
+- "# 1. 准备工作\n\n欢迎来到使用 BBC micro:bit 构建项目的激动人心的世界！首先，本章介绍了 micro:bit 并提供了 micro:bit\
+  \ 及其配件（包括入门套件和发明家套件）的购物指南。然后，你将学习如何使用各种供电选项为 micro:bit 板供电。本章最有趣的部分是当你使用在线 Python\
+  \ 编辑器和 Mu 编辑器为 micro:bit 编写你的第一个代码时。你还将学习如何将程序闪存到 micro:bit 并运行它。本章的后半部分介绍了使用 Mu\
+  \ 编辑器与 REPL（读取-评估-打印-循环）一起工作，以逐行运行代码而不需要将完整程序闪存到 micro:bit。\n\n## 什么是 BBC micro:bit？\n\
+  \nmicro:bit（见图 1-1）是由 BBC 设计的便携式微控制器板，用于在英国的计算机教育中。它是 BBC 的“数字制造”活动（见[`www.bbc.co.uk/makeitdigital`](http://www.bbc.co.uk/makeitdigital)）的一部分，并且在全球范围内越来越受欢迎。\n\
+  \n![images/A454859_1_En_1_Fig1_HTML.jpg](img/A454859_1_En_1_Fig1_HTML.jpg)\n\n图\
+  \ 1-1\n\n正在使用的 BBC micro:bit（图片由 micro:bit 基金会提供）\n\n它是 BBC micro（见图 1-2）的后继产品，BBC\
+  \ micro 于 20 世纪 80 年代推出。你可以通过访问[`en.wikipedia.org/wiki/BBC_Micro`](https://en.wikipedia.org/wiki/BBC_Micro)\
+  \ 了解更多关于 BBC micro 的信息。\n\n![images/A454859_1_En_1_Fig2_HTML.jpg](img/A454859_1_En_1_Fig2_HTML.jpg)\n\
+  \n图 1-2\n\n20 世纪 80 年代的 BBC micro（来源：[`en.wikipedia.org/wiki/BBC_Micro`](https://en.wikipedia.org/wiki/BBC_Micro)）\n\
+  \n### micro:bit 上有什么？\n\n在你开始使用 micro:bit 编程之前，你应该熟悉板上的关键特性。\n\n图 1-3 显示了 micro:bit\
+  \ 板的前面。该板有四种颜色方案之一，购买板时你不知道会得到哪种颜色。\n\n![images/A454859_1_En_1_Fig3_HTML.jpg](img/A454859_1_En_1_Fig3_HTML.jpg)\n\
+  \n图 1-3\n\nmicro:bit 板的前视图（图片由 Kitronik 提供）\n\nmicro:bit 板的前面设计用来通过暴露以下组件与用户交互，如图\
+  \ 1-3 所标注：\n\n![images/A454859_1_En_1_Fig5_HTML.jpg](img/A454859_1_En_1_Fig5_HTML.jpg)\n\
+  \n图 1-5\n\nSparkFun micro:bit 分线板（图片由 SparkFun Electronics 提供：[`www.sparkfun.com/products/13989`](https://www.sparkfun.com/products/13989)）\n\
+  \n![images/A454859_1_En_1_Fig4_HTML.jpg](img/A454859_1_En_1_Fig4_HTML.jpg)\n\n图\
+  \ 1-4\n\nKitronik 边缘连接器分线板（图片由 Kitronik 提供：[`www.kitronik.co.uk/5601b-edge-connector-breakout-board-for-bbc-microbit-pre-built.html`](https://www.kitronik.co.uk/5601b-edge-connector-breakout-board-for-bbc-microbit-pre-built.html)）\n\
+  \n1.  按钮：有两个标记为 A 和 B 的瞬动按钮，允许你直接与你的程序交互。你可以配置它们来控制游戏或暂停和跳过播放列表中的歌曲，例如。\n2.  显示屏：显示屏由\
+  \ 25 个表面贴装红色 LED 组成，排列成 5x5 网格，允许你显示文本、图像和动画。显示屏也可以用作环境光传感器。\n3.  边缘连接器：边缘连接器上的\
+  \ 25 个引脚允许你连接各种传感器和执行器，访问 I/O 线，并连接到电源和地。它们包括 LED 矩阵、两个按钮、I2C 总线和 SPI。0、1、2、3V 和\
+  \ GND 引脚以环形连接器的形式暴露，允许你轻松连接鳄鱼夹或香蕉夹。0、1 和 2 引脚专门用于电容式感应。所有引脚都可以通过 Kitronik 边缘连接器分线板（见图\
+  \ 1-4）或 SparkFun micro:bit 分线板（见图 1-5）访问。\n\n图 1-6 显示了 micro:bit 边缘连接器的引脚排列。你将在第\
+  \ 4 章“使用输入和输出”中详细了解 micro:bit 边缘连接器以及如何与之一起工作。\n\n![images/A454859_1_En_1_Fig6_HTML.jpg](img/A454859_1_En_1_Fig6_HTML.jpg)\n\
+  \n图 1-6\n\nmicro:bit 引脚排列（图片由 micro:bit 基金会提供）\n\n板的背面（见图 1-7）由大量电子组件和硬件组成。\n\n\
+  ![images/A454859_1_En_1_Fig7_HTML.jpg](img/A454859_1_En_1_Fig7_HTML.jpg)\n\n图 1-7\n\
+  \nmicro:bit 板的背面视图（图片由 Kitronik 提供）\n\n以下列表解释了可以在图 1-7 中按编号找到的板上的最重要的东西：\n\n1. \
+  \ 处理器（Nordic nRF51822）：16MHz 32 位 ARM Cortex-M0 CPU，256KB 闪存，16KB 静态 RAM（[`developer.arm.com/products/processors/cortex-m/cortex-m0`](https://developer.arm.com/products/processors/cortex-m/cortex-m0)），带有\
+  \ 2.4GHz 蓝牙低功耗无线网络，允许你将 micro:bit 与运行 Android 和 iOS 的蓝牙启用移动设备配对。\n2.  指南针（NXP/Freescale\
+  \ MAG3110）：允许你测量三个轴上的磁场强度。\n3.  加速度计（NXP/Freescale MMA8652）：允许你测量三个轴上的加速度和运动。\n\
+  4.  USB 控制器（NXP/Freescale KL26Z）：48MHz ARM Cortex-M0+ 内核微控制器，包括全速 USB 2.0 On-The-Go\
+  \ (OTG) 控制器，用作 USB 和主 Nordic 微控制器之间的通信接口。\n5.  Micro USB 连接器：允许你将 micro:bit 板连接到计算机以闪存代码或使用\
+  \ 5V USB 电源为其供电。\n6.  蓝牙智能天线：一个印刷天线，在 2.4GHz 频段传输蓝牙信号。\n7.  RESET 按钮：允许你重置 micro:bit\
+  \ 并重新启动当前运行的程序或将 micro:bit 进入维护模式。\n8.  电池连接器/插座：允许你使用 2AAA 电池为 micro:bit 板供电。\n\
+  9.  系统 LED：黄色 LED 表示 USB 电源（常亮）和数据传输（闪烁）。它不表示电池电源。\n10.  边缘连接器：包括 21 个引脚\n\n\n\n\
+  ### 购买 micro:bit\n\n单个 micro:bit 板（见图 1-8）就足以构建你所能想象的大多数应用，但如果你打算构建本书中将要讨论的对等和无线电网络，你需要至少两块\
+  \ micro:bit 板。\n\n![images/A454859_1_En_1_Fig8_HTML.jpg](img/A454859_1_En_1_Fig8_HTML.jpg)\n\
+  \n图 1-8\n\nmicro:bit 板\n\n你可以从各种本地和在线卖家处购买 micro:bit 板。表 1-1 展示了通常库存 micro:bit 以及产品名称和产品页面的在线卖家列表。这些卖家通常将\
+  \ micro:bit 运送到世界上的任何国家。然而，在订购之前，请与卖家联系以确认是否有任何针对你所在国家的运输限制。\n\n表 1-1\n\n购买 micro:bit\
+  \ 的地方\n\n| 卖家 | 产品名称 | 产品页面 |\n| --- | --- | --- |\n| Kitronik | BBC micro:bit（仅板）\
+  \ | `https://www.kitronik.co.uk/5613-bbc-microbit-board-only.html` |\n|   | BBC\
+  \ micro:bit（仅板），零售包装 | [`https://www.kitronik.co.uk/5614-bbc-microbit-board-only-retail-pack.html`](https://www.kitronik.co.uk/5614-bbc-microbit-board-only-retail-pack.html)\
+  \ |\n| SparkFun Electronics | micro:bit 板 | [`https://www.sparkfun.com/products/14208`](https://www.sparkfun.com/products/14208)\
+  \ |\n| Adafruit Industries | BBC micro:bit | [`https://www.adafruit.com/product/3530`](https://www.adafruit.com/product/3530)\
+  \ |\n| Pimoroni | micro:bit 仅 | [`https://shop.pimoroni.com/products/microbit`](https://shop.pimoroni.com/products/microbit)\
+  \ |\n| Seeed Studios | micro:bit | [`https://www.seeedstudio.com/Micro%3ABit-p-2886.html`](https://www.seeedstudio.com/Micro%3ABit-p-2886.html)\
+  \ |\n\n### 购买入门套件\n\n入门套件通常提供将 micro:bit 连接到计算机并使用电池供电所需的一切。入门套件通常包括以下部件：\n\n* \
+  \  micro:bit\n*   Micro USB 线\n*   电池夹\n*   两节 AAA 电池（可选）\n\n表 1-2 展示了提供具有竞争力的入门套件价格的在线卖家列表。\n\
+  \n表 1-2\n\n购买入门套件的地方\n\n| 卖家 | 产品页面 |\n| --- | --- |\n| Kitronik | [`https://www.kitronik.co.uk/5615-bbc-microbit-starter-kit.html`](https://www.kitronik.co.uk/5615-bbc-microbit-starter-kit.html)\
+  \ |\n| PiHut | [`https://thepihut.com/products/micro-bit-starter-kit`](https://thepihut.com/products/micro-bit-starter-kit)\
+  \ |\n| Pi Supply | [`https://www.pi-supply.com/product/microbit-go/`](https://www.pi-supply.com/product/microbit-go/)\
+  \ |\n\n图 1-9 展示了 Kitronik 的 BBC micro:bit 入门套件（[`www.kitronik.co.uk`](https://www.kitronik.co.uk)）。\n\
+  \n![images/A454859_1_En_1_Fig9_HTML.jpg](img/A454859_1_En_1_Fig9_HTML.jpg)\n\n图\
+  \ 1-9\n\nKitronik 的 BBC micro:bit 入门套件：（a）micro:bit（b）micro USB 线（c）电池夹（d）两节 AAA\
+  \ 电池。图片由 Kitronik 提供（[`www.kitronik.co.uk`](https://www.kitronik.co.uk)）\n\n####\
+  \ 购买发明家套件\n\n发明家套件提供了一整套你需要开始构建 micro:bit 上的大多数基本到高级项目的东西。表 1-3 展示了一些在撰写本书时可用的发明家套件。\n\
+  \n表 1-3\n\n购买发明家套件的地方\n\n| 卖家 | 产品名称 | 产品页面 |\n| --- | --- | --- |\n| Kitronik |\
+  \ BBC micro:bit 的发明家套件 | `https://www.kitronik.co.uk/5603-inventors-kit-for-the-bbc-microbit.html`\
+  \ |\n|   | BBC micro:bit 与发明家套件和配件 | `https://www.kitronik.co.uk/5618-bbc-microbit-with-inventors-kit-and-accessories.html`\
+  \ |\n| SparkFun Electronics | micro:bit 的 SparkFun 发明家套件 | [`https://www.sparkfun.com/products/14300`](https://www.sparkfun.com/products/14300)\
+  \ |\n| Seeed Studio | micro:bit 的 Grove 发明家套件 | [`https://www.seeedstudio.com/Grove-Inventor-Kit-for-micro%3Abit-p-2891.html`](https://www.seeedstudio.com/Grove-Inventor-Kit-for-micro%3Abit-p-2891.html)\
+  \ |\n\n图 1-10 展示了 Kitronik 的 BBC micro:bit 发明家套件。套件包括以下组件。\n\n![images/A454859_1_En_1_Fig10_HTML.jpg](img/A454859_1_En_1_Fig10_HTML.jpg)\n\
+  \n图 1-10\n\nKitronik 的 BBC micro:bit 发明家套件（图片由 Kitronik 提供）\n\n*   Perspex 安装板\n\
+  *   可变电阻和手指调整轴\n*   塑料垫圈 10mm（2 个）\n*   电池组粘性固定器\n*   小型原型面包板\n*   端子连接器\n*   推开关（4\
+  \ 个）\n*   电机\n*   晶体管\n*   红色 5mm 发光二极管（2 个）\n*   橙色 5mm 发光二极管（2 个）\n*   黄色 5mm\
+  \ 发光二极管（2 个）\n*   绿色 5mm 发光二极管（2 个）\n*   RGB 5mm 发光二极管\n*   风扇叶片\n*   2.2KΩ 电阻（5\
+  \ 个）\n*   10KΩ 电阻（5 个）\n*   47Ω 电阻（5 个）\n*   BBC micro:bit 边缘连接器扩展板\n*   小型光敏电阻\n\
+  *   公对公跳线（10 个）\n*   公对母跳线（10 个）\n*   自粘性橡胶脚垫（4 个）\n*   470uF 电解电容器\n*   蜂鸣器\n*\
+  \   六角头 M3 螺丝（4 个）\n\n### micro:bit 配件\n\n如果你没有入门套件或发明家套件，你应该准备以下配件，并将 micro:bit\
+  \ 连接到计算机，然后使用电池供电的 micro:bit。\n\n#### 电池和电池夹\n\n你需要两节锌碳或碱性电池来为 micro:bit 供电。Kitronik\
+  \ 提供了两节 AAA 电池的高质量电池盒。\n\nKitronik 的 AAA 电池笼带 JST 连接器（见图 1-11）具有彩色编码的电源线和 JST 连接器。你可以通过访问\
+  \ [`www.kitronik.co.uk/2271-2xaaa-battery-cage-with-jst-connector.html`](https://www.kitronik.co.uk/2271-2xaaa-battery-cage-with-jst-connector.html)\
+  \ 购买电池夹。如果你打算构建我们在第 9 章中讨论的 micro:bit 对等和无线电网络，你应该购买两个电池夹。\n\n![images/A454859_1_En_1_Fig11_HTML.jpg](img/A454859_1_En_1_Fig11_HTML.jpg)\n\
+  \n图 1-11\n\nAAA 电池笼带 JST 连接器（图片由 Kitronik 提供）\n\n#### USB 线\n\n你需要一根 Type-A 到 Micro-B\
+  \ USB 线（见图 1-12）来将 micro:bit 连接到计算机。这是通常与许多手机和一些消费产品捆绑在一起的同一根线。你可以在 [`www.kitronik.co.uk/4154-1m-usb-type-a-to-micro-b-usb-noodle-cable.html`](https://www.kitronik.co.uk/4154-1m-usb-type-a-to-micro-b-usb-noodle-cable.html)\
+  \ 购买 1m USB Type-A 到 Micro-B USB Noodle Cable。\n\n![images/A454859_1_En_1_Fig12_HTML.jpg](img/A454859_1_En_1_Fig12_HTML.jpg)\n\
+  \n图 1-12\n\nType-A 到 Micro-B USB 线（图片由 Kitronik 提供）\n\n#### 鳄鱼夹\n\n你需要一些鳄鱼夹（见图 1-13）来构建不需要焊接带有环状连接器的边缘连接器引线的原型。不建议使用带有小连接器的鳄鱼夹。可以使用夹子背面的两个侧凹将电线固定。\n\
+  \n![images/A454859_1_En_1_Fig13_HTML.jpg](img/A454859_1_En_1_Fig13_HTML.jpg)\n\n\
+  图 1-13\n\n鳄鱼夹（图片由 Kitronik 提供：[`www.kitronik.co.uk/2470-28mm-crocodile-clips-pack-of-50.html`](https://www.kitronik.co.uk/2470-28mm-crocodile-clips-pack-of-50.html)）\n\
+  \n## 为 micro:bit 供电\n\nmicro:bit 由 3.3v 供电。这可以通过连接到电池连接器的合适电池或通过 USB 连接器提供。USB 控制器芯片会自动将\
+  \ 5v 转换为 3.3v。它也可以通过边缘连接器上的 3v 端供电，但这可能不适合初学者。\n\n注意\n\nmicro:bit 也可以通过边缘连接器上的 3v\
+  \ 端供电，但这可能不适合初学者。\n\n\n\n### 使用电池为 micro:bit 提供电能\n\n使用两节 AAA 电池为 micro:bit 提供电能是最简单的方法，可以开始使用并了解其工作原理。您需要以下组件来使用电池为\
+  \ micro:bit 提供电能：\n\n*   两节 AAA 锌碳或碱性电池（请使用相同类型的电池，不要混合使用）\n*   带有电线和夹子的 AAA 电池盒\n\
+  \n按照以下步骤使用电池为 micro:bit 提供电能：\n\n1.  首先，将两节电池正确方向插入电池盒中。然后，将电池盒的 JST 连接器牢固地连接到 micro:bit\
+  \ 的电池连接器，不要用力过猛（见图 1-14）。JST 连接器只能以正确的方式与电池连接器连接。\n\n    ![images/A454859_1_En_1_Fig14_HTML.jpg](img/A454859_1_En_1_Fig14_HTML.jpg)\n\
+  \n    图 1-14\n\n    将 JST 连接器连接到电池连接器\n\n2.  当您第一次为 micro:bit 提供电能时，预加载的演示程序将自动在\
+  \ micro:bit 上运行。此程序将向您展示如何使用屏幕显示文本和图像，使用两个内置按钮，与加速度计交互，以及玩游戏。\n\n注意\n\n当您将新程序烧录到\
+  \ micro:bit 时，演示程序将被删除。但是，您可以通过在[`https://support.microbit.org/helpdesk/attachments/19002943122`](https://support.microbit.org/helpdesk/attachments/19002943122)或本书的源代码存档中下载演示程序来再次烧录它（访问源代码➤第\
+  \ 1 章➤BBC-MicroBit-First-Experience-`1460979530935.hex`）。\n\n### 使用 USB 为 micro:bit\
+  \ 提供电能\n\n您需要以下组件之一来使用 USB 为 micro:bit 提供电能：\n\n*   计算机\n*   USB 电池组\n*   USB 电源适配器\n\
+  \n按照以下步骤使用计算机通过 USB 为 micro:bit 提供电能：\n\n1.  将 USB 线的 Micro-B 连接器连接到 micro:bit 的\
+  \ Micro-B 插座（见图 1-15）。\n\n    ![images/A454859_1_En_1_Fig15_HTML.jpg](img/A454859_1_En_1_Fig15_HTML.jpg)\n\
+  \n    图 1-15\n\n    将 Micro-B 连接器连接到 Micro-B 插座\n\n2.  然后，将 USB 线的 Type-A 连接器连接到您的计算机的\
+  \ USB 端口（见图 1-16）。\n\n    ![images/A454859_1_En_1_Fig16_HTML.jpg](img/A454859_1_En_1_Fig16_HTML.jpg)\n\
+  \n    图 1-16\n\n    将 Type-A 连接器连接到 USB 端口（图片由 Micro:bit 基金会提供）\n\n3.  micro:bit\
+  \ 后面的系统 LED（见图 1-17）将亮起黄色。这表示存在 USB 电源。\n\n    ![images/A454859_1_En_1_Fig17_HTML.jpg](img/A454859_1_En_1_Fig17_HTML.jpg)\n\
+  \n    图 1-17\n\n    系统 LED 指示存在 USB 电源（图片由 Kitronik 提供）\n\n### 其他为 micro:bit 提供电能的方法\n\
+  \nmicro:bit 可以通过一些特别设计的电源供电。例如，MI:power 板可以通过 micro:bit 板的 3V 引脚供电 3V，而 Seenov 太阳能电池可以通过\
+  \ micro:bit 板的 micro USB 端口供电 5V。\n\n#### MI:power 板\n\nMI:power 板（见图 1-18）允许您在不使用笨重的电池盒的情况下构建紧凑的原型。当您使用\
+  \ micro:bit 构建可穿戴、便携和手持设备时，这非常棒，因为它使用与 micro:bit 相同的尺寸，而且当然很轻。它有一个 3V 硬币电池、一个电源开关和一个集成的蜂鸣器，可以帮助您将其用作音频输出。您可以通过访问[`https://www.kitronik.co.uk/5610-mipower-board-for-the-bbc-microbit.html`](https://www.kitronik.co.uk/5610-mipower-board-for-the-bbc-microbit.html)了解有关\
+  \ MI:power 板的更多技术信息。\n\n![images/A454859_1_En_1_Fig18_HTML.jpg](img/A454859_1_En_1_Fig18_HTML.jpg)\n\
+  \n图 1-18\n\nMI :power 板（图片由 Kitronik 提供）\n\n#### Seenov 太阳能电池\n\nSeenov 太阳能电池（见图\
+  \ 1-19）是使用太阳能为 micro:bit 提供电能的理想解决方案。一旦您使用太阳能板或 USB 完全充电太阳能电池，它可以为 micro:bit 提供电能五天或更长时间。充电板可以带或不带您选择的太阳能板购买。以下是产品链接。\n\
+  \n![images/A454859_1_En_1_Fig19_HTML.jpg](img/A454859_1_En_1_Fig19_HTML.jpg)\n\n\
+  图 1-19\n\nSeenov 太阳能电池（图片由 Seenov 提供）\n\n*   仅充电板：[`https://www.seenov.com/product/11/`](https://www.seenov.com/product/11/)\n\
+  *   带太阳能板的充电板：[`https://www.seenov.com/product/solar-battery-bbc-microbit-wo-solar-panel/`](https://www.seenov.com/product/solar-battery-bbc-microbit-wo-solar-panel/)\n\
+  \n### 通过 3v 引脚供电\n\nmicro:bit 可以通过边缘连接器上的 3v 引脚供电。您应该应用适当的保护措施，如稳压器，以保护 micro:bit。\n\
+  \n例如，您可以使用 3.7v 锂聚合物电池通过 3.3v 稳压器为 micro:bit 提供电能。MCP1702 可以在 2.7V 至 13.2V 的输入电压范围内输出调节后的\
+  \ 3.3v。以下是构建电路所需的所有部件列表。\n\n*   3.7v 锂聚合物电池（[`https://www.sparkfun.com/products/13813`](https://www.sparkfun.com/products/13813)）\n\
+  *   MCP1702-3302E/TO 稳压器（[`http://uk.farnell.com/microchip/mcp1702-3302e-to/ic-v-reg-ldo-250ma-to-92-3/dp/1331485`](http://uk.farnell.com/microchip/mcp1702-3302e-to/ic-v-reg-ldo-250ma-to-92-3/dp/1331485)）\n\
+  *   1uF 陶瓷电容器（2 个）\n\n图 1-20 显示了电路，图 1-21 显示了电源的接线图。\n\n![images/A454859_1_En_1_Fig21_HTML.jpg](img/A454859_1_En_1_Fig21_HTML.jpg)\n\
+  \n图 1-21\n\nMCP1702 3.3v 稳压器的接线图\n\n![images/A454859_1_En_1_Fig20_HTML.jpg](img/A454859_1_En_1_Fig20_HTML.jpg)\n\
+  \n图 1-20\n\n带有 MCP1702 稳压器的 3.3v 稳压器电路\n\n### 使用在线 Python 编辑器创建您的第一个程序\n\n在 BBC\
+  \ micro:bit 上运行的 Python 版本称为 MicroPython。它旨在在小型微控制器板上运行，如 micro:bit。\n\n\n\n###\
+  \ 使用在线 Python 编辑器进行编码\n\n您可以使用托管在 [`python.microbit.org/editor.html`](http://python.microbit.org/editor.html)\
+  \ 的在线 Python 编辑器来编写 micro:bit 的 MicroPython 代码，并获取代码的二进制文件以便进行闪存。以下是您需要编写的代码以执行\
+  \ MicroPython 程序。\n\n*   一个 micro:bit\n*   USB Type-A to Micro-B 线缆\n*   任何具有 USB\
+  \ 端口和最新浏览器的现代计算机\n*   互联网连接\n\n以下步骤指导您如何使用在线 Python 编辑器编写第一个 micro:bit 程序。\n\n1.\
+  \  使用 USB 线缆将 micro:bit 连接到您的计算机。\n2.  打开您喜欢的网页浏览器，并访问 [`python.microbit.org/editor.html`](http://python.microbit.org/editor.html)\
+  \ `#`（见图 1-22）。\n\n![images/A454859_1_En_1_Fig22_HTML.jpg](img/A454859_1_En_1_Fig22_HTML.jpg)\n\
+  \n图 1-22\n\n在线 Python 编辑器\n\n3.  删除默认程序的行，并将程序输入到编辑器中，如图 1-1 所示。\n\n```\n    from\
+  \ microbit import *\n    display.scroll(\"Hello World!\", delay=150, loop=True)\n\
+  \    列表 1-1\n    显示和滚动文本\n```\n\n4.  图 1-23 显示了代码窗口。\n\n![images/A454859_1_En_1_Fig23_HTML.jpg](img/A454859_1_En_1_Fig23_HTML.jpg)\n\
+  \n图 1-23\n\n代码编辑器上的“Hello World”代码\n\n5.  第一行加载所有必要的代码，以便您可以使用 MicroPython 编程 micro:bit。\n\
+  6.  `display.scroll()` 命令告诉 MicroPython 使用显示命令的滚动部分来在 LED 显示器上滚动提供的消息。\n7.  延迟参数控制文本滚动的速度。`delay=150`\
+  \ 告诉 MicroPython 使用 150 毫秒（0.15 秒）来控制滚动速度。（回想一下，1000 毫秒等于 1 秒。）\n8.  `loop=True`\
+  \ 告诉 MicroPython 无限重复动画。\n9.  在文件名框中键入列表 1-1 并单击保存按钮，将 Python 源代码保存到您的计算机作为 .py\
+  \ 文件（见图 1-24）。默认情况下，源代码文件将下载并保存在您的计算机的下载文件夹中。编辑器将自动将文件名中的任何空格替换为下划线。因此，您将得到一个名为列表\
+  \ _1-1.py 的文件。\n\n![images/A454859_1_En_1_Fig24_HTML.jpg](img/A454859_1_En_1_Fig24_HTML.jpg)\n\
+  \n图 1-24\n\n保存 Python 源文件 (.py)\n\n10.  单击下载按钮下载您的代码的列表 _1-1.hex 文件，这是一个二进制文件，并将其下载到您的计算机（见图\
+  \ 1-25）。对于 Windows 和 Mac，默认下载位置是“下载”文件夹。\n\n![images/A454859_1_En_1_Fig25_HTML.jpg](img/A454859_1_En_1_Fig25_HTML.jpg)\n\
+  \n图 1-25\n\n下载/保存二进制文件 (.hex)\n\n11.  当您将 micro:bit 连接到 Windows 或 Mac 时，计算机将 micro:bit\
+  \ 的内部存储识别为可移动磁盘，并显示为“MICROBIT”。如果您使用 Windows，micro:bit 驱动器可以在“设备和驱动器”下找到，对于 Mac，它可以在“设备”下找到。注意：请注意，micro:bit\
+  \ 驱动器的容量约为 8MB，文件系统为 FAT。作为最佳实践，在从计算机拔出之前，请从操作系统弹出驱动器。\n12.  将下载的列表 _1-1.hex 文件从“下载”文件夹拖放到\
+  \ micro:bit 驱动器（见图 1-26）。在传输过程中，micro:bit 后面的 LED 会闪烁，这只需要几秒钟。一旦闪烁停止，您的代码就上传成功了。注意：浏览器还可能要求您指定\
+  \ .hex 文件的保存位置。如果这样做，请直接将文件保存到 micro:bit。\n\n![images/A454859_1_En_1_Fig26_HTML.jpg](img/A454859_1_En_1_Fig26_HTML.jpg)\n\
+  \n图 1-26\n\n将 .hex 文件复制到 micro:bit 注意：一旦您的 .hex 文件被用来编程 micro:bit，它将自动从驱动器中删除。\n\
+  \n13.  复制操作完成后，程序将自动启动。如果闪烁 .hex 文件后程序没有启动，请按 RESET 按钮启动它。\n\n注意\n\n当黄色 LED 停止闪烁时，micro:bit\
+  \ 将重新启动，您的代码将运行。如果出现错误，您将在设备显示上看到一条有用的消息滚动。\n\n### 使用 Mu 进行编码\n\nMu 是您可以使用来为 micro:bit\
+  \ 编写 MicroPython 程序的最简单的 Python 编辑器之一。它是一个跨平台编辑器，可在 Windows、OSX、Linux 和 Raspberry\
+  \ Pi 上运行。Mu 的主要优势是它包含 REPL，这允许您逐行运行代码，而无需将整个程序闪存到 micro:bit。\n\nMu 编辑器可在 [`codewith.mu/`](https://codewith.mu/)\
+  \ 下载，适用于 Windows、OSX、Linux 和 Raspberry Pi。对于 Windows，您将获得一个可执行文件，可以直接运行而无需在操作系统上安装。在撰写本文时，Windows\
+  \ 上 Mu 的最新版本为 0.9.13。您还可以直接从 [`github.com/mu-editor/mu/releases/download/v0.9.13/mu-0.9.13.win.exe`](https://github.com/mu-editor/mu/releases/download/v0.9.13/mu-0.9.13.win.exe)\
+  \ 下载。\n\n运行下载的 Mu 可执行文件（`mu-x.x.xx.win.exe`），您将获得如图 1-27 所示的 Mu 代码编辑器。\n\n1.  使用\
+  \ Mu 编辑器编写列表 1-2 中所示的 MicroPython 代码。\n\n    ```\n    from microbit import *\n \
+  \   display.scroll(\"Hello World!\", delay=150, loop=True)\n    列表 1-2\n    显示和滚动文本\n\
+  \    ```\n\n2.  完成此操作后，您可以使用工具栏中的保存按钮将 MicroPython 源代码保存为 .py 文件到计算机（见图 1-28）。\n\
+  \n    ![images/A454859_1_En_1_Fig28_HTML.jpg](img/A454859_1_En_1_Fig28_HTML.jpg)\n\
+  \n    图 1-28\n\n    保存按钮\n\n3.  您还可以使用工具栏中的闪存按钮直接将二进制文件（.hex 文件）闪存到 micro:bit（见图\
+  \ 1-29）。\n\n    ![images/A454859_1_En_1_Fig29_HTML.jpg](img/A454859_1_En_1_Fig29_HTML.jpg)\n\
+  \n    图 1-29\n\n    闪存按钮\n\n4.  检查按钮可用于在将其闪存到 micro:bit 之前检查代码中的错误（见图 1-30）。\n\n\
+  \    ![images/A454859_1_En_1_Fig30_HTML.jpg](img/A454859_1_En_1_Fig30_HTML.jpg)\n\
+  \n    图 1-30\n\n    检查按钮\n\n![images/A454859_1_En_1_Fig27_HTML.jpg](img/A454859_1_En_1_Fig27_HTML.jpg)\n\
+  \n图 1-27\n\nMu 代码编辑器\n\n\n\n## 使用 Mu 与 REPL\n\n如前所述，您可以使用 Mu 逐行运行代码，而无需将整个程序闪烁到\
+  \ micro:bit 上。这被称为 REPL（读取-评估-打印-循环）。\n\n为了使 REPL 在 Windows 上工作，您应该安装 mbed Windows\
+  \ 串行端口驱动程序。驱动程序可以从[`developer.mbed.org/handbook/Windows-serial-configuration`](https://developer.mbed.org/handbook/Windows-serial-configuration)下载。\n\
+  \n使用 REPL 运行列表 1-3 中的代码。\n\n1.  在使用 REPL 接口之前，必须在 microbit 上烧录一个空的 MicroPython 代码。这可以通过首先点击工具栏上的“新建”按钮，然后点击“烧录”按钮来完成。\n\
+  2.  然后点击工具栏上的 Repl 按钮，打开一个交互式外壳（见图 1-31）。\n\n    ![images/A454859_1_En_1_Fig31_HTML.jpg](img/A454859_1_En_1_Fig31_HTML.jpg)\n\
+  \n    图 1-31\n\n    Repl 按钮\n\n3.  输入程序的 第一行，`from microbit import *`，然后按 Enter（见图\
+  \ 1-32）。\n\n    ![images/A454859_1_En_1_Fig32_HTML.jpg](img/A454859_1_En_1_Fig32_HTML.jpg)\n\
+  \n    图 1-32\n\n    在交互式外壳中编写\n\n4.  然后输入第二行，`display.scroll(\"Hello from Mu REPL\"\
+  , delay=150, loop=True)`，然后再次按 Enter（见图 1-33）。\n\n    ![images/A454859_1_En_1_Fig33_HTML.jpg](img/A454859_1_En_1_Fig33_HTML.jpg)\n\
+  \n    图 1-33\n\n    在交互式外壳中编写\n\n5.  “Hello from Mu REPL” 文本将不断在 micro:bit LED 屏幕上滚动。\n\
+  \n```\nfrom microbit import *\ndisplay.scroll(“Hello from Mu REPL”, delay=150, loop=True)\n\
+  列表 1-3\n使用 REPL 在 micro:bit 上执行代码\n```\n\n## 摘要\n\n现在您已经知道如何使用 micro:bit 和在线 Python\
+  \ 编辑器以及 Mu 编辑器设置您的开发环境。您还学习了如何使用 Mu 编辑器中的 REPL 运行 MicroPython 代码，而无需将整个程序闪烁到 micro:bit\
+  \ 上。\n\n下一章将介绍如何在 micro:bit 显示器上显示图像和构建动画。\n\n"
+- "# 2. 与显示器和图像一起工作\n\n到目前为止，您应该对 micro:bit 的基础知识相当熟悉。您已经学会了如何设置开发环境，并使用在线 Python\
+  \ 编辑器和 Mu 编辑器编写简单的代码。\n\n在本章中，您将了解 micro:bit 内置 LED 屏幕。您将看到如何在 micro:bit 显示器中打开和关闭\
+  \ LED，以及如何控制 LED 的亮度。然后您将学习如何打开和关闭 LED 屏幕，以便使用与 LED 屏幕相关的 GPIO 引脚。之后，您将学习如何显示内置图像和图像列表，并创建自己的图像和图像列表。最后，您将了解如何使用内置图像列表和自己的图像列表创建动画。\n\
+  \n## micro:bit 内置 LED 显示器\n\nmicro:bit 非常适合构建需要视觉输出的东西。您可以通过使用板子前面的内置 LED 显示器来实现这一点。内置显示器由\
+  \ 25 个红色 LED 组成，排列成 5x5 的网格。您可以使用这些 25 个 LED 显示文本、图像和动画，从而使您的项目更具交互性，并提供更丰富的用户体验。\n\
+  \n您可以使用 x 和 y 坐标来指定网格中 LED 的位置。图 2-1 显示了与 LED 网格相关的列和行号。您可以沿着 x 轴读取列号（0 到 5），沿着\
+  \ y 轴读取行号（0 到 5）。\n\n![images/A454859_1_En_2_Fig1_HTML.jpg](img/A454859_1_En_2_Fig1_HTML.jpg)\n\
+  \n图 2-1\n\n内置 LED 显示器由列和行组成\n\n可以使用相关的列号和行号来编写 LED 的地址。在创建代码时，您从 0 开始计数，因此五个 LED\
+  \ 的地址为 0、1、2、3 和 4。例如，图 2-2 显示了位于地址（3, 2）的显示器上的 LED，其中 3 是列号，2 是行号。\n\n![images/A454859_1_En_2_Fig2_HTML.jpg](img/A454859_1_En_2_Fig2_HTML.jpg)\n\
+  \n图 2-2\n\n位于地址列 3 和行 2（3, 2）的 LED\n\n### 打开和关闭 LED\n\n本节从一个简单的示例开始，向您展示如何在 LED\
+  \ 屏幕中打开和关闭 LED。列表 2-1 中的代码闪烁地址为（3,2）的 LED。\n\n```\nfrom microbit import *\nwhile\
+  \ True:\ndisplay.set_pixel(3, 2, 9) # 打开 LED\nsleep(1000) # 等待 1 秒\ndisplay.set_pixel(3,\
+  \ 2, 0) # 关闭 LED\nsleep(1000) # 等待 1 秒\n列表 2-1\n打开和关闭 LED\n```\n\n`while True` 语句帮助您迭代其下方的代码块，作为一个无限循环。`display.set_pixel()`\
+  \ 函数允许您告诉 MicroPython LED 在 LED 屏幕中的位置，使用 x 和 y。第一个参数接受列号，第二个参数接受行号。第三个参数设置为 9 以打开\
+  \ LED，设置为 0 以关闭 LED。您将在下一节了解 `display.set_pixel()` 函数的第三个参数。MicroPython 代码将打开 LED\
+  \ 一秒钟，关闭 LED 一秒钟。这个序列将不断进行，您可以看到一个闪烁效果。\n\n注意\n\nPython 使用缩进来标记代码块。您应该以相同的缩进量缩进代码块中的每一行。您可以使用键盘上的\
+  \ Tab 键插入相同数量的缩进。\n\n```\nwhile True:\n[TAB]display.set_pixel(3, 2, 9)\n...\n```\n\
+  \n### 设置和获取 LED 的亮度\n\n控制图像的亮度是图形和多媒体的关键因素。在 micro:bit 中，您可以通过 `display.set_pixel()`\
+  \ 函数的第三个参数设置或获取网格中任何 LED 的亮度级别。\n\n#### 设置亮度\n\n`display.set_pixel()` 函数的第三个参数接受一个介于\
+  \ 0-9 之间的 LED 亮度级别，其中 0 表示最小亮度（LED 关闭），9 表示最大亮度。\n\n列表 2-2 中的代码将地址为 3 和 2 的 LED\
+  \ 的亮度级别设置为 5。\n\n```\nfrom microbit import *\ndisplay.set_pixel(3,2,5) # 将亮度级别设置为\
+  \ 5\n列表 2-2\n设置 LED 亮度\n```\n\n#### 获取亮度\n\n另一方面，`display.get_pixel()` 函数返回给定 LED\
+  \ 的亮度级别。列表 2-3 中的代码获取地址为 3 和 2 的 LED 的亮度级别。\n\n```\nfrom microbit import *\ndisplay.set_pixel(3,2,5)\
+  \ # 首先将亮度级别设置为 5\npixel_brightness = display.get_pixel(3,2) # 然后获取当前亮度级别\ndisplay.scroll(\"\
+  亮度是: \"+str(pixel_brightness))\n列表 2-3\n获取 LED 亮度\n```\n\nmicro:bit 显示器将显示以下输出：\n\
+  \n```\n亮度是: 5\n```\n\n\n\n### 清除显示屏\n\n`display.clear()` 函数允许您将所有 LED 的亮度设置为 0。当您想一次性关闭所有\
+  \ LED 并清除显示屏时，这很有用。\n\n列表 2-4 展示了清除显示屏、等待几秒钟，然后打开显示屏至全亮度的代码。\n\n```\nfrom microbit\
+  \ import *\ndisplay.show('X')\nsleep(5000) # 等待 5 秒\ndisplay.clear() # 将所有 LED 的亮度设置为\
+  \ 0\nsleep(2000) # 等待 2 秒\nfor x in range(0, 5):\n    for y in range(0, 5):\n  \
+  \      sleep(100) # 慢慢执行代码，以便用户可以看到 LED 依次打开和关闭\n        display.set_pixel(x,y,9)\
+  \ # 然后使用循环将所有 LED 的亮度设置为 9\nListing 2-4\n清除 LED 显示屏\n```\n\n`for` 命令可以用来创建循环，然后它会运行所需的代码\
+  \ `n` 次数。\n\n第一个 `for` 命令将创建一个循环并运行代码五次。次数可以通过 `range()` 函数定义。位于第一个 `for` 命令内部的第二个\
+  \ `for` 命令将创建另一个循环并执行 `display.set_pixel()` 函数五次以打开 LED。亮度级别 9 用于将 LED 打开至全亮度。因此，这两个\
+  \ `for` 循环将执行 `display.set_pixel()` 函数 25 次以打开每个 LED。\n\n图 2-3 展示了执行两个循环的顺序。\n\n\
+  ![images/A454859_1_En_2_Fig3_HTML.jpg](img/A454859_1_En_2_Fig3_HTML.jpg)\n\n图 2-3\n\
+  \n执行两个 for 循环：x 和 y\n\n### 打开和关闭显示屏\n\n`display.off()` 函数关闭显示屏，并允许您使用与显示屏关联的 GPIO\
+  \ 引脚（3、4、6、7、9 和 10）进行其他用途。如图 2-4 所示，一些 GPIO 引脚连接到 LED 显示屏的行和/或列，因此如果您想使用它们，必须关闭显示屏。否则，它将不断切换引脚，您将看到意外的显示屏输出，具体取决于显示屏显示的内容。\n\
+  \n![images/A454859_1_En_2_Fig4_HTML.jpg](img/A454859_1_En_2_Fig4_HTML.jpg)\n\n图\
+  \ 2-4\n\nGPIO 引脚 3、4、6、7、9 和 10 连接到 LED 屏幕\n\n您可以通过发出 `display.on()` 函数来再次打开显示屏。这将使显示屏恢复到正常状态。您还可以使用\
+  \ `display.is_on()` 函数获取显示屏的状态。如果显示屏打开，则返回 true；如果显示屏关闭，则返回 false。\n\n列表 2-5 展示了关闭显示屏以进行\
+  \ GPIO 模式，等待两秒钟，然后再次打开显示屏的代码。\n\n```\nfrom microbit import *\ndisplay.scroll(\"\
+  关闭显示屏\")\nsleep(100)\ndisplay.off() # 关闭显示屏并进入 GPIO 模式\nsleep(5000)\ndisplay.on()\
+  \ # 打开显示屏\nif display.is_on():\n    display.scroll(\"显示屏已打开\")\nListing 2-5\n打开和关闭\
+  \ LED 显示屏\n```\n\n### 使用内置图像\n\nMicroPython 的 `Image` 类提供了 63 个内置图像，可以直接在您的代码中使用。列表\
+  \ 2-6 展示了您可以在 micro:bit 上使用的完整内置图像列表。\n\n```\nImage.HEART\nImage.HEART_SMALL\nImage.HAPPY\n\
+  Image.SMILE\nImage.SAD\nImage.CONFUSED\nImage.ANGRY\nImage.ASLEEP\nImage.SURPRISED\n\
+  Image.SILLY\nImage.FABULOUS\nImage.MEH\nImage.YES\nImage.NO\nImage.CLOCK12, Image.CLOCK11,\
+  \ Image.CLOCK10, Image.CLOCK9, Image.CLOCK8, Image.CLOCK7, Image.CLOCK6, Image.CLOCK5,\
+  \ Image.CLOCK4, Image.CLOCK3, Image.CLOCK2, Image.CLOCK1\nImage.ARROW_N, Image.ARROW_NE,\
+  \ Image.ARROW_E, Image.ARROW_SE, Image.ARROW_S, Image.ARROW_SW, Image.ARROW_W, Image.ARROW_NW\n\
+  Image.TRIANGLE\nImage.TRIANGLE_LEFT\nImage.CHESSBOARD\nImage.DIAMOND\nImage.DIAMOND_SMALL\n\
+  Image.SQUARE\nImage.SQUARE_SMALL\nImage.RABBIT\nImage.COW\nImage.MUSIC_CROTCHET\n\
+  Image.MUSIC_QUAVER\nImage.MUSIC_QUAVERS\nImage.PITCHFORK\nImage.XMAS\nImage.PACMAN\n\
+  Image.TARGET\nImage.TSHIRT\nImage.ROLLERSKATE\nImage.DUCK\nImage.HOUSE\nImage.TORTOISE\n\
+  Image.BUTTERFLY\nImage.STICKFIGURE\nImage.GHOST\nImage.SWORD\nImage.GIRAFFE\nImage.SKULL\n\
+  Image.UMBRELLA\nImage.SNAKE\nListing 2-6\n内置图像\n```\n\n使用 MicroPython，任何图像都可以使用\
+  \ `display.show()` 函数显示。`display.show()` 函数接受一个图像作为输入，并在 LED 屏幕上显示它。\n\n列表 2-7 展示了在\
+  \ micro:bit 显示屏上显示名为 `BUTTERFLY` 的内置图像的 MicroPython 代码。\n\n```\nfrom microbit import\
+  \ *\ndisplay.show(Image.BUTTERFLY)\nListing 2-7\n显示 BUTTERFLY 内置图像\n```\n\n现在，将此代码上传到\
+  \ micro:bit 并运行，您应该会在 LED 网格上看到蝴蝶图像，如图 2-5 所示。\n\n![images/A454859_1_En_2_Fig5_HTML.jpg](img/A454859_1_En_2_Fig5_HTML.jpg)\n\
+  \n图 2-5\n\n蝴蝶图像\n\n作为练习，您可以修改代码以显示其他内置图像，并查看它们如何在网格上显示。\n\n在下一节中，您将学习如何创建自定义图像。\n\
+  \n### 创建您的自定义图像\n\nMicroPython 的 `Image` 类允许您构建自己的图像。以下步骤指导您如何创建图像并将其转换为代码。\n\n\
+  1.  从一个 5x5 网格开始，并根据您希望它如何发光来填充每个方块。\n2.  要编码图像，使用以下规则读取网格上每行的每个方块：\n    *   如果方块为空，则其值为\
+  \ 0。\n    *   如果方块被填充，则其值为所需的亮度值，从 1 到 9。\n    \n在这个例子中，学习如何创建一个自定义图像，在 micro:bit\
+  \ 屏幕上显示鱼。\n\n1.  在纸上画一个 5x5 网格，并填充每个方块，使其形成鱼的形状（见图 2-6）。\n\n    ![images/A454859_1_En_2_Fig6_HTML.jpg](img/A454859_1_En_2_Fig6_HTML.jpg)\n\
+  \n    图 2-6\n\n    创建鱼的形状\n2.  使用以下规则对每个空方块进行编码 0（关闭）和每个填充方块进行编码 9（最大亮度级别），如图 2-7\
+  \ 所示。\n\n    ![images/A454859_1_En_2_Fig7_HTML.jpg](img/A454859_1_En_2_Fig7_HTML.jpg)\n\
+  \n    图 2-7\n\n    编码方块\n3.  按照以下方式编写每行的编码值。\n\n    ```\n\n    ```\n\n4.  将每个编码行放入代码格式。每个条目应以冒号结尾，除了最后一行，并且应放在双引号内，如下所示。\n\
+  \n    ```\n    \"00900:\"\"09909:\"\"99999:\"\"09909:\"\"00900\"\n    ```\n\n5.\
+  \  命名图像（例如 `FISH`）并将编码行分配给它：\n\n    ```\n    FISH = Image (\"00900:\"\"09909:\"\"\
+  99999:\"\"09909:\"\"00900\")\n    ```\n\n6.  使用 `display.show()` 函数显示图像：\n\n   \
+  \ ```\n    display.show(FISH)\n    ```\n\n列表 2-8 展示了显示鱼图像及其最大亮度级别（9）的完整代码。\n\n```\n\
+  from microbit import *\nFISH = Image(\"00900:\"\n\"09909:\"\n\"99999:\"\n\"09909:\"\
+  \n\"00900\")\ndisplay.show(FISH)\nListing 2-8\n名为 FISH 的自定义图像\n```\n\n您可以通过调整每个\
+  \ LED 的亮度来创建图像上的不同阴影。图 2-8 展示了带有不同亮度级别的相同示例。\n\n![images/A454859_1_En_2_Fig8_HTML.jpg](img/A454859_1_En_2_Fig8_HTML.jpg)\n\
+  \n图 2-8\n\n应用不同的亮度级别\n\n该图像使用亮度级别 9 用于身体，7 用于鳍，5 用于尾巴以创建不同的阴影。亮度级别 0 用于通过关闭其他 LED\
+  \ 来创建背景。列表 2-9 展示了修改后的代码。\n\n```\nfrom microbit import *\nFISH = Image(\"00700:\"\
+  \n\"09905:\"\n\"99955:\"\n\"09905:\"\n\"00700\")\ndisplay.show(FISH)\nListing 2-9\n\
+  应用不同亮度级别的代码\n```\n\n\n\n### 列表和动画\n\nMicroPython 图像库有两个预构建图像列表——`ALL_CLOCKS` 和 `ALL_ARROWS`。列表\
+  \ 2-10 和 2-11 展示了每个预构建图像列表中包含的图像列表。\n\n```\nImage.CLOCK12, Image.CLOCK11, Image.CLOCK10,\
+  \ Image.CLOCK9, Image.CLOCK8, Image.CLOCK7, Image.CLOCK6, Image.CLOCK5, Image.CLOCK4,\
+  \ Image.CLOCK3, Image.CLOCK2, Image.CLOCK1\n列表 2-10\nALL_CLOCKS\n```\n\n```\nImage.ARROW_N,\
+  \ Image.ARROW_NE, Image.ARROW_E, Image.ARROW_SE, Image.ARROW_S, Image.ARROW_SW,\
+  \ Image.ARROW_W, Image.ARROW_NW\n列表 2-11\nALL_ARROWS\n```\n\n`display.show()` 命令可以按顺序显示列表中的所有图像。列表\
+  \ 2-12 展示了显示和动画内置图像列表 `ALL_CLOCKS` 的完整代码。\n\n```\nfrom microbit import *\ndisplay.show(Image.ALL_CLOCKS,\
+  \ loop=True, delay=100)\n列表 2-12\n使用内置图像列表显示时钟\n```\n\n`ALL_CLOCKS` 图像列表包含 12 个图像，可以用来显示从\
+  \ 1 到 12 每个小时。`loop = true` 使动画无限循环，而 `delay=100` 将减慢动画速度。\n\n如果您愿意，可以显示图像列表中的选定图像，因为所有图像列表都是基于\
+  \ 0 索引。例如，`ALL_CLOCKS` 列表中的 12 个图像索引从 0 到 11，如下所示。\n\n*   `CLOCK12`: 索引 0\n*   `CLOCK1`:\
+  \ 索引 1\n*   `CLOCK2`: 索引 2\n*   `CLOCK3`: 索引 3\n*   `CLOCK4`: 索引 4\n*   `CLOCK5`:\
+  \ 索引 5\n*   `CLOCK6`: 索引 6\n*   `CLOCK7`: 索引 7\n*   `CLOCK8`: 索引 8\n*   `CLOCK9`:\
+  \ 索引 9\n*   `CLOCK10`: 索引 10\n*   `CLOCK11`: 索引 11\n\n列表 2-13 展示了显示 `CLOCK6` 图像的代码，该图像位于\
+  \ `ALL_CLOCKS` 列表中的索引 6。\n\n```\nfrom microbit import *\ndisplay.show(Image.ALL_CLOCKS[6])\
+  \ # CLOCK6 的索引 6\n列表 2-13\n显示 CLOCK6 图像\n```\n\n列表 2-14 展示了使用图像索引 `/indices` 动画时钟的代码。\n\
+  \n```\nfrom microbit import *\nfor x in range(0,12):\ndisplay.show(Image.ALL_CLOCKS[x])\n\
+  sleep(100)\n列表 2-14\n使用图像索引动画图像\n```\n\n列表 2-14 中的代码将显示每个 `CLOCK` 图像，从 12 小时到 11\
+  \ 小时（12, 1, 2, ..., 10, 11）。您可以按 `RESET` 按钮从开始处重新开始动画，或将 `while True` 语句添加到代码中。\n\
+  \n您可以使用预构建图像创建自定义图像列表。例如，名为 `SPOOKY` 的列表包含三个预构建图像——`GHOST`、`SWORD` 和 `SKULL`。\n\n\
+  ```\nspooky = [Image.GHOST, Image.SWORD, Image.SKULL]\n```\n\n您可以使用此列表简单地创建动画，如列表\
+  \ 2-15 所示。动画将无限循环，并显示每个图像一秒钟。\n\n```\nfrom microbit import *\nspooky = [Image.GHOST,\
+  \ Image.SWORD, Image.SKULL]\ndisplay.show(spooky, loop=True, delay=1000)\n列表 2-15\n\
+  显示一个恐怖图像列表\n```\n\n您可以在图像之间添加延迟来安排图像的顺序，从而制作动画。列表 2-16 展示了在 micro:bit 上显示两个心形图像简单动画的代码。\n\
+  \n```\nfrom microbit import *\nwhile True:\ndisplay.show(Image.HEART)\nsleep(500)\n\
+  display.show(Image.HEART_SMALL)\nsleep(500)\n列表 2-16\n显示跳动的心\n```\n\n首先，`HEART`\
+  \ 图像将在屏幕上显示 500 毫秒。然后，`HEART_SMALL` 图像将在屏幕上显示 500 毫秒。`while True` 语句将不断重复这两个图像，从而创建闪烁效果。\n\
+  \n列表 2-17 展示了显示带有 12 个单独 `CLOCK` 图像的动画时钟的代码。\n\n```\nfrom microbit import *\nwhile\
+  \ True:\ndisplay.show(Image.CLOCK12)\nsleep(100)\ndisplay.show(Image.CLOCK1)\nsleep(100)\n\
+  display.show(Image.CLOCK2)\nsleep(100)\ndisplay.show(Image.CLOCK3)\nsleep(100)\n\
+  display.show(Image.CLOCK4)\nsleep(100)\ndisplay.show(Image.CLOCK5)\nsleep(100)\n\
+  display.show(Image.CLOCK6)\nsleep(100)\ndisplay.show(Image.CLOCK7)\nsleep(100)\n\
+  display.show(Image.CLOCK8)\nsleep(100)\ndisplay.show(Image.CLOCK9)\nsleep(100)\n\
+  display.show(Image.CLOCK10)\nsleep(100)\ndisplay.show(Image.CLOCK11)\nsleep(100)\n\
+  display.show(Image.CLOCK12)\n列表 2-17\n使用单个图像显示时钟\n```\n\n在此代码中，使用 `display.show()`\
+  \ 函数和 `sleep()` 函数显示列表中的每个时钟图像 100 毫秒。`while True` 语句创建了一个连续循环，并使时钟的时针顺时针移动。\n\n\
+  ### 自定义动画\n\n如果您有一系列自定义构建的图像，您可以在循环中显示它们，并基于自定义图像 `FISH` 生成简单的动画。让我们创建一系列图像，将鱼从右向左移动到\
+  \ LED 显示屏上。图 2-9 展示了将鱼从初始位置向左移动的图像序列，这将模拟游泳效果。\n\n![images/A454859_1_En_2_Fig9_HTML.jpg](img/A454859_1_En_2_Fig9_HTML.jpg)\n\
+  \n图 2-9\n\n动画鱼图像帧\n\n列表 2-18 展示了创建动画所需的完整代码。\n\n```\nfrom microbit import *\nFISH_1\
+  \ = Image(\"00700:\"\n\"09905:\"\n\"99955:\"\n\"09905:\"\n\"00700\")\nFISH_2 = Image(\"\
+  07000:\"\n\"99050:\"\n\"99550:\"\n\"99050:\"\n\"07000\")\nFISH_3 = Image(\"70000:\"\
+  \n\"90500:\"\n\"95500:\"\n\"90500:\"\n\"70000\")\nFISH_4 = Image(\"00000:\"\n\"\
+  05000:\"\n\"55000:\"\n\"05000:\"\n\"00000\")\nFISH_5 = Image(\"00000:\"\n\"50000:\"\
+  \n\"50000:\"\n\"50000:\"\n\"00000\")\nFISH_6 = Image(\"00000:\"\n\"00000:\"\n\"\
+  00000:\"\n\"00000:\"\n\"00000\")\nALL_FISH = [FISH_1, FISH_2, FISH_3, FISH_4, FISH_5,\
+  \ FISH_6]\ndisplay.show(ALL_FISH, loop=True, delay=250)\n列表 2-18\n创建一组自定义图像并动画它们\n\
+  ```\n\n`ALL_FISH` 列表包含六个图像帧，可以用来模拟游泳效果。延迟设置为 250 毫秒以减慢动画速度。`loop=True` 语句使动画无限循环。\n\
+  \n## 摘要\n\n在本章中，您学习了如何使用图像和 LED 显示屏。您在 micro:bit LED 显示屏上显示了内置图像和自定义图像。然后，您基于预构建图像列表和自定义图像列表创建了动画。最后，您使用一组核心显示函数控制了\
+  \ LED 显示屏。\n\n下一章将解释如何使用按钮获取用户输入并控制程序的执行流程。\n\n"
+- '# 3. 使用按钮
+
+
+  到目前为止，您应该已经相当熟悉 micro:bit LED 显示屏、图像和动画。
+
+
+  在本章中，您将学习如何使用 micro:bit 板前面的两个内置按钮。您还将学习如何连接外部按钮来处理用户输入并根据按钮事件控制程序的执行流程。
+
+
+  ## 内置按钮
+
+
+  micro:bit 板前面有两个内置的瞬间按键，分别标记为 A 和 B。按钮 A 内部连接到数字引脚 5，按钮 B 内部连接到数字引脚 11。您将在第 4 章学习有关输入/输出
+  (I/O) 引脚的内容。图 3-1 展示了这两个按键。
+
+
+  ![images/A454859_1_En_3_Fig1_HTML.jpg](img/A454859_1_En_3_Fig1_HTML.jpg)
+
+
+  图 3-1
+
+
+  内置按钮 A 和 B
+
+
+  ### 使用按钮处理用户输入
+
+
+  按钮可以在代码运行时访问用户输入并根据相应的决策进行操作。MicroPython 库提供了一些有用的方法来与两个内置按钮进行交互。以下是一些这些方法的列表：
+
+
+  *   `button_a.is_pressed()`
+
+  *   `button_a.was_pressed()`
+
+  *   `button_a.get_presses()`
+
+  *   `button_b.is_pressed()`
+
+  *   `button_b.was_pressed()`
+
+  *   `button_b.get_presses()`
+
+
+
+
+  #### 按钮被按下
+
+
+  首先，你将学习如何使用 `is_pressed()` 方法来检查用户是否按下了按钮。如果按钮被按下，该方法将返回 true，否则返回 false。此事件仅在按钮被按下并保持时触发。
+
+
+  列表 3-1 展示了检测按钮 A 是否被按下的代码。当你按下并保持按钮 A 时，LED 显示屏将显示一个 `HAPPY` 面孔；否则，LED 显示屏将显示一个
+  `SAD` 面孔。
+
+
+  ```
+
+  from microbit import *
+
+  while True:
+
+  if button_a.is_pressed():
+
+  display.show(Image.HAPPY)
+
+  else:
+
+  display.show(Image.SAD)
+
+  Listing 3-1
+
+  检查按钮是否被按下
+
+  ```
+
+
+  `while True` 语句创建了一个无限循环，帮助你检测按钮的状态。如果按钮被按下，`is_pressed()` 方法将返回 true，否则返回 false。
+
+
+  列表 3-2 展示了如何使用 `break` 语句退出无限循环。
+
+
+  ```
+
+  from microbit import *
+
+  while True:
+
+  if button_a.is_pressed():
+
+  display.show(Image.HAPPY)
+
+  elif button_b.is_pressed():
+
+  break
+
+  else:
+
+  display.show(Image.SAD)
+
+  display.clear()
+
+  Listing 3-2
+
+  检查按钮是否被按下并退出 while True 循环
+
+  ```
+
+
+  使用此代码，当你按下按钮 B 时，程序的执行流程将退出 `while True` 循环并执行 `display.clear()` 方法。然后，你可以按下 RESET
+  按钮从开始重新启动程序。
+
+
+  列表 3-3 展示了检测按钮 A 和 B 是否同时被按下的代码。可以使用逻辑 `and` 语句来检查两个条件是否都为 true。
+
+
+  ```
+
+  from microbit import *
+
+  while True:
+
+  if button_a.is_pressed() and button_b.is_pressed():
+
+  display.scroll("AB")
+
+  elif button_a.is_pressed():
+
+  display.scroll("A")
+
+  elif button_b.is_pressed():
+
+  display.scroll("B")
+
+  sleep(100)
+
+  Listing 3-3
+
+  检查两个按钮是否同时被按下
+
+  ```
+
+
+  #### 按钮曾被按下
+
+
+  `was_pressed()` 方法在按下按钮后返回 `true`。列表 3-4 中的代码检测按钮 A 的释放事件。
+
+
+  ```
+
+  from microbit import *
+
+  while True:
+
+  if button_a.was_pressed():
+
+  display.show(Image.HAPPY)
+
+  else:
+
+  display.show(Image.SAD)
+
+  sleep(3000)
+
+  Listing 3-4
+
+  检查按钮是否曾被按下
+
+  ```
+
+
+  当你在这块 micro:bit 上运行此代码时，最初 LED 显示屏将显示一个 `SAD` 面孔。如果你按下按钮 A，`HAPPY` 图像将在 LED 屏幕上显示三秒钟，这是由
+  `sleep` 方法定义的持续时间。否则，它将显示一个 `SAD` 图像，直到你再次按下按钮 A。如果你在程序睡眠时按下按钮 A，程序将不会立即检测到，但在程序的下一个迭代中将被检测到。
+
+
+  #### 按钮按下次数
+
+
+  `get_presses()` 方法返回按钮被按下的次数。列表 3-5 中的代码可以用来计算按钮 A 被按下的次数。
+
+
+  ```
+
+  from microbit import *
+
+  while True:
+
+  sleep(10000)
+
+  display.scroll(str(button_a.get_presses()))
+
+  Listing 3-5
+
+  计算按钮被按下的次数
+
+  ```
+
+
+  `sleep` 函数用于暂停程序。在此期间，程序计算用户按下按钮 A 的次数。你可以增加延迟时间以获取更多的按钮按下。最后，`get_presses()` 方法返回按钮
+  A 被按下的次数。`str()` 函数将 `button_a.get_presses()` 的数值转换为字符串，以便在显示屏上滚动显示。
+
+
+  ## 连接外部按钮
+
+
+  micro:bit 有两个内置的按钮，称为瞬态按钮。你可以使用外部按钮来替换它们或增加按钮数量以处理更多的用户输入。
+
+
+  ### 瞬态按钮
+
+
+  通常，瞬态按钮有四个引脚，如图 3-2 所示。
+
+
+  ![images/A454859_1_En_3_Fig2_HTML.jpg](img/A454859_1_En_3_Fig2_HTML.jpg)
+
+
+  图 3-2
+
+
+  瞬态按钮的引脚排列
+
+
+  四个引脚之间的内部连接如图 3-3 所示。
+
+
+  ![images/A454859_1_En_3_Fig3_HTML.jpg](img/A454859_1_En_3_Fig3_HTML.jpg)
+
+
+  图 3-3
+
+
+  引脚之间的内部连接
+
+
+  这些开关通常处于断开状态，你必须按下它们才能完成或闭合电路。电路可以通过 AB、CD、AC 或 BD 来完成。
+
+
+  ### 使用外部按钮
+
+
+  你可以用外部瞬态按钮替换两个内置按钮。按钮 A 内部连接到引脚 5，按钮 B 内部连接到引脚 11。引脚 5 和 11 有上拉电阻，这意味着默认情况下它们使用
+  3V 电压。
+
+
+  图 3-4 展示了如何将外部瞬态按钮连接到 micro:bit 以使用内置按钮 A 和 B 的功能。你不需要使用额外的上拉电阻，因为引脚 5 和 11 有内置的上拉电阻。你可以通过将
+  micro:bit 插入边缘连接器扩展板来轻松访问 micro:bit 的引脚 5 和 11（有关更多信息，请参阅第 4 章）。
+
+
+  ![images/A454859_1_En_3_Fig4_HTML.jpg](img/A454859_1_En_3_Fig4_HTML.jpg)
+
+
+  图 3-4
+
+
+  连接外部按钮以使用内置按钮 A 和 B 的功能
+
+
+  列表 3-6 展示了你可以用来测试新外部按钮行为的 MicroPython 代码。相同的代码可以在列表 3-3 中找到。
+
+
+  ```
+
+  from microbit import *
+
+  while True:
+
+  if button_a.is_pressed() and button_b.is_pressed():
+
+  display.scroll("AB")
+
+  break
+
+  elif button_a.is_pressed():
+
+  display.scroll("A")
+
+  elif button_b.is_pressed():
+
+  display.scroll("B")
+
+  sleep(100)
+
+  Listing 3-6
+
+  使用外部按钮
+
+  ```
+
+
+  ### 将按钮连接到 GPIO
+
+
+  你可以将外部按钮连接到 GPIO 引脚 0 到 16。图 3-5 中的接线图显示了如何将瞬态按钮与 GPIO 引脚 0 的上拉电阻连接。
+
+
+  ![images/A454859_1_En_3_Fig5_HTML.jpg](img/A454859_1_En_3_Fig5_HTML.jpg)
+
+
+  图 3-5
+
+
+  将外部按钮与 GPIO 0 连接的接线图
+
+
+  图 3-5 中接线图的原理图如图 3-6 所示。
+
+
+  ![images/A454859_1_En_3_Fig6_HTML.jpg](img/A454859_1_En_3_Fig6_HTML.jpg)
+
+
+  图 3-6
+
+
+  将外部按钮与 GPIO 0 连接的原理图
+
+
+  列表 3-7 展示了用于测试新按钮按下事件的代码。
+
+
+  ```
+
+  from microbit import *
+
+  while True:
+
+  if pin0.read_digital():
+
+  display.show(Image.HAPPY)
+
+  else:
+
+  display.show(Image.SAD)
+
+  Listing 3-7
+
+  通过将外部按钮与 GPIO 引脚连接来测试按钮按下事件
+
+  ```
+
+
+  `read_digital()` 方法根据引脚 0 的电压水平返回 1（3V 的 true）或 0（0V 的 false）。当你按下并保持按钮时，引脚 0 的电压水平变为
+  3V，LED 屏幕上出现 `HAPPY` 图像。当你释放按钮时，引脚 0 的电压水平变为 0V，LED 屏幕上出现 `SAD` 图像。
+
+
+  你可以使用鳄鱼夹将外部组件连接到 micro:bit 边缘连接器的大垫片（GPIO 0、1 和 2）。如果你想将电线连接到边缘连接器的小垫片以访问其他 GPIO
+  引脚，最简单的方法是使用边缘连接器扩展板。你将在第 4 章“使用输入和输出”中学习如何使用边缘连接器扩展板与 micro:bit 一起使用。
+
+
+
+
+  ## 摘要
+
+
+  在本章中，你学习了关于 micro:bit 内置按钮、按钮事件以及外部按钮的使用。
+
+
+  下一章将解释如何使用 micro:bit 边缘连接器进行输入和输出，以及如何通过 SPI、UART 和 I2C 等通信协议连接设备。
+
+
+  '
+- "# 4. 使用输入和输出\n\n在本章中，你将学习如何通过边缘连接器使用 micro:bit 处理输入和输出。21 个 I/O 引脚可用于与模拟、数字、I2C、SPI\
+  \ 和 UART 一起工作。一些 I/O 引脚也专门用于构建触摸敏感的应用程序。micro:bit 仅通过边缘连接器暴露了三个 I/O 引脚供基本用户使用。如果你想访问完整的\
+  \ I/O 引脚集，可以使用边缘连接器扩展板。\n\n## 边缘连接器\n\nmicro:bit 通过边缘连接器暴露其 I/O 引脚，如图 4-1 所示。边缘连接器由大连接垫和小连接垫组成。大连接垫仅暴露\
+  \ GPIO 引脚 0、1 和 2。\n\n![images/A454859_1_En_4_Fig1_HTML.jpg](img/A454859_1_En_4_Fig1_HTML.jpg)\n\
+  \n图 4-1\n\n带有大连接垫和小连接垫的边缘连接器（图片来源：micro:bit 基金会）\n\n### 使用边缘连接器扩展板\n\n为了实际使用，边缘连接器中的小连接垫很难用鳄鱼夹访问。作为解决方案，你可以使用边缘连接器扩展板来访问所有\
+  \ 21 个 I/O 引脚。micro:bit 引脚被分成一排引脚头。你可以使用公对母跳线将引脚头连接起来。I2C 引脚（引脚 19 和 20）与引脚头分离，并作为可焊接的垫片暴露。图\
+  \ 4-2 显示了边缘连接器扩展板。\n\n![images/A454859_1_En_4_Fig2_HTML.jpg](img/A454859_1_En_4_Fig2_HTML.jpg)\n\
+  \n图 4-2\n\n边缘连接器扩展板（图片由 Kitronik 提供：[`www.kitronik.co.uk/`](https://www.kitronik.co.uk/)）\n\
+  \n边缘连接器扩展板有四个主要区域，如图 4-3 所示。\n\n*   BBC micro:bit 兼容连接器：这是插入 micro:bit 板边缘连接器侧的插槽。\n\
+  *   I2C 引脚：连接到 micro:bit I2C 引脚 19 和 20 的焊接垫片。\n*   引脚头：通过 micro:bit 引脚号连接的 20x2\
+  \ 行引脚头。你可以连接 IDC 电缆或跳线来建立连接。\n*   原型区域：允许你在该区域使用开关、传感器以及任何上拉或下拉电阻来原型化简单的电路。该区域由\
+  \ 3V 和 0V 行以及三个额外的连接部分组成。\n\n    ![images/A454859_1_En_4_Fig3_HTML.jpg](img/A454859_1_En_4_Fig3_HTML.jpg)\n\
+  \n    图 4-3\n\n    边缘连接器扩展板的主要区域（图片由 Kitronik 提供：[`www.kitronik.co.uk/`](https://www.kitronik.co.uk/)）\n\
+  \n图 4-4 显示了如何将 micro:bit 板插入边缘连接器扩展板。请确保将其牢固地插入插槽；LED 矩阵的侧面应朝上。\n\n![images/A454859_1_En_4_Fig4_HTML.jpg](img/A454859_1_En_4_Fig4_HTML.jpg)\n\
+  \n图 4-4\n\n将 micro:bit 插入边缘连接器扩展板（图片由 Kitronik 提供：[`www.kitronik.co.uk/`](https://www.kitronik.co.uk/)）\n\
+  \n### I/O 引脚的实验\n\n21 个 I/O 引脚可以分为三种类型：触摸、模拟和数字。此外，一些数字引脚专门用于与串行通信协议（如 I2C、SPI 和\
+  \ UART）一起使用。图 4-5 显示了引脚类型和用法。\n\n![images/A454859_1_En_4_Fig5_HTML.jpg](img/A454859_1_En_4_Fig5_HTML.jpg)\n\
+  \n图 4-5\n\n引脚类型和用法（图片由 micro:bit 基金会提供：[`microbit.org/`](http://microbit.org/)）\n\
+  \n表 4-1 显示了每个引脚的类型和功能。\n\n表 4-1\n\nmicro:bit I/O 引脚的类型和功能\n\n| 引脚 | 名称 | 描述 |\n\
+  | --- | --- | --- |\n| 22 | 0V | 0V/GND |\n| 0V | 0V | 0V/GND |\n| 21 | 0V | 0V/GND\
+  \ |\n| 20 | SDA | 通过 I2C 总线连接到磁力计和加速度计的串行数据引脚 |\n| 19 | SCL | 通过 I2C 总线连接到磁力计和加速度计的串行时钟引脚\
+  \ |\n| 18 | 3V | 3V/正电源 |\n| 3V | 3V | 3V/正电源 |\n| 17 | 3V | 3V/正电源 |\n| 16 | DIO\
+  \ | 通用数字 I/O |\n| 15 | MOSI | 串行连接：主输出/从输入 |\n| 14 | MISO | 串行连接：主输入/从输出 |\n| 13\
+  \ | SCK | 串行连接时钟 |\n| 2 | PAD2 | 通用数字/模拟 I/O |\n| 12 | DIO | 通用数字 I/O |\n| 11 |\
+  \ BTN_B | 按钮 B：通常为高电平，按下时变为低电平 |\n| 10 | COL3 | LED 矩阵的第 3 列 |\n| 9 | COL7 | LED\
+  \ 矩阵的第 7 列 |\n| 8 | DIO | 通用数字 I/O |\n| 1 | PAD1 | 通用数字/模拟 I/O |\n| 7 | COL8 | LED\
+  \ 矩阵的第 8 列 |\n| 6 | COL9 | LED 矩阵的第 9 列 |\n| 5 | BTN_A | 按钮 A：通常为高电平，按下时变为低电平 |\n\
+  | 4 | COL2 | LED 矩阵的第 2 列 |\n| 0 | PAD0 | 通用数字/模拟 I/O |\n| 3 | COL1 | LED 矩阵的第 1\
+  \ 列 |\n\n来源：Kitronik 在[`www.kitronik.co.uk/`](https://www.kitronik.co.uk/)\n\n###\
+  \ 触摸\n\nmicro:bit 板有三个具有大连接垫的专用引脚，称为触摸引脚。图 4-6 显示了可以用于基于模拟输入构建触摸敏感应用的触摸引脚。它们是引脚\
+  \ 0、1 和 2。大连接垫允许你用指尖触摸它们来改变电容。要将你身体的电气电容应用到触摸引脚，首先触摸并保持 GND 引脚，然后触摸与你的应用程序相关的触摸引脚。\n\
+  \n![images/A454859_1_En_4_Fig6_HTML.jpg](img/A454859_1_En_4_Fig6_HTML.jpg)\n\n图\
+  \ 4-6\n\n触摸引脚\n\n图 4-7 显示了如何触摸并保持 GND 引脚和引脚 0。\n\n![images/A454859_1_En_4_Fig7_HTML.jpg](img/A454859_1_En_4_Fig7_HTML.jpg)\n\
+  \n图 4-7\n\n首先保持 GND 垫（左）；然后触摸引脚 0 垫（右）\n\n列表 4-1 展示了可以用于通过触摸引脚 0 检测人体电容的简单 MicroPython\
+  \ 代码。如果你用引脚 0 触摸地线引脚，LED 屏幕将显示“HAPPY”图像；否则，它将显示“SAD”图像。\n\n```\nfrom microbit import\
+  \ *\nwhile True:\nif pin0.is_touched():\ndisplay.show(Image.HAPPY)\nelse:\ndisplay.show(Image.SAD)\n\
+  ```\n\nmicro:bit `TouchPin`类提供了`is_touched()`方法，如果引脚被手指触摸，则返回`True`，否则返回`False`。`display`类的`show()`方法用于在\
+  \ LED 屏幕上显示图像。\n\n当你触摸触摸垫时，垫上的电容会增加。你可以使用`read_analog()`方法确定触摸垫上的电容。它将返回介于 0-1023\
+  \ 之间的值。\n\n列表 4-2 显示了读取引脚 0 上电容的 MicroPython 代码。\n\n```\nfrom microbit import *\n\
+  while True:\ndisplay.scroll(str(pin0.read_analog()))\nsleep(100)\n```\n\n\n\n###\
+  \ 模拟输入和输出\n\n您可以使用相同的大触摸板来构建具有模拟输入和输出的电路。首先，准备以下组件来构建电路。\n\n*   一个 10 千欧姆的电位器\n\
+  *   三根带有鳄鱼夹的线，两端都连接\n*   一个 3mm LED\n\n图 4-8 显示了电路的接线图。\n\n![images/A454859_1_En_4_Fig8_HTML.jpg](img/A454859_1_En_4_Fig8_HTML.jpg)\n\
+  \n图 4-8\n\n模拟读写电路的接线图\n\n按照以下步骤接线电路。\n\n1.  将 LED 的正极连接到 micro:bit 的 1 号引脚。\n2.\
+  \  将 LED 的负极连接到 micro:bit 的 GND 引脚。\n3.  将电位器的中间引脚连接到 micro:bit 的 0 号引脚。\n4.  将电位器的一个外引脚连接到\
+  \ micro:bit 的 3V。\n5.  将电位器的另一个外引脚连接到 micro:bit 的 GND 引脚。\n\n列表 4-3 展示了使用电位器控制 LED\
+  \ 亮度的代码。\n\n```\nfrom microbit import *\nwhile True:\npin1.write_analog(pin0.read_analog())\n\
+  sleep(100)\n```\n\n当您转动电位器的旋钮时，中心引脚的电压将改变。在 micro:bit 的 0 号引脚上也会发生相同的效果。您可以使用`read_analog()`方法读取中心引脚的电压，并在引脚\
+  \ 1 上写入相同的值以改变 LED 的亮度。\n\n`read_analog()`返回一个介于 0-1023 之间的整数。可以将相同的值传递给`write_analog()`方法，以控制引脚\
+  \ 1 的电压，从而控制连接的 LED 的亮度。\n\n以下步骤显示了如何计算引脚 1 上的电压，对于引脚 0 上的模拟值 500。\n\n首先，通过将最大电压\
+  \ 3V 除以 1023 来计算模拟读数值 1 的电压：\n\n```\n3.0 / 1023 = 0.002932551v\n```\n\n然后乘以这个结果：\n\
+  \n```\n0.002932551 x  500 = 1.46\n```\n\n因此，500 的值将在引脚 1 上发送 1.46 伏特。\n\n### 数字输入和输出\n\
+  \n数字信号或数据可以用一系列的 0 和 1 数字表示。图 4-9 显示了随时间变化的两种状态的数字信号。\n\n![images/A454859_1_En_4_Fig9_HTML.jpg](img/A454859_1_En_4_Fig9_HTML.jpg)\n\
+  \n图 4-9\n\n随时间变化的 3.3V 数字信号\n\n您还可以使用边缘连接器中的大触摸板来处理数字信号。到目前为止，您已经了解到大连接垫（引脚 0、1\
+  \ 和 2）支持触摸、模拟和数字处理。\n\n首先，您学习如何使用数字读取读取按钮状态，并使用 LED 显示按钮状态。图 4-10 显示了接线图。\n\n![images/A454859_1_En_4_Fig10_HTML.jpg](img/A454859_1_En_4_Fig10_HTML.jpg)\n\
+  \n图 4-10\n\n数字读写电路的接线图\n\n按照以下步骤连接组件。\n\n1.  将按钮连接到 micro:bit 的 0 号和 GND 之间。\n2.\
+  \  将 LED 的正极连接到 micro:bit 的 1 号引脚。\n3.  将 LED 的负极连接到 micro:bit 的 GND。\n\n列表 4-4\
+  \ 展示了检测按钮状态并控制 LED 的 MicroPython 代码。\n\n```\nfrom microbit import *\nwhile True:\n\
+  if pin0.read_digital():\npin1.write_digital(1)\nelse:\npin1.write_digital(0)\n```\n\
+  \n当您按下并保持按钮时，`read_digital()`方法返回 1。`if`语句用于比较引脚 0 的返回值。\n\n或者，您可以将`if pin0.read_digital():`语句写成`if\
+  \ pin0.read_digital()== 1:`。`write_digital()`方法将通过写入 1 或 0 的值来改变引脚 1 的电压，从而根据按钮状态改变。在前面的例子中，如果按钮被按下，LED\
+  \ 将打开，否则将关闭。\n\n### I2C（集成电路间）\n\nmicro:bit 支持 I2C（集成电路间）通信协议，允许您通过 I2C 总线连接设备。您可以使用\
+  \ micro:bit 的 SDA 和 SCL 引脚连接设备并通过 I2C 总线进行通信。因此，I2C 需要两根线进行通信。\n\n根据其配置，I2C 总线可以支持多达\
+  \ 1024 个从设备；然而，由于 micro:bit MicroPython 使用 7 位寻址，从设备的数量为 128。图 4-11 显示了 I2C 总线的主设备和从设备之间的通信路径。\n\
+  \n![images/A454859_1_En_4_Fig11_HTML.jpg](img/A454859_1_En_4_Fig11_HTML.jpg)\n\n\
+  图 4-11\n\n通过 I2C 总线连接的主设备和从设备\n\n幸运的是，您可以在不将任何 I2C 兼容传感器连接到 micro:bit 的情况下，学习如何通过\
+  \ I2C 总线读取传感器数据。micro:bit 板上的磁力计和加速度计内部连接到 I2C 总线。\n\n以下是一个快速示例，说明如何从连接到 I2C 总线的加速度计读取数据。micro:bit\
+  \ 使用 NXP/Freescale MMA8652FC 三轴 12 位数字加速度计传感器。MMA8652FC 的数据表可以在[`http://www.nxp.com/docs/en/data-sheet/MMA8652FC.pdf`](http://www.nxp.com/docs/en/data-sheet/MMA8652FC.pdf)找到。\n\
+  \n图 4-12 显示了 MMA8652FC 数据表中的寄存器地址映射的一部分。\n\n![images/A454859_1_En_4_Fig12_HTML.jpg](img/A454859_1_En_4_Fig12_HTML.jpg)\n\
+  \n图 4-12\n\nMMA8652FC 的寄存器地址映射（来源：[`http://www.nxp.com/docs/en/data-sheet/MMA8652FC.pdf`](http://www.nxp.com/docs/en/data-sheet/MMA8652FC.pdf)）\n\
+  \n测量的加速度数据以 2 的补码 12 位存储在以下寄存器中：\n\n*   `OUT_X_MSB, OUT_X_LSB`\n*   `OUT_Y_MSB,\
+  \ OUT_Y_LSB`\n*   `OUT_Z_MSB, OUT_Z_LSB`\n\n您可以以 8 位或 12 位结果读取测量的加速度数据。数据表说：每个轴的最高有效位存储在`OUT_X\
+  \ (Y, Z)_MSB`中，因此只需要 8 位结果的应用程序可以使用这三个寄存器（并忽略`OUT_X/Y/Z_LSB`寄存器）。要使用仅 8 位的结果，必须在`CTRL_REG1`中的`F_READ`位被设置。当`F_READ`位被清除时，快速读取模式被禁用（见图\
+  \ 4-13）。\n\n![images/A454859_1_En_4_Fig13_HTML.jpg](img/A454859_1_En_4_Fig13_HTML.jpg)\n\
+  \n图 4-13\n\nCTRL_REG1 寄存器\n\n根据数据表，加速度计的 I2C 设备地址为 0x1d（见图 4-14）。\n\n![images/A454859_1_En_4_Fig14_HTML.jpg](img/A454859_1_En_4_Fig14_HTML.jpg)\n\
+  \n图 4-14\n\n加速度计芯片的 I2C 设备地址\n\n列表 4-5 展示了使用 MicroPython 代码从 x 轴读取加速度计数据并在 Mu 编辑器的\
+  \ REPL 中显示的代码。\n\n```\nfrom microbit import *\ni2c.write(0x1d, bytes([0x2a,1]),\
+  \ repeat=False)\nwhile True:\nByte = i2c.read(0x1d, 2) [1]\nprint(Byte)\nsleep(100)\n\
+  ```\n\n该代码使用`i2c.write()`和`i2c.read()`函数：\n\n*   `addr`：设备的 7 位 I2C 地址。在这种情况下，加速度计的\
+  \ I2C 地址为 0x1d。\n*   `n`：读取 n 字节。\n*   `repeat`：如果为`True`，则不发送停止位。\n\n```\ni2c.read(addr,\
+  \ n, repeat=False)\n```\n\n*   `addr`：设备的 7 位 I2C 地址。在这种情况下，加速度计的 I2C 地址为 0x1d。\n\
+  *   `buf`：从缓冲区写入字节。\n*   `repeat`：如果为`True`，则不发送停止位。\n\n```\ni2c.write(addr, buf,\
+  \ repeat=False)\n```\n\n要使用仅 8 位的结果，必须在`CTRL_REG1`中的`F_READ`位被设置。您可以使用`i2c.write()`函数将一个字节写入地址为\
+  \ 0x2a 的寄存器`CTRL_REG1`。重复设置为`False`以发送停止位。如果重复设置为`True`，则不发送停止位。\n\n```\ni2c.write(0x1d,\
+  \ bytes([0x2a,1]), repeat=False)\n```\n\n\n\n然后，您可以在地址 0x1d 处读取寄存器`OUT_X_MSB`。可以使用`i2c.read()`函数读取设备的第一个字节。但是，您只需要索引为\
+  \ 1 的字节，它包含`OUT_X_MSB`寄存器的字节（见图 4-15)）。\n\n![images/A454859_1_En_4_Fig15_HTML.jpg](img/A454859_1_En_4_Fig15_HTML.jpg)\n\
+  \n图 4-15\n\n地址 0x01 处的 OUT_X_MSB 寄存器\n\n```\nByte = i2c.read(0x1d, 2) [1]\n```\n\
+  \n最后，使用`print()`函数打印字节。\n\n```\nprint(Byte)\n```\n\n图 4-16 显示了此代码的输出。将代码烧录到 micro:bit\
+  \ 后，在 Mu 编辑器中单击 REPL 按钮以打开并查看 REPL 窗口。在某些情况下，REPL 窗口只显示几个值然后停止。如果您遇到类似的情况，请按 micro:bit\
+  \ 上的 RESET 按钮重新启动程序。手动倾斜 micro:bit 板以查看 x 轴加速度计值的改变。您将在第 5 章中学习如何与内置加速度计一起工作并读取值。\n\
+  \n![images/A454859_1_En_4_Fig16_HTML.jpg](img/A454859_1_En_4_Fig16_HTML.jpg)\n\n\
+  图 4-16\n\n通过 I2C 读取加速度计值（x 轴上的值）\n\n### SPI（串行外围设备接口）\n\nSPI（串行外围设备接口）允许您通过 SPI\
+  \ 总线将设备连接到 micro:bit。SPI 使用单主设备的主从架构。SPI 需要在主设备和从设备之间进行通信，需要三根线。它们是：\n\n*   `SCLK`：串行时钟（主设备输出）\n\
+  *   `MOSI`：主输出，从输入（主设备输出）\n*   `MISO`：主输入，从输出（从设备输出）\n\n现在您将使用 Adafruit 热电偶放大器 MAX31855\
+  \ 分线板（见图 4-17）和 micro:bit 构建一个简单的电路。然后您将编写一个简单的 MicroPython 程序，通过 SPI 总线读取温度。\n\n\
+  ![images/A454859_1_En_4_Fig17_HTML.jpg](img/A454859_1_En_4_Fig17_HTML.jpg)\n\n图\
+  \ 4-17\n\nAdafruit 热电偶放大器 MAX31855 分线板（图片由 Adafruit Industries 提供）\n\n此外，您还需要一个热电偶类型-K\
+  \ 玻璃编织绝缘-K（见图 4-18）或热电偶类型-k 玻璃编织绝缘不锈钢尖端（见图 4-19），以连接到 MAX31855 分线板。\n\n![images/A454859_1_En_4_Fig19_HTML.jpg](img/A454859_1_En_4_Fig19_HTML.jpg)\n\
+  \n图 4-19\n\n热电偶类型-K 玻璃编织绝缘不锈钢尖端（[`www.adafruit.com/product/3245`](https://www.adafruit.com/product/3245)）（图片由\
+  \ Adafruit Industries 提供）\n\n![images/A454859_1_En_4_Fig18_HTML.jpg](img/A454859_1_En_4_Fig18_HTML.jpg)\n\
+  \n图 4-18\n\n热电偶类型-K 玻璃编织绝缘-K（[`www.adafruit.com/product/270`](https://www.adafruit.com/product/270)）（图片由\
+  \ Adafruit Industries 提供）\n\n使用提供的 7 针引脚和终端连接器块组装 MAX31855 分线板。然后将热电偶类型-K 玻璃编织绝缘-K\
+  \ 或热电偶类型-K 玻璃编织绝缘不锈钢尖端连接到终端连接器块。将热电偶的红色线连接到标记为`RED –`的连接器，将热电偶的黄色线连接到标记为`YELLOW\
+  \ +`的连接器（见图 4-20)）。\n\n![images/A454859_1_En_4_Fig20_HTML.jpg](img/A454859_1_En_4_Fig20_HTML.jpg)\n\
+  \n图 4-20\n\n组装好的 MAX31855 分线板和热电偶（图片由 Adafruit Industries 提供）\n\n图 4-21 显示了您可以使用来连接\
+  \ Adafruit 热电偶放大器 MAX31855 分线板和 micro:bit 的接线图。您可以使用 micro:bit 边缘连接器分线板轻松访问 micro:bit\
+  \ 上的 SPI 引脚（SCK 和 MISO）。对于放大视图，请参阅图 4-22。\n\n![images/A454859_1_En_4_Fig22_HTML.jpg](img/A454859_1_En_4_Fig22_HTML.jpg)\n\
+  \n图 4-22\n\nMAX31855 分线板和 micro:bit 之间的接线图（放大视图）\n\n![images/A454859_1_En_4_Fig21_HTML.jpg](img/A454859_1_En_4_Fig21_HTML.jpg)\n\
+  \n图 4-21\n\nMAX31855 分线板和 micro:bit 之间的接线图\n\n按照以下步骤使用电线轻松地将 MAX31855 分线板和 micro:bit\
+  \ 连接起来。\n\n1.  将 MAX31855 分线板的 Vin 连接到 micro:bit 3V。\n2.  将 MAX31855 分线板的 GND 连接到\
+  \ micro:bit GND。\n3.  将 MAX31855 分线板的 CLK 连接到 micro:bit SCK（引脚 13）。\n4.  将 MAX31855\
+  \ 分线板的 CS 连接到 micro:bit 引脚 0。\n5.  将 MAX31855 分线板的 D0 连接到 micro:bit MISO（引脚 14）。\n\
+  \n列表 4-6 显示了通过 SPI 总线读取温度并通过摄氏度打印它的 MicroPython 代码。\n\n```\nfrom microbit import\
+  \ *\nspi.init(baudrate=1000000, bits=8, mode=0, sclk=pin13, mosi=pin15, miso=pin14)\n\
+  def temp_c(data):\ntemp = data[0] >= 2\nif temp & 0x2000:\ntemp -= 16384  # 符号位设置，取\
+  \ 2 的补码。\nreturn temp * 0.25\nwhile True:\ndata = spi.read(4)\nprint(temp_c(data))\n\
+  sleep(100)\n```\n\n`spi.init()`函数用于使用指定引脚上的指定参数初始化 SPI 通信：\n\n*   `baudrate`：1000000（通信速度）\n\
+  *   `bits`：8（传输的字节数）\n*   `mode`：0\n*   `sclk`：引脚 13（micro:bit 引脚 13 SCK）\n*   `mosi`：引脚\
+  \ 15（可选，因为您将通过 SPI 读取数据）\n*   `miso`：引脚 14（micro:bit 引脚 14 MISO）\n\n在初始化两个设备之间的\
+  \ SPI 通信后，使用`spi.read()`函数从 MAX31855 传感器读取数据。MAX31855 传感器有一个非常简单的接口，您可以从中读取四个字节的字节数据（总共\
+  \ 32 位），以获取当前的温度读数和其他传感器状态。\n\n```\ndata = spi.read(4)\n```\n\n名为`temp_c()`的辅助函数从\
+  \ 32 位结果中获取温度数据。最后，`print()`函数将打印温度。在每次`temp_c()`函数调用之间添加 100ms 延迟，以便它有足够的时间从数据寄存器获取温度数据。\n\
+  \n\n\n### UART (通用异步收发传输器)\n\nmicro:bit 支持与具有 UART (通用异步收发传输器) 接口的设备进行数据通信。MicroPython\
+  \ `uart` 模块允许您通过串行接口与连接到您的板子的设备进行通信。\n\n具有 UART 接口的设备有两个用于传输和接收数据的引脚（或线）。通常，这些引脚被称为\
+  \ `Tx`（传输）和 `Rx`（接收）。\n\n以下示例解释了如何将 micro:bit 连接到具有 UART 接口的迷你热敏收据打印机。\n\n要构建此示例项目，您需要以下物品。\n\
+  \n*   迷你热敏收据打印机（[`www.adafruit.com/product/597`](https://www.adafruit.com/product/597)）\n\
+  *   5V 2A（2000mA）开关电源（[`www.adafruit.com/product/276`](https://www.adafruit.com/product/276)）\n\
+  *   雌性 DC 电源适配器，2.1mm 插头到螺钉端子块（[`www.adafruit.com/product/368`](https://www.adafruit.com/product/368)）\n\
+  *   16 英尺长，2.25 英寸的热敏纸卷（[`www.adafruit.com/product/2755`](https://www.adafruit.com/product/2755)）\n\
+  *   micro:bit\n*   一些鳄鱼夹和电线\n\n迷你热敏收据打印机非常适合通过 UART 接口与 micro:bit 进行接口。图 4-23 显示了\
+  \ micro:bit 和打印机之间的连接图。\n\n![images/A454859_1_En_4_Fig23_HTML.jpg](img/A454859_1_En_4_Fig23_HTML.jpg)\n\
+  \n图 4-23\n\nUART 通信的连接图\n\n以下步骤指导您如何将打印机与 micro:bit 连接。\n\n1.  打印机的背面有两个 3 引脚连接器——一个用于电源，一个用于串行通信。\n\
+  2.  首先，将提供的数据线连接到打印机。数据线有三根线——黑色、黄色和绿色。\n    *   黑色 = GND\n    *   黄色 = 打印机的数据输入（RX）\n\
+  \    *   绿色 = 打印机的数据输出（TX） \n3.  将数据线连接到 micro:bit，如图 4-1 所示。\n    *   将黑色线连接到 micro:bit\
+  \ GND\n    *   将黄色线连接到 micro:bit 引脚 0 \n4.  将打印机的电源线通过雌性 DC 电源适配器连接到 5V 2A 开关电源并供电。列表\
+  \ 4-7 显示了可以通过 UART 发送到打印机进行打印的示例代码。使用 Mu 编辑器将其闪存到 micro:bit。\n\n```\n    from microbit\
+  \ import *\n    uart.init(baudrate=19200, bits=8, parity=None, stop=1,tx=pin0)\n\
+  \    while True:\n    if button_a.was_pressed():\n    uart.write('Button A was pressed\\\
+  x0A\\x0A')\n    elif button_b.was_pressed():\n    uart.write('Button B was pressed\\\
+  x0A\\x0A')\n    sleep(100)\n    列表 4-7\n    发送文本到打印机\n    ```\n\n5.  闪存代码后，只需按下并释放内置按钮\
+  \ A 和 B 以测试代码。每个消息末尾的 `\\x0A` 是换行符的十六进制代码。  \n6.  `uart.init()` 函数使用指定的参数在指定的 tx\
+  \ 和 rx 引脚上初始化串行通信。为了正确通信，参数必须在两个设备上相同。以下是可以使用的参数列表。\n    *   `baudrate`: 通信速度（9600、14400、19200、28800、38400、57600\
+  \ 或 115200）。热敏打印机默认为 19200bps 波特率。\n\n```\n        uart.init(baudrate=9600, bits=8,\
+  \ parity=None, stop=1,tx=pin0)\n        ```\n\n*   `bits`: 定义传输的字节大小。\n\n```\n \
+  \       uart.init(baudrate=9600, bits=8, parity=None, stop=1,tx=pin0)\n        ```\n\
+  \n*   `parity`: 定义如何检查奇偶校验，可以是 `None`、`microbit.uart.ODD` 或 `microbit.uart.EVEN`。\n\
+  \n```\n        uart.init(baudrate=9600, bits=8, parity=None, stop=1,tx=pin0)\n \
+  \       ```\n\n*   `stop`: 停止参数告诉停止位数量，对于此板必须是 1。\n\n```\n        uart.init(baudrate=9600,\
+  \ bits=8, parity=None, stop=1,tx=pin0)\n        ```\n\n*   `tx`: 这是用于传输数据引脚。将此引脚连接到\
+  \ UART 设备的 RX 引脚。前面的代码使用 micro:bit 引脚 0 连接到打印机的 RX 引脚。\n\n```\n        uart.init(baudrate=9600,\
+  \ bits=8, parity=None, stop=1,tx=pin0)\n        ```\n\n*   `rx`: 这是用于接收数据引脚。将此引脚连接到\
+  \ UART 设备的 TX 引脚。前面的代码仅向计算机传输数据，不用于接收，因此可以忽略 rx 参数。\n    *   `uart.write()` 函数用于将字节数据缓冲区写入\
+  \ UART 总线。您可以将任何文本输入到此函数：\n\n```\n        uart.write('Button A was pressed\\x0A\\\
+  x0A')\n        ```\n\n## 摘要\n\n在本章中，您学习了 micro:bit 边缘连接器中的 21 个 I/O 引脚。然后您基于数字、模拟、触摸、I2C、SPI\
+  \ 和 UART 构建了一些简单项目，以了解它们如何与 micro:bit 一起工作。\n\n在下一章中，您将深入了解 micro:bit 内置的加速度计和指南针（磁力计）。\n\
+  \n"
+- "# 5. 使用加速度计和指南针\n\nmicro:bit 板内置加速度计和指南针，允许您构建响应地球加速度和磁场的应用程序。\n\n在本章中，您将学习如何读取内置的加速度计和指南针（磁力计）以使用\
+  \ MicroPython 构建应用程序。\n\n## 加速度计\n\nmicro:bit 有一个板载的 NXP/Freescale MMA8652 芯片（见图\
+  \ 5-1），这是一个三轴加速度计，可以用来测量加速度。加速度计内部连接到 micro:bit 的 I2C 总线。\n\n![images/A454859_1_En_5_Fig1_HTML.jpg](img/A454859_1_En_5_Fig1_HTML.jpg)\n\
+  \n图 5-1\n\nmicro:bit 加速度计\n\n\n\n### 加速器读取\n\n加速度计测量沿三个轴的加速度或运动（见图 5-2）：x 轴和 y 轴（水平面），以及\
+  \ z 轴（垂直面），它相对于自由落体运动的经验。这通常被称为 g 力。使用 micro:bit 的加速度计，您将获得 mG（毫 G）的加速度值。\n\n1000mG\
+  \ = 1G\n\n![images/A454859_1_En_5_Fig2_HTML.jpg](img/A454859_1_En_5_Fig2_HTML.jpg)\n\
+  \n图 5-2\n\n加速度计的三个轴（图片来源：micro:bit 基金会）\n\n当您将 micro:bit 板放置在地球表面时，它将测量由于地球重力产生的加速度，向上为\
+  \ g ≈ 9.81 m/s²。micro:bit 加速度计可以测量 +2g 和 -2g 之间的加速度。这个范围适用于广泛的用途。\n\n列表 5-1 展示了获取沿三个轴的值的\
+  \ MicroPython 代码。\n\n```\nfrom microbit import *\nwhile True:\nx = accelerometer.get_x()\n\
+  y = accelerometer.get_y()\nz = accelerometer.get_z()\nprint(\"x, y, z:\", x, y,\
+  \ z)\nsleep(500)\n```\n\n将此代码输入 Mu 编辑器，然后单击 Repl 按钮，再单击 Flash 按钮将代码上传到 micro:bit。将\
+  \ micro:bit 板平放，LED 在最高角，不要拔掉 USB 线。\n\n您将得到类似于图 5-3 所示的输出。\n\n![images/A454859_1_En_5_Fig3_HTML.jpg](img/A454859_1_En_5_Fig3_HTML.jpg)\n\
+  \n图 5-3\n\nx、y 和 z 平面的加速度计读取\n\n您可以看到 x 和 y 轴的加速度值接近 0，而 z 轴的加速度值接近 1024。如果您沿 x\
+  \ 轴缓慢倾斜 micro:bit，您可以将其值改变为接近 0。值 0 表示您的 micro:bit 板处于水平状态。电子水平仪中也使用了类似的技术来检测 x\
+  \ 和 y 轴的水平状态。\n\n您可以使用 `accelerometer.get_values()` 函数实现相同的结果。它以三个整数的元组形式输出 x、y\
+  \ 和 z 轴的加速度值。\n\n注意\n\n元组是 Python 不变对象的序列。元组的行为就像列表一样，但一旦分配了元组的元素，就不能更改。元组使用括号来包含对象。您还可以在元组中存储不同类型的对象。\n\
+  \ntuple = ([1,2], (3,4), “micropython”, 2017)\n\n列表 5-2 展示了读取沿三个轴的加速度值的相同代码实现。\n\
+  \n```\nfrom microbit import *\nwhile True:\nresult = accelerometer.get_values()\n\
+  print(\"Values:\", result)\nsleep(500)\n```\n\n图 5-4 显示了当您将 micro:bit 平放，LED 在顶部时的输出。\n\
+  \n![images/A454859_1_En_5_Fig4_HTML.jpg](img/A454859_1_En_5_Fig4_HTML.jpg)\n\n图\
+  \ 5-4\n\n沿三个轴读取加速度\n\n### 构建水平仪\n\n水平仪、气泡水平仪或简单地称为水平仪，是一种用于指示表面是否沿 x 轴水平的仪器。不同的水平仪可能被木匠、石匠、砖匠、其他建筑行业工人、测量员、机床工和其他金属工人以及在某些摄影或视频工作中使用。\n\
+  \n列表 5-3 展示了如何编写简单水平仪的示例代码。\n\n```\nfrom microbit import *\nwhile True:\nval = accelerometer.get_x()\n\
+  if val > 0:\ndisplay.show(Image.ARROW_W)\nelif val < 0:\ndisplay.show(Image.ARROW_E)\n\
+  else:\ndisplay.show(Image.YES)\n```\n\n当它检测到水平仪时，此代码将显示 `YES` 图像（勾号）。否则，它将显示左箭头或右箭头，您可以倾斜\
+  \ micro:bit 以获得水平仪。\n\n### 计算总加速度\n\n总加速度可以使用勾股定理计算，如下所示。该公式使用 x 轴和 y 轴的加速度来计算总加速度。\n\
+  \n![ $$ acceleration=\\sqrt{x²+{y}²} $$ ](img/A454859_1_En_5_Chapter_Equa.gif)\n\
+  \n如果您想的话，您还可以使用 x、y 和 z 轴的加速度来计算总加速度。\n\n![ $$ acceleration=\\sqrt{x²+{y}²+{z}²}\
+  \ $$ ](img/A454859_1_En_5_Chapter_Equb.gif)\n\n列表 5-4 展示了使用所有三个轴的加速度值计算总加速度（毫 G）的\
+  \ MicroPython 代码。\n\n```\nfrom microbit import *\nimport math\nwhile True:\nx =\
+  \ accelerometer.get_x()\ny = accelerometer.get_y()\nz = accelerometer.get_z()\n\
+  acceleration = math.sqrt(x**2 + y**2 + z**2)\nprint(\"acceleration\", acceleration)\n\
+  sleep(500)\n```\n\n图 5-5 显示了移动 micro:bit 板时的总加速度。\n\n![images/A454859_1_En_5_Fig5_HTML.jpg](img/A454859_1_En_5_Fig5_HTML.jpg)\n\
+  \n图 5-5\n\n总加速度\n\n### 手势检测\n\nmicro:bit 的内置加速度计还可以用于创建基于手势的交互式应用程序。以下手势由 micro:bit\
+  \ 识别。\n\n*   向上\n*   向下\n*   向左\n*   向右\n*   面朝上\n*   面朝下\n*   自由落体\n*   摇晃\n\n\
+  图 5-6 显示了如何通过手持 micro:bit 来执行这些手势。\n\n![images/A454859_1_En_5_Fig6_HTML.jpg](img/A454859_1_En_5_Fig6_HTML.jpg)\n\
+  \n图 5-6\n\n使用 micro:bit 执行手势（例如，向上）\n\n除了这些基本手势外，您还可以使用 micro:bit 检测一些与重力相关的先进手势。它们是：\n\
+  \n*   2G\n*   4G\n*   8G\n\n\n\n### 检测当前手势\n\nMicroPython 提供了一些有用的函数，您可以使用加速度计与手势检测一起工作。\n\
+  \n列表 5-5 展示了如何使用 MicroPython 通过 micro:bit 检测当前手势的简单示例。\n\n```\nfrom microbit import\
+  \ *\nlast_gesture = \"\"\nwhile True:\ncurrent_gesture = accelerometer.current_gesture()\n\
+  sleep(100)\nif current_gesture is not last_gesture:\nlast_gesture = current_gesture\n\
+  print('>{g:s}<'.format(g=current_gesture))\nListing 5-5\n检测并打印当前手势\n```\n\n在 Mu\
+  \ 编辑器中输入代码，然后将其闪存到 micro:bit 并通过 REPL 运行。当您用手握住 micro:bit 进行手势时，终端窗口将打印检测到的手势名称，如图\
+  \ 5-7 所示。您最后执行的手势可以在列表的末尾找到。\n\n![images/A454859_1_En_5_Fig7_HTML.jpg](img/A454859_1_En_5_Fig7_HTML.jpg)\n\
+  \n图 5-7\n\n输出显示当前手势\n\n`accelerometer.current_gesture()` 函数返回当前手势的名称作为字符串。列表 5-6\
+  \ 列出了您可以使用 MicroPython 使用的每个手势的有效名称。当您执行新的手势时，`accelerometer.current_gesture()`\
+  \ 函数将此值存储在 `current_gesture` 中。如果 `last_gesture` 不同，则将其更新为此新值，并在 REPL 屏幕上打印手势名称。\n\
+  \n```\nup\ndown\nleft\nright\nface up\nface down\nfreefall\nshake\n3g\n6g\n8g\n\
+  Listing 5-6\n有效手势名称\n```\n\n列表 5-7 展示了用于检测“向上”手势的 MicroPython 代码。如果它检测到“向上”手势，则\
+  \ LED 屏幕将显示“HAPPY”图像；否则，将显示“ANGRY”图像。`accelerometer.current_gesture()` 函数返回您执行的手势名称。然后它将返回的手势名称与“向上”字符串进行比较。如果两者相等，则\
+  \ LED 屏幕将显示“HAPPY”面容；否则，屏幕将显示“SAD”图像。\n\n```\nfrom microbit import *\nwhile True:\n\
+  gesture = accelerometer.current_gesture()\nif gesture == \"face up\":\ndisplay.show(Image.HAPPY)\n\
+  else:\ndisplay.show(Image.ANGRY)\nListing 5-7\n检测“向上”手势\n```\n\n此代码可以使用 `accelerometer.is_gesture(name)`\
+  \ 函数重写以实现相同的应用，如列表 5-8 所示。\n\n```\nfrom microbit import *\nwhile True:\nif accelerometer.is_gesture(\"\
+  face up\"):\ndisplay.show(Image.HAPPY)\nelse:\ndisplay.show(Image.ANGRY)\nListing\
+  \ 5-8\n检测“向上”手势\n```\n\n`accelerometer.is_gesture(name)` 函数如果给定的手势当前处于活动状态，则返回 true；否则，返回\
+  \ false。\n\n如果您想在用户完成后获取手势，可以使用 `accelerometer.was_gesture(name)`。列表 5-9 展示了获取先前手势的示例代码。\n\
+  \n```\nfrom microbit import *\nwhile True:\ndisplay.show('8')\nif accelerometer.was_gesture('shake'):\n\
+  display.clear()\nsleep(1000)\ndisplay.scroll(\"shaked\")\nsleep(10)\nListing 5-9\n\
+  检测 micro:bit 是否被摇晃\n```\n\n### 获取手势历史记录\n\n您可以使用 `accelerometer.get_gestures()`\
+  \ 函数获取手势历史记录，如列表 5-10 所示。它返回一个包含手势历史记录的元组。最近的动作手势在元组中列在最后。\n\n```\nfrom microbit\
+  \ import *\ngestList = []\nwhile True:\ngestures = accelerometer.get_gestures()\n\
+  print(len(gestures))\nif len(gestures) == 1:\ngestList.append(gestures[0])\nsleep(500)\n\
+  print(\"History: \"+str(gestList))\nListing 5-10\n获取手势历史记录\n```\n\n使用 Mu 编辑器，输入并闪存此代码到\
+  \ micro:bit。然后打开 REPL 交互式外壳，用手握住 micro:bit 执行一些手势。您将获得图 5-8 所示的输出。\n\n![images/A454859_1_En_5_Fig8_HTML.jpg](img/A454859_1_En_5_Fig8_HTML.jpg)\n\
+  \n图 5-8\n\n手势历史记录 注意\n\n`get_gestures()` 方法可能存在错误，您可能无法在程序中获得预期的输出。当您使用列表 5-10 中的代码启动\
+  \ REPL 会话时，Mu 编辑器有时可能看起来冻结或无响应。\n\n## 罗盘\n\nMicro:bit 配备了基于 NXP/Freescale MAG3110\
+  \ 的内置罗盘，它是一个三轴磁力计传感器，可以通过 I2C 总线访问。罗盘还可以作为金属探测器。图 5-9 显示了 NXP/Freescale MAG3110\
+  \ 芯片，您将在 micro:bit 板的背面看到它。\n\n![images/A454859_1_En_5_Fig9_HTML.jpg](img/A454859_1_En_5_Fig9_HTML.jpg)\n\
+  \n图 5-9\n\nmicro:bit 罗盘\n\n### 校准罗盘\n\n在使用罗盘之前，您应该校准它以确保正确的读取。每次在新的位置使用罗盘时进行校准也是明智的。\n\
+  \n在某些情况下，当需要校准罗盘时，micro:bit 将自动提示用户进行校准。但是，也可以使用 `compass.calibrate()` 函数手动启动校准序列。\n\
+  \n要校准罗盘，请将 micro:bit 旋转，直到在显示屏的外边缘绘制一个像素圆圈。\n\n图 5-10 显示了校准 micro:bit 罗盘的过程。成功校准罗盘后，micro:bit\
+  \ 显示屏将显示一个笑脸在 LED 显示屏上。\n\n![images/A454859_1_En_5_Fig10_HTML.jpg](img/A454859_1_En_5_Fig10_HTML.jpg)\n\
+  \n图 5-10\n\n校准 micro:bit 罗盘\n\n### 读取罗盘值\n\n当您想使用 micro:bit 罗盘确定方向时，您只需测量 x 和 y\
+  \ 轴上的磁场强度。图 5-11 显示了您可以使用以获取磁场强度的三个轴——x、y 和 z。\n\n![images/A454859_1_En_5_Fig11_HTML.jpg](img/A454859_1_En_5_Fig11_HTML.jpg)\n\
+  \n图 5-11\n\n罗盘读取三个轴\n\n列表 5-11 展示了用于读取 x 和 y 轴上磁场强度的示例代码。`compass.get_y()` 和 `compass.get_x()`\
+  \ 函数返回 x 和 y 轴上的磁场强度。\n\n```\nfrom microbit import *\ncompass.calibrate()\nwhile\
+  \ True:\nx = compass.get_x()\ny = compass.get_y()\nprint(\"x reading: \", x, \"\
+  , y reading: \", y)\nsleep(500)\nListing 5-11\n读取 x 和 y 轴上的磁场强度\n```\n\n图 5-12 显示了使用\
+  \ Mu 运行此代码时的输出。如您所见，更强的磁场用更大的值表示。\n\n![images/A454859_1_En_5_Fig12_HTML.jpg](img/A454859_1_En_5_Fig12_HTML.jpg)\n\
+  \n图 5-12\n\nx 和 y 轴上的磁场\n\n\n\n### 获取指南针方向\n\n指南针方向表示从北开始，顺时针方向的角度，以度数表示，范围从 0 到\
+  \ 360 度。北设置为 0 度。例如，指南针方向 45 度表示西方方向。\n\nmicro:bit 指南针的 x 和 y 轴的磁场可以用来通过以下公式计算指南针方向值。\n\
+  \n1.  首先，使用`math.atan2()`函数计算 x 和 y 值的反正切。你将得到以弧度为单位的结果。\n\n    ```\n    反正切 = math.atan2(y,x)\n\
+  \    ```\n\n2.  然后，通过乘以 180 除以π将弧度转换为度。\n\n    ```\n    度数（指南针方向）= math.atan2(y,x)\
+  \ * 180 / math.pi\n    ```\n\n列表 5-12 展示了可以用来使用 x 和 y 值计算指南针方向的示例代码。相同的代码可以在[`http://microbit-challenges.readthedocs.io/en/latest/tutorials/compass.html`](http://microbit-challenges.readthedocs.io/en/latest/tutorials/compass.html)找到，并被本书用来演示输出。\n\
+  \n```\nimport math\nfrom microbit import *\ncompass.calibrate()\nwhile True:\nx\
+  \ = compass.get_x()\ny = compass.get_y()\nangle = math.atan2(y,x) * 180 / math.pi\n\
+  print(\"x\", x, \" y\", y)\nprint(\"方向: \", angle)\nsleep(500)\n```\n\n图 5-13 展示了此代码的输出。它显示了\
+  \ x 和 y 轴的磁场，以及计算出的指南针方向（方向）的度数。\n\n![images/A454859_1_En_5_Fig13_HTML.jpg](img/A454859_1_En_5_Fig13_HTML.jpg)\n\
+  \n图 5-13\n\nx 和 y 轴以及指南针方向的输出\n\n然而，使用 MicroPython，你可以使用`compass.heading()`函数轻松地获取从\
+  \ 0 到 360 度的指南针方向。\n\n注意\n\n当指南针需要校准时，`compass-heading`函数返回`-1004`。\n\n列表 5-13 展示了可以用来读取指南针方向的简单代码。\n\
+  \n```\nfrom microbit import *\ncompass.calibrate()\nwhile True:\nheading = compass.heading()\n\
+  print(\"heading: \", heading)\nsleep(500)\n```\n\n图 5-14 展示了当使用 Mu 运行列表 5-13 时的输出。它显示了以度为单位的指南针方向值。\n\
+  \n![images/A454859_1_En_5_Fig14_HTML.jpg](img/A454859_1_En_5_Fig14_HTML.jpg)\n\n\
+  图 5-14\n\n以度为单位的指南针方向值\n\n你可以修改此代码以在 micro:bit 显示屏上显示指向北方的方位。列表 5-14 展示了可以用来使用`ALL_CLOCKS`图像列表显示指南针方向的示例\
+  \ micro:bit 代码。\n\n```\nfrom microbit import *\ncompass.calibrate()\nwhile True:\n\
+  sleep(100)\nneedle = ((15 - compass.heading()) // 30) % 12\ndisplay.show(Image.ALL_CLOCKS[needle])\n\
+  ```\n\n此代码在 micro:bit 显示屏上显示指南针方向（见图 5-15），并在你旋转 micro:bit 板时更新它。\n\n![images/A454859_1_En_5_Fig15_HTML.jpg](img/A454859_1_En_5_Fig15_HTML.jpg)\n\
+  \n图 5-15\n\n指向西南方的指南针方向\n\n## 摘要\n\n在本章中，你使用 micro:bit 加速度计和指南针构建了几个应用程序。手势检测是 MicroPython\
+  \ 最有趣的功能之一，与加速度计结合使用。\n\n在下一章中，你将学习如何连接扬声器并使用 micro:bit 的音乐库编写应用程序来制作旋律。\n\n"
+- '# 6. 与音乐一起工作
+
+
+  在本章中，你将学习如何使用 micro:bit 音乐库构建和播放简单的曲调。音乐库允许你通过组合音符、八度、节拍（持续时间）、升降号（降调和升调）等来构建音乐。你还可以在你的应用程序中使用内置的旋律。
+
+
+  默认情况下，音乐模块期望扬声器通过 micro:bit 的引脚 0 连接。然而，你可以通过定义输出引脚来覆盖默认的引脚 0，使用任何模拟引脚连接扬声器（或多个扬声器）。
+
+
+
+
+  ## 连接扬声器
+
+
+  您可以通过边缘连接器将扬声器连接到 micro:bit 的引脚 0。一个 8 欧姆的扬声器与 micro:bit 配合使用以产生音频是理想的。图 6-1 显示了可以与
+  micro:bit 一起使用的小型 8 欧姆扬声器（[`https://www.kitronik.co.uk/3341-thin-speaker.html`](https://www.kitronik.co.uk/3341-thin-speaker.html)）。
+
+
+  ![images/A454859_1_En_6_Fig1_HTML.jpg](img/A454859_1_En_6_Fig1_HTML.jpg)
+
+
+  图 6-1
+
+
+  0.25W 8-ohm 40mm 薄型扬声器的前后视图（图片由 Kitronik 提供，[`https://www.kitronik.co.uk`](https://www.kitronik.co.uk)）
+
+
+  扬声器有两根线，正极（红色）和负极（黑色）。一些扬声器使用不同颜色的代码来区分正负极。在使用某些扬声器之前，您必须将电线焊接在焊盘上。图 6-2 显示了如何使用边缘连接器扩展板将扬声器与
+  micro:bit 连接。扬声器不使用单独的电源线，而是从引脚 0 获取电源。
+
+
+  ![images/A454859_1_En_6_Fig2_HTML.jpg](img/A454859_1_En_6_Fig2_HTML.jpg)
+
+
+  图 6-2
+
+
+  micro:bit 和扬声器之间的接线
+
+
+  1.  将扬声器的正极连接到 micro:bit 的引脚 0。
+
+  2.  将扬声器的负极连接到 micro:bit 的 GND。
+
+
+  只需使用鳄鱼夹（[`https://www.kitronik.co.uk/2407-crocodile-leads-pack-of-10.html`](https://www.kitronik.co.uk/2407-crocodile-leads-pack-of-10.html)）来建立这些连接（见图
+  6-3）。
+
+
+  ![images/A454859_1_En_6_Fig3_HTML.jpg](img/A454859_1_En_6_Fig3_HTML.jpg)
+
+
+  图 6-3
+
+
+  使用鳄鱼夹将 micro:bit 和扬声器连接起来（图片归功于 learnlearn.uk 的 micro:bit）
+
+
+  当将鳄鱼夹连接到 micro:bit 时，请确保夹子与板垂直，以免接触 micro:bit 边缘连接器上的任何相邻连接器（见图 6-4）。
+
+
+  ![images/A454859_1_En_6_Fig4_HTML.jpg](img/A454859_1_En_6_Fig4_HTML.jpg)
+
+
+  图 6-4
+
+
+  将鳄鱼夹垂直连接到板上的 micro:bit（图片归功于 Monk Makes，[`https://www.monkmakes.com/`](https://www.monkmakes.com/)）
+
+
+  或者，您可以使用边缘连接器扩展板来使设置更整洁，如图 6-5 所示。除了构建设置外，您还需要以下组件。
+
+
+  ![images/A454859_1_En_6_Fig5_HTML.jpg](img/A454859_1_En_6_Fig5_HTML.jpg)
+
+
+  图 6-5
+
+
+  将鳄鱼夹垂直连接到板上的 micro:bit（图片由 Kitronik 提供，[`https://www.kitronik.co.uk`](https://www.kitronik.co.uk)）
+
+
+  *   边缘连接器扩展板
+
+  *   面板
+
+  *   公/母跳线（[`https://www.kitronik.co.uk/4129-jumper-wires-premium-mf-pack-of-10.html`](https://www.kitronik.co.uk/4129-jumper-wires-premium-mf-pack-of-10.html)）
+
+
+  您无法控制 micro:bit 发出的声音的音量。但是，您可以通过向 micro:bit 添加电位器（音量控制）来控制音量，如图 6-6 所示。
+
+
+  ![images/A454859_1_En_6_Fig6_HTML.jpg](img/A454859_1_En_6_Fig6_HTML.jpg)
+
+
+  图 6-6
+
+
+  向 micro:bit 添加电位器以控制音量
+
+
+  一些供应商提供内置放大器的扬声器以产生更大的声音。如果您需要，Monk Makes 出售带有内置放大器的 micro:bit 扬声器（[`https://www.monkmakes.com/mb_speaker/`](https://www.monkmakes.com/mb_speaker/)）。您可以使用鳄鱼夹将其连接到
+  micro:bit。如图 6-7 所示，它使用三根线进行连接，并从 micro:bit 的 3V 引脚获取额外的电源。表 6-1 显示了两个板之间的引脚连接。
+
+
+  ![images/A454859_1_En_6_Fig7_HTML.jpg](img/A454859_1_En_6_Fig7_HTML.jpg)
+
+
+  图 6-7
+
+
+  Monk Makes 为 micro:bit 设计的扬声器（图片归功于 Monk Makes，[`https://www.monkmakes.com/`](https://www.monkmakes.com/)）
+
+
+  表 6-1
+
+
+  Monk Makes 扬声器与 micro:bit 之间的接线
+
+
+  | 扬声器 | micro:bit |
+
+  | --- | --- |
+
+  | IN | 引脚 0 |
+
+  | 3V | 3V |
+
+  | GND | GND |
+
+
+  如果您想通过多个扬声器播放声音，可以通过不同的模拟引脚将多个扬声器连接到 micro:bit。但是，您必须在代码中仔细定义每个扬声器的输出引脚。
+
+
+  ### 使用耳机
+
+
+  如果您没有扬声器，您仍然可以使用 micro:bit 和耳机。您可以通过切断耳机插头并将引线连接到 micro:bit 的 GND 和引脚 0 来连接耳机。
+
+
+  您还可以使用鳄鱼夹将扬声器连接到 micro:bit，而无需切断插头。以下列表解释了如何连接鳄鱼夹到耳机插头，如图 6-8 所示。
+
+
+  ![images/A454859_1_En_6_Fig8_HTML.jpg](img/A454859_1_En_6_Fig8_HTML.jpg)
+
+
+  图 6-8
+
+
+  将耳机连接到 micro:bit
+
+
+  1.  取两根鳄鱼夹（黑色和红色）。
+
+  2.  将黑色鳄鱼夹的一端连接到 micro:bit 的 GND，另一端连接到耳机插头的底部。
+
+  3.  将红色鳄鱼夹的一端连接到 micro:bit 的引脚 0，另一端连接到耳机插头的尖端。
+
+
+  但是，有现成的音频线可以快速将耳机或耳机连接到 micro:bit。图 6-9 显示了一根带有 3.5mm 插孔和两个鳄鱼夹的音频线。您只需将耳机插头连接到音频线的
+  3.5mm 插孔，并将两个鳄鱼夹连接到 micro:bit。
+
+
+  ![images/A454859_1_En_6_Fig9_HTML.jpg](img/A454859_1_En_6_Fig9_HTML.jpg)
+
+
+  图 6-9
+
+
+  micro:bit 音频线（图片由 Kitronik 提供，[`https://www.kitronik.co.uk/5622-audio-cable-for-bbc-microbit.html`](https://www.kitronik.co.uk/5622-audio-cable-for-bbc-microbit.html)）
+
+
+
+
+  ### 内置旋律
+
+
+  开始使用 micro:bit 音乐库的最简单方法就是使用内置旋律。它提供了一套内置旋律，您可以使用简单的 MicroPython 代码来播放。
+
+
+  以下列表展示了您可以用来播放音乐的几个有趣的内置旋律。（来源：[`http://microbit-micropython.readthedocs.io/en/latest/music.html`](http://microbit-micropython.readthedocs.io/en/latest/music.html)
+  `.`）
+
+
+  *   `DADADADUM`：贝多芬 C 小调第 5 交响曲的开头。
+
+  *   `ENTERTAINER`：斯科特·乔普林的拉格泰姆经典作品《娱乐者》的开头片段。
+
+  *   `PRELUDE`：巴赫的 48 首前奏曲与赋格曲中 C 大调第一首前奏曲的开头。
+
+  *   `ODE`：贝多芬 D 小调第 9 交响曲《欢乐颂》的主题。
+
+  *   `NYAN`：Nyan Cat 主题（[`http://www.nyan.cat/`](http://www.nyan.cat/)）。作曲者未知。这是为了教育目的的合理使用。
+
+  *   `RINGTONE`：听起来像手机铃声的东西。用来表示有新消息到来。
+
+  *   `FUNK`：为特工和犯罪大师准备的 funk 低音线。
+
+  *   `BLUES`：布鲁斯 12 小节摇摆低音线。
+
+  *   `BIRTHDAY`：“祝你生日快乐……”。关于版权状态，请参阅[`http://www.bbc.co.uk/news/world-us-canada-34332853`](http://www.bbc.co.uk/news/world-us-canada-34332853)。
+
+  *   `WEDDING`：瓦格纳歌剧《罗恩格林》中的婚礼进行曲。
+
+  *   `FUNERAL`：“葬礼进行曲”，也称为肖邦的 B 小调第 2 号钢琴奏鸣曲，作品 35。
+
+  *   `PUNCHLINE`：表示一个笑话已经讲完的有趣片段。
+
+  *   `PYTHON`：约翰·菲利普·苏萨的进行曲《自由钟》。这是“蒙提·派森飞行马戏团”的主题，Python 编程语言就是以它命名的。
+
+  *   `BADDY`：默片时代坏人的入场。
+
+  *   `CHASE`：默片时代的追逐场景。
+
+  *   `BA_DING`：表示有事情发生的短信号。
+
+  *   `WAWAWAWAA`：非常悲伤的长号声。
+
+  *   `JUMP_UP`：用于游戏，表示向上移动。
+
+  *   `JUMP_DOWN`：用于游戏，表示向下移动。
+
+  *   `POWER_UP`：表示解锁成就的欢快号角。
+
+  *   `POWER_DOWN`：表示失去成就的悲伤号角。
+
+
+  让我们编写简单的 MicroPython 代码来播放旋律`BIRTHDAY`。列表 6-1 展示了完整的 MicroPython 代码。
+
+
+  ```
+
+  from microbit import *
+
+  import music
+
+  music.play(music.BIRTHDAY)
+
+  ```
+
+
+  列表 6-1
+
+  播放旋律
+
+
+  代码的第二行从 MicroPython 中导入音乐库。然后，它使用`music.play()`函数播放“祝你生日快乐……”内置旋律。您必须提供旋律名称（即`BIRTHDAY`）作为输入。您可以使用不同的旋律名称修改代码。
+
+
+  您可以通过添加`loop=True`关键字来连续播放旋律，如列表 6-2 所示。
+
+
+  ```
+
+  from microbit import *
+
+  import music
+
+  music.play(music.BIRTHDAY, loop=True)
+
+  ```
+
+
+  列表 6-2
+
+  连续播放旋律
+
+
+  默认情况下，音乐模块期望扬声器通过引脚 0 连接。如果您想将扬声器连接到不同的引脚，比如引脚 1（见图 6-10），请编写列表 6-3 中所示的代码。
+
+
+  ![images/A454859_1_En_6_Fig10_HTML.jpg](img/A454859_1_En_6_Fig10_HTML.jpg)
+
+
+  图 6-10
+
+  将扬声器连接到引脚 1
+
+
+  ```
+
+  from microbit import *
+
+  import music
+
+  music.play(music.BIRTHDAY, pin=pin1, loop=True)
+
+  ```
+
+
+  列表 6-3
+
+  通过将扬声器连接到引脚 1 来播放旋律
+
+
+  ### 创建自己的旋律
+
+
+  在音乐中，音符是声音的音调和持续时间。以下是与英语音乐一起使用的基音符。
+
+
+  C, D, E, E, F, G, A, B
+
+
+  在新拉丁音乐中，同样的事情可以写成以下形式。
+
+
+  Do, Re, Me, Fa, Sol, La, Si
+
+
+  使用 MicroPython，您可以轻松地播放单个音符或一组音符的序列。
+
+
+  让我们从一个单个音符开始。列表 6-4 展示了播放音乐音符 C 的 MicroPython 代码。使用此代码，您可以通过按下 micro:bit 板上的内置按钮
+  A 来播放音符。在用 micro:bit 运行您的代码之前，请将鳄鱼夹连接回引脚 0。
+
+
+  ```
+
+  from microbit import *
+
+  import music
+
+  while True:
+
+  if button_a.is_pressed():
+
+  # 播放 ''C''
+
+  music.play(''C'')
+
+  ```
+
+
+  列表 6-4
+
+  播放单个音乐音符
+
+
+  您还可以按顺序播放多个音乐音符以制作旋律。列表 6-5 中所示的代码播放了五个基本音乐音符。
+
+
+  ```
+
+  from microbit import *
+
+  import music
+
+  while True:
+
+  if button_a.is_pressed():
+
+  # 播放 ''C''
+
+  music.play(''C'')
+
+  # 播放 ''D''
+
+  music.play(''D'')
+
+  # 播放 ''E''
+
+  music.play(''E'')
+
+  # 播放 ''F''
+
+  music.play(''F'')
+
+  # 播放 ''G''
+
+  music.play(''G'')
+
+  # 播放 ''A''
+
+  music.play(''A'')
+
+  # 播放 ''B''
+
+  music.play(''B'')
+
+  ```
+
+
+  列表 6-5
+
+  播放音乐音符
+
+
+  列表 6-5 中的代码也可以用几行代码来产生相同的结果，如列表 6-6 所示。
+
+
+  ```
+
+  from microbit import *
+
+  import music
+
+  tune = ["C", "D", "E", "F", "G"]
+
+  music.play(tune)
+
+  ```
+
+
+  列表 6-6
+
+  播放音乐音符
+
+
+  您可以使用音符名称 R 在旋律中创建静音。例如，列表 6-7 中的代码将在音乐音符 E 和 F 之间添加静音。
+
+
+  ```
+
+  from microbit import *
+
+  import music
+
+  tune = ["C", "D", "E", "R", "F", "G"]
+
+  music.play(tune)
+
+  ```
+
+
+  ### 使用八度
+
+
+  在音乐中，八度或完美八度是一个音符与另一个音符之间的间隔，其频率是前者的一半或两倍。图 6-11 显示了一个有四个八度的键盘，从八度 2 到八度 5。
+
+
+  ![images/A454859_1_En_6_Fig11_HTML.jpg](img/A454859_1_En_6_Fig11_HTML.jpg)
+
+
+  图 6-11
+
+  有四个八度的键盘
+
+
+  每个八度有七个音乐音符，可以用字母后跟八度数来表示。
+
+
+  例如，音乐音符 C 属于八度 3，可以写成 C3。
+
+
+  列表 6-8 中的代码展示了播放八度 4 中的音乐音符 C 的代码。
+
+
+  ```
+
+  from microbit import *
+
+  import music
+
+  while True:
+
+  if button_a.is_pressed():
+
+  # 播放 ''C3''
+
+  music.play(''C3'')
+
+  ```
+
+
+  默认情况下，micro:bit 在八度 4 中播放音乐音符，除非您明确定义它，然后是音乐音符。换句话说，音乐音符 C 正好等同于 C4。
+
+
+  除了八度外，升降号（降调和升调）可以用音乐音符表示。降调用小写 b 表示，升调用#表示。列表 6-9 中的代码播放降 A 和升 C。
+
+
+  ```
+
+  from microbit import *
+
+  import music
+
+  while True:
+
+  if button_a.is_pressed():
+
+  # 播放 ''A-flat''
+
+  music.play(''Ab'')
+
+  # 播放 ''C-sharp''
+
+  music.play(''C#'')
+
+  ```
+
+
+  列表 6-9
+
+  使用升降号播放音乐音符
+
+
+  注意
+
+
+  八度的默认状态是 4。例如，如果您在代码中写入音乐音符 C，它将明确成为 C4。
+
+
+  ### 拍子
+
+
+  在音乐中，拍子是时间的基本单位。您可以使用以下方式指定带有拍子的音乐音符：
+
+
+  NOTE[octave][:duration]
+
+
+  持续时间指定由节奏设置函数定义的任意长度的时间（请参阅“设置节奏”部分）。
+
+
+  如果您想在八度 4 中播放音乐音符 C 三拍，您可以使用 MicroPython（列表 6-10）来编写它。
+
+
+  ```
+
+  from microbit import *
+
+  import music
+
+  while True:
+
+  if button_a.is_pressed():
+
+  # 播放 ''C4:3''
+
+  music.play(''C4:3'')
+
+  ```
+
+
+  列表 6-10
+
+  使用拍子播放音乐音符
+
+
+  默认情况下，micro:bit 以四拍长播放音乐音符，除非您明确定义拍子数。
+
+
+
+
+
+  ### 设置节拍
+
+
+  `music.set_tempo()` 函数可以将节拍（音乐作品的节奏）设置为你说得快或慢。使用此函数，你可以设置构成一个节拍的 tick 数。每个节拍以每分钟的特定频率播放，这种频率更熟悉，称为
+  bpm（每分钟节拍数）。让我们看看如何使用不同的参数设置节拍的几个示例。
+
+
+  如果你只需要更改节拍的定义，可以使用 `music.set_tempo()` 函数输入你想用来定义节拍的 tick 数（参见列表 6-11）。
+
+
+  ```
+
+  from microbit import *
+
+  import music
+
+  music.set_tempo(ticks=8) # 将 tick 设置为 8
+
+  music.play(''C4:3'')
+
+  列表 6-11
+
+  定义 tick 数
+
+  ```
+
+
+  如果你想更改节拍，设置每分钟的节拍数，如列表 6-12 所示。
+
+
+  ```
+
+  from microbit import *
+
+  import music
+
+  music.set_tempo(bpm=180) # 将 bpm 设置为 180
+
+  music.play(''C4:3'')
+
+  列表 6-12
+
+  定义每分钟节拍数
+
+  ```
+
+
+  你可以使用不带任何参数的 `music.set_tempo()` 函数来重置节拍为默认值 `ticks = 4` 和 `bpm = 120`（参见列表 6-13）。
+
+
+  ```
+
+  from microbit import *
+
+  import music
+
+  music.set_tempo() # 将 bpm 设置为 120，tick 设置为 4
+
+  music.play(''C4:3'')
+
+  列表 6-13
+
+  将节拍设置为默认值
+
+  ```
+
+
+  ### 获取节拍
+
+
+  `music.get_tempo()` 函数返回当前节拍作为整数元组。列表 6-14 显示了显示当前节拍的 MicroPython 代码。
+
+
+  ```
+
+  from microbit import *
+
+  import music
+
+  music.set_tempo(bpm=180, ticks=8) # 将 bpm 设置为 180，tick 设置为 8
+
+  tempo = music.get_tempo()
+
+  print("Current Tempo: ", tempo)
+
+  列表 6-14
+
+  获取当前节拍
+
+  ```
+
+
+  首先，使用 `music.set_tempo()` 函数和 `bpm=180`、`ticks=8` 设置节拍。然后使用 `music.get_tempo()`
+  函数显示当前节拍。此代码将产生图 6-12 中所示的输出。
+
+
+  ![images/A454859_1_En_6_Fig12_HTML.jpg](img/A454859_1_En_6_Fig12_HTML.jpg)
+
+
+  图 6-12
+
+
+  显示当前节拍
+
+
+  输出显示当前节拍为 180，后面跟着的 tick 数为 8。此函数可用于确认你在旋律中使用的是正确的节拍。
+
+
+  ### 重置属性
+
+
+  任何时候，你都可以使用 `music.reset()` 函数将以下音乐属性重置为默认值。它们如下：
+
+
+  *   ticks = 4
+
+  *   bpm = 120
+
+  *   duration = 4
+
+  *   octave = 4
+
+
+  ### 播放音高
+
+
+  在音乐中，音符的音高意味着音符有多高或多低。音符的音高可以用赫兹（Hertz）这个单位来衡量。使用 MicroPython，你可以使用 `music.pitch()`
+  函数来设置音符的频率。此函数与您使用的 `music.play()` 函数非常相似。`music.pitch()` 函数最重要的输入是频率和持续时间。
+
+
+  列表 6-15 显示了播放频率为 440Hz 的音调一秒钟的代码。持续时间在代码中表示为 `length`，它应该是以毫秒为单位。
+
+
+  ```
+
+  from microbit import *
+
+  import music
+
+  music.pitch(440, 1000)
+
+  列表 6-15
+
+  播放已知持续时间的音高
+
+  ```
+
+
+  如果你想连续播放音高，直到阻塞调用被中断，或者，在后台调用的情况下，设置新的频率或调用 `stop`，则将 `len` 设置为负数（即，-1）。列表 6-16
+  显示了在 440Hz 上连续播放音高的代码。
+
+
+  ```
+
+  from microbit import *
+
+  import music
+
+  music.pitch(440, -1)
+
+  列表 6-16
+
+  连续播放音高
+
+  ```
+
+
+  ## 摘要
+
+
+  在本章中，你学习了如何以各种方式将扬声器连接到 micro:bit。然后你学习了如何使用 micro:bit 的内置旋律和 micro:bit 音乐库构建新的旋律来编码以产生音乐。在下一章中，你将学习如何使用
+  micro:bit 的语音 API 将文本转换为语音，带有标点符号、音调和音素。
+
+
+  '
+- "# 7. 使用语音\n\n在前一章中，你学习了如何使用 micro:bit 的音乐库通过音乐库产生音乐来使用 micro:bit 的音频功能。除了这些，micro:bit\
+  \ 还提供了一个语音库，用于处理文本到语音转换，可以通过调整各种参数来产生类似于人类声音的声音。\n\n## 连接扬声器\n\n你可以使用与第 6 章“使用音乐”中相同的布线图将扬声器连接到\
+  \ micro:bit。你可以在 micro:bit 的引脚 0 和 GND 之间连接扬声器，而不是使用 micro:bit 的引脚 0 和 1 来连接扬声器，如图\
+  \ 7-1 所示。\n\n![images/A454859_1_En_7_Fig1_HTML.jpg](img/A454859_1_En_7_Fig1_HTML.jpg)\n\
+  \n图 7-1\n\n将扬声器连接到引脚 0 和 1\n\n语音库提供了处理语音和语音相关项目所需的所有功能。你可以在程序开头添加 `import speech`\
+  \ 语句来导入语音库。\n\n让我们从简单的代码开始，该代码用于将文本转换为语音（参见列表 7-1）。它将文本 `Hello, World` 转换为语音，你可以从扬声器中听到它。\n\
+  \n```\nfrom microbit import *\nimport speech\nspeech.say(\"Hello, World\")\n列表 7-1\n\
+  文本到语音转换\n```\n\n`speech.say()` 函数将英语文本转换为语音并从连接的扬声器播放。当你使用 micro:bit 运行此代码时，你可以听到一个类似于机器人的声音，英语发音半准确。声音质量并不令人惊叹，但相当可用。此外，`speech.say()`\
+  \ 函数提供了一些参数，你可以使用它们来更改默认声音。\n\n### 音色\n\n音乐声音或声音的品质或特性称为音色。你可以通过覆盖语音合成器用于产生它的某些参数来更改默认声音的品质。\n\
+  \n#### 音高\n\n音高定义了声音有多高或多低。可接受的值是 0（高）到 255（低）。你可以通过听以下歌手的声乐来了解音高。\n\n*   最高音高：Adam\
+  \ Lopez Costa 在 [`www.youtube.com/results?search_query=Adam+Lopez+Costa`](https://www.youtube.com/results?search_query=Adam+Lopez+Costa)\n\
+  *   最低音高：Barry White 在 [`www.youtube.com/results?search_query=Barry+White`](https://www.youtube.com/results?search_query=Barry+White)\n\
+  \n默认音高值为 64。列表 7-2 显示了你可以使用来设置声音音高的值类别。\n\n```\n0-20 不实用\n20-30 非常高\n30-40 高\n40-50\
+  \ 高正常\n50-70 正常\n70-80 低正常\n80-90 低\n90-255 非常低\n列表 7-2\n音高类别和值\n```\n\n列表 7-3 显示了产生不同音高类别的声音的\
+  \ MicroPython 代码。该代码使用每个类别中的平均值。\n\n```\nfrom microbit import *\nimport speech\n\
+  speech.say(\"Hello, World\")#默认音高为 64\nsleep(1000)\nspeech.say(\"Hello, World\"\
+  , pitch=10)# 不实用\nsleep(1000)\nspeech.say(\"Hello, World\", pitch=25)# 非常高\nsleep(1000)\n\
+  speech.say(\"Hello, World\", pitch=35)# 高\nsleep(1000)\nspeech.say(\"Hello, World\"\
+  , pitch=45)# 高正常\nsleep(1000)\nspeech.say(\"Hello, World\", pitch=60)# 正常\nsleep(1000)\n\
+  speech.say(\"Hello, World\", pitch=75)# 低正常\nsleep(1000)\nspeech.say(\"Hello, World\"\
+  , pitch=85)# 低\nsleep(1000)\nspeech.say(\"Hello, World\", pitch=170)# 非常低\n列表 7-3\n\
+  音高级别\n```\n\n\n\n#### 速度\n\n速度定义了设备交流的速度。可接受的值从 0（不可能）到 255（类似于睡前故事）。默认值是 72。列表\
+  \ 7-4 显示了定义速度的分类和值。\n\n```\n0-20 不切实际\n20-40 非常快\n40-60 快\n60-70 快速对话\n70-75 正常对话\n\
+  75-90 叙事\n90-100 慢\n100-225 非常慢\n列表 7-4\n速度分类和值\n```\n\n列表 7-5 显示了以不同速度说出文本“Hello,\
+  \ World”的代码。\n\n```\nfrom microbit import *\nimport speech\nspeech.say(\"Hello,\
+  \ World\")#默认速度是 72\nsleep(1000)\nspeech.say(\"Hello, World\", speed=10) # 不切实际\n\
+  sleep(1000)\nspeech.say(\"Hello, World\", speed=30) # 非常快\nsleep(1000)\nspeech.say(\"\
+  Hello, World\", speed=50) # 快\nsleep(1000)\nspeech.say(\"Hello, World\", speed=65)\
+  \ # 快速对话\nsleep(1000)\nspeech.say(\"Hello, World\", speed=73) # 正常对话\nsleep(1000)\n\
+  speech.say(\"Hello, World\", speed=83) # 叙事\nsleep(1000)\nspeech.say(\"Hello, World\"\
+  , speed=95) # 慢\nsleep(1000)\nspeech.say(\"Hello, World\", speed=175) # 非常慢\nsleep(1000)\n\
+  列表 7-5\n以不同速度说话\n```\n\n#### 嘴巴\n\n嘴巴定义了声音听起来是紧闭的还是过于清晰的（0 = 紧闭，255 = 雾号公鸡）。\n\n\
+  *   紧闭：最极端的例子是口技表演者，他们改变自己的声音，使其听起来像是从别处传来的。\n*   过于清晰：一个很好的例子是雾号公鸡，他是华纳兄弟的《洛 oney\
+  \ Tunes》和《Merrie Melodies》卡通片中的一个卡通人物。（参见[`www.youtube.com/results?search_query=Foghorn+Leghorn`](https://www.youtube.com/results?search_query=Foghorn+Leghorn)\
+  \ 。）\n\n列表 7-6 显示了带有`mouth`参数的一些示例代码。\n\n```\nfrom microbit import *\nimport speech\n\
+  speech.say(\"Hello, World\", mouth=200)\n列表 7-6\n控制嘴巴参数\n```\n\n#### 喉咙\n\n喉咙定义了声音的音调是放松的还是紧张的（0\
+  \ = 分崩离析，255 = 完全放松）。\n\n列表 7-7 显示了带有`throat`参数的一些示例代码。\n\n```\nfrom microbit import\
+  \ *\nimport speech\nspeech.say(\"Hello, World\", throat=100)\n列表 7-7\n控制喉咙参数\n```\n\
+  \n### 示例：创建机器人声音\n\n语音合成器产生的默认声音可以通过刚刚讨论的参数（音调、速度、嘴巴和喉咙）进行调整，以产生机器人声音。\n\n列表 7-8\
+  \ 显示了可以用来产生类似机器人声音的一些示例代码。`speech.say()`函数结合所有给定的参数，为给定的文本产生声音。\n\n```\nfrom microbit\
+  \ import *\nimport speech\nspeech.say(\"I am a baker bot\", speed=120, pitch=100,\
+  \ throat=100, mouth=200)\n列表 7-8\n机器人声音\n```\n\n### 标点符号\n\n标点符号可以使声音更加逼真。使用语音库，您可以使用五种类型的标点符号来改变语音的传达方式。它们如下：\n\
+  \n*   连字符：在语音中创建短暂的停顿。\n\n    ```\n    speech.say(\"I am a baker bot – crazy cooking\"\
+  , speed=120, pitch=100, throat=100, mouth=200)\n    ```\n\n*   逗号：添加的停顿大约是连字符的两倍。\n\
+  \n    ```\n    speech.say(\"I am a baker bot, crazy cooking\", speed=120, pitch=100,\
+  \ throat=100, mouth=200)\n    ```\n\n*   句号：创建停顿并导致音调下降。\n\n    ```\n    speech.say(\"\
+  I am a baker bot – crazy cooking.\", speed=120, pitch=100, throat=100, mouth=200)\n\
+  \    ```\n\n*   问号：创建停顿并导致音调上升。\n\n    ```\n    speech.say(\"I am a baker bot. Who\
+  \ are you?\", speed=120, pitch=100, throat=100, mouth=200)\n    ```\n\n### 音素\n\n\
+  音素可以用来将英语单词翻译成正确的声音。它们是语言的构建块。`speech.pronounce()`函数允许您将任何音素翻译成英语的正确声音。\n\n一个例子，单词“Hello”可以用音素写成`/HEHLOW`。列表\
+  \ 7-9 显示了用于使用音素产生声音的 MicroPython 代码。\n\n```\nfrom microbit import *\nimport speech\n\
+  speech.pronounce(\"/HEHLOW\")  # \"Hello\"\n列表 7-9\n音素\n```\n\n您可以使用`speech.translate()`函数（参见列表\
+  \ 7-10）将任何英语文本转换为音素字符串。然后，您可以调整音素以产生更自然的语音。\n\n```\nfrom microbit import *\nimport\
+  \ speech\nprint(speech.translate(\"Hello\"))\n列表 7-10\n将文本转换为音素\n```\n\n以下表格列出了合成器理解的音素（来源：[`microbit-micropython.readthedocs.io/en/latest/speech.html`](http://microbit-micropython.readthedocs.io/en/latest/speech.html)\
+  \ ）。\n\n![images/A454859_1_En_7_Figa_HTML.jpg](img/A454859_1_En_7_Figa_HTML.jpg)\n\
+  \n以下是非标准符号的列表：\n\n![images/A454859_1_En_7_Figb_HTML.jpg](img/A454859_1_En_7_Figb_HTML.jpg)\n\
+  \n以下是某些不常用音素组合的列表：\n\n![images/A454859_1_En_7_Figc_HTML.jpg](img/A454859_1_En_7_Figc_HTML.jpg)\n\
+  \n#### 使用 lmtool\n\nlmtool（参见[`www.speech.cs.cmu.edu/tools/lmtool-new.html`](http://www.speech.cs.cmu.edu/tools/lmtool-new.html)）提供了一种将英语文本转换为音素的简单方法。使用以下步骤使用\
+  \ lmtool 将文本文件转换为发音词典文件。\n\n1.  使用文本编辑器创建一个包含您的句子（或许多句子）的文件。您应该在文件中包含至少两个单词，否则编译将失败。然后，将文件保存在您的计算机上（参见图\
+  \ 7-2）。\n\n    ![images/A454859_1_En_7_Fig2_HTML.jpg](img/A454859_1_En_7_Fig2_HTML.jpg)\n\
+  \n    图 7-2\n\n    文本源文件\n\n2.  点击选择文件按钮（参见图 7-3），浏览并定位保存的文件。  \n3.  点击编译知识库按钮（参见图\
+  \ 7-3）。\n\n    ![images/A454859_1_En_7_Fig3_HTML.jpg](img/A454859_1_En_7_Fig3_HTML.jpg)\n\
+  \n    图 7-3\n\n    上传和编译文本文件  \n4.  在结果页面上，点击具有.dic 扩展名的文件名（参见图 7-4）。这是发音词典文件。\n\
+  \n    ![images/A454859_1_En_7_Fig4_HTML.jpg](img/A454859_1_En_7_Fig4_HTML.jpg)\n\
+  \n    图 7-4\n\n    发音词典文件  \n5.  文件包含句子中每个单词的音素（参见图 7-5）。如您所见，该工具为单词“Hello”建议了两个音素。为您的\
+  \ micro:bit 应用程序选择最相关的音素。\n\n    ![images/A454859_1_En_7_Fig5_HTML.jpg](img/A454859_1_En_7_Fig5_HTML.jpg)\n\
+  \n    图 7-5\n\n    每个单词的音素\n\n### 重音标记\n\n重音标记可以用来创建更具表现力的声音。它们范围从 1-8。您可以在元音后插入所需数字以创建重音。例如，`/HEHLOW`缺乏表现力可以通过插入重音标记\
+  \ 3 后跟元音`EH`来改进，如`/HEH3LOW`。列表 7-11 显示了重音标记列表。\n\n```\n1- 非常情感重音\n2- 非常强调重音\n3-\
+  \ 相当强烈重音\n4- 普通重音\n5- 紧张重音\n6- 中性（无音调变化）重音\n7 - 音调下降重音\n8- 极端音调下降重音\n列表 7-11\n重音标记\n\
+  ```\n\n列表 7-12 显示了通过插入重音标记来改进单词“Hello”声音的 MicroPython 代码。\n\n```\nfrom microbit\
+  \ import *\nimport speech\nspeech.pronounce(\"/HEH3LOW\")  # \"Hello\"\n列表 7-12\n\
+  重音标记\n```\n\n\n\n### 使用音素唱歌\n\n`speech.sing()` 函数可以用来唱音素。列表 7-13 展示了快乐生日歌的歌词。\n\n\
+  ```\nHappy Birthday to You\nHappy Birthday to You\nHappy Birthday Dear Micro Bit\n\
+  Happy Birthday to You\n列表 7-13\n快乐生日歌的歌词\n```\n\n首先，你需要将文本转换为音素，如列表 7-14 所示。你可以使用\
+  \ `speech.translate()` 函数或 lmtool 将文本转换为音素。\n\n```\nHH AE P IY B ER TH D EY T UW\
+  \ Y UW\nHH AE P IY B ER TH D EY T UW Y UW\nHH AE P IY B ER TH D EY D IH R M AY K\
+  \ R OW B IH T\nHH AE P IY B ER TH D EY T UW Y UW\n列表 7-14\n快乐生日歌的音素\n```\n\n列表 7-15\
+  \ 展示了用于使用音素唱快乐生日歌的 MicroPython 代码。\n\n```\nfrom microbit import *\nimport speech\n\
+  speech.sing(\"#115 /H AE P IY B ER TH D EY T UW Y UW\", speed=100)\nspeech.sing(\"\
+  #115 /H AE P IY B ER TH D EY T UW Y UW\", speed=100)\nspeech.sing(\"#115 /H AE P\
+  \ IY B ER TH D EY D IH R M AY K R OW B IH T\", speed=100)\nspeech.sing(\"#115 /H\
+  \ AE P IY B ER TH D EY T UW Y UW\", speed=100)\n列表 7-15\n使用音素唱歌\n```\n\n你可以更改速度参数的值来控制歌曲的速度。使用数字\
+  \ 115 作为注释与音高数字一起使用（用哈希 `#115` 表示）。你还可以添加其他参数，例如音高、嘴型和喉咙，以改变声音的音质。\n\n## 摘要\n\n\
+  在本章中，你学习了如何使用 micro:bit 语音库生成声音和歌曲。你学习了如何通过改变声音的特性来模拟不同的声音。\n\n下一章将解释如何使用 micro:bit\
+  \ 的内部存储来存储和操作文件。\n\n"
+- "# 8. 存储和操作文件\n\nmicro:bit 提供了一个持久性文件系统，允许你在闪存中存储文件。为文件系统保留的存储空间大小约为 30KB。然而，micro:bit\
+  \ 提供了一个平面文件系统，因此你不能在目录中存储文件以创建层次结构。存储的文件将保持完整，直到你删除它们或重新闪存设备。\n\n在本章中，你将学习如何在 micro:bit\
+  \ 内部存储中存储文件，并使用一些 OS 函数来操作它们。然后你将了解 MicroFS 工具，它可以用来在 micro:bit 上操作文件以及在 micro:bit\
+  \ 和计算机之间传输文件。\n\n## 创建文件\n\n使用 micro:bit，你可以创建任何扩展名的文件。`open()` 函数允许你使用 `w` 参数创建一个给定名称的文件用于写入。如果文件已存在，此函数还将覆盖文件的内容。`write()`\
+  \ 函数可以用来将一行文本写入文件。\n\n使用 Mu 编辑器将列表 8-1 中的示例代码闪存到你的 micro:bit。闪存完成后，点击文件按钮。Mu 编辑器将在“你的\
+  \ micro:bit 上的文件”列表视图中显示你的 micro:bit 存储中的所有文件（见图 8-1）。你可以看到，名为 `foo.txt` 的文件已创建在你的\
+  \ micro:bit 上，并包含给定内容，即一行文本。\n\n![images/A454859_1_En_8_Fig1_HTML.jpg](img/A454859_1_En_8_Fig1_HTML.jpg)\n\
+  \n图 8-1\n\n文件窗口\n\n```\nwith open('foo.txt', 'w') as myFile:\nmyFile.write(\"This\
+  \ is the first line\")\n列表 8-1\n创建文件\n```\n\n## 读取文件\n\n你也可以使用 `open()` 函数读取文件。你必须提供带有扩展名的文件名和可选的\
+  \ `r` 参数来以文本模式打开文件进行读取。\n\n你可以像这里所示一样读取 `foo.txt` 文件的内容。\n\n1.  再次点击文件按钮以关闭文件窗口。\n\
+  2.  点击 Repl 按钮以启动一个新的 REPL 会话（一个交互式外壳）。\n3.  使用 Repl 窗口运行列表 8-2 中的代码。按 Enter 键后跟每一行。注意：不要将列表\
+  \ 8-2 中的代码闪存到 micro:bit。将新代码闪存到 micro:bit 将破坏 micro:bit 内部存储中所有存储的文件。\n\n    ```\n\
+  \    with open('foo.txt') as myFile:\n    print(myFile.read())\n    列表 8-2\n   \
+  \ 读取文件\n    ```\n\n4.  当你按 Enter 键后跟最后一行时，你将得到文件的内容作为输出（见图 8-2）。\n\n    ![images/A454859_1_En_8_Fig2_HTML.jpg](img/A454859_1_En_8_Fig2_HTML.jpg)\n\
+  \n    图 8-2\n\n    读取文件内容\n\n## 在文件中写入多行\n\n当你创建或覆盖文件时，你可以在文件中写入多行。`write()` 函数可以根据你的代码中的每一行文本调用任意次数。列表\
+  \ 8-3 展示了使用 `write()` 函数为每一行文本的示例代码。然而，请记住，在开始新行之前，在每一行的末尾添加一个新行字符 `\\n`。\n\n使用\
+  \ Mu 编辑器将示例代码闪存到 micro:bit。这将创建一个名为 `foo.txt` 的文件，位于 micro:bit 内部存储中，并包含给定内容。\n\n\
+  ```\nwith open('foo.txt', 'w') as myFile:\nmyFile.write(\"This is the first line\\\
+  n\")\nmyFile.write(\"This is the second line\")\n列表 8-3\n创建包含多行文本的文件\n```\n\n你也可以像这里所示一样使用单个\
+  \ `write()` 函数写入两行文本。\n\n```\nmyFile.write(\"This is the first line\\nThis is the\
+  \ second line\")\n```\n\n闪存代码后，你可以使用 `read()` 命令读取 `foo.txt` 文件的内容。通过点击 Repl 按钮并进入\
+  \ Repl 窗口中的代码来启动一个新的 REPL 会话，如图 8-3 所示。执行完整代码后，你将在 REPL 窗口中得到文件的内容作为输出。\n\n![images/A454859_1_En_8_Fig3_HTML.jpg](img/A454859_1_En_8_Fig3_HTML.jpg)\n\
+  \n图 8-3\n\n读取文件内容\n\n## 向文件追加文本\n\nmicro:bit 不提供在创建文件后向文件追加文本的函数。然而，有一种方法可以使用一种巧妙的方法向现有文件追加文本。`append`\
+  \ 操作的实现解释如下。\n\n1.  读取现有文件的内容并将其存储在一个变量中。\n2.  将新文本添加到存储的内容中。\n3.  再次使用相同的名称创建文件（这将覆盖现有文件）并同时在文件中写入存储的内容。\n\
+  \n假设你创建了一个名为 `foo.txt` 的文件，其中包含一行文本。现在你将向文件添加另一行文本。图 8-4 展示了如何使用 REPL 会话来完成此操作（不要将其闪存到\
+  \ micro:bit！）。它还显示了在追加第二行文本后 `foo.txt` 文件的内容。\n\n![images/A454859_1_En_8_Fig4_HTML.jpg](img/A454859_1_En_8_Fig4_HTML.jpg)\n\
+  \n图 8-4\n\n向文件追加文本\n\n\n\n## 使用.py 扩展名创建文件\n\n如果一个文件以.py 扩展名结尾，它可以被导入到你的代码中。例如，一个名为`hello.py`的文件可以这样导入：\n\
+  \n```\nimport hello.\n```\n\n这将输出 Python 文件中用`print`函数编写的任何语句。\n\n使用 Mu 编辑器创建如列表\
+  \ 8-4 所示的`foo.py`文件，并将其烧录到 micro:bit 上。\n\n```\nwith open('foo.py', 'w') as myFile:\n\
+  myFile.write(\"i=10\\n\")\nmyFile.write(\"print('-------------')\\n\")\nmyFile.write(\"\
+  print(i)\\n\")\nmyFile.write(\"print('-------------')\")\nListing 8-4\n创建 foo.py\
+  \ 文件\n```\n\n烧录文件后，启动一个新的 REPL 会话，并输入以下语句：\n\n```\nimport foo\n```\n\n当你按下 Enter\
+  \ 键并输入此语句后，你将得到图 8-5 所示的输出。这表明当你运行`import`命令后跟文件名时，文件将被执行（而不是文件内容），结果将打印到控制台。\n\n\
+  ![images/A454859_1_En_8_Fig5_HTML.jpg](img/A454859_1_En_8_Fig5_HTML.jpg)\n\n图 8-5\n\
+  \nfoo.py 文件在 REPL 会话中的输出\n\n然而，你可以使用`read()`函数打印此文件的内容。图 8-6 显示了使用`read()`函数获取`foo.py`文件内容的完整\
+  \ REPL 会话。\n\n![images/A454859_1_En_8_Fig6_HTML.jpg](img/A454859_1_En_8_Fig6_HTML.jpg)\n\
+  \n图 8-6\n\n使用 read()函数获取 foo.py 文件的内容\n\n## 创建自己的库\n\n你现在可以将任何有效的 Python 文件导入到你的代码中。包含函数或函数集的\
+  \ Python 文件被称为库。在本节中，你将了解如何使用外部 Python 文件中的函数。首先创建一个名为`greeting.py`的 Python 文件，并包含一个简单的函数。列表\
+  \ 8-5 显示了创建名为`greeting.py`的 Python 库的 MicroPython 代码，其中包含一个名为`showGreeting()`的简单函数。\n\
+  \n```\nwith open('greeting.py', 'w') as myFile:\nmyFile.write(\"def showGreeting():\\\
+  n\")\nmyFile.write(\"  print('Hello Friend!')\")\nListing 8-5\n创建 Python 库\n```\n\
+  \n你可以使用 Mu 中的 REPL 会话使用此 Python 库，如图 8-7 所示。首先，你必须使用以下命令将存储在内部存储中的 Python 文件导入：\n\
+  \n```\nimport greeting\n```\n\n然后你可以按如下方式调用函数：\n\n![images/A454859_1_En_8_Fig7_HTML.jpg](img/A454859_1_En_8_Fig7_HTML.jpg)\n\
+  \n图 8-7\n\n使用 Python 库\n\n```\ngreeting.showGreeting()\n```\n\n## 文件操作\n\nmicro:bit\
+  \ 允许你操作存储在内部存储中的文件。`os`库提供了一些有用的函数来处理 micro:bit 文件系统。\n\n在处理文件操作中的示例之前，首先使用列表 8-6\
+  \ 中所示的代码在 microbit 内部存储中创建一些文件。\n\n```\nwith open('foo.txt', 'w') as foo:\nfoo.write(\"\
+  foo\")\nwith open('bar.txt', 'w') as bar:\nbar.write(\"bar\")\nwith open('baz.py',\
+  \ 'w') as baz:\nbaz.write(\"a=5\")\nwith open('qux.py', 'w') as qux:\nqux.write(\"\
+  b=7\")\nListing 8-6\n在 micro:bit 存储中创建四个文件\n```\n\n### 列出文件\n\n你可以使用`listdir()`函数列出存储在\
+  \ micro:bit 中的所有文件。首先，打开一个 REPL 会话并运行以下语句。\n\n```\nimport os\nos.listdir()\n```\n\
+  \n`listdir()`函数将返回存储在 micro:bit 存储中的文件列表。图 8-8 显示了包含输出的完整 REPL 会话。\n\n![images/A454859_1_En_8_Fig8_HTML.jpg](img/A454859_1_En_8_Fig8_HTML.jpg)\n\
+  \n图 8-8\n\n列出 micro:bit 存储中的文件\n\n### 删除文件\n\n你可以使用`remove()`函数删除文件。现在，你将删除存储在 micro:bit\
+  \ 存储中的`foo.txt`文件。\n\n使用相同的 REPL 会话，运行以下语句：\n\n```\nos.remove('foo.txt')\n```\n\n\
+  在运行`remove()`函数删除文件后，再次运行`listdir()`函数以验证文件已被删除。图 8-9 显示了包含输出的 REPL 会话。\n\n![images/A454859_1_En_8_Fig9_HTML.jpg](img/A454859_1_En_8_Fig9_HTML.jpg)\n\
+  \n图 8-9\n\n删除文件的 REPL 会话\n\n### 获取文件大小\n\n`size()`函数可以用来获取存储在 micro:bit 存储中的文件大小。它以字节为单位返回给定文件的大小。让我们通过在相同的\
+  \ REPL 会话中运行以下语句来获取名为`bar.txt`的文件的大小。\n\n```\nprint(os.size('bar.txt'))\n```\n\n\
+  `size()`函数返回`bar.txt`文件的大小，为三个字节。\n\n图 8-10 显示了包含输出的 REPL 会话。\n\n![images/A454859_1_En_8_Fig10_HTML.jpg](img/A454859_1_En_8_Fig10_HTML.jpg)\n\
+  \n图 8-10\n\n获取文件大小\n\n## 使用 MicroFS 进行文件传输\n\nMicroFS 是一个简单的命令行工具，可以用来与 MicroPython\
+  \ 在 micro:bit 上提供的有限文件系统进行交互。\n\n### 安装 MicroFS\n\n你可以在运行 Windows、Linux 或 Mac 操作系统的计算机上安装\
+  \ MicroFS。本节中的详细信息可以直接应用于在所有这三个操作系统上安装 MicroFS。\n\n在安装 MicroFS 之前，确定你的计算机上是否已安装\
+  \ Python 和`pip`作为先决条件。如果你没有 Python 和`pip`，请使用以下来源在计算机上安装它们：\n\n*   Python: [`www.python.org/downloads/`](https://www.python.org/downloads/)\n\
+  *   pip: [`pip.pypa.io//en/latest/installing/`](https://pip.pypa.io//en/latest/installing/)\n\
+  \n从现在起，Windows 命令提示符用于演示 MicroFS 的安装和使用。\n\n设置好一切后，只需从 Windows 命令提示符运行以下命令（见图 8-11）：\n\
+  \n```\n$ pip install microfs\n```\n\n这将花费几分钟在 Windows 计算机上安装 MicroFS。\n\n![images/A454859_1_En_8_Fig11_HTML.jpg](img/A454859_1_En_8_Fig11_HTML.jpg)\n\
+  \n图 8-11\n\n安装 MicroFS\n\n### 升级 MicroFS\n\n安装 MicroFS 后，你可以使用以下命令升级它（见图 8-12）：\n\
+  \n![images/A454859_1_En_8_Fig12_HTML.jpg](img/A454859_1_En_8_Fig12_HTML.jpg)\n\n\
+  图 8-12\n\n升级 MicroFS\n\n```\npip install –no-cache –upgrade microfs\n```\n\n现在你已准备好使用\
+  \ MicroFS 实用程序访问你的 micro:bit。你应该以`ufs`开始每个命令：\n\n```\n$ufs [command]\n```\n\n####\
+  \ 列出 micro:bit 上的文件\n\n`ls`命令可以列出 micro:bit 存储中的所有文件：\n\n```\n$ufs ls\n```\n\n假设你在\
+  \ micro:bit 存储中创建了三个文件（见图 8-13）。如果你想使用本节中的命令，首先在你的 micro:bit 上创建名为`bar.txt`、`baz.py`和`qux.py`的三个文件。\n\
+  \n![images/A454859_1_En_8_Fig13_HTML.jpg](img/A454859_1_En_8_Fig13_HTML.jpg)\n\n\
+  图 8-13\n\n在 micro:bit 上创建的三个文件\n\n图 8-14 显示了如何从命令提示符运行`ls`命令。运行`ls`命令后，你应该得到三个文件名称作为结果。\n\
+  \n![images/A454859_1_En_8_Fig14_HTML.jpg](img/A454859_1_En_8_Fig14_HTML.jpg)\n\n\
+  图 8-14\n\n列出 micro:bit 上的所有文件\n\n\n\n#### 从 micro:bit 复制文件\n\n可以使用 `get` 命令将任何文件从\
+  \ micro:bit 转移到您的计算机：\n\n```\n$ufs get bar.txt\n```\n\n运行 `get` 命令后，目标文件将保存在您的计算机的本地驱动器上。（您可以通过遵循命令提示符的当前目录在计算机的硬盘上找到复制的文件。）\n\
+  \n图 8-15 展示了如何在命令提示符中运行 `get` 命令。运行命令后，可以从命令提示符中运行 `dir` 命令以验证文件是否已复制到计算机。\n\n![images/A454859_1_En_8_Fig15_HTML.jpg](img/A454859_1_En_8_Fig15_HTML.jpg)\n\
+  \n图 8-15\n\n从 micro:bit 复制文件并验证\n\n#### 将文件复制到 micro:bit\n\n您可以使用 `put` 命令将任何文件从您的计算机复制到\
+  \ micro:bit：\n\n```\n$ ufs put path/to/file.txt\n```\n\n例如，如果您想将计算机上的名为 `led.py`\
+  \ 的文件复制到 micro:bit，请运行以下命令。此示例假设文件当前位于 `D:/microbit/files/` 目录中。\n\n```\n$ufs put\
+  \ d:/microbit/files/led.py\n```\n\n图 8-16 展示了如何在命令提示符中运行 `put` 命令。运行 `put` 命令后，您可以使用\
+  \ `ls` 命令进行验证。\n\n![images/A454859_1_En_8_Fig16_HTML.jpg](img/A454859_1_En_8_Fig16_HTML.jpg)\n\
+  \n图 8-16\n\n将文件复制到 micro:bit 并验证\n\n#### 删除 micro:bit 上的文件\n\n可以使用 `rm` 命令删除 micro:bit\
+  \ 上的文件。例如，如果您想删除 micro:bit 上的 `qux.py` 文件，请发出此命令。\n\n```\n$ ufs rm qux.py\n```\n\
+  \n图 8-17 展示了如何在命令提示符中运行 `rm` 命令。运行 `rm` 命令后，您可以使用 `ls` 命令进行验证。\n\n![images/A454859_1_En_8_Fig17_HTML.jpg](img/A454859_1_En_8_Fig17_HTML.jpg)\n\
+  \n图 8-17\n\n在 micro:bit 上删除文件并验证\n\n## 摘要\n\n在本章中，您学习了如何使用 micro:bit 的文件系统通过 `os`\
+  \ 模块存储和操作文件。您还学习了如何使用 MicroFS 工具操作 micro:bit 上的文件以及如何在 micro:bit 和您的计算机之间传输文件。\n\
+  \n在下一章中，您将学习如何基于 micro:bit 的有线和无线（无线电）网络构建应用程序。\n\n"
+- "# 9. 网络和无线电\n\n将 micro:bit 连接在一起允许您交换数据并向多个 micro:bit 板广播。在本章中，您将学习如何使用 micro:bit\
+  \ 板构建有线和无线网络。您将能够构建基于 micro:bit 网络功能的广泛应用程序，例如数据记录器、遥控车辆、广告信标等。\n\n## 构建有线网络\n\n\
+  有线网络允许您使用电线连接两个或多个 micro:bit 板。然而，这种架构不支持任何寻址和分组功能。因此，此类网络更适合连接两个 micro:bit 板。\n\
+  \n您需要以下物品来构建一个简单的有线网络。\n\n*   两根鳄鱼夹\n*   两个 micro:bit 板\n*   两个电池盒\n*   四节 AA 电池\n\
+  \n按照图 9-1 所示连接两个 micro:bit 板。\n\n![images/A454859_1_En_9_Fig1_HTML.jpg](img/A454859_1_En_9_Fig1_HTML.jpg)\n\
+  \n图 9-1\n\n连接两个 micro:bit 板进行网络连接\n\n在连接之前，您必须决定您将在两个 micro:bit 板上使用哪些引脚进行输入和输出。\n\
+  \n此示例使用引脚 2 进行输入，引脚 1 进行输出。这适用于两个板，因此两个板都知道如何处理每个引脚。\n\n以下是两个 MicroPython 语句，您可以使用它们在引脚\
+  \ 1（OUT）上写入数字 1 和 0：\n\n```\npin1.write_digital(1)  # 开启信号\npin1.write_digital(0)\
+  \  # 关闭信号\n```\n\n您还可以使用此 MicroPython 语句读取引脚 2（IN）上的传入信号：\n\n```\ninput = pin2.read_digital()\
+  \  # 读取信号值（1 或 0）\n```\n\n让我们基于 micro:bit 有线网络构建一个基本的应用程序。假设您有两个标记为 X 和 Y 的 micro:bit\
+  \ 板，按照前面讨论的方式连接。\n\n当您按下并保持 micro:bit 板 X 上的内置按钮 A 时，应在 micro:bit 板 Y 上显示一个图像。同样，当您按下并保持\
+  \ micro:bit 板 Y 上的内置按钮 A 时，应在 micro:bit 板 X 上显示一个图像。实现非常简单，如清单 9-1 中的 MicroPython\
+  \ 代码所示。\n\n```\nfrom microbit import *\nwhile True:\nif button_a.is_pressed():\n\
+  pin1.write_digital(1)\nelse:\npin1.write_digital(0)\ninput = pin2.read_digital()\n\
+  if (input == 1):\ndisplay.show(Image.HAPPY)\nelse:\ndisplay.clear()\nListing 9-1\n\
+  基本的 micro:bit 网络应用程序\n```\n\n将代码闪存到两个 micro:bit 板上。根据代码，当您按下并释放按钮 A 时，它将在引脚 1 上写入数字\
+  \ 1；否则，引脚 1 上的值是 0 (`OUT`)。同时，它将读取引脚 2 上的传入值 (`IN`)。如果它发现传入值是 1，它将在 LED 显示器上显示一个图像。\n\
+  \n### 缓存传入数据\n\n缓存对于在需要时暂时存储数据以进行处理非常有用。清单 9-2 展示了如何使用 MicroPython 和与图 9-1 中相同的硬件设置发送数据和缓存接收数据。\n\
+  \n根据代码，当您按下并释放内置按钮 A 时，引脚 1 上的值变为 1 (`HIGH`)。\n\n在接收时，micro:bit 将引脚 2 上的所有数字 1 (`HIGH`)\
+  \ 状态存储在名为 `buffer` 的变量中。它忽略数字 0 (`LOW`) 状态。在任何时候，您都可以按下内置按钮 B 来查看 LED 显示器上的所有缓存的\
+  \ 1 (`HIGH`) 状态。\n\n将代码闪存到两个 micro:bit 板上。将这些两个板标记为 X 和 Y。现在测试代码。\n\n1.  在 micro:bit\
+  \ 板 X 上按下并释放按钮 A 五次。\n2.  然后，在 micro:bit 板 Y 上按下并释放内置按钮 B 来查看 LED 显示器上的输出。五个 `x`\
+  \ 标记将在 LED 显示器上滚动，以指示五个按钮按下事件。请参阅清单 9-2。\n\n    ```\n    from microbit import *\n\
+  \    buffer = ''\n    while True:\n    # 发送\n    if button_a.was_pressed():\n  \
+  \  pin1.write_digital(1)\n    else:\n    pin1.write_digital(0)\n    # 接收\n    if\
+  \ (pin2.read_digital() == 1):\n    buffer += 'x '\n    if button_b.was_pressed():\n\
+  \    display.scroll(buffer)\n    buffer = ''\n    sleep(100)\n    Listing 9-2\n\
+  \    缓存数据\n    ```\n\n## 使用无线电\n\nmicro:bit 的 CPU（中央处理单元）内置了一个 2.4GHz 无线电模块，允许您使用无线电库无线发送和接收消息。使用无线电库，您可以构建广泛的应用程序，用于在\
+  \ micro:bit 板之间交换数据。\n\n### 打开和关闭无线电\n\n`radio.on()` 函数允许您打开无线电模块并发送和接收消息。您可以通过简单地调用\
+  \ `radio.off()` 函数来关闭无线电。清单 9-3 展示了打开 micro:bit 无线电五秒钟所需的 MicroPython 代码。\n\n```\n\
+  from microbit import *\nimport radio\nradio.on() # 打开无线电\nsleep(5000)\nradio.off()\
+  \ # 关闭无线电\nListing 9-3\n打开 micro:bit 无线电五秒钟\n```\n\n\n\n### 发送和接收消息\n\n您可以使用 `radio.send()`\
+  \ 函数发送长达 251 字节（或每条消息 250 个字符）的消息。\n\n发送消息类似于从广播电台广播节目。如果所有收音机都调到正确的频率，它们都可以接收到相同的节目。同样，如果微控制器板配置为接收，它们将在传输范围内接收消息。\n\
+  \n这可以通过使用两个微控制器板来演示。列表 9-4 显示了发送消息到另一个微控制器板的 MicroPython 代码。该代码应保存到第一个微控制器板上。\n\n\
+  ```\nfrom microbit import *\nimport radio\nwhile True:\nradio.on() # 打开收音机\nmessage\
+  \ = \"Hello,World!.\"\nradio.send(message)\nsleep(500)\n```\n\n微控制器板可以使用 `radio.receive()`\
+  \ 函数接收消息。列表 9-5 显示了应保存到第二个微控制器板的 MicroPython 代码，以便接收并显示消息。\n\n```\nfrom microbit\
+  \ import *\nimport radio\nradio.on()\nwhile True:\nincoming = radio.receive()\n\
+  if incoming is not None:\ndisplay.show(incoming)\n# print(incoming)\nsleep(500)\n\
+  ```\n\n### 配置无线电\n\n到目前为止，您已经知道如何使用微控制器板无线电模块发送和接收消息。所有之前的示例都使用了微控制器板无线电的默认配置设置来发送和接收消息。如果您使用默认配置设置，您可以向具有默认配置的每个微控制器板发送相同的消息。您可以使用\
+  \ `radio.config()` 函数配置无线电模块。\n\n#### 选择频道\n\n类似于收音机或电视发射机，微控制器板无线电模块可以配置为传输频率。相同的频率也会接收数据。可以使用\
+  \ `channel` 关键字设置频道号，如下所示。\n\n```\nradio.config(channel=25)\n```\n\n微控制器板支持总共 101\
+  \ 个频道用于通用，编号为 0 到 100，默认频道设置为 7。\n\n频道 0 的频率为 2400Mhz，每个频道具有 1Mhz 的带宽。例如，频道 1 将是\
+  \ 2401Mhz，频道 2 是 2402MhZ，依此类推。\n\n#### 定义组\n\n您可以使用 `group` 关键字将微控制器板分配到虚拟组。组允许您在相同的网络范围内创建多个微控制器板无线电项目，而不会干扰消息。请记住，您的微控制器板一次只能成为一个组的成员，并且发送的任何数据包都只能由同一组中的其他微控制器板接收。您可以使用\
+  \ 0 到 255 的组号。默认组号为 0。\n\n```\nradio.config(group=7)\n```\n\n#### 分配地址\n\n将地址分配给微控制器板无线电模块允许您在硬件级别过滤传入的消息，仅保留与您设置的地址匹配的消息。您可以将地址表示为\
+  \ 32 位地址。默认使用的地址是 `0x75626974`。可以使用 `address` 关键字设置无线电的地址。\n\n```\nradio.config(address=0x11111111)\n\
+  ```\n\n#### 传输功率\n\n无线电模块的传输功率表示信号的强度以及它可以从源出发多远。您可以使用 `radio.power()` 函数设置微控制器板无线电模块的传输功率。此函数接受从\
+  \ 0 到 7 的值；默认值为 6。值越高，无线电模块从微控制器板消耗的功率就越多。然而，使用强信号可以帮助您到达更多的微控制器板无线电模块。\n\n```\n\
+  radio.config (power = 7)\n```\n\n### 远程控制 LED\n\n您可以使用微控制器板无线电模块构建各种无线应用程序。作为一个示例，让我们编写\
+  \ MicroPython 代码来远程控制 LED。\n\n图 9-2 显示了将 LED 连接到微控制器板的接线图。将 LED 的正极（阳极）连接到微控制器板引脚\
+  \ 0，将 LED 的负极（阴极）通过一个 220 欧姆电阻连接到微控制器板的 GND。\n\n![images/A454859_1_En_9_Fig2_HTML.jpg](img/A454859_1_En_9_Fig2_HTML.jpg)\n\
+  \n图 9-2\n\n将 LED 连接到微控制器板的接线图\n\n列表 9-6 显示了您可以闪存到用作远程控制（发送器）的微控制器板上的 MicroPython\
+  \ 代码。\n\n```\nfrom microbit import *\nimport radio\nradio.on() # 打开收音机\nradio.config(power=7)\n\
+  while True:\nif(button_a.was_pressed()): # 用于打开远程 LED\nradio.send(\"H\") # 向接收器发送字母\
+  \ H\nelif(button_b.was_pressed()): # 用于关闭远程 LED\nradio.send(\"L\") # 向接收器发送字母 L\n\
+  sleep(100)\n```\n\n列表 9-7 显示了您可以闪存到连接到 LED 的微控制器板（接收器）上的 MicroPython 代码。该代码将处理来自远程控制（发送器）的所有传入消息，并将值写入连接到\
+  \ LED 的引脚。\n\n```\nfrom microbit import *\nimport radio\nradio.on() # 打开收音机\nradio.config(power=7)\n\
+  pin0.write_digital(0) # 启动时关闭 LED\nwhile True:\nmessage = radio.receive() # 读取传入消息\n\
+  if (message == \"H\"): # 比较传入消息\npin0.write_digital(1) # 打开 LED\nif (message ==\
+  \ \"L\"):\npin0.write_digital(0) # 关闭 LED\n```\n\n将代码闪存到两个微控制器板后，从计算机断开连接，并使用电池连接它们。您的微控制器板将在几秒钟内通过无线电网络连接到彼此（见图\
+  \ 9-3）。\n\n![images/A454859_1_En_9_Fig3_HTML.jpg](img/A454859_1_En_9_Fig3_HTML.jpg)\n\
+  \n图 9-3\n\n远程控制 LED 的无线电网络\n\n#### 控制 LED\n\n表 9-1 显示了您可以使用来远程控制连接到微控制器板（R2）的 LED\
+  \ 的按钮事件列表。\n\n表 9-1\n\n用于远程控制 LED 的按钮事件\n\n| 发送器（R1） | LED 状态（R2） |\n| --- | ---\
+  \ |\n| 启动/RESET | 关闭 |\n| 按下并释放按钮 A | 开启 |\n| 按下并释放按钮 B | 关闭 |\n\n### 构建无线遥控车\n\n\
+  您可以使用微控制器板无线电网络通过应用上一节中“远程控制 LED”中使用的相同技术来无线控制机器人。\n\n让我们使用以下组件构建一个简单的无线遥控车。\n\n\
+  *   一个 BBC micro:bit 的“循线遥控车”（[`https://www.kitronik.co.uk/5604-line-following-buggy-for-the-bbc-microbit.html`](https://www.kitronik.co.uk/5604-line-following-buggy-for-the-bbc-microbit.html)）\n\
+  *   两个微控制器板用于遥控车和遥控器\n*   四节 AA 电池用于遥控车\n*   两节 AA 电池用于遥控器\n\n\n\n#### 组装循线机器人\n\
+  \n您可以在 Kitronik 的博客上找到关于组装循线机器人的非常好的教程（[`https://www.kitronik.co.uk/blog/bbc-microbit-line-following-buggy/`](https://www.kitronik.co.uk/blog/bbc-microbit-line-following-buggy/)）。您将使用相同的说明，但不要组装和连接循线\
+  \ PCB。\n\n组装好硬件后，按照说明将两个电机连接到电机驱动板。图 9-4 显示了电机和电机驱动板之间的线缆连接。将机器人的左侧电机标记为电机 1，右侧电机标记为电机\
+  \ 2。\n\n![images/A454859_1_En_9_Fig4_HTML.jpg](img/A454859_1_En_9_Fig4_HTML.jpg)\n\
+  \n图 9-4\n\n使用电机驱动板连接电机（图片由 Kitronik 提供）\n\n*   电机 1 上的线 1（白色）连接到`P12`端子。\n*   电机\
+  \ 1 上的线 2（绿色）连接到`P8`端子。\n*   电机 2 上的线 1（蓝色）连接到`P0`端子。\n*   电机 2 上的线 2（黑色）连接到`P16`端子。\n\
+  \n首先，将电池插入机器人的电池盒，并将电池盒上的电源开关滑到 OFF 位置。然后，将电池盒上的线连接到电机驱动板上的电源端子排。使用电机驱动板上的正确极性标记将线连接到端子排。图\
+  \ 9-5 显示了完成的底盘。\n\n![images/A454859_1_En_9_Fig5_HTML.jpg](img/A454859_1_En_9_Fig5_HTML.jpg)\n\
+  \n图 9-5\n\n机器人的完成底盘（图片由 Kitronik 提供）\n\n#### 编写代码\n\n您可以通过在连接到它们的 micro:bit I/O\
+  \ 引脚上写入值来控制每个电机。表 9-2 和 9-3 显示了可以用于控制电机的输入值（更多信息请参阅[`www.kitronik.co.uk/pdf/5620%20Motor%20Driver%20Board%20V1.1-2.pdf`](https://www.kitronik.co.uk/pdf/5620%20Motor%20Driver%20Board%20V1.1-2.pdf)）。然而，前进和后退方向可能因电机的连接方式而异。您可以通过交换两个电机线与端子排来纠正方向。\n\
+  \n表 9-3\n\n电机 2 的控制引脚（假设这是右侧电机）\n\n| P0 | P16 | 电机 2 功能 |\n| --- | --- | --- |\n\
+  | 0 | 0 | 滑行 |\n| 1 | 0 | 前进 |\n| 0 | 1 | 后退 |\n| 1 | 1 | 刹车 |\n\n表 9-2\n\n电机 1\
+  \ 的控制引脚（假设这是左侧电机）\n\n| P8 | P12 | 电机 1 功能 |\n| --- | --- | --- |\n| 0 | 0 | 滑行 |\n\
+  | 1 | 0 | 前进 |\n| 0 | 1 | 后退 |\n| 1 | 1 | 刹车 |\n\n您可以将以下操作分配给将要用作遥控器的 micro:bit\
+  \ 板上的内置按钮。\n\n*   按钮 A：`FORWARD`\n*   按钮 B：`BACKWARD`\n*   按钮 A+B：`BRAKE`\n\n列表\
+  \ 9-8 显示了遥控器的 MicroPython 代码，列表 9-9 显示了机器人的代码。使用 Mu 编辑器编写它们并将它们闪存到相应的 micro:bit\
+  \ 板上。\n\n```\nfrom microbit import *\nimport radio\nradio.on() # 打开无线电\nradio.config(power=7)\n\
+  while True:\nif(button_a.is_pressed()):\nradio.send(\"F\") # 前进\nelif(button_b.is_pressed()):\n\
+  radio.send(\"B\") # 后退\nelif(button_a.is_pressed() and button_b.is_pressed()):\n\
+  radio.send(\"S\") # 刹车\nelse:\nradio.send(\"C\") # 滑行\nsleep(100)\n```\n\n```\n\
+  from microbit import *\nimport radio\nradio.on() # 打开无线电\nradio.config(power=7)\n\
+  while True:\nmessage = radio.receive()\nif (message == \"F\"): # 前进\npin8.write_digital(1)\
+  \ # 电机 1\npin12.write_digital(0) # 电机 1\npin0.write_digital(1) # 电机 2\npin16.write_digital(0)\
+  \ # 电机 2\nif (message == \"B\"): # 后退\npin8.write_digital(0) # 电机 1\npin12.write_digital(1)\
+  \ # 电机 1\npin0.write_digital(0) # 电机 2\npin16.write_digital(1) # 电机 2\nif (message\
+  \ == \"S\"): # 刹车\npin8.write_digital(1) # 电机 1\npin12.write_digital(1) # 电机 1\n\
+  pin0.write_digital(1) # 电机 2\npin16.write_digital(1) # 电机 2\nif (message == \"C\"\
+  ): # 滑行\npin8.write_digital(0) # 电机 1\npin12.write_digital(0) # 电机 1\npin0.write_digital(0)\
+  \ # 电机 2\npin16.write_digital(0) # 电机 2\n```\n\n将代码闪存到两个 micro:bit 板后，将机器人电池盒上的开关移到`ON`位置。然后，将遥控器电池盒连接到您将要用作遥控器的\
+  \ micro:bit。\n\n现在，您就可以开始玩您的无线机器人了。您可以使用内置按钮 A 和 B 来移动机器人前进和后退。要停止机器人，同时按下两个按钮。如果您没有按下任何按钮，机器人将进入滑行（中性）状态。\n\
+  \n您可以通过以下操作改进机器人的设计。\n\n*   点转向。一个电机必须前进，另一个电机必须后退。车辆转向电机后退的一侧。\n*   摆动转向。一个电机必须停止，另一个电机必须前进或后退。有四种摆动转向：前进左摆动转向、后退左摆动转向、前进右摆动转向和后退右摆动转向。\n\
+  *   将额外的按钮连接到 micro:bit，并实现这些转向操作的代码，以不同的转向机制使机器人向左和向右转向。\n\n## 摘要\n\n在本章中，您了解了\
+  \ micro:bit 的网络功能。现在您知道如何基于有线和无线 micro:bit 网络构建简单应用程序。您获得的基本知识可以应用于构建更复杂的应用程序，例如基于\
+  \ micro:bit 网络功能的数据记录器、机器人、智能家居系统、内容分发系统等。\n\n在整个本书中，您获得了开发 micro:bit 应用程序所需的 MicroPython\
+  \ 基础知识。不幸的是，MicroPython 仍然不支持 micro:bit 提供的蓝牙服务。然而，您可以使用 JavaScript Blocks Editor\
+  \ 开发使用 micro:bit 蓝牙服务的应用程序；您可以在互联网上找到许多相关资源。附录 B 介绍了您可以使用 micro:bit 蓝牙服务的 micro:bit\
+  \ Blue 应用程序。\n\n## 附录 A：更新 DAPLink 固件和使用 Tera Term 进行 REPL\n\n本附录解释了如何通过使用维护模式来更新\
+  \ micro:bit 上的 DAPLink 固件。它还展示了如何使用 Tera Term，一个串行终端程序，进行 REPL（读取-评估-打印-循环）。\n\n\
+  ### DAPLink 固件\n\nmicro:bit 上的固件存储在一个名为 KL26 的单独接口芯片中。这个固件被称为 DAPLink。该固件的职责是连接到\
+  \ USB 端口，并允许您拖放.hex 文件，然后将其编程到应用处理器。\n\n如果您想确定 KL26 接口芯片中加载了什么固件，将其插入并使用文件管理器打开。然后查看`details.txt`文件（见图 \
+  \ A-1 ）。\n\n![images/A454859_1_En_BookBackmatter_Fig1_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig1_HTML.jpg)\n\
+  \n图 A-1\n\ndetails.txt 文件包含固件信息\n\n\n\n#### 更新 DAPLink 固件\n\n您可以从 [`github.com/ARMmbed/DAPLink/tags`](https://github.com/ARMmbed/DAPLink/tags)\
+  \ 下载最新的 DAPLink 固件。在撰写本文时，版本号为 0244 ([`github.com/ARMmbed/DAPLink/releases/tag/0244`](https://github.com/ARMmbed/DAPLink/releases/tag/0244))。\n\
+  \n注意\n\n只有当有新的 DAPLink 版本可用时，您才应该更新固件。\n\n以下步骤解释了如何在 micro:bit 上更新 DAPLink 固件。\n\
+  \n1.  首先，将您的 micro:bit 进入维护模式。（阅读“维护模式”部分了解如何将您的 micro:bit 进入维护模式。）  \n2.  将固件（.hex\
+  \ 文件）复制到 `MAINTENANCE` 驱动器。  \n3.  系统 LED 将开始闪烁。复制操作完成后，LED 将停止闪烁，驱动器将被卸载。  \n4.\
+  \  将 micro:bit 从计算机上拔下，然后再次插入。micro:bit 应该在计算机的文件浏览器中显示为 `MICROBIT`。\n\n#### 维护模式\n\
+  \n维护模式允许您更新 DAPLink 固件，这是一个 USB 接口，允许您将二进制文件拖放到目标微控制器上。只需在将 USB 线缆连接到计算机的 USB 端口的同时，按住靠近\
+  \ micro USB 连接器的 RESET 按钮，即可进入维护模式（见图 A-2 ）。\n\n![images/A454859_1_En_BookBackmatter_Fig2_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig2_HTML.jpg)\n\
+  \n图 A-2\n\n准备 micro:bit 进入维护模式\n\n您的 micro:bit 将显示为名为 `MAINTENANCE` 的存储设备（见图 A-3\
+  \ ）。有时在您按住 RESET 按钮的同时将 USB 线缆连接到计算机时，这会发生。您可以通过从 USB 中拔下 micro:bit 然后不按 RESET 按钮重新插入来退出维护模式。\n\
+  \n![images/A454859_1_En_BookBackmatter_Fig3_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig3_HTML.jpg)\n\
+  \n图 A-3\n\n在 Windows 文件浏览器中，micro:bit 显示为 MAINTENANCE\n\n### 使用 Tera Term 与 REPL\n\
+  \nREPL（读取-评估-打印-循环）允许您一行一行地运行代码，而无需将整个程序闪烁到 micro:bit。使用 REPL，您可以在编写代码的同时快速执行和调试代码。REPL\
+  \ 可以通过 micro:bit 和计算机之间的串行连接执行。本节指导您如何使用 Tera Term 与 REPL，Tera Term 是 Windows 环境中的一个串行终端程序。您也可以使用安装在您计算机上的\
+  \ PuTTY 或 Mu 与 REPL 一起使用。\n\n#### 下载 mbed 串行端口 Windows 驱动程序\n\n要使用 Windows 计算机与\
+  \ REPL 一起使用，首先您应该安装 mbed 串行端口驱动程序。驱动程序可以从 [`developer.mbed.org/media/downloads/drivers/mbedWinSerial_16466.exe`](https://developer.mbed.org/media/downloads/drivers/mbedWinSerial_16466.exe)\
+  \ 下载。只需运行下载的可执行文件，然后按照设置说明将其安装到您的 Windows 操作系统上。\n\n#### 下载 Tera Term\n\nTera Term\
+  \ 是一个非常流行的串行终端程序，可以与 Windows 一起使用。它易于使用且开源。您可以通过访问 [`ttssh2.osdn.jp/index.html.en`](https://ttssh2.osdn.jp/index.html.en)\
+  \ 了解 Tera Term 项目。\n\n您可以从 [`osdn.net/projects/ttssh2/releases/`](https://osdn.net/projects/ttssh2/releases/)\
+  \ 下载适用于 Windows 的 Tera Term。请确保下载最新版本。可下载的文件有 .exe 和 .zip 格式。以下说明指导您如何在 Windows\
+  \ 上安装 Tera Term 并从 Windows 连接到 micro:bit。\n\n1.  运行安装程序。选择我接受协议并点击下一步。  \n2.  浏览安装位置并点击下一步。  \n\
+  3.  从下拉列表中选择标准安装并点击下一步。  \n4.  选择您的语言并点击下一步。默认语言是英语。  \n5.  选择开始菜单文件夹并点击下一步。  \n\
+  6.  选择其他任务并点击下一步。  \n7.  点击安装。  \n8.  设置将安装 Tera Term 到您的计算机上。  \n9.  选择启动 Tera\
+  \ Term 并点击完成以完成此过程。\n\n#### 配置 Tera Term\n\n首先，您需要配置 Tera Term，以便它可以通过连接到 micro:bit\
+  \ 的串行端口建立适当的通信。以下步骤解释了如何配置 Tera Term。\n\n1.  Tera Term 打开并提示您创建新连接（见图 A-4 ）。选择串行选项并从下拉列表中选择您的\
+  \ micro:bit 的正确 COM 端口。通常，您的 micro:bit 的 COM 端口被称为 `mbed 串行端口`。点击确定；您应该看到一个空白的 Tera\
+  \ Term 窗口。\n\n    ![images/A454859_1_En_BookBackmatter_Fig4_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig4_HTML.jpg)\n\
+  \n    图 A-4\n\n    选择 micro:bit 的串行端口\n\n2.  从设置菜单中选择终端。在终端设置对话框（见图 A-5 ）中，选择 CR+LF\
+  \ 作为新行接收。同时勾选本地回显框。\n\n    ![images/A454859_1_En_BookBackmatter_Fig5_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig5_HTML.jpg)\n\
+  \n    图 A-5\n\n    终端设置对话框\n\n3.  从设置菜单中选择串行端口以确认通信设置是否正确。在串行端口设置对话框（见图 A-6 ）中，选择波特率为\
+  \ 115200。然后点击确定以保存设置并关闭对话框。\n\n    ![images/A454859_1_En_BookBackmatter_Fig6_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig6_HTML.jpg)\n\
+  \n    图 A-6\n\n    串行端口设置\n\n4.  如果您想永久保存配置，请从设置菜单中选择保存设置，然后点击保存按钮。\n\n#### 在 Tera\
+  \ Term 上编写 MicroPython 代码\n\n您可以在 Tera Term 窗口中编写 MicroPython 代码以逐行执行它。当您在每行代码后按\
+  \ Enter 键时，它将在 micro:bit 上执行。Tera Term 将存储您输入的所有内容。以下步骤解释了如何使用 Tera Term 编写和执行简单代码。\n\
+  \n1.  在 Tera Term 窗口中，按 Enter 键进入命令模式。您应该看到一个带有三个大于号的提示符（见图 A-7 ）。\n\n    ![images/A454859_1_En_BookBackmatter_Fig7_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig7_HTML.jpg)\n\
+  \n    图 A-7\n\n    进入提示符\n\n2.  首先，输入以下代码行并按 Enter 键。\n\n    ```\n    import from\
+  \ microbit *\n    ```\n\n3.  接着，输入以下代码行并再次按 Enter 键（见图 A-8 ）。\n\n    ![images/A454859_1_En_BookBackmatter_Fig8_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig8_HTML.jpg)\n\
+  \n    图 A-8\n\n    在 Tera Term 窗口中编写代码\n\n    ```\n    display.scroll ('Hello from\
+  \ Tera Term')\n    ```\n\n4.  立即，micro:bit 将开始在显示屏上滚动 `'Hello from Tera Term'` 文本。  \n\
+  5.  如果您想，您可以添加更多行到这个测试代码中。  \n6.  如果您想输入新程序，请从编辑菜单中选择清除缓冲区。\n\n### 附录 B：在移动设备上使用\
+  \ micro:bit 和 micro:bit Blue Apps\n\n本附录介绍了如何在移动设备上使用 micro:bit 和 micro:bit Blue\
+  \ Apps 与 micro:bit 一起工作。这些应用作为 micro:bit 和移动设备之间的蓝牙桥。每个应用都有其自身的优缺点。然而，它们允许您从 micro:bit\
+  \ 获得更多。让我们探索 micro:bit 和 micro:bit Blue Apps。\n\n\n\n\n### 使用 micro:bit 应用程序\n\n\
+  micro:bit 应用程序允许您创建代码，将生成的 .hex 文件烧录到 micro:bit 上，并与移动设备的设备组件（如摄像头）进行交互。\n\n您可以从\
+  \ Google Play 下载由三星电子英国开发的官方 micro:bit 应用程序，适用于 Android 系统（[`play.google.com/store/apps/details?id=com.samsung.microbit`](https://play.google.com/store/apps/details?id=com.samsung.microbit)）。这需要在您的移动设备上安装\
+  \ Android 4.4 或更高版本。\n\n如果您拥有苹果 iPhone 或 iPad，您可以从 iTunes App Store 下载 micro:bit\
+  \ 应用程序（[`itunes.apple.com/gb/app/micro-bit/id1092687276?mt=8`](https://itunes.apple.com/gb/app/micro-bit/id1092687276?mt=8)）。目前，micro:bit\
+  \ 应用程序适用于各种 iPhone 和 iPad 设备，这些设备具有不同的组件硬件和 iOS 版本组合。兼容设备列表可在应用程序的下载页面找到。\n\n####\
+  \ 与 micro:bit 配对\n\n使用官方 Android 和 iOS 应用程序进行配对的过程既有趣又简单。首先，使用两节 1.5V AA 电池为您的 micro:bit\
+  \ 提供电。\n\n以下步骤指导您如何将 micro:bit 与移动设备配对。本节中显示的图像来自运行 Android 操作系统的手机。相同的步骤也适用于使用\
+  \ iOS 的设备。\n\n1.  打开 micro:bit 应用程序。\n2.  点击连接按钮（见图 B-1）。\n\n    ![images/A454859_1_En_BookBackmatter_Fig9_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig9_HTML.jpg)\n\
+  \n    图 B-1\n\n    点击连接按钮\n3.  点击“配对新 micro:bit”按钮（见图 B-2）。\n\n    ![images/A454859_1_En_BookBackmatter_Fig10_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig10_HTML.jpg)\n\
+  \n    图 B-2\n\n    点击“配对新 micro:bit”按钮\n4.  如果尚未开启，请打开您的移动设备的蓝牙（见图 B-3）。\n\n   \
+  \ ![images/A454859_1_En_BookBackmatter_Fig11_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig11_HTML.jpg)\n\
+  \n    图 B-3\n\n    打开蓝牙\n5.  应用程序提示您按住内置的 A 和 B 按钮，然后按下并释放复位按钮（见图 B-4）。\n\n    ![images/A454859_1_En_BookBackmatter_Fig12_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig12_HTML.jpg)\n\
+  \n    图 B-4\n\n    配对步骤 1\n6.  文本“配对模式”将在 micro:bit LED 显示屏上滚动。\n7.  在应用程序上点击“下一步”。\n\
+  8.  micro:bit 将在 LED 显示屏上显示一个图案，应用程序将显示一个空格网格。现在将 micro:bit 上的图案复制到应用程序的网格上。如果您已经在网格上创建了相同的图案，应用程序将显示消息“哇，真漂亮！”（见图\
+  \ B-5）。然后点击配对按钮，将 micro:bit 与移动设备配对。\n\n    ![images/A454859_1_En_BookBackmatter_Fig13_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig13_HTML.jpg)\n\
+  \n    图 B-5\n\n    配对步骤 2\n9.  LED 显示屏上会闪烁一个左箭头，提示您按下 A 按钮。当您按下 A 按钮时，LED 屏幕上会显示一系列数字。这是用于验证两个设备的配对密钥。同时，您的移动设备会收到一个通知，提示您输入相同的密钥。现在在文本框中输入密钥，然后点击“确定”继续。\n\
+  10.  如果您输入了相同的密钥，您将收到图 B-6 中显示的消息。\n\n    ![images/A454859_1_En_BookBackmatter_Fig14_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig14_HTML.jpg)\n\
+  \n    图 B-6\n\n    表示您已成功与 micro:bit 配对的提示信息\n11.  按下 micro:bit 上的复位按钮以完成设置。\n12.\
+  \  您可以通过点击“已配对过的 micro:bit”下方的 micro:bit 名称（即，“PEVUP”）来随时将 micro:bit 重新连接到应用程序（见图\
+  \ B-7）。\n\n    ![images/A454859_1_En_BookBackmatter_Fig15_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig15_HTML.jpg)\n\
+  \n    图 B-7\n\n    重新连接到之前配对的 micro:bit\n#### 使用 micro:bit 应用程序编写代码\n\n现在您可以使用 micro:bit\
+  \ 应用程序创建代码。该应用程序允许您通过蓝牙连接将代码从您的移动设备烧录到 micro:bit 上。\n\n1.  进入 micro:bit 应用程序的主页面，点击“烧录”按钮（见图\
+  \ B-8）。\n\n    ![images/A454859_1_En_BookBackmatter_Fig16_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig16_HTML.jpg)\n\
+  \n    图 B-8\n\n    点击“烧录”按钮\n2.  然后点击“我的脚本”按钮（见图 B-9）。\n\n    ![images/A454859_1_En_BookBackmatter_Fig17_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig17_HTML.jpg)\n\
+  \n    图 B-9\n\n    点击“我的脚本”按钮\n3.  从列表中点击“创建代码”按钮（见图 B-10）以创建一个新的脚本。\n\n    ![images/A454859_1_En_BookBackmatter_Fig18_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig18_HTML.jpg)\n\
+  \n    图 B-10\n\n    点击“创建代码”按钮\n\n\n\n##### 使用 micro:bit 应用创建 MicroPython 代码\n\n\
+  该应用允许您从以下代码编辑器中选择，以创建 micro:bit 的代码。\n\n*   JavaScript\n*   块编辑器\n*   触摸开发\n*  \
+  \ MicroPython\n\n以下步骤指导您如何使用 MicroPython 创建简单代码并将其通过 micro:bit 应用闪存到 micro:bit。\n\
+  \n1.  在代码编辑器列表中轻触 MicroPython 选项（见图 B-11）。\n\n    ![images/A454859_1_En_BookBackmatter_Fig19_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig19_HTML.jpg)\n\
+  \n    图 B-11\n\n    轻触 MicroPython 编辑器选项\n\n2.  MicroPython 编辑器将以默认代码打开（见图 B-12）。这是您在第一章中探索的相同\
+  \ MicroPython 编辑器。请注意，此编辑器不是 micro:bit 应用的组成部分，可以直接在 [`www.microbit.co.uk/app`](https://www.microbit.co.uk/app)\
+  \ 访问。\n\n    ![images/A454859_1_En_BookBackmatter_Fig20_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig20_HTML.jpg)\n\
+  \n    图 B-12\n\n    MicroPython 编辑器\n\n3.  让我们将默认的 MicroPython 代码闪存到 micro:bit。为此，在编辑器的工具栏上轻触下载按钮（见图\
+  \ B-13）。MicroPython 代码的 .hex 文件将下载到您的移动设备的 `downloads` 文件夹（即 `marvelous_script.hex`）。此外，micro:bit\
+  \ 应用可以直接从您的移动设备的 `downloads` 文件夹访问下载的 .hex 文件。\n\n    ![images/A454859_1_En_BookBackmatter_Fig21_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig21_HTML.jpg)\n\
+  \n    图 B-13\n\n    下载代码的 .hex 文件\n\n4.  现在，转到 micro:bit 应用的主页面，并轻触闪存按钮。应用将显示所有下载的\
+  \ .hex 文件列表，因此您可以通过轻触与文件名关联的 FLASH 按钮将它们闪存到 micro:bit（见图 B-14）。\n\n    ![images/A454859_1_En_BookBackmatter_Fig22_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig22_HTML.jpg)\n\
+  \n    图 B-14\n\n    闪存用的 .hex 文件列表\n\n5.  应用将开始通过蓝牙连接将代码闪存到 micro:bit 板。如果您被提示，请轻触允许按钮打开您的移动设备上的蓝牙（见图\
+  \ B-15）。\n\n    ![images/A454859_1_En_BookBackmatter_Fig23_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig23_HTML.jpg)\n\
+  \n    图 B-15\n\n    打开蓝牙\n\n6.  轻触 OK 按钮以确认闪存（见图 B-16）。\n\n    ![images/A454859_1_En_BookBackmatter_Fig24_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig24_HTML.jpg)\n\
+  \n    图 B-16\n\n    闪存确认屏幕\n\n7.  应用将开始通过蓝牙将代码闪存到 micro:bit。在闪存过程中，不要尝试与 micro:bit\
+  \ 板交互（见图 B-17）。\n\n    ![images/A454859_1_En_BookBackmatter_Fig25_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig25_HTML.jpg)\n\
+  \n    图 B-17\n\n    闪存进行中\n\n8.  轻触 OK 按钮以从应用断开 micro:bit 板（见图 B-18）。\n\n    ![images/A454859_1_En_BookBackmatter_Fig26_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig26_HTML.jpg)\n\
+  \n    图 B-18\n\n    闪存成功消息\n\n9.  如果您想重新连接应用与 micro:bit 板，请轻触 OK 按钮（见图 B-19）。\n\n\
+  \    ![images/A454859_1_En_BookBackmatter_Fig27_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig27_HTML.jpg)\n\
+  \n    图 B-19\n\n    重新连接屏幕\n\n注意\n\n有时，使用 micro:bit 应用通过蓝牙将代码闪存到 micro:bit 并不成功。\n\
+  \n### 使用 micro:bit Blue 应用\n\nmicro:bit Blue 应用包含一系列演示，这些演示以各种方式使用 BBC micro:bit\
+  \ 蓝牙配置文件。其目的是作为演示并提供示例代码，向您展示如何从 Android 使用蓝牙配置文件。此应用最初由 Martin Woolley 开发，目前可在\
+  \ Android 上使用。\n\n#### 安装 micro:bit Blue\n\n您可以从 Google Play 安装 micro:bit Blue（见图\
+  \ B-20）。\n\n![images/A454859_1_En_BookBackmatter_Fig28_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig28_HTML.jpg)\n\
+  \n图 B-20\n\n在 Google Play 上的 Micro:bit Blue\n\n#### 进入配对模式\n\n在将您的 micro:bit 与手机或平板电脑配对之前，您应该将您的\
+  \ micro:bit 板进入配对模式。按照以下步骤进入配对模式。\n\n1.  同时按住 micro:bit 前面的 A 和 B 按钮。\n2.  在仍然按住\
+  \ A 和 B 按钮的同时，按住并释放 micro:bit 后面的 RESET 按钮。继续按住 A 和 B 按钮。\n3.  您应该看到消息“PAIRING MODE!”开始在\
+  \ micro:bit 显示器上滚动。当您看到此消息时，您可以释放按钮。\n4.  最终，您将在 micro:bit 显示器上看到奇怪的图案。这就像是您的 micro:bit\
+  \ 的签名。其他人的 micro:bit 可能会显示不同的图案。\n   \n   您的 micro:bit 现在已准备好与其他设备配对。\n\n#### 将您的\
+  \ micro:bit 与 Android 手机或平板电脑配对\n\n在配对模式中，您可以使用 Android 设置屏幕中的蓝牙屏幕将您的 micro:bit\
+  \ 板与手机或平板电脑配对。以下步骤指导您如何使用常见的智能手机和平板电脑进行此操作。\n\n1.  进入设置。\n2.  选择蓝牙。\n3.  使用上一节中的步骤将您的\
+  \ micro:bit 进入配对模式。\n4.  等待“PAIRING MODE!”消息在 micro:bit 显示器上滚动完毕。您应该在您的 Android\
+  \ 智能手机下“可用设备”标题下看到您的 micro:bit，名称类似于 `micro:bit [pevup]`。请注意，括号末尾的五位字符将不同。\n5. \
+  \ 在 Android 智能手机上，轻触“可用设备”列表中的 micro:bit 名称（见图 B-21）。这将启动配对过程。\n\n    ![images/A454859_1_En_BookBackmatter_Fig29_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig29_HTML.jpg)\n\
+  \n    图 B-21\n\n    micro:bit 在“可用设备”列表中（从华为 CHC-U0I 手机捕获的图像）\n\n6.  micro:bit 将显示一个指向左方的箭头，Android\
+  \ 智能手机将弹出一个框，您将在此框中输入 PIN（个人识别码）。\n7.  按 micro:bit 上的 A 按钮，并仔细观察 micro:bit 显示一系列六个随机数字。您可能会发现写下它们比记住它们更容易。\n\
+  8.  在弹出的框中输入 micro:bit 在您的 Android 智能手机上显示的六个数字。选择完成。见图 B-22。\n\n    ![images/A454859_1_En_BookBackmatter_Fig30_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig30_HTML.jpg)\n\
+  \n    图 B-22\n\n    配对 PIN（从华为 CHC-U0I 手机捕获的图像）\n\n9.  如果您输入了正确的数字，micro:bit 将显示勾号/检查标记。如果您犯了错误，它将显示叉号或\
+  \ X，您应该再次尝试。\n\n\n\n\n#### 使用应用\n\n通过在您的 Android 屏幕上轻触 micro:bit 蓝色图标来打开应用。然后，您必须将您的配对\
+  \ micro:bit 板连接到 micro:bit 蓝色应用。\n\n1.  在屏幕底部轻触“查找已配对的 BBC MICRO BIT(S)”按钮（见图 B-23）。应用将开始扫描配对的\
+  \ micro:bit 板，并在屏幕上显示它们。\n\n![images/A454859_1_En_BookBackmatter_Fig31_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig31_HTML.jpg)\n\
+  \n图 B-23\n\n查找已配对的 micro:bit\n\n2.  从名称列表中轻触您的 micro:bit 板的名称（见图 B-24）。\n\n![images/A454859_1_En_BookBackmatter_Fig32_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig32_HTML.jpg)\n\
+  \n图 B-24\n\n已配对的 micro:bit 列表\n\n3.  应用将显示演示列表。演示列表包括以下示例项目，这些项目使用 micro:bit 蓝牙配置文件。\n\
+  \n    *   加速度计\n    *   磁力计\n    *   按钮\n    *   LED 灯\n    *   温度\n    *   I/O\
+  \ 数字输出\n    *   温度警报\n    *   松鼠计数器\n    *   设备信息\n    *   动物魔法\n    *   双 D-Pad\
+  \ 计数器\n    *   心率直方图\n    *   动物蔬菜矿物\n    *   知识问答得分板\n\n您可以通过轻触其演示图标来打开任何演示程序。例如，从列表中打开\
+  \ LED 演示程序。LED 演示程序允许您在 LED 显示屏上绘制图像或显示文本。\n\n1.  在演示列表下，轻触 LED（见图 B-25）。\n\n![images/A454859_1_En_BookBackmatter_Fig33_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig33_HTML.jpg)\n\
+  \n图 B-25\n\n演示列表\n\n2.  您将看到图 B-26 所示的屏幕。\n\n![images/A454859_1_En_BookBackmatter_Fig34_HTML.jpg](img/A454859_1_En_BookBackmatter_Fig34_HTML.jpg)\n\
+  \n图 B-26\n\nLED 显示屏设置页面\n\n3.  该屏幕有两个部分。第一部分允许您在 LED 显示屏上绘制任何图像。您可以通过轻触任何方块来创建新图像。创建图像后，轻触“设置显示屏”。您可以在\
+  \ micro:bit 的 LED 显示屏上看到新图像。\n\n4.  然后在“显示文本”下输入新文本，替换默认的`Hello!`。然后轻触“发送文本”按钮。您可以在\
+  \ LED 显示屏上看到新文本开始滚动。当您尝试演示程序时，micro:bit 蓝色不会向您的 micro:bit 板发送任何代码。您可以按 micro:bit\
+  \ 上的 RESET 按钮退出程序并使用之前闪存的程序。\n\n索引 A 加速度计 NXP/Freescale MMA8652 芯片在 x、y、z 平面上的整体读取运动三个轴的元组水平仪模拟\
+  \ I/O B 节拍按钮处理用户输入 get_presses()方法 is_pressed()方法方法 was_pressed()方法瞬态按钮外部按钮 GPIO\
+  \ 引脚内部连接引脚图 read_digital()方法按钮 C 罗盘校准航向磁场，x 和 y 轴 NXP/Freescale MAG3110 芯片 D DAPLink\
+  \ 固件 details.txt 文件 KL26 接口芯片维护模式更新数字 I/O E 耳机边缘连接器 I/O 引脚模拟断开板 BBC 微 I2C 引脚插入 micro\
+  \ 引脚头原型区域数字 I2C 见互连集成电路(I2C)大垫和小垫 SPI 见串行外设接口(SPI 触摸引脚类型和功能引脚类型和用法 UART F 文件追加文本创建删除列出\
+  \ microbit 内部存储 Python 库读取具有.py 扩展名的文件大小写入多行 G、H 手势高级基本当前“面朝上”历史名称执行 I、J、K 图片内置创建自定义动画鱼亮度级别自定义图像编码方形的列表和动画\
+  \ ALL_ARROWS ALL_CLOCKS 互连集成电路(I2C)加速度计数据 CTRL_REG1 寄存器设备地址，加速度计芯片主从设备测量的加速度数据 OUT_X_MSB\
+  \ 寄存器读取加速度计值寄存器地址映射，MMA8652FC SDA 和 SCL 引脚传感器数据发明家套件 L LED 显示屏地址(3, 2)亮度 display.set_pixel()函数\
+  \ clear()函数列和行 GPIO 引脚(3, 4, 6, 7, 9 和 10)开和关(blink.py)开和关(display_on_off.py)lmtool\
+  \ M、N Micro:bit Blue 应用演示列表查找已配对的 BBC MICRO BIT(S) Google Play 名称列表配对模式，智能手机和平板电脑设置页面，LED\
+  \ 显示屏 Micro:bit 应用附件电池和电池夹鳄鱼夹 JST 连接器 USB 电缆背面视图购买选项组件断开按钮显示屏边缘连接器引脚图 SparkFun 下载正面视图\
+  \ MicroPython 代码编辑器配对过程电源板电池 MCP1702 电压调节器 MI Seenov 太阳能电池 USB 3.3v 3v 引脚 REPL 启动套件继任者编写代码\
+  \ MicroFS，文件传输安装升级命令从 micro 复制文件到 micro 从 micro 删除文件列出 micro 的文件 MicroPython 代码编辑器默认代码下载.hex\
+  \ 文件闪存确认屏幕.hex 文件列表过程成功消息重新连接屏幕轻触开启蓝牙 Mouth Mu 编辑器检查按钮代码编辑器闪存按钮 REPL 保存按钮音乐，扬声器连接连接，鳄鱼夹节拍内置旋律鳄鱼引线当前节奏耳机边缘连接器断开板制作自己的旋律\
+  \ Monk Makes 扬声器八度音阶 8 欧姆扬声器演奏音高电位计重置属性设置节奏设置，组件布线，micro:bit 和扬声器 O 八度音阶在线 Python\
+  \ 编辑器二进制文件(.hex)代码窗口复制操作 display.scroll()命令 hex 文件 MicroPython 编辑器 Mu 编辑器检查按钮代码编辑器闪存按钮保存按钮\
+  \ python 源文件(.py)步骤网页浏览器和访问 P、Q 音素音高标点符号 R 收音机配置分配地址定义组选择频道传输功率 LED，遥控开关，发送和接收消息无线小虫组件设计跟随线小虫电机控制引脚编写代码读取-评估-打印-循环(REPL)与\
+  \ Mu 交互式 shellRepl 按钮与 Tera Term 下载安装，指南 mbed 串行端口驱动程序新连接串行端口设置终端设置编写 MicroPython\
+  \ 代码机器人语音 S 串行外设接口(SPI)Adafruit 热电偶放大器 MAX31855 断开板组装 MAX31855 断开板主从设备 spi.init()函数\
+  \ spi.read()函数温度热电偶 Type-K 玻璃编织绝缘-K 热电偶 Type-k 玻璃编织不锈钢尖端接线图，MAX31855 断开板和 micro:bit\
+  \ 唱歌与音素语音库，扬声器连接 lmtool mouth 音素引脚 0 和 1 音高标点符号机器人语音唱歌与音素速度压力标记文本到语音转换喉咙音色 Speed\
+  \ 启动套件 Kitronik 在线销售商零件压力标记 T 喉咙音色触摸引脚 U、V 通用异步接收器-发送器(UART)W、X、Y、Z 有线网络基本 micro:bit\
+  \ 网络应用程序缓冲传入数据连接两个 micro:bit 板 MicroPython 语句\n"

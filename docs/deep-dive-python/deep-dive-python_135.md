@@ -1,0 +1,31 @@
+# 文件：cpython/Lib/dataclasses.py
+def _process_class(
+cls,
+init,
+repr,
+eq,
+order,
+unsafe_hash,
+frozen,
+match_args,
+kw_only,
+slots,
+weakref_slot,
+):
+...
+setattr(
+cls,
+_PARAMS,
+_DataclassParams(
+init,
+repr,
+eq,
+order,
+unsafe_hash,
+frozen,
+match_args,
+kw_only,
+slots,
+weakref_slot,
+),
+)

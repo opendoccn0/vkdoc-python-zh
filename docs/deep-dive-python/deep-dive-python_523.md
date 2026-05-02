@@ -1,0 +1,2 @@
+# via flask
+colorama==0.4.6

@@ -1,0 +1,10 @@
+# 每个个体状态
+
+SUBMITTED = 1
+
+PROCESSED = 2
+
+SHIPPED = 3
+
+CANCELLED = 4
+
