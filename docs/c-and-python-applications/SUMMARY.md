@@ -1,6 +1,0 @@
-+   [C和Python应用](README.md)
-+   [1. Python 编程](c-and-python-applications_1.md)
-+   [检查输入的程序](c-and-python-applications_2.md)
-+   [在 Python 中输入](c-and-python-applications_3.md)
-+   [你可以在这里输入 5，它将把 5 作为字符串存储，而不是作为数字](c-and-python-applications_4.md)
-+   [输入一个浮点数（在 'input' 命令之前输入 'float'）](c-and-python-applications_5.md)
