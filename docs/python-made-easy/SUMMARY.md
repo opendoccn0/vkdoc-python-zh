@@ -1,8 +1,6 @@
 +   [Python 轻松入门指南](README.md)
 +   [声明](python-made-easy_01.md)
 +   [引言](python-made-easy_02.md)
-+   [关于作者](python-made-easy_03.md)
-+   [关于技术审校者](python-made-easy_04.md)
 +   [1. 关于 Python](python-made-easy_05.md)
 +   [2. 命名](python-made-easy_06.md)
 +   [3. 代码的组成部分](python-made-easy_07.md)
