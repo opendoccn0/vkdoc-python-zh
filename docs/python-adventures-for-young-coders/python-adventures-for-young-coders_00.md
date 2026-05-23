@@ -1,18 +1,5 @@
 
-
-![](img/979-8-8688-1067-1_CoverFigure.jpg)
-
-ISBN 979-8-8688-1066-4 e-ISBN 979-8-8688-1067-1 [`doi.org/10.1007/979-8-8688-1067-1`](https://doi.org/10.1007/979-8-8688-1067-1) © Alaa Tharwat 2025 本作品受版权保护。所有权利均由出版商独家许可，无论涉及材料的全部或部分，具体包括翻译、重印、插图复用、朗诵、广播、微缩胶片或其他任何物理形式的复制权，以及传输或信息存储与检索、电子改编、计算机软件，或目前已知或未来开发的类似或不同方法的权利。本出版物中使用的一般描述性名称、注册商标名称、商标、服务标志等，即使未作明确声明，也不意味着这些名称不受相关保护性法律法规的约束，因此可供一般使用。出版商、作者和编辑假定，本书中的建议和信息在出版之日是真实准确的。出版商、作者或编辑均不对本文所含材料或可能存在的任何错误或遗漏提供明示或暗示的担保。出版商对已出版地图中的管辖权主张和机构归属保持中立。
-
-本书通过 Springer Science+Business Media New York 在全球图书贸易中发行，地址：233 Spring Street, 6th Floor, New York, NY 10013。电话：1-800-SPRINGER，传真：(201) 348-4505，电子邮件：orders-ny@springer-sbm.com，或访问 [www.​springeronline.​com](https://www.springeronline.com)。Apress Media, LLC 是一家加利福尼亚有限责任公司，其唯一成员（所有者）是 Springer Science + Business Media Finance Inc (SSBM Finance Inc)。SSBM Finance Inc 是一家**特拉华州**公司。本 Apress 印记由注册公司 APress Media, LLC（Springer Nature 的一部分）出版。
-
-注册公司地址为：1 New York Plaza, New York, NY 10004, U.S.A.
-
-Apress 图书可批量购买，用于学术、企业或促销用途。大多数图书也提供电子书版本和许可证。如需更多信息，请参考我们的印刷版和电子版批量销售网页：[`​www.​apress.​com/​bulk-sales`](http://www.apress.com/bulk-sales)。
-
-作者在本书中引用的任何源代码或其他补充材料均可在此处找到：[`​www.​apress.​com/​gp/​services/​source-code`](https://www.apress.com/gp/services/source-code)。
-
-引言
+# 引言
 
 本书讲述了凯（Kai）的冒险故事，他是一个被困在巨型机器人内部的孩子。一天早上，一个名叫凯的小孩醒来，发现自己被困在一个巨大的机器人里。凯很快意识到自己无法与外界互动。与外部环境沟通的唯一方式是与机器人互动，而机器人则会与外界交流，因为机器人有一个屏幕或显示器，可以向外界显示一些信息，也能接收外界人员的输入。机器人有一扇窗户，凯可以通过这扇窗户看到外面的世界，但没有人能看到他。他还注意到，机器人用一种奇怪的、机械的语言说话，凯完全听不懂。
 

@@ -1,5 +1,5 @@
 +   [年轻程序员的 Python 冒险指南](README.md)
-+   [本书的重要性](python-adventures-for-young-coders_00.md)
++   [引言](python-adventures-for-young-coders_00.md)
 +   [1. 欢迎来到编程世界！](python-adventures-for-young-coders_01.md)
 +   [2. 变量的基础：存储和操作数据入门](python-adventures-for-young-coders_02.md)
 +   [3. 控制程序流程：理解 If 语句](python-adventures-for-young-coders_03.md)
