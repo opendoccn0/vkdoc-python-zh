@@ -1,7 +1,5 @@
 +   [Python 算法精通指南](README.md)
 +   [引言](mastering-algorithms-with-python_01.md)
-+   [关于作者](mastering-algorithms-with-python_02.md)
-+   [关于技术审校者](mastering-algorithms-with-python_03.md)
 +   [1. 递归](mastering-algorithms-with-python_04.md)
 +   [2. 分而治之](mastering-algorithms-with-python_05.md)
 +   [3. 贪心算法](mastering-algorithms-with-python_06.md)
