@@ -1,12 +1,5 @@
 
-
-![](img/978-1-4842-4533-0_CoverFigure.jpg)
-
-ISBN 978-1-4842-4532-3 e-ISBN 978-1-4842-4533-0 [`doi.org/10.1007/978-1-4842-4533-0`](https://doi.org/10.1007/978-1-4842-4533-0) © Sloan Kelly 2019 Standard Apress 本书中可能出现商标名称、标识和图像。为避免在每次出现商标名称、标识或图像时都使用商标符号，我们仅在编辑风格下使用这些名称、标识和图像，以维护商标所有者的利益，且无意侵犯商标权。本出版物中使用的商品名称、商标、服务标记及类似术语，即使未明确标识，也不应被视为对其是否受专有权利保护的表达。尽管本书中的建议和信息在出版时被认为是真实准确的，但作者、编辑和出版商均不对可能存在的任何错误或遗漏承担法律责任。出版商对本书所含内容不作任何明示或暗示的担保。本书通过 Springer Science+Business Media New York 在全球图书贸易中发行，地址：233 Spring Street, 6th Floor, New York, NY 10013。电话：1-800-SPRINGER，传真：(201) 348-4505，电子邮件：orders-ny@springer-sbm.com，或访问 www.springeronline.com。Apress Media, LLC 是一家加利福尼亚有限责任公司，其唯一成员（所有者）是 Springer Science + Business Media Finance Inc (SSBM Finance Inc)。SSBM Finance Inc 是一家特拉华州公司。
-
-*献给安娜玛丽*
-
-引言
+# 引言
 
 本书面向任何想学习如何编写游戏程序的人。它特别适合希望在树莓派上学习 Python 和 PyGame 的学生。虽然并非必需，但本书主要针对树莓派计算机进行了优化。
 

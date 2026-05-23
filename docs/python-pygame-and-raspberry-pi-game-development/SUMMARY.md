@@ -1,5 +1,5 @@
 +   [Python、PyGame 与树莓派游戏开发](README.md)
-+   [本书的组织方式](python-pygame-and-raspberry-pi-game-development_00.md)
++   [引言](python-pygame-and-raspberry-pi-game-development_00.md)
 +   [1. 什么是编程语言？](python-pygame-and-raspberry-pi-game-development_01.md)
 +   [2. 什么是 Python？](python-pygame-and-raspberry-pi-game-development_02.md)
 +   [3. 初识 Python](python-pygame-and-raspberry-pi-game-development_03.md)
