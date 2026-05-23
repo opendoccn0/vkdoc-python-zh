@@ -1,5 +1,5 @@
 +   [Raspberry Pi Pico 微Python 入门指南](README.md)
-+   [Who This Book Is For](beginning-micropython-with-the-raspberry-pi-pico_00.md)
++   [Introduction](beginning-micropython-with-the-raspberry-pi-pico_00.md)
 +   [1. 介绍 Raspberry Pi Pico](beginning-micropython-with-the-raspberry-pi-pico_01.md)
 +   [3. 如何在 MicroPython 中编程](beginning-micropython-with-the-raspberry-pi-pico_02.md)
 +   [4. 低级硬件支持](beginning-micropython-with-the-raspberry-pi-pico_03.md)

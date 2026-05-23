@@ -1,15 +1,5 @@
 
-![](img/978-1-4842-8135-2_CoverFigure.jpg)
-
-ISBN 978-1-4842-8134-5e-ISBN 978-1-4842-8135-2 [`doi.org/10.1007/978-1-4842-8135-2`](https://doi.org/10.1007/978-1-4842-8135-2) © Charles Bell 2022 This work is subject to copyright. All rights are solely and exclusively licensed by the Publisher, whether the whole or part of the material is concerned, specifically the rights of translation, reprinting, reuse of illustrations, recitation, broadcasting, reproduction on microfilms or in any other physical way, and transmission or information storage and retrieval, electronic adaptation, computer software, or by similar or dissimilar methodology now known or hereafter developed. The use of general descriptive names, registered names, trademarks, service marks, etc. in this publication does not imply, even in the absence of a specific statement, that such names are exempt from the relevant protective laws and regulations and therefore free for general use. The publisher, the authors and the editors are safe to assume that the advice and information in this book are believed to be true and accurate at the date of publication. Neither the publisher nor the authors or the editors give a warranty, expressed or implied, with respect to the material contained herein or for any errors or omissions that may have been made. The publisher remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.
-
-This Apress imprint is published by the registered company APress Media, LLC, part of Springer Nature.
-
-The registered company address is: 1 New York Plaza, New York, NY 10004, U.S.A.
-
-*I dedicate this book to my brother, Ronald, who is in our hearts and in our prayers daily. May God bless you and heal you.*
-
-Introduction
+# Introduction
 
 The Raspberry Pi is the most popular single-board computer platform available. The boards are inexpensive, run the latest fully featured operating systems, and are backed by a growing ecosystem of developers, engineers, enthusiasts, and hobbyists. But raspberrypi.org wasn’t done there. Now, we have a Raspberry Pi microcontroller called the Raspberry Pi Pico.
 
