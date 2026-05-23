@@ -36,12 +36,12 @@
 
 ```
 def linear_search(x, e, i = 0):
-if i == len(x):
-return False
-if e == x[i]:
-return True
-else:
-return linear_search(x, e, i + 1)
+    if i == len(x):
+        return False
+    if e == x[i]:
+        return True
+    else:
+        return linear_search(x, e, i + 1)
 ```
 
 这个函数完全按照我们刚才描述的方式工作。它有两个基础情况和一个递归情况。对于这个函数，递归情况通过函数调用自身来处理。
@@ -52,10 +52,10 @@ return linear_search(x, e, i + 1)
 
 ```
 def factorial(n):
-if n == 1:
-return 1
-else:
-return n * factorial(n - 1)
+    if n == 1:
+        return 1
+    else:
+        return n * factorial(n - 1)
 ```
 
 **练习：** 实现一个计算第 *n* 个斐波那契数的递归函数。
@@ -66,17 +66,17 @@ return n * factorial(n - 1)
 
 ```
 def bsearch(x, e, low = 0, high = None):
-if high == None:
-high = len(x)
-if low >= high:
-return False
-mid = (low + high) // 2
-if x[mid] == e:
-return True
-elif x[mid] < e:
-return bsearch(x, e, mid + 1, high)
-else:
-return bsearch(x, e, low, mid)
+    if high == None:
+        high = len(x)
+    if low >= high:
+        return False
+    mid = (low + high) // 2
+    if x[mid] == e:
+        return True
+    elif x[mid] < e:
+        return bsearch(x, e, mid + 1, high)
+    else:
+        return bsearch(x, e, low, mid)
 ```
 
 你应该说服自己，这确实与我们之前看到的二分搜索功能相同。
@@ -186,11 +186,13 @@ add_two(1)
 
 **练习：** 使用你在上一个练习中实现的代码，绘制计算第四个斐波那契数时的调用栈。
 
+## 调用栈与递归深度
+
 所有这些关于调用栈的内容可能看起来很复杂，但好消息是，除非你手动实现递归，否则你永远无需担心它。调用栈是递归函数调用成为可能的原因，但你只需要知道 Python 能够处理它们即可。
 
 嗯，你*几乎*永远不必担心调用栈。如果你把调用栈填满，可能会遇到问题。例如，如果你执行类似这样的操作：
 
-```
+```python
 def f(x):
     return f(x + 1)
 f(1)
@@ -200,14 +202,14 @@ f(1)
 
 对于无限递归，我们本来也不期望得到有意义的结果，但在许多情况下，递归*确实*会产生结果，但你没有足够的栈空间。线性搜索和二分搜索如果以递归方式实现，当处理足够多的元素时，就可能遇到这个问题。我们可以通过告诉 Python 我们需要更多栈空间来稍微缓解这个问题，例如使用
 
-```
+```python
 import sys
 sys.setrecursionlimit(10_000)
 ```
 
 将默认的一千次调用限制提高到一万次。但这当然不能从根本上解决问题；它只是稍微推高了限制。
 
-如果你使用迭代而不是递归，就不会遇到这个问题。当然，你可能会写出无限循环，但不会因此耗尽栈空间。循环也比递归调用更高效，因为后者需要处理调用帧，而前者则不需要。如果你能同样轻松地用迭代和递归实现一个算法，你应该始终优先选择循环版本。如果你确实需要递归，但递归深度超过了调用栈的限制，那么你别无选择，只能使用循环。有一些处理递归的通用方法可以避免填满调用栈（我们将在第 16 章中回到这个话题），但对于某些递归函数来说，处理起来特别容易。这些就是*尾递归*函数。我们将在本章稍后部分讨论它们。不过，首先，我们将在下一节更详细地探讨迭代与递归之间的关系。
+如果你使用迭代而不是递归，就不会遇到这个问题。当然，你可能会写出无限循环，但不会因此耗尽栈空间。循环也比递归调用更高效，因为后者需要处理调用帧，而前者则不需要。如果你能同样轻松地用迭代和递归实现一个算法，你应该始终优先选择循环版本。如果你确实需要递归，但递归深度超过了调用栈的限制，那么你别无选择，只能使用循环。有一些处理递归的通用方法可以避免填满调用栈（我们将在第 16 章中回到这个话题），但对于某些递归函数来说，处理起来特别容易。这些就是`尾递归`函数。我们将在本章稍后部分讨论它们。不过，首先，我们将在下一节更详细地探讨迭代与递归之间的关系。
 
 然而，为了结束本节，让我们提出一个问题：“内部函数和作用域呢？”显然，如果我们使用栈帧来存储局部变量，并且一旦函数返回就移除栈帧，那么我们就无法引用外部作用域中的变量。没错，确实如此。正如这里所解释的，你不能在调用栈上拥有包含局部变量的闭包。有不同的解决方案，但所有这些方案在内部函数可以引用局部变量时，都会将部分或全部局部变量移出栈。不过，除了少数例外，支持闭包的语言仍然使用栈来管理函数调用。你需要栈机制或类似的东西来处理将执行点移动到别处并再次返回的函数调用。只是，如果局部变量需要在函数调用的生命周期之后仍然存在，你就不能将它们放在栈上。不同编程语言解决这个问题的方式各不相同。
 
@@ -227,7 +229,7 @@ sys.setrecursionlimit(10_000)
 
 上一章的合并实现如下所示：
 
-```
+```python
 def merge(x, y):
     result = []
     i, j = 0, 0
@@ -254,7 +256,7 @@ def merge(x, y):
 
 相同思路的一个更简单的实现如下：
 
-```
+```python
 def merge(x, y):
     if len(x) == 0: return y
     if len(y) == 0: return x
@@ -272,63 +274,62 @@ def merge(x, y):
 
 我们可以通过重新引入索引变量来消除对首元素进行昂贵切片操作，从而得到如下实现：
 
-```
+```python
 def merge(x, y, i = 0, j = 0):
-if i == len(x): return y[j:]
-if j == len(y): return x[i:]
-if x[i] < y[j]:
-return [x[i]] + merge(x, y, i + 1, j)
-else:
-return [y[j]] + merge(x, y, i, j + 1)
+    if i == len(x): return y[j:]
+    if j == len(y): return x[i:]
+    if x[i] < y[j]:
+        return [x[i]] + merge(x, y, i + 1, j)
+    else:
+        return [y[j]] + merge(x, y, i, j + 1)
 ```
 
 不幸的是，这并没有好多少。我们避免了切片，但在递归情形中拼接两个列表同样是 *O*(*n*) 操作，因此最终运行时间仍然是 *O*(*n*²)。
 
 为了同时避免拼接和切片，我们可以这样做：
 
-```
+```python
 def merge(x, y, i = 0, j = 0, result = None):
-result = result or [] # 默认空列表
-if i == len(x):
-
-# x 中无更多元素
-while j < len(y):
-result.append(y[j])
-j += 1
-return result
-if j == len(y):
-
-# y 中无更多元素
-while i < len(x):
-result.append(x[i])
-i += 1
-return result
-if x[i] < y[j]:
-result.append(x[i])
-return merge(x, y, i + 1, j, result)
-else:
-result.append(y[j])
-return merge(x, y, i, j + 1, result)
+    result = result or [] # 默认空列表
+    if i == len(x):
+        # x 中无更多元素
+        while j < len(y):
+            result.append(y[j])
+            j += 1
+        return result
+    if j == len(y):
+        # y 中无更多元素
+        while i < len(x):
+            result.append(x[i])
+            i += 1
+        return result
+    if x[i] < y[j]:
+        result.append(x[i])
+        return merge(x, y, i + 1, j, result)
+    else:
+        result.append(y[j])
+        return merge(x, y, i, j + 1, result)
 ```
 
 这让我们基本回到了起点。现在我们有了一个递归解法，但其复杂程度与最初的迭代函数相当。
 
 然而，并非全无希望。我们可以重新思考为何不能使用更简单的递归解法。这里的主要问题是拼接——我们可以通过使用索引来避免切片。也许我们可以通过其他方式避免拼接？确实可以：
 
-```
+```python
 def merge_rec(x, y, i = 0, j = 0):
-if i == len(x): return y[j:]
-if j == len(y): return x[i:]
-if x[i] < y[j]:
-res = merge_rec(x, y, i + 1, j)
-res.append(x[i])
-return res
-else:
-res = merge_rec(x, y, i, j + 1)
-res.append(y[j])
-return res
+    if i == len(x): return y[j:]
+    if j == len(y): return x[i:]
+    if x[i] < y[j]:
+        res = merge_rec(x, y, i + 1, j)
+        res.append(x[i])
+        return res
+    else:
+        res = merge_rec(x, y, i, j + 1)
+        res.append(y[j])
+        return res
+
 def merge(x, y):
-return list(reversed(merge_rec(x, y)))
+    return list(reversed(merge_rec(x, y)))
 ```
 
 由于在列表前插入一个元素涉及拼接操作（开销大），我们将其替换为追加操作（开销小）。我们按逆序构建合并后的列表，因此合并完成后需要反转以得到正确顺序。我将此拆分为两个函数：一个递归构建逆序结果，另一个反转以得到正确顺序的结果。在基础情形中，我们仍然对列表进行切片，但由于这耗时与列表长度成正比，并不比我们之前用 `while` 循环做同样事情更慢。实际上，它可能更快，因为切片是 Python 的内置操作且实现非常高效。例如，如果我们在结果上使用 `extend()` 配合切片列表，而不是显式实现循环，基础情形的速度会更快。
@@ -337,17 +338,18 @@ return list(reversed(merge_rec(x, y)))
 
 这个解法不如第一个递归函数那么简单，但我们可以通过将追加操作移到一个函数中使其几乎同样简单：
 
-```
+```python
 def app(lst, x):
-lst.append(x)
-return lst
+    lst.append(x)
+    return lst
+
 def merge_rec(x, y, i = 0, j = 0):
-if i == len(x): return y[j:]
-if j == len(y): return x[i:]
-if x[i] < y[j]:
-return app(merge_rec(x, y, i + 1, j), x[i])
-else:
-return app(merge_rec(x, y, i, j + 1), y[j])
+    if i == len(x): return y[j:]
+    if j == len(y): return x[i:]
+    if x[i] < y[j]:
+        return app(merge_rec(x, y, i + 1, j), x[i])
+    else:
+        return app(merge_rec(x, y, i, j + 1), y[j])
 ```
 
 这个解法几乎与第一个递归函数一样简单，且运行时间为 *O*(*n*)；我们将第一个递归函数中的昂贵操作替换为了此函数中的常数时间操作。但它不如迭代函数高效。函数调用是常数时间操作，但开销较大，而我们在此大量使用它们。我们还需要反转结果，这增加了额外计算。迭代解法除了调用 `merge` 函数外，避免了任何函数调用，并直接构建结果列表。
@@ -358,46 +360,46 @@ return app(merge_rec(x, y, i, j + 1), y[j])
 
 **练习：** 要计算列表中元素的总和，我们显然可以迭代地这样做：
 
-```
+```python
 result = 0
 for e in x:
-result += e
+    result += e
 ```
 
 实现一个递归函数来计算列表元素的总和。
 
 **练习：** 我们可以这样找到非空列表 `x` 中的最小元素：
 
-```
+```python
 smallest = x[0]
 for e in x:
-smallest = min(smallest, e)
+    smallest = min(smallest, e)
 ```
 
 编写一个递归函数，用于查找列表中的最小元素。为了避免使用切片复制列表，你需要让函数接受一个索引参数作为参数。
 
 **练习：** 修改你的函数，使其在列表为空时返回 `None`。实现这一点的最简单方法可能是将“到目前为止看到的最小元素”作为函数的一个参数，并设置默认值为 `None`。为了计算最小值并同时处理 `None`，你可以使用以下函数：
 
-```
+```python
 def my_min(x, y):
-return y if x is None else min(x, y)
+    return y if x is None else min(x, y)
 ```
 
 **练习：** 编写一个递归函数，用于反转列表。
 
 **练习：** 回想一下那个需要将十进制数转换为其他进制 *b*（我们限制基数小于 16）的练习。我们可以使用以下函数获取数字 *i* 在 *b* 进制下的最后一位数字：
 
-```
+```python
 def get_last_digit(i, b):
-return digits[i % b]
+    return digits[i % b]
 ```
 
 其中我们将 `digits` 列表定义为：
 
-```
+```python
 digits = {}
 for i in range(0,10):
-digits[i] = str(i)
+    digits[i] = str(i)
 digits[10] = 'A'
 digits[11] = 'B'
 digits[12] = 'C'
@@ -416,22 +418,22 @@ digits[15] = 'F'
 
 考虑阶乘函数：
 
-```
+```python
 def factorial(n):
-if n == 1:
-return 1
-else:
-return n * factorial(n - 1)
+    if n == 1:
+        return 1
+    else:
+        return n * factorial(n - 1)
 ```
 
 递归情况包含一个递归调用，但并非作为递归情况的唯一结果。我们进行递归调用，然后将结果与 `n` 相乘。因为我们必须将递归调用的结果与 `n` 相乘，所以该函数不是尾递归的。我们可以通过向函数添加一个累加器来将其转换为尾递归函数：
 
-```
+```python
 def factorial(n, acc = 1):
-if n == 1:
-return acc
-else:
-return factorial(n - 1, n * acc)
+    if n == 1:
+        return acc
+    else:
+        return factorial(n - 1, n * acc)
 ```
 
 现在，递归情况的结果是另一个递归调用的返回值，且未经修改。这使得该函数成为尾递归函数。
@@ -450,39 +452,39 @@ return factorial(n - 1, n * acc)
 
 对于阶乘函数，这种转换会得到：
 
-```
+```python
 def factorial(n):
-acc = 1
-while True:
-if n == 1:
-return acc
-n, acc = n - 1, n * acc
+    acc = 1
+    while True:
+        if n == 1:
+            return acc
+        n, acc = n - 1, n * acc
 ```
 
 如果你将变量更新分散到多个语句中，就必须注意顺序。当你更新一个变量时，会影响依赖它的表达式。因此，你必须按正确的顺序更新变量。
 
 这样写是可行的：
 
-```
+```python
 def factorial(n):
-acc = 1
-while True:
-if n == 1:
-return acc
-acc = n * acc
-n = n - 1
+    acc = 1
+    while True:
+        if n == 1:
+            return acc
+        acc = n * acc
+        n = n - 1
 ```
 
 这样写则不行：
 
-```
+```python
 def factorial(n):
-acc = 1
-while True:
-if n == 1:
-return acc
-n = n - 1
-acc = n * acc
+    acc = 1
+    while True:
+        if n == 1:
+            return acc
+        n = n - 1
+        acc = n * acc
 ```
 
 像我们在阶乘函数的第一个迭代实现中所做的那样，使用并行赋值通常是可以的。如果我们从不进行任何带有副作用的操作，也就是说，每当我们需要更新一个数据结构（如列表）时，我们创建一个新的数据结构来代替，那么并行赋值就能正常工作。如果我们确实修改了一个数据结构，就不能使用并行赋值，因此我们必须小心，确保更新操作的执行顺序与函数调用中的执行顺序相同。
@@ -493,89 +495,89 @@ acc = n * acc
 
 **练习：** 考虑我们二分查找的递归实现：
 
-```
+```python
 def bsearch(x, e, low = 0, high = len(x)):
-if low >= high:
-return False
-mid = (low + high) // 2
-if x[mid] == e:
-return True
-elif x[mid] < e:
-return bsearch(x, e, mid + 1, high)
-else:
-return bsearch(x, e, low, mid)
+    if low >= high:
+        return False
+    mid = (low + high) // 2
+    if x[mid] == e:
+        return True
+    elif x[mid] < e:
+        return bsearch(x, e, mid + 1, high)
+    else:
+        return bsearch(x, e, low, mid)
 ```
 
 这个函数是尾递归的，因此使用转换将其替换为一个循环。将其与本章之前讨论的迭代解法进行比较。
 
 要看到一个在尾递归函数中使用累加器，然后将其转换为迭代函数的更复杂案例，我们可以回到合并两个列表的问题。我们之前用这个递归实现解决了这个问题：
 
-```
+```python
 def app(lst, x):
-lst.append(x)
-return lst
+    lst.append(x)
+    return lst
 def merge_rec(x, y, i = 0, j = 0):
-if i == len(x): return y[j:]
-if j == len(y): return x[i:]
-if x[i] < y[j]:
-return app(merge_rec(x, y, i + 1, j), x[i])
-else:
-return app(merge_rec(x, y, i, j + 1), y[j])
+    if i == len(x): return y[j:]
+    if j == len(y): return x[i:]
+    if x[i] < y[j]:
+        return app(merge_rec(x, y, i + 1, j), x[i])
+    else:
+        return app(merge_rec(x, y, i, j + 1), y[j])
 def merge(x, y):
-return list(reversed(merge_rec(x, y)))
+    return list(reversed(merge_rec(x, y)))
 ```
 
 我们之所以必须反向构建合并后的列表，然后在完成后将其反转，是因为我们没有使用累加器。如果我们添加一个累加器，就可以按正确的顺序构建合并后的列表：
 
-```
+```python
 def merge(x, y, i = 0, j = 0, acc = None):
-if acc is None: acc = []
-if i == len(x): return acc + y[j:]
-if j == len(y): return acc + x[i:]
-if x[i] < y[j]:
-return merge(x, y, i + 1, j, app(acc, x[i]))
-else:
-return merge(x, y, i, j + 1, app(acc, y[j]))
+    if acc is None: acc = []
+    if i == len(x): return acc + y[j:]
+    if j == len(y): return acc + x[i:]
+    if x[i] < y[j]:
+        return merge(x, y, i + 1, j, app(acc, x[i]))
+    else:
+        return merge(x, y, i, j + 1, app(acc, y[j]))
 ```
 
 我们处理累加器默认值的方式可能看起来有点奇怪，但这至关重要。如果我们将 `acc` 的默认值设置为一个空列表，那么每次依赖默认参数的 `merge` 调用都会得到*同一个*列表。这意味着如果你调用 `merge` 两次，第一次调用的结果仍会留在累加器中，而新的合并结果会被追加到它后面。这不是我们想要的，正是因为这个原因，我们才以这种方式处理默认参数。^(³⁰)
 
 这个函数是尾递归的，因此我们可以将其转换为循环版本。`app` 函数将其第二个参数追加到第一个参数中，并且这是在递归调用之前完成的（因为函数参数在函数被调用之前会被求值）。正因如此，我们可以去掉它，直接进行追加操作。不过，我们必须注意，在更新索引之前先进行追加。重写后的函数如下所示：
 
-```
+```python
 def merge(x, y, i = 0, j = 0, acc = None):
-if acc is None:
-acc = []
-while True:
-if i == len(x): return acc + y[j:]
-if j == len(y): return acc + x[i:]
-if x[i] < y[j]:
-acc.append(x[i])
-i += 1
-else:
-acc.append(y[j])
-j += 1
+    if acc is None:
+        acc = []
+    while True:
+        if i == len(x): return acc + y[j:]
+        if j == len(y): return acc + x[i:]
+        if x[i] < y[j]:
+            acc.append(x[i])
+            i += 1
+        else:
+            acc.append(y[j])
+            j += 1
 ```
 
 如果你想避免在基本情况中复制累加器，可以在累加器列表上使用 `extend` 方法。使用 `extend` 和其中一个输入列表的切片，不太可能比使用 `while` 循环逐个移动元素更慢，因为 `extend` 和切片是内置操作，因此经过了高度优化：
 
-```
+```python
 def merge(x, y, i = 0, j = 0, acc = None):
-if acc is None:
-acc = []
-while True:
-if i == len(x):
-acc.extend(y[j:])
-return acc
-if j == len(y):
-acc.extend(x[i:])
-return acc
-if x[i] < y[j]:
-acc.append(x[i])
-i += 1
-else:
-acc.append(y[j])
-j += 1
+    if acc is None:
+        acc = []
+    while True:
+        if i == len(x):
+            acc.extend(y[j:])
+            return acc
+        if j == len(y):
+            acc.extend(x[i:])
+            return acc
+        if x[i] < y[j]:
+            acc.append(x[i])
+            i += 1
+        else:
+            acc.append(y[j])
+            j += 1
 ```
 
 如果在第一个迭代解法中我们也使用了 `extend` 方法，就会得到这个解法。于是我们又回到了起点。希望我们在这个过程中学到了一些东西。
@@ -586,60 +588,60 @@ j += 1
 
 我们从一个公认的基础函数开始：
 
-```
+```python
 def fib(n):
-if n == 0 or n == 1:
-return 1
-else:
-return fib(n-1) + fib(n-2)
+    if n == 0 or n == 1:
+        return 1
+    else:
+        return fib(n-1) + fib(n-2)
 ```
 
 这个函数是递归的，但这不是我当前关注的重点。相反，我将聚焦于进入函数 `else` 部分时发生的情况。在那里，我们进行了两次函数调用并将结果相加。当然，这看起来像是一个单一表达式，但我们可以将函数重写为如下形式：
 
-```
+```python
 def fib(n):
-if n == 0 or n == 1:
-return 1
-else:
-x = fib(n-1)
-y = fib(n-2)
-return x + y
+    if n == 0 or n == 1:
+        return 1
+    else:
+        x = fib(n-1)
+        y = fib(n-2)
+        return x + y
 ```
 
 我们讨论过调用栈需要记住从函数返回时要跳转到的代码位置，而在 `fib()` 中有两个这样的位置：
 
-```
+```python
 def fib(n):
-if n == 0 or n == 1:
-return 1
-else:
-x = fib(n-1)
-1>
-y = fib(n-2)
-2>
-return x + y
+    if n == 0 or n == 1:
+        return 1
+    else:
+        x = fib(n-1)
+        # 1>
+        y = fib(n-2)
+        # 2>
+        return x + y
 ```
 
 当从第一次（递归）调用返回时，我们跳转到位置 1，然后执行 `fib()` 中的下一条语句，并再次递归调用；当从第二次调用返回时，我们跳转到位置 2，并从那里执行函数的剩余部分。
 
 当然，这些你早已知道，但现在我将设想一个没有在栈上保存返回位置的世界。如果我们希望函数调用返回到特定的代码段，就必须明确告诉它调用完成后要执行什么代码。这意味着我们需要一个函数来处理 `fib()` 中的前几行代码，然后需要一个函数来处理第一次递归调用完成并调用第二次递归的情况，最后还需要一个函数来处理两次调用都完成后的加法运算。以下代码实现了这一点：
 
-```
+```python
 def fib(n, return_point):
-if n == 0 or n == 1:
-return_point(1)
-else:
-new_return_point = return_point_1(n, return_point)
-fib(n - 1, new_return_point)
+    if n == 0 or n == 1:
+        return_point(1)
+    else:
+        new_return_point = return_point_1(n, return_point)
+        fib(n - 1, new_return_point)
 def return_point_1(n, return_point):
-def code(x):
-new_return_point = return_point_2(x, return_point)
-fib(n - 2, new_return_point)
-return code
+    def code(x):
+        new_return_point = return_point_2(x, return_point)
+        fib(n - 2, new_return_point)
+    return code
 def return_point_2(x, return_point):
-def code(y):
-return_point(x + y)
-return code
+    def code(y):
+        return_point(x + y)
+    return code
 ```
 
 `return_point_2()` 函数处理递归 `fib()` 函数的最后部分。可以将其视为封装了第二次递归调用前已知的信息：第一次递归调用的结果 `x`，以及 `fib()` 计算完成后应返回的点。它将这些信息封装在一个闭包（内部函数 `code()`）中，我们将把这个闭包传递给第二次递归调用。当第二次递归调用“返回”时，它应调用这个 `code()` 函数，并将第二次递归的结果 `y` 提供给它。一旦 `code()` 获得了 `y`，它就知道 `x`、`y` 以及 `fib()` 函数应返回的位置 `return_point()`，因此它通过调用 `return_point(x + y)` 来返回。所以，为了让第二次递归调用返回，它必须调用 `code()` 闭包，而这个闭包会将两次递归调用的结果合并，并通过调用闭包中记住的返回点从 `fib()` 返回。
@@ -654,9 +656,9 @@ return code
 
 如果我们想打印第 `n` 个斐波那契数（即我们正在计算的值），可以为该函数提供一个用于此目的的“返回”点：
 
-```
+```python
 def outmost_return_point(x):
-print(x)
+    print(x)
 fib(n, outmost_return_point)
 ```
 
@@ -664,17 +666,17 @@ fib(n, outmost_return_point)
 
 示例中的嵌套函数仅用于捕获 `return_point` 函数中需要知道的变量，通常，将函数放在外部函数中以获取其作用域会更简单。我们可以将代码重写为：
 
-```
+```python
 def identity(x): return x
 def fib(n, return_point = identity):
-if n == 0 or n == 1:
-return return_point(1)
-else:
-def first_point(x):
-def second_point(y):
-return return_point(x + y)
-return fib(n - 2, second_point)
-return fib(n - 1, first_point)
+    if n == 0 or n == 1:
+        return return_point(1)
+    else:
+        def first_point(x):
+            def second_point(y):
+                return return_point(x + y)
+            return fib(n - 2, second_point)
+        return fib(n - 1, first_point)
 ```
 
 这些返回点并非代码中的实际位置，而是函数调用之后、下一次调用之前需要运行的额外代码。在最外层的 `fib()` 调用之后没有需要运行的代码，因此我们使用一个不进行进一步处理的恒等函数。
@@ -687,33 +689,37 @@ return fib(n - 1, first_point)
 
 来看一个更简单的例子，递归返回时的计算与调用续延时的计算之间的关系可能会更清晰。下面我列出了三种不同的递归函数，用于计算列表的总和（效率很低，但这不是重点）：
 
-```
+```python
 def sum(x):
-if x == []:
-return 0
-else:
-return x[0] + sum(x[1:])
+    if x == []:
+        return 0
+    else:
+        return x[0] + sum(x[1:])
 def sum_acc(x, acc = 0):
-if x == []:
-return acc
-else:
-return sum_acc(x[1:], acc + x[0])
+    if x == []:
+        return acc
+    else:
+        return sum_acc(x[1:], acc + x[0])
 def sum_cont(x, cont = identity):
-if x == []:
-return cont(0)
-else:
-def new_cont(y):
-return cont(x[0] + y)
-return sum_cont(x[1:], new_cont)
+    if x == []:
+        return cont(0)
+    else:
+        def new_cont(y):
+            return cont(x[0] + y)
+        return sum_cont(x[1:], new_cont)
 ```
 
 第一个是最简单的解法。我们取列表的第一个元素，计算剩余部分的总和，然后将两者相加。在递归向下过程中，我们将列表拆分为第一个元素和剩余元素；从递归调用返回时，我们将它们相加，并将总和向上传递。
 
-第二种解法使用了累加器，这里我们在递归向下过程中完成了所有工作——我们拆分列表，*并且*将数字相加。如果 Python 实现了尾调用优化，我们甚至不需要沿递归栈返回，因为到达函数的基本情况时已经没有剩余操作需要执行。
+# 三种解法的比较
+
+第二种解法使用了累加器，这里我们在递归向下过程中完成了所有工作——我们拆分列表，并且将数字相加。如果 Python 实现了尾调用优化，我们甚至不需要沿递归栈返回，因为到达函数的基本情况时已经没有剩余操作需要执行。
 
 第三种解法使用了续延，介于前两者之间。它只有尾调用，如果愿意的话可以进行优化，但它并不在递归向下过程中执行工作。它将所有需要完成的工作收集到续延中。在每一层，续延会将剩余列表的总和作为输入，向其中添加一个元素，然后调用下一个续延来继续计算。不过，这些续延本身也是尾调用，如果 Python 愿意实现的话，它们也可以被优化为迭代（但手动实现并不像重写尾递归函数那么简单）。
 
-**练习：** 仔细分析当你对列表调用`sum_cont()`时会发生什么。捕捉哪些续延在起作用，它们又包裹了哪些其他续延，并推导出当我们到达递归的基本情况时会发生什么。
+# 练习：分析`sum_cont()`的执行过程
+
+仔细分析当你对列表调用`sum_cont()`时会发生什么。捕捉哪些续延在起作用，它们又包裹了哪些其他续延，并推导出当我们到达递归的基本情况时会发生什么。
 
 在这三种解法中，`sum_acc()`是最快的。如果我们忽略像这样切片列表是一种昂贵的操作，那么如果有了尾调用优化，这个函数的速度将和`for`循环一样快。如果我们能用累加器实现一个函数，它永远是最佳选择。
 
@@ -721,52 +727,51 @@ return sum_cont(x[1:], new_cont)
 
 ```
 def sum(x):
-if x == []:
-return 0
-else:
-y = sum(x[1:])
->
-return x[0] + y
+    if x == []:
+        return 0
+    else:
+        y = sum(x[1:])
+        return x[0] + y
 ```
 
 如果我们想自己实现函数调用，我们无法轻易处理这些返回点。我们无法告诉 Python 在函数调用后应该从哪里继续执行。我们能做的是将调用后要执行的代码（这里是`return x[0] + y`）封装起来。这就是我们用续延做的事情。我们将函数调用之间的代码（这里只有一块代码；对于`fib()`，有两块）放入独立的函数中，当我们调用一个函数时，我们告诉它用我们提供的函数来调用，并将它原本会返回的值作为参数传入。当这个续延函数被调用时，它会执行直到下一个函数调用之前的代码，在那里它会再次做同样的事情：将调用后要执行的下一块代码封装成一个续延函数。因此，对于`sum()`，续延需要执行`x[0] + y`（其中`y`是`sum(x[1:])`调用的返回值，因此将成为续延的输入）。它不应该直接返回`x[0] + y`，因为函数调用后可能还有更多代码要运行——即当我们通过多层递归返回时要执行的代码——所以相反，它必须调用续延。这就是为什么我们得到以下版本：
 
 ```
 def sum_cont(x, cont = identity):
-if x == []:
-return cont(0)
-else:
-def new_cont(y):
-return cont(x[0] + y)
-return sum_cont(x[1:], new_cont)
+    if x == []:
+        return cont(0)
+    else:
+        def new_cont(y):
+            return cont(x[0] + y)
+        return sum_cont(x[1:], new_cont)
 ```
+
+# 续延的实现与转换
 
 `fib()`的转换不那么直接的原因在于，我们需要在第二个续延中捕获多个返回值。返回点如下所示：
 
 ```
 def fib(n):
-if n == 0 or n == 1:
-return 1
-else:
-x = fib(n-1)
-1>
-y = fib(n-2)
-2>
-return x + y
+    if n == 0 or n == 1:
+        return 1
+    else:
+        x = fib(n-1)  # 1>
+        y = fib(n-2)  # 2>
+        return x + y
 ```
 
 第一个续延应该获取`x`（第一次调用的返回值），然后执行下一条语句，即`fib(n - 2)`调用。因此它应该像这样：
 
 ```
 def cont1(x):
-return fib(n - 2, cont2)
+    return fib(n - 2, cont2)
 ```
 
 第二个续延应该获取`fib(n - 2)`的返回值`y`，并返回`x + y`（这里“返回”指的是调用`fib()`获得的续延`cont`）。因此它应该像这样：
 
 ```
 def cont2(y):
-return cont(x + y)
+    return cont(x + y)
 ```
 
 这两个函数的问题在于，它们不知道所有需要的变量。在普通代码中，`fib()`函数实例知道`n`、`x`和`y`，但如果我们从不从函数返回而只是调用续延，我们就无法像这样给`x`和`y`赋值。我们可以给变量赋值然后调用续延，但续延无法看到调用函数的变量。
@@ -777,100 +782,102 @@ return cont(x + y)
 
 ```
 def first_recursive_cont(n, cont):
-def code(x):
+    def code(x):
+        # x = fib(n - 1)
+        return fib(n - 2, second_recursive_cont(x, cont))
+    return code
 
-# x = fib(n - 1)
-return fib(n - 2, second_recursive_cont(x, cont))
-return code
 def second_recursive_cont(x, cont):
-def code(y):
+    def code(y):
+        # y = fib(n - 2)
+        return cont(x + y)
+    return code
 
-# y = fib(n - 2)
-return cont(x + y)
-return code
 def fib(n, cont = identity):
-if n == 0 or n == 1:
-return cont(1)
-else:
-return fib(n - 1, first_recursive_cont(n, cont))
+    if n == 0 or n == 1:
+        return cont(1)
+    else:
+        return fib(n - 1, first_recursive_cont(n, cont))
 ```
 
 这段代码与嵌套函数做的事情相同，如果你觉得它更容易阅读，那么这是一种完全有效的编写续延和续延传递风格函数的方式。
 
-延续（Continuations）初看可能只是一种新奇事物，一种从函数返回的不同思考方式，但除此之外似乎并无太多趣味。然而，如果你拥有尾调用优化（tail call optimization），它们便提供了一种*始终*实现尾调用函数的方法。我们无法将递归的 `fib()` 函数转换为使用累加器的形式，因为我们需要不止一次递归调用。我们只能为其中一个递归调用实现尾调用优化，而无法同时处理两个。但正如我们刚才所见，如果我们将延续加入我们的工具箱，就可以将除第一次调用之外的所有调用包装在一系列延续中。
+延续（Continuations）初看可能只是一种新奇事物，一种从函数返回的不同思考方式，但除此之外似乎并无太多趣味。然而，如果你拥有尾调用优化（tail call optimization），它们便提供了一种始终实现尾调用函数的方法。我们无法将递归的`fib()`函数转换为使用累加器的形式，因为我们需要不止一次递归调用。我们只能为其中一个递归调用实现尾调用优化，而无法同时处理两个。但正如我们刚才所见，如果我们将延续加入我们的工具箱，就可以将除第一次调用之外的所有调用包装在一系列延续中。
 
-不要尝试将上一节的尾调用优化与延续结合起来实现。首先，内部函数在递归“调用”之间不会是独立的，因为它们位于一个循环中并共享相同的作用域。你仍然可以通过将需要知道的值显式包装在独立的闭包中来解决这个问题（就像我们在 `fib()` 的首次实现中所做的那样）。这是可以修复的。主要问题在于，你或许能够优化*向下*递归的计算过程。然而，一旦你到达基本情况，就必须依次求值所有延续，而对此你并没有一个简单的循环优化方案。当然，这是可行的，但工作量可能比你想象的要大。
+不要尝试将上一节的尾调用优化与延续结合起来实现。首先，内部函数在递归“调用”之间不会是独立的，因为它们位于一个循环中并共享相同的作用域。你仍然可以通过将需要知道的值显式包装在独立的闭包中来解决这个问题（就像我们在`fib()`的首次实现中所做的那样）。这是可以修复的。主要问题在于，你或许能够优化向下递归的计算过程。然而，一旦你到达基本情况，就必须依次求值所有延续，而对此你并没有一个简单的循环优化方案。当然，这是可行的，但工作量可能比你想象的要大。
 
 但是，如果你所有的函数都是尾调用，有一种方法可以消除调用栈，那就是应用所谓的“蹦床”（trampoline）。
 
-## 延续、Thunk 与蹦床
+# 延续、Thunk与蹦床
 
 我们在尾调用优化和延续方面遇到的问题在于，即使我们优化了直接递归调用中的尾调用，延续之间也会相互调用，因此我们得到的调用栈深度与原始递归相同。为动态创建的函数实现尾调用优化并非易事，至少从语言内部来看是这样，因此这条路行不通。我们需要一种使用延续的方法，让它们实际上不相互调用。无论如何，不是立即调用。我们希望它们记住自己应该计算什么——只是在我们调用它们之前不进行计算——并且在我们准备好之前，它们也不应调用下一个延续。
 
-我们已经有完美的工具来实现这一点：*thunk*——不接受任何参数、包装一个计算，并在我们调用它们时（显然不会在此之前）返回结果的函数。我们在第 7 章中将其作为一种惰性或延迟求值的形式介绍过，而这正是我们现在所需要的。
+我们已经有完美的工具来实现这一点：thunk——不接受任何参数、包装一个计算，并在我们调用它们时（显然不会在此之前）返回结果的函数。我们在第 7 章中将其作为一种惰性或延迟求值的形式介绍过，而这正是我们现在所需要的。
 
-考虑 `factorial()` 函数
+考虑`factorial()`函数
 
 ```
 def factorial(n):
-if n <= 1:
-return 1
-else:
-x = factorial(n - 1)
-return n * x
+    if n <= 1:
+        return 1
+    else:
+        x = factorial(n - 1)
+        return n * x
 ```
 
 及其延续变体：
 
 ```
 def factorial(n, cont = identity):
-if n <= 1:
-return cont(1)
-else:
-def new_cont(x):
-return cont(n * x)
-return factorial(n - 1, new_cont)
+    if n <= 1:
+        return cont(1)
+    else:
+        def new_cont(x):
+            return cont(n * x)
+        return factorial(n - 1, new_cont)
 ```
 
 我们将这样做：将每次递归调用和每次延续调用都包装在一个 thunk 中。这意味着每次调用函数时，我们都不会进行任何额外的调用；我们会得到一个 thunk，它将执行直到下一次函数调用的代码，但直到我们明确告诉它执行时才会执行。而这个 thunk 会返回一个新函数，我们可以调用它来执行下一步，以此类推。不过，初始延续不应返回一个 thunk。当我们开始计算时，我们希望得到一个能给出最终值的延续，但函数内部的每一次延续应用都被包装在 thunk 中。
 
-你可以通过将 `return` 语句后的每个函数应用都包装在 thunk 中来强行应用这个想法，对于 `factorial()` 函数，它看起来像这样：
+你可以通过将`return`语句后的每个函数应用都包装在 thunk 中来强行应用这个想法，对于`factorial()`函数，它看起来像这样：
 
 ```
 def identity(x):
-return x
+    return x
+
 def thunk(f, *args):
-def delayed():
-return f(*args)
-return delayed
+    def delayed():
+        return f(*args)
+    return delayed
+
 def factorial_rec(n, cont = identity):
-if n <= 1:
-return thunk(cont, 1)
-else:
-def new_cont(x):
-return thunk(cont, n * x)
-return thunk(factorial_rec, n - 1, new_cont)
+    if n <= 1:
+        return thunk(cont, 1)
+    else:
+        def new_cont(x):
+            return thunk(cont, n * x)
+        return thunk(factorial_rec, n - 1, new_cont)
 ```
 
-我将其重命名为 `factorial_rec()`，因为我想保留 `factorial()` 这个名字用于接下来的内容。基本情况下的 thunk 不会给我们任何东西——如果 `cont()` 返回一个 thunk，我们就得到一个 thunk；如果它返回一个值，我们就得到一个值。不过，由于我们没有创建新的延续，如果直接调用 `cont()`，就不会有创建多个函数调用的风险。你可以选择在那里放一个 thunk，也可以不放；这对结果没有影响——如果包含 thunk，你只需要多应用一次函数。我倾向于不放：
+我将其重命名为`factorial_rec()`，因为我想保留`factorial()`这个名字用于接下来的内容。基本情况下的 thunk 不会给我们任何东西——如果`cont()`返回一个 thunk，我们就得到一个 thunk；如果它返回一个值，我们就得到一个值。不过，由于我们没有创建新的延续，如果直接调用`cont()`，就不会有创建多个函数调用的风险。你可以选择在那里放一个 thunk，也可以不放；这对结果没有影响——如果包含 thunk，你只需要多应用一次函数。我倾向于不放：
 
 ```
 def factorial_rec(n, cont = identity):
-if n <= 1:
-return cont(1)
-else:
-def new_cont(x):
-return thunk(cont, n * x)
-return thunk(factorial_rec, n - 1, new_cont)
+    if n <= 1:
+        return cont(1)
+    else:
+        def new_cont(x):
+            return thunk(cont, n * x)
+        return thunk(factorial_rec, n - 1, new_cont)
 ```
 
-尝试用 1 调用 `factorial_rec()`。你会得到 1 返回，因为我们进入了基本情况，其中 `cont()` 是 `identity()`，所以我们得到 1：
+尝试用 1 调用`factorial_rec()`。你会得到 1 返回，因为我们进入了基本情况，其中`cont()`是`identity()`，所以我们得到 1：
 
 ```
 print(factorial_rec(1))      # cont(1)
 ```
 
-如果你调用 `factorial_rec(2)`，你会得到包装了 `factorial_rec(n - 1)` 的 thunk，你需要应用它来执行实际的 `factorial_rec()` 函数调用。当你这样做时，你会得到一个 `new_cont()` 的实例，因为这就是递归调用产生的结果。在得到最终结果之前，你需要调用那个 thunk：
+如果你调用`factorial_rec(2)`，你会得到包装了`factorial_rec(n - 1)`的 thunk，你需要应用它来执行实际的`factorial_rec()`函数调用。当你这样做时，你会得到一个`new_cont()`的实例，因为这就是递归调用产生的结果。在得到最终结果之前，你需要调用那个 thunk：
 
 ```
 print(factorial_rec(2))      # thunk(factorial_rec, ...)
@@ -878,7 +885,7 @@ print(factorial_rec(2)())    # thunk(cont, n * x)
 print(factorial_rec(2)()())  # cont(1)
 ```
 
-使用 `factorial_rec(3)` 时，你需要进一步深入递归，处理 `n` 等于 2 和 1 的情况。然后你会调用延续，这是一个 `new_cont()` 实例。从那时起，从概念上讲，你通过逐个应用延续 thunk 从调用栈中返回，直到到达 `identity()` 函数，从而得到最终结果。
+使用`factorial_rec(3)`时，你需要进一步深入递归，处理`n`等于 2 和 1 的情况。然后你会调用延续，这是一个`new_cont()`实例。从那时起，从概念上讲，你通过逐个应用延续 thunk 从调用栈中返回，直到到达`identity()`函数，从而得到最终结果。
 
 ```
 print(factorial_rec(3))          # thunk(facto..., 2, ...)
@@ -888,49 +895,50 @@ print(factorial_rec(3)()()())    # new_cont() n = 2
 print(factorial_rec(3)()()()())  # identity()
 ```
 
-我们在递归函数或生成的延续中任何地方都不调用函数（除了 `thunk()`），但我们需要多次应用对 `factorial_rec()` 调用的结果，直到得到不是 thunk 的东西。我们可以在一个重复调用 thunk 的循环中做到这一点：
+我们在递归函数或生成的延续中任何地方都不调用函数（除了`thunk()`），但我们需要多次应用对`factorial_rec()`调用的结果，直到得到不是 thunk 的东西。我们可以在一个重复调用 thunk 的循环中做到这一点：
 
 ```
 def trampoline(f):
-while callable(f):
-f = f()
-return f
+    while callable(f):
+        f = f()
+    return f
+
 def factorial(n):
-return trampoline(factorial_rec(n))
+    return trampoline(factorial_rec(n))
 ```
 
-这个函数被称为 `trampoline()`。直观的想象是，thunk 在蹦床上跳下。我们应用一个 thunk，它弹起来，又作为另一个 thunk 落下，thunk 不断上下弹跳，直到我们完成。这个比喻不是我发明的，别怪我。
+这个函数被称为`trampoline()`。直观的想象是，thunk 在蹦床上跳下。我们应用一个 thunk，它弹起来，又作为另一个 thunk 落下，thunk 不断上下弹跳，直到我们完成。这个比喻不是我发明的，别怪我。
 
-函数 `callable()` 是 Python 的一部分，用于判断一个对象是否可调用，比如函数。`trampoline()` 函数只要 `f` 可调用就持续调用它，当它不可调用时，就返回它持有的值。
+函数`callable()`是 Python 的一部分，用于判断一个对象是否可调用，比如函数。`trampoline()`函数只要`f`可调用就持续调用它，当它不可调用时，就返回它持有的值。
 
 如果计算的值是一个函数（或任何可调用对象），这个实现就无法处理。我们在函数可调用时持续应用它，因此我们假设，如果需要做更多工作，我们计算的东西总会返回一个 thunk，而完成时则返回不可调用的东西。如果你需要一个用于返回可调用值的函数的蹦床，你就得更有创造力。有一些方法可以绕过这个限制，但我从未见过需要创建可调用对象的蹦床应用，所以我不会深入探讨解决方案。
 
-将稍微复杂的 `fib()` 函数转换为蹦床版本，与将 `factorial()` 转换为蹦床版本一样机械。你对*每个*延续传递风格函数都做同样的事情，将其转换为蹦床版本。这是该函数的延续版本：
+将稍微复杂的`fib()`函数转换为蹦床版本，与将`factorial()`转换为蹦床版本一样机械。你对每个延续传递风格函数都做同样的事情，将其转换为蹦床版本。这是该函数的延续版本：
 
 ```
 def fib(n, cont = identity):
-if n == 0 or n == 1:
-return cont(1)
-else:
-def first_recursive_cont(x):
-def second_recursive_cont(y):
-return cont(x + y)
-return fib(n - 2, second_recursive_cont)
-return fib(n - 1, first_recursive_cont)
+    if n == 0 or n == 1:
+        return cont(1)
+    else:
+        def first_recursive_cont(x):
+            def second_recursive_cont(y):
+                return cont(x + y)
+            return fib(n - 2, second_recursive_cont)
+        return fib(n - 1, first_recursive_cont)
 ```
 
 这是蹦床版本：
 
 ```
 def fib_rec(n, cont = identity):
-if n == 0 or n == 1:
-return cont(1)
-else:
-def first_recursive_cont(x):
-def second_recursive_cont(y):
-return thunk(cont, x + y)
-return thunk(fib_rec, n - 2, second_recursive_cont)
-return thunk(fib_rec, n - 1, first_recursive_cont)
+    if n == 0 or n == 1:
+        return cont(1)
+    else:
+        def first_recursive_cont(x):
+            def second_recursive_cont(y):
+                return thunk(cont, x + y)
+            return thunk(fib_rec, n - 2, second_recursive_cont)
+        return thunk(fib_rec, n - 1, first_recursive_cont)
 ```
 
 同样，你可以试验多次应用它时得到的 thunk：
@@ -942,16 +950,13 @@ print(fib_rec(2)()())    # cont(1), cont = thunk(cont, x + y)
 print(fib_rec(2)()()())  # x + y
 ```
 
-要得到我们想要的 `fib()` 函数，我们使用 `trampoline()` 函数：
+要得到我们想要的`fib()`函数，我们使用`trampoline()`函数：
 
 ```
 def fib(n):
-return trampoline(fib_rec(n))
+    return trampoline(fib_rec(n))
 ```
 
 借助延续以及尾调用优化或蹦床，我们可以完全摆脱调用栈。但天下没有免费的午餐。我们并没有将函数调用的内存使用量减少到常数。我们创建的 thunk 持有之前栈上保存的相同信息；现在，我们只是将内存使用转移到了别处。不过，调用栈通常比可用于对象和函数的内存更受限，因此这种转换仍然有用。
 
 如果你显式地创建蹦床函数，首先应该考虑它们是否真的必要。它们并不难写；一旦你将函数转换为使用延续的形式，这就是一个机械的转换，但它们相对较慢。创建 thunk 有一些开销，因为每次定义函数时 Python 都会分析和创建它，这不是一个快速的操作。如果你能将算法转换为可以直接实现为迭代解决方案的形式，那应该始终是你的首选。如果你需要递归——或者它比迭代算法实现起来简单得多——先尝试直接方法。你可能根本不会遇到栈问题，那样就没有理由编写更复杂的代码来避免它——你应该始终等到问题出现时再解决它。如果你真的需要递归，并且栈溢出是个问题，那么蹦床可能是一个可行的方法。这个解决方案很简单（一旦你理解了它），并且你可以在遇到的每个应用中使用它。
-
-脚注 1   2   3
-

@@ -1,4 +1,4 @@
-# 7. 内部函数
+# 7. 内部函数
 
 你不必在程序的最外层（即全局级别）定义函数。在任何你可以放置诸如 `if` 或 `while` 语句或变量赋值的地方，你也可以定义函数。函数定义只是另一种类型的语句。这意味着你可以在另一个函数体内定义一个函数。这是一个强大的工具；它使你能够编写非常灵活和优雅的代码，但正如所有强大的工具一样，也存在一定的自伤风险。至少在你熟练掌握这样做时作用域如何工作之前是如此。
 
@@ -12,18 +12,17 @@
 
 ![../images/511167_1_En_7_Chapter/511167_1_En_7_Fig1_HTML.png](img/511167_1_En_7_Fig1_HTML.png)
 
-图 7-1
-
-带有封闭图的函数实例
+图 7-1 带有封闭图的函数实例
 
 如果我们看一下第 6 章中在全局作用域定义的函数：
 
-```
+```python
 def f(x):
-if x == 0:
-return 0
-else:
-return x + f(x - 1)
+    if x == 0:
+        return 0
+    else:
+        return x + f(x - 1)
+
 x = 3
 f(x)
 ```
@@ -40,22 +39,25 @@ f(x)
 
 我想回到之前根据不同索引对元组进行排序的例子：
 
-```
+```python
 def first_greater(x, y):
     return x[0] > y[0]
+
 def second_greater(x, y):
     return x[1] > y[1]
+
 insertion_sort(x, first_greater)
 insertion_sort(x, second_greater)
 ```
 
 如果我们只根据第一个或第二个索引进行排序，编写两个函数来处理并没有什么问题。但如果有五个、十个或二十个索引，并且需要在程序的不同位置使用不同的索引呢？我们*可以*为每个索引定义一个函数，但这很繁琐，而且每当遇到重复性任务时，我们通常希望由计算机来处理，而不是亲力亲为。下面展示了如何通过一个函数来解决这个问题：
 
-```
+```python
 def compare_index(i):
     def compare(x, y):
         return x[i] > y[i]
     return compare
+
 insertion_sort(x, compare_index(0))
 insertion_sort(x, compare_index(1))
 ```
@@ -68,15 +70,13 @@ insertion_sort(x, compare_index(1))
 
 ![../images/511167_1_En_7_Chapter/511167_1_En_7_Fig2_HTML.png](img/511167_1_En_7_Fig2_HTML.png)
 
-图 7-2
-
-包含内部比较函数的作用域
+图 7-2 包含内部比较函数的作用域
 
 我意识到这看起来可能非常复杂，但我想再次强调，在展示简单示例之前，先给你一个你在实际代码中可能会遇到的完整示例。如果现在感到困惑，可以先阅读下面的示例，然后再回来看。
 
 不过，在进入下一个示例之前，我想提供另一种理解嵌套函数的方式。我这样做是因为你很可能在其他 Python 编程书籍中看到过这种描述。当你查看一个嵌套在另一个函数内部的函数时——而且这些函数可以嵌套任意深度——要查看变量引用的是哪个值，你只需从内层函数向外层函数逐层查找即可。以
 
-```
+```python
 def compare_index(i):
     def compare(x, y):
         return x[i] > y[i]
@@ -85,8 +85,9 @@ def compare_index(i):
 
 为例，嵌套函数 `compare()` 有两个局部变量——即参数。变量 `i` 不是局部变量——它没有被赋值，也不是参数——因此我们向外查找定义它的函数。在那里我们找到了它，所以这就是 `i` 所引用的内容。考虑这个更复杂的例子：
 
-```
+```python
 w = 3
+
 def f(z):
     def g(y):
         def h(x):
@@ -107,7 +108,7 @@ def f(z):
 
 但让我们来看一个更简单的例子：
 
-```
+```python
 def counter():
     x = [0]
     def tick():
@@ -136,15 +137,13 @@ print([c1(), c2(), c1(), c1(), c2()])
 
 ![../images/511167_1_En_7_Chapter/511167_1_En_7_Fig3_HTML.png](img/511167_1_En_7_Fig3_HTML.png)
 
-图 7-3
-
-计数器的作用域
+图 7-3 计数器的作用域
 
 所有函数始终拥有各自独立的局部作用域，但它们可以共享比全局作用域更多的内容。如果它们定义在同一个作用域中，它们就拥有相同的封闭作用域，这种情况并不仅仅发生在全局作用域中。
 
 考虑一下计数器，假设我们想在不递增的情况下查询计数器的值。使用我们已有的实现，我们无法做到这一点；我们只能在递增时获取新值。为了达到目的，我们可以编写两个函数：一个用于递增，另一个用于返回值。我们不想使用全局变量，因为那样的话，我们一次只能有一个计数器。但我们可以在一个函数实例作用域内创建这两个函数，并且这些函数可以共享计数器变量，而其他任何人都无法访问它。以下代码实现了这一点：
 
-```
+```python
 def counter():
     x = [0]
     def tick():
@@ -164,34 +163,34 @@ tick, val = counter()
 
 接下来我们看另一个例子。回到第 6 章的 `apply()` 函数：
 
-```
+```python
 def apply(x, f):
-for i in range(len(x)):
-x[i] = f(x[i])
+    for i in range(len(x)):
+        x[i] = f(x[i])
 def times_two(x):
-return 2 * x
+    return 2 * x
 def minus_13(x):
-return x - 13
+    return x - 13
 ```
 
 这里，我们定义了一个乘以 2 的函数和一个减去 13 的函数。我们可以为这些运算创建高阶函数：
 
-```
+```python
 def times(x):
-def inner(y):
-return x * y
-return inner
+    def inner(y):
+        return x * y
+    return inner
 def minus(x):
-def inner(y):
-return y - x
-return inner
+    def inner(y):
+        return y - x
+    return inner
 times_two = times(2)
 minus_13 = minus(13)
 ```
 
 `times()` 和 `minus()` 函数接受一个参数——你要乘的因子或要减去的数——并返回执行相应操作的函数。这里，我利用它们定义了 `times_two()` 和 `minus_13()`，但当然，我们不必为应用这两个函数而特意命名它们，因为也可以直接这样写：
 
-```
+```python
 apply(x, times(2))
 apply(x, minus(13))
 ```
@@ -202,20 +201,20 @@ apply(x, minus(13))
 
 现在来看一个稍微复杂一点的例子。我们可以为所有运算符定义函数，例如：
 
-```
+```python
 def add(x, y):
-return x + y
+    return x + y
 def sub(x, y):
-return x - y
+    return x - y
 def mul(x, y):
-return x * y
+    return x * y
 def gt(x, y):
-return x < y
+    return x < y
 ```
 
 等等。我们不必自己动手；可以从 `operator` 模块中获取它们：
 
-```
+```python
 from operator import add, sub, mul, gt
 ```
 
@@ -223,27 +222,27 @@ from operator import add, sub, mul, gt
 
 然后我们可以像这样重写 `times()` 函数：
 
-```
+```python
 def times(x):
-def inner(y):
-return mul(x, y)
-return inner
+    def inner(y):
+        return mul(x, y)
+    return inner
 ```
 
 这并没有改变什么；我们只是用函数调用代替了 `*` 运算符。但如果使用函数，我们也可以用一个参数来获取该函数：
 
-```
+```python
 def bind1st(op, x):
-def inner(y):
-return op(x, y)
-return inner
+    def inner(y):
+        return op(x, y)
+    return inner
 ```
 
 它接受一个运算符和该运算符的第一个参数作为参数，然后返回一个函数，当你用第二个参数调用该函数时，它会返回运算符的结果。我将其命名为 `bind1st()`，因为它将运算符的第一个参数绑定到一个值上，这样我们只需提供第二个参数即可。
 
 你可以像这样使用它：
 
-```
+```python
 apply(x, bind1st(mul, 2))
 ```
 
@@ -251,9 +250,9 @@ apply(x, bind1st(mul, 2))
 
 如果你想为每个运算符保留专门的函数，可以使用 `bind1st()` 来定义它们。这可以节省一些编码工作，并且在 `apply` 中使用它们时，代码仍然更具可读性：
 
-```
+```python
 def times(x):
-return bind1st(mul, x)
+    return bind1st(mul, x)
 apply(x, times(2))
 ```
 
@@ -271,20 +270,20 @@ apply(x, times(2))
 
 我们可以编写一个函数来柯里化任何二元函数，如下所示：
 
-```
+```python
 def curry(op):
-def inner1(x):
-def inner2(y):
-return op(x, y)
-return inner2
-return inner1
+    def inner1(x):
+        def inner2(y):
+            return op(x, y)
+        return inner2
+    return inner1
 ```
 
 这里涉及三个函数。`curry()` 获取运算符并返回第一个函数 `inner1()`。在调用 `curry()` 的实例中，我们拥有变量 `op`，因此当我们调用 `inner1()` 时，它可以在其封闭作用域中找到它。当我们调用 `inner1()` 时，我们得到一个知道局部变量 `x` 的函数实例，因此 `inner1()` 返回的函数 `inner2()` 可以从其封闭作用域中获取 `x`（并从其封闭作用域的封闭作用域中获取 `op`）。然后当我们调用 `inner2()` 时，其局部作用域中有了最终参数 `y`；它可以从封闭作用域链中获取其他两个参数来计算最终值。
 
 使用 `curry()`，我们可以像这样定义 `times()`：
 
-```
+```python
 times = curry(mul)
 ```
 
@@ -298,17 +297,17 @@ times = curry(mul)
 
 如果我们知道一个函数接受多少个参数，我们就可以构造每次只接受一个参数的函数。对于你在 Python 中定义的函数，你可以获取这些信息。从程序内部获取函数等对象的信息称为*反射*，在 Python 中，我们有 `inspect` 模块来实现这一点。你可以用反射做很多事情，但这超出了本书的范围。我们只会用这个函数来获取参数数量，你需要相信它确实能做到这一点：
 
-```
+```python
 from inspect import signature
 def number_of_arguments(f):
-return len(signature(f).parameters)
+    return len(signature(f).parameters)
 ```
 
 这里有一些注意事项。首先，并非所有函数都能在这里工作。有些函数不会提供它们的“签名”，我们无法从中获取参数。例如，`print()` 函数就不能被柯里化（不过因为它接受任意数量的参数，我们其实也不想柯里化它）。其次，如果存在 `*args` 或 `**kwargs` 参数，我们无法编写柯里化函数——我们怎么知道要为多少个参数生成函数呢？一般来说，如果存在关键字参数，它们可以以任意顺序出现，如果我们对函数进行柯里化，这将无法处理。通过 `number_of_arguments()`，我们获取的是位置参数，这也是我们允许柯里化函数拥有的全部参数。
 
 现在，我们来编写 `curry()`。我使用的技巧是创建一个函数，它能绑定到目前为止在调用中收集到的参数。当我调用它时，会返回一个记住这些参数的函数。返回的这个函数可以用一个参数调用，如果这是我所等待的最后一个参数，那么我就调用原始的、未柯里化的函数。否则，它会绑定接收到的参数，并返回一个处理下一个参数的函数。解决方案如下：
 
-```
+```python
 def curry(f):
     no_args = number_of_arguments(f)
     def bind_args(args):
@@ -329,7 +328,7 @@ def curry(f):
 
 **练习：** 如果你运行以下代码，请逐步分析函数调用过程：
 
-```
+```python
 import operator
 add = curry(operator.add)
 add2 = add(2)
@@ -339,7 +338,7 @@ apply(x, add2)
 
 我们也可以反向操作，将柯里化函数转换为非柯里化版本，但这里我们不会构建一个恰好接收正确数量参数的函数。要确定一个函数会返回另一个函数多少次是不可能的——这不仅困难，而且在理论上是不可能的，因为你永远无法编写一个能处理所有函数的算法。即使我们能做到，也许我们想要解柯里化的函数*本应*返回一个柯里化函数，所以我们并不想调用那个函数。不，相反，我们可以编写一个函数，它接收一个柯里化函数，并返回一个可以接收任意数量参数的函数，然后为每个参数依次应用该函数：
 
-```
+```python
 def uncurry(f):
     def wrap(*args):
         next_call = f
@@ -353,7 +352,7 @@ def uncurry(f):
 
 我们不能直接对 `minus()` 函数使用 `curry()`，因为 `minus()` 需要反转参数的顺序。别担心，我们可以轻松编写一个函数来实现这一点：
 
-```
+```python
 def switch_params(op):
     def switch(x, y):
         return op(y, x)
@@ -362,7 +361,7 @@ def switch_params(op):
 
 并用它来定义 `minus()`：
 
-```
+```python
 minus = curry(switch_params(sub))
 apply(x, minus(13))
 ```
@@ -373,7 +372,7 @@ apply(x, minus(13))
 
 现在，我们掌握了足够的知识来编写一个组合两个函数的函数：
 
-```
+```python
 def compose(f, g):
     def inner(x):
         return f(g(x))
@@ -384,7 +383,7 @@ def compose(f, g):
 
 现在我们可以这样做：
 
-```
+```python
 from operator import mul, sub, add, truediv
 switch_curry = compose(curry, switch_params)
 add = curry(add)
@@ -401,9 +400,9 @@ divide_by = switch_curry(truediv)
 
 ## Thunk 与惰性求值
 
-不接受任何参数、（通常）没有副作用且（通常）始终返回相同值的函数被称为 *thunk*。这个名称源于“你已经思考过的东西”，但当你深夜思考时，你“thunk”了它。
+不接受任何参数、（通常）没有副作用且（通常）始终返回相同值的函数被称为 `thunk`。这个名称源于“你已经思考过的东西”，但当你深夜思考时，你“thunk”了它。
 
-*   换句话说，它“已经被思考过了”；因此它被命名为 thunk，这是“凌晨两点时‘think’的过去式。” —《黑客词典》
+换句话说，它“已经被思考过了”；因此它被命名为 thunk，这是“凌晨两点时‘think’的过去式。” —《黑客词典》
 
 不接受任何输入的函数仍然可以依赖其局部作用域之外的变量，并可以通过其封闭作用域影响其能引用的数据，因此函数不接受输入并没有什么奇怪的。但如果一个函数不接受任何参数，不通过副作用影响任何东西，并且每次调用都给出相同的输出，那么它本质上就是一个常量——只是一个需要调用才能获取其底层值的常量。这听起来可能有点傻。然而，它确实有其用途。
 
@@ -411,16 +410,16 @@ divide_by = switch_curry(truediv)
 
 ```
 def counter(i = 0):
-return i, counter(i + 1)
+    return i, counter(i + 1)
 ```
 
 它返回起始计数，然后是下一个位置的计数。这正是我们想要的，但第一次调用它时，它必须调用自身，然后第二次、第三次，以此类推，永无止境。这显然行不通。我们试图立即计算剩余的计数，但我们可以延迟它。我们可以这样编写函数：
 
 ```
 def counter(i = 0):
-def thunk():
-return counter(i + 1)
-return i, thunk
+    def thunk():
+        return counter(i + 1)
+    return i, thunk
 ```
 
 当我们调用 `thunk()` 内部函数时，它会计算下一个计数器，但当我们定义函数时，我们只定义代码——我们不会立即调用它。在 `counter()` 返回的对中，第一个是当前计数的前端，第二个是我们必须调用才能获取下一个值的函数（以及从该点继续的 thunk）。我们可以用如下模式使用它：
@@ -439,39 +438,36 @@ i, next = next()
 
 ```
 def f(i, j):
-
-# 非常长的计算
-pass
+    # 非常长的计算
+    pass
 def g(x):
-
-# 也是非常长的计算
-pass
+    # 也是非常长的计算
+    pass
 def h(s, t, u, v):
-
-# 可能更长的计算
-pass
+    # 可能更长的计算
+    pass
 ```
 
 在我们代码的某处，有一个函数比较两个变量，并根据第一个变量小于第二个、相等或大于第二个，返回三个值之一：
 
 ```
 def smaller_equal_greater(x, y, smaller, equal, greater):
-if x < y:
-return smaller
-elif x == y:
-return equal
-else:
-return greater
+    if x < y:
+        return smaller
+    elif x == y:
+        return equal
+    else:
+        return greater
 ```
 
 现在想象一下，我们想要执行这个函数调用：
 
 ```
 smaller_equal_greater(
-x, y,
-f(i, j),
-g(x),
-h(s, t, u, v)
+    x, y,
+    f(i, j),
+    g(x),
+    h(s, t, u, v)
 )
 ```
 
@@ -481,26 +477,26 @@ h(s, t, u, v)
 
 ```
 def smaller_equal_greater(x, y, smaller, equal, greater):
-if x < y:
-return smaller()
-elif x == y:
-return equal()
-else:
-return greater()
+    if x < y:
+        return smaller()
+    elif x == y:
+        return equal()
+    else:
+        return greater()
 ```
 
 然后我们只需要将函数调用包装成 thunk：
 
 ```
 def lazy(f, *args):
-def thunk():
-return f(*args)
-return thunk
+    def thunk():
+        return f(*args)
+    return thunk
 smaller_equal_greater(
-x, y,
-lazy(f, i, j),
-lazy(g, x),
-lazy(h, s, t, u, v)
+    x, y,
+    lazy(f, i, j),
+    lazy(g, x),
+    lazy(h, s, t, u, v)
 )
 ```
 
@@ -524,10 +520,10 @@ lambda x, y: f(x, y, z)
 
 ```
 smaller_equal_greater(
-x, y,
-lambda: f(i, j),
-lambda: g(x),
-lambda: h(s, t, u, v)
+    x, y,
+    lambda: f(i, j),
+    lambda: g(x),
+    lambda: h(s, t, u, v)
 )
 ```
 
@@ -539,7 +535,7 @@ lambda: h(s, t, u, v)
 
 ```
 def mul2_add(x, y):
-return 2 * x + y
+    return 2 * x + y
 mul2_add = curry(mul2_add)
 ```
 
@@ -548,7 +544,7 @@ mul2_add = curry(mul2_add)
 ```
 @curry
 def mul2_add(x, y):
-return 2 * x + y
+    return 2 * x + y
 ```
 
 就能得到相同的行为。你会得到一个函数 `mul2_add()`，它是你在 `@curry` 行下方定义的函数的柯里化版本。
@@ -559,12 +555,12 @@ return 2 * x + y
 
 ```
 def decorator(f):
-def g():
-print("g")
-f()
-return g
+    def g():
+        print("g")
+        f()
+    return g
 def f():
-print("f")
+    print("f")
 f = decorator(f)
 ```
 
@@ -573,32 +569,32 @@ f = decorator(f)
 ```
 @decorator
 def f():
-print("f")
+    print("f")
 ```
 
 它做的事情并不*完全*相同，但你很可能永远不会注意到区别。显式调用装饰器和使用 `@decorator` 的区别在于，使用 `@decorator` 时，在将修改后的函数赋值到命名空间之前，你不会将第一个函数的名称放入命名空间。比较这段代码
 
 ```
 def decorator(f):
-def g():
-print("modified by first decorator")
-f()
-return g
+    def g():
+        print("modified by first decorator")
+        f()
+    return g
 @decorator
 def decorator():
-print("second decorator")
+    print("second decorator")
 ```
 
 与这段代码：
 
 ```
 def decorator(f):
-def g():
-print("modified by first decorator")
-f()
-return g
+    def g():
+        print("modified by first decorator")
+        f()
+    return g
 def decorator():
-print("second decorator")
+    print("second decorator")
 decorator = decorator(decorator)
 ```
 
@@ -608,7 +604,7 @@ decorator = decorator(decorator)
 
 ```
 def f():
-print("f")
+    print("f")
 @decorator
 f
 ```
@@ -620,18 +616,18 @@ f
 ```
 @decorator
 def f():
-print("f")
+    print("f")
 ```
 
 然后询问它的名称（你可以通过 `f.__name__` 来获取），你会得到 `"g"`，因为那是装饰器中内部函数的名称。我们很少会担心这个问题，但它很容易修复，所以我们的装饰器应该这样做：
 
 ```
 def decorator(f):
-def g():
-print("g")
-f()
-g.__name__ = f.__name__
-return g
+    def g():
+        print("g")
+        f()
+    g.__name__ = f.__name__
+    return g
 ```
 
 你很少关心一个函数认为自己的名字是什么，只关心你用来引用它的变量，但你不妨设置新函数的名称，以防将来某天有人想知道。
@@ -640,13 +636,13 @@ return g
 
 ```
 def logged(f):
-def inner(*args, **kwargs):
-print("calling", f.__name__)
-result = f(*args, **kwargs)
-print("returning from", f.__name__)
-return result
-inner.__name__ = f.__name__
-return inner
+    def inner(*args, **kwargs):
+        print("calling", f.__name__)
+        result = f(*args, **kwargs)
+        print("returning from", f.__name__)
+        return result
+    inner.__name__ = f.__name__
+    return inner
 ```
 
 要使用它，我们将 `logged` 用作装饰器：
@@ -654,7 +650,7 @@ return inner
 ```
 @logged
 def f(x, y):
-return x + y
+    return x + y
 print(f(2, 3))
 ```
 
@@ -664,15 +660,15 @@ print(f(2, 3))
 
 ```
 def logged(f, verbose_level = 0):
-def inner(*args, **kwargs):
-if verbose_level > 0:
-print("calling", f.__name__)
-result = f(*args, **kwargs)
-if verbose_level > 1:
-print("returning from", f.__name__)
-return result
-inner.__name__ = f.__name__
-return inner
+    def inner(*args, **kwargs):
+        if verbose_level > 0:
+            print("calling", f.__name__)
+        result = f(*args, **kwargs)
+        if verbose_level > 1:
+            print("returning from", f.__name__)
+        return result
+    inner.__name__ = f.__name__
+    return inner
 ```
 
 并像这样给 `logged()` 一个关键字参数：
@@ -680,14 +676,14 @@ return inner
 ```
 @logged(verbose_level = 2)
 def f(x, y):
-return x + y
+    return x + y
 ```
 
 然而，这会被解释为以下代码：
 
 ```
 def f(x, y):
-return x + y
+    return x + y
 f = logged(verbose_level = 2)(f)
 ```
 
@@ -697,36 +693,36 @@ Python 会取 `@` 之后的所有代码，并将其后的函数作为参数调�
 
 ```
 def logged(verbose_level = 0):
-def outer(f):
-def inner(*args, **kwargs):
-if verbose_level > 0:
-print("calling", f.__name__)
-result = f(*args, **kwargs)
-if verbose_level > 1:
-print("returning from", f.__name__)
-return result
-inner.__name__ = f.__name__
-return inner
-return outer
+    def outer(f):
+        def inner(*args, **kwargs):
+            if verbose_level > 0:
+                print("calling", f.__name__)
+            result = f(*args, **kwargs)
+            if verbose_level > 1:
+                print("returning from", f.__name__)
+            return result
+        inner.__name__ = f.__name__
+        return inner
+    return outer
 @logged(verbose_level = 1)
 def f(x, y):
-return x + y
+    return x + y
 ```
 
 这看起来有点像我们应该能用 `curry()` 函数处理的东西，因为它本质上是柯里化，但那个函数不够通用。它无法处理默认参数或关键字参数。你*可以*这样做
 
 ```
 @curry #  0:
-print("calling", f.__name__)
-result = f(*args, **kwargs)
-if verbose_level > 1:
-print("returning from", f.__name__)
-return result
+    print("calling", f.__name__)
+    result = f(*args, **kwargs)
+    if verbose_level > 1:
+        print("returning from", f.__name__)
+    return result
 inner.__name__ = f.__name__
 return inner
 @logged(1)
 def f(x, y):
-return x + y
+    return x + y
 ```
 
 但对于像 `logged` 这样的装饰器，我们可能想要一个默认参数，并且能够通过关键字参数指定参数的含义。编写一个能处理关键字参数的 `curry()` 函数是行不通的。我们可以按任意顺序使用关键字参数调用函数，因此函数应该做什么将完全不清楚。我们就不深入探讨了。对于带参数的装饰器，请编写你自己的柯里化函数。
@@ -734,4 +730,3 @@ return x + y
 ## 效率
 
 关于内部函数，我想提到的最后一点与效率有关。从代码结构的角度来看，你可能希望将仅在另一个函数内部使用的函数作为内部函数。这样，你就不必将内部函数放在你不会使用它的作用域中。如果可能的话，请避免这样做。定义一个函数意味着 Python 必须分析它并创建函数对象。这可能很慢。如果你有一个经常调用的函数，你不想每次都创建一个新的内部函数。如果你有一个需要对某些内容进行排序的算法，并且只需要在该算法内部进行排序，那么将排序函数放在算法函数内部在逻辑上是合理的。但不要这样做。你的经验法则应该是：当嵌套作用域有用并且能使你的代码更简单、更优雅时，才使用内部函数。否则，请避免使用它们。
-

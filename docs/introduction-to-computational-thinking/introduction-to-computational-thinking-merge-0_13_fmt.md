@@ -1,10 +1,10 @@
 # 13. 序列
 
-我们将实现的第一个抽象数据结构是*序列*。我们已经知道这种数据类型，因为 Python 内置了列表，但现在我们将自己实现它。你不太可能需要自己实现序列，尽管存在一些在操作上有不同权衡的替代实现。Python 的实现高效且易于使用，没有必要实现你已经拥有的东西。然而，学习如何为像这样的简单结构构建自己的类型是有充分理由的，这样你就能在将来需要时构建更复杂的数据结构。
+我们将实现的第一个抽象数据结构是序列。我们已经知道这种数据类型，因为 Python 内置了列表，但现在我们将自己实现它。你不太可能需要自己实现序列，尽管存在一些在操作上有不同权衡的替代实现。Python 的实现高效且易于使用，没有必要实现你已经拥有的东西。然而，学习如何为像这样的简单结构构建自己的类型是有充分理由的，这样你就能在将来需要时构建更复杂的数据结构。
 
 我们首先指定抽象数据结构，即我们希望序列提供的操作。我们将保持简单，只要求少数几个操作，尽管 Python 的实现提供了更多。
 
-## 序列
+## 序列接口与ListSequence实现
 
 你可以用 Python 的列表做很多事情，但我们将把序列的接口（即抽象数据结构）定义为：我们可以追加一个元素，获取给定元素首次出现的索引，以及通过索引获取和设置元素。
 
@@ -60,26 +60,24 @@ class ListSequence(object):
 
 ## 链表序列
 
-现在，我们将尝试在不使用 Python 内置列表的情况下实现序列接口。我们可以使用的最直接的结构之一是*链表*。顾名思义，链表是一个由*链接*组成的序列。一个链接包含一个值以及指向序列中下一个链接的引用。你可以说，链表是一个包含一个元素和另一个链表或 `None` 的链接。这是一个递归定义。链表由第一个元素和另一个列表组成，具有这种属性的数据结构被称为*递归数据结构*。递归数据结构并没有什么更微妙之处；它们只是递归定义的，既然你已经熟悉了递归，你就能明白为什么这个名称并不花哨。
+现在，我们将尝试在不使用 Python 内置列表的情况下实现序列接口。我们可以使用的最直接的结构之一是链表。顾名思义，链表是一个由链接组成的序列。一个链接包含一个值以及指向序列中下一个链接的引用。你可以说，链表是一个包含一个元素和另一个链表或 `None` 的链接。这是一个递归定义。链表由第一个元素和另一个列表组成，具有这种属性的数据结构被称为递归数据结构。递归数据结构并没有什么更微妙之处；它们只是递归定义的，既然你已经熟悉了递归，你就能明白为什么这个名称并不花哨。
 
 ![../images/511167_1_En_13_Chapter/511167_1_En_13_Fig1_HTML.png](img/511167_1_En_13_Fig1_HTML.png)
 
-图 13-1
-
-一个包含序列 1、2 和 3 的链表
+图 13-1 一个包含序列 1、2 和 3 的链表
 
 我们可以像这样定义一个链接：
 
 ```
 class Link(object):
-def __init__(self, element, next):
-self.element = element
-self.next = next
-def __repr__(self):
-return 'Link({}, {})'.format(
-repr(self.element),
-repr(self.next)
-)
+    def __init__(self, element, next):
+        self.element = element
+        self.next = next
+    def __repr__(self):
+        return 'Link({}, {})'.format(
+            repr(self.element),
+            repr(self.next)
+        )
 ```
 
 唯一重要的部分是 `__init__()` 方法。我们设置列表的第一个元素以及包含剩余列表的下一个链接。`__repr__()` 方法仅用于调试目的。
@@ -92,11 +90,11 @@ repr(self.next)
 
 ```
 def append(link, element):
-if link is None:
-return Link(element, None)
-else:
-return Link(link.element,
-append(link.next, element))
+    if link is None:
+        return Link(element, None)
+    else:
+        return Link(link.element,
+                    append(link.next, element))
 ```
 
 这个 `append()` 并没有为我们的抽象数据结构实现操作。它返回一个更新后的列表，而抽象数据结构的操作是修改一个现有的列表。这没问题；我们会在包装类中处理。
@@ -105,38 +103,39 @@ append(link.next, element))
 
 ```
 def get_at_index(link, index):
-if link is None:
-raise IndexError("Index out of bounds")
-if index == 0:
-return link.element
-return get_at_index(link.next, index - 1)
+    if link is None:
+        raise IndexError("Index out of bounds")
+    if index == 0:
+        return link.element
+    return get_at_index(link.next, index - 1)
+
 def set_at_index(link, index, value):
-if link is None:
-raise IndexError("Index out of bounds")
-if index == 0:
-link.element = value
-else:
-set_at_index(link.next, index - 1, value)
+    if link is None:
+        raise IndexError("Index out of bounds")
+    if index == 0:
+        link.element = value
+    else:
+        set_at_index(link.next, index - 1, value)
 ```
 
 我们在这里不检查索引是否为负数；这留给包装类处理。包装类可以像这样：
 
 ```
 class LinkedListSequence(object):
-def __init__(self):
-self.links = None
-def append(self, element):
-self.links = append(self.links, element)
-def get_at_index(self, index):
-if index < 0:
-raise IndexError("Negative index")
-return get_at_index(self.links, index)
-def set_at_index(self, index, value):
-if index < 0:
-raise IndexError("Negative index")
-set_at_index(self.links, index, value)
-def __repr__(self):
-return repr(self.links)
+    def __init__(self):
+        self.links = None
+    def append(self, element):
+        self.links = append(self.links, element)
+    def get_at_index(self, index):
+        if index < 0:
+            raise IndexError("Negative index")
+        return get_at_index(self.links, index)
+    def set_at_index(self, index, value):
+        if index < 0:
+            raise IndexError("Negative index")
+        set_at_index(self.links, index, value)
+    def __repr__(self):
+        return repr(self.links)
 ```
 
 这些方法调用同名的全局函数。名称不会冲突，因为你需要编写“`self.`”前缀来调用方法——它们位于对象自身的命名空间中——所以当你只写函数名时，你得到的是全局函数。
@@ -155,26 +154,27 @@ return repr(self.links)
 
 ```
 def get_at_index(self, index):
-if index < 0:
-raise IndexError("Negative index")
-link = self.links
-while link is not None:
-if index == 0:
-return link.element
-link = link.next
-index -= 1
-raise IndexError("Index out of bounds")
+    if index < 0:
+        raise IndexError("Negative index")
+    link = self.links
+    while link is not None:
+        if index == 0:
+            return link.element
+        link = link.next
+        index -= 1
+    raise IndexError("Index out of bounds")
+
 def set_at_index(self, index, value):
-if index < 0:
-raise IndexError("Negative index")
-link = self.links
-while link is not None:
-if index == 0:
-link.element = value
-return
-link = link.next
-index -= 1
-raise IndexError("Index out of bounds")
+    if index < 0:
+        raise IndexError("Negative index")
+    link = self.links
+    while link is not None:
+        if index == 0:
+            link.element = value
+            return
+        link = link.next
+        index -= 1
+    raise IndexError("Index out of bounds")
 ```
 
 我们递减索引值，这样当索引归零时，我们就知道找到了正确的索引。你也可以使用另一个变量并递增它直到达到目标索引，但我们采用的方法同样简单。当 `while` 循环结束时，说明我们已经遍历到列表末尾仍未找到目标，因此在此处抛出异常。如果这两个方法找到了目标，它们会在到达此点之前返回。
@@ -183,31 +183,31 @@ raise IndexError("Index out of bounds")
 
 ```
 def append(self, element):
-if self.links is None:
-self.links = Link(element, None)
-return
-link = self.links
-while link.next is not None:
-link = link.next
-link.next = Link(element, None)
+    if self.links is None:
+        self.links = Link(element, None)
+        return
+    link = self.links
+    while link.next is not None:
+        link = link.next
+    link.next = Link(element, None)
 ```
 
 对于索引相关函数，我们需要搜索整个列表来查找目标，但对于 `append()`，我们或许可以做得更好。我们不能直接追加到列表末尾，因为必须先找到最后一个链接。但如果我们同时保留对列表头部和尾部的引用呢？这样我们就可以在常数时间内获取最后一个链接，将其 `next` 引用指向一个新链接，同时将 `last` 引用也指向这个新链接：
 
 ```
 class LinkedListSequence(object):
-def __init__(self):
-self.links = None
-self.last = None
-def append(self, element):
-if self.links is None:
-self.links = Link(element, None)
-self.last = self.links
-return
-self.last.next = Link(element, None)
-self.last = self.last.next
+    def __init__(self):
+        self.links = None
+        self.last = None
+    def append(self, element):
+        if self.links is None:
+            self.links = Link(element, None)
+            self.last = self.links
+            return
+        self.last.next = Link(element, None)
+        self.last = self.last.next
 
-# 其他方法在此处
+    # 其他方法在此处
 ```
 
 ### 添加哨兵元素
@@ -216,35 +216,35 @@ self.last = self.last.next
 
 ```
 class LinkedListSequence(object):
-def __init__(self):
-self.dummy = Link(None, None)
-self.last = self.dummy
-def append(self, element):
-self.last.next = Link(element, None)
-self.last = self.last.next
-def get_at_index(self, index):
-if index < 0:
-raise IndexError("Negative index")
-link = self.dummy.next
-while link is not None:
-if index == 0:
-return link.element
-link = link.next
-index -= 1
-raise IndexError("Index out of bounds")
-def set_at_index(self, index, value):
-if index < 0:
-raise IndexError("Negative index")
-link = self.dummy.next
-while link is not None:
-if index == 0:
-link.element = value
-return
-link = link.next
-index -= 1
-raise IndexError("Index out of bounds")
-def __repr__(self):
-return repr(self.dummy.next)
+    def __init__(self):
+        self.dummy = Link(None, None)
+        self.last = self.dummy
+    def append(self, element):
+        self.last.next = Link(element, None)
+        self.last = self.last.next
+    def get_at_index(self, index):
+        if index < 0:
+            raise IndexError("Negative index")
+        link = self.dummy.next
+        while link is not None:
+            if index == 0:
+                return link.element
+            link = link.next
+            index -= 1
+        raise IndexError("Index out of bounds")
+    def set_at_index(self, index, value):
+        if index < 0:
+            raise IndexError("Negative index")
+        link = self.dummy.next
+        while link is not None:
+            if index == 0:
+                link.element = value
+                return
+            link = link.next
+            index -= 1
+        raise IndexError("Index out of bounds")
+    def __repr__(self):
+        return repr(self.dummy.next)
 ```
 
 哨兵元素是一个值为 `None` 的链接，但我们在链接中放入什么值并不重要——我们从不查看它。哨兵元素的存在仅仅是为了让 `append()` 更简单，并且在所有搜索操作中，我们都会跳过它。除了必须显式处理的负索引外，在这个实现中我们没有任何特殊情况。
@@ -255,37 +255,35 @@ return repr(self.dummy.next)
 
 现在来分析操作的复杂度。对于两种实现，append 操作都是常数时间操作，不过列表实现具有均摊常数时间复杂度，而链表的所有 append 操作都是常数时间。对于 `get_at_index()` 和 `set_at_index()`，列表操作是常数时间，而链表实现则是线性时间。
 
-### 拼接
+## 拼接
 
 仅基于这三种操作，Python 列表是更好的选择。它从不更慢，有时甚至更快。然而，在某些操作上，链表的表现优于 Python 列表。其中之一就是列表拼接。Python 列表有一个 `extend()` 方法，可以将一个列表中的元素添加到另一个列表中。我们可以将其添加到我们的抽象数据结构中，对于列表版本，我们可以通过调用底层列表的 `extend()` 方法来实现：
 
 ```
 def extend(self, other):
-self.sequence.extend(other.sequence)
+    self.sequence.extend(other.sequence)
 ```
 
 `other` 参数应该是一个 `ListSequence` 对象，而不是一个 `list`，因此我们通过 `other.sequence` 获取其底层列表。
 
-对于 Python 列表，你至少需要复制 `other` 中的所有元素，如果这些元素无法放入为 `self.sequence` 分配的内存中，那么 `self.sequence` 中的元素也必须被复制。该操作的时间复杂度为 *O*`(`*n*`)`。
+对于 Python 列表，你至少需要复制 `other` 中的所有元素，如果这些元素无法放入为 `self.sequence` 分配的内存中，那么 `self.sequence` 中的元素也必须被复制。该操作的时间复杂度为 `O(n)`。
 
 对于链表，我们扩展一个列表所需的全部操作就是将最后一个链接的 `next` 指针指向 `other` 序列的头部：
 
 ```
 def extend(self, other):
-self.last.next = other.dummy.next
-if other.last != other.dummy:
-self.last = other.last
+    self.last.next = other.dummy.next
+    if other.last != other.dummy:
+        self.last = other.last
 ```
 
-我们需要跳过 `other` 的 `dummy` 元素，因为我们不需要它，并且我们需要将 `self.last` 指向 `other` 中的最后一个链接。然而，我们不希望 `last` 指向另一个序列的虚拟元素，因此我们只对非空序列移动 `last`。所以，如果 `other.last` 等于 `other.dummy`，我们就保持 `self.last` 不变。这是一个特殊情况，但我们将在下一节中解决它。运行时间为 *O*`(`1`)`，因为我们只更新了两个引用。
+我们需要跳过 `other` 的 `dummy` 元素，因为我们不需要它，并且我们需要将 `self.last` 指向 `other` 中的最后一个链接。然而，我们不希望 `last` 指向另一个序列的虚拟元素，因此我们只对非空序列移动 `last`。所以，如果 `other.last` 等于 `other.dummy`，我们就保持 `self.last` 不变。这是一个特殊情况，但我们将在下一节中解决它。运行时间为 `O(1)`，因为我们只更新了两个引用。
 
 诚然，这两种实现的行为并不完全相同，但差异很微妙。对于 `list` 实现，我们复制了 `other` 列表中的所有元素，因此如果我们之后修改了 `other`，它不会影响我们添加了 `other` 的列表。对于链表，两个序列在拼接后会共享链接；参见图 13-2（其中灰色框是虚拟元素）。如果我们拼接序列 1 和序列 2，那么序列 1 的最后两个元素现在将与序列 2 中的两个元素相同。如果你通过任一序列修改元素，另一个序列也会随之改变。
 
 ![../images/511167_1_En_13_Chapter/511167_1_En_13_Fig2_HTML.png](img/511167_1_En_13_Fig2_HTML.png)
 
-图 13-2
-
-拼接链表
+图 13-2 拼接链表
 
 通常，对于链表，你可以拥有多个引用相同链接的列表。偶尔，这很有用，因为它节省了内存。尽管如此，除非对你的程序至关重要，否则我不建议你利用这一点，因为修改它们时会产生副作用。
 
@@ -295,26 +293,26 @@ self.last = other.last
 
 有许多算法中，常数时间的拼接对运行时间至关重要，并且这些算法通常不会在将一个列表与另一个列表拼接后更新它。从技术上讲，它们不提供相同的接口，但在这些算法的上下文中，它们提供了完全相同的行为。在这种情况下，你需要权衡选择哪种序列数据结构。通过索引进行常数时间的元素访问比常数时间的拼接更重要吗？这取决于你需要这些数据结构做什么。对于抽象数据结构的具体实现，你几乎总是有多种可能性，它们在操作的性能上有所不同。你应该根据你的需求来选择。
 
-### 添加删除首元素的操作
+## 添加删除首元素的操作
 
 我们可以添加到序列的另一个操作是删除第一个元素；我们称之为 `remove_first()`。对于链表解决方案，我们可以这样实现：
 
 ```
 def remove_first(self):
-self.sequence.pop(0)
+    self.sequence.pop(0)
 ```
 
-它会复制除第一个元素之外的所有元素，这是为了保持元素在连续内存中所必需的。因此，这是一个 *O*(*n*) 操作。
+它会复制除第一个元素之外的所有元素，这是为了保持元素在连续内存中所必需的。因此，这是一个 `O(n)` 操作。
 
 对于链表，我们需要将虚拟链接的 `next` 指针移动到列表中的下一个元素；这样，我们就跳过了第一个元素，实际上也就删除了它。实现可以如下所示：
 
 ```
 def remove_first(self):
-if self.dummy.next is None:
-raise IndexError("空序列")
-self.dummy.next = self.dummy.next.next
-if self.dummy.next is None:
-self.last = self.dummy
+    if self.dummy.next is None:
+        raise IndexError("空序列")
+    self.dummy.next = self.dummy.next.next
+    if self.dummy.next is None:
+        self.last = self.dummy
 ```
 
 第一个检查，针对空序列，是必要的。我们可以尝试直接更新 `dummy.next` 链接，但如果它是 `None`，我们会得到一个异常，无论如何我们都得捕获它并将其转换为 `IndexError`，所以显式检查更简单。
@@ -327,32 +325,32 @@ self.last = self.dummy
 
 ```
 def prepend(self, element):
-self.sequence.insert(0, element)
+    self.sequence.insert(0, element)
 ```
 
-我们需要复制所有旧元素，因为元素需要位于相邻的内存中，所以此操作会在将新元素放在开头之前复制所有现有元素。因此，该操作的时间复杂度为 *O*(*n*)。
+我们需要复制所有旧元素，因为元素需要位于相邻的内存中，所以此操作会在将新元素放在开头之前复制所有现有元素。因此，该操作的时间复杂度为 `O(n)`。
 
 对于链表解决方案，我们需要创建一个新链接，该链接的 `next` 指针应指向前一个链接，并且 `dummy.next` 应指向新链接：
 
 ```
 def prepend(self, element):
-new_link = Link(element, self.dummy.next)
-if self.last == self.dummy:
-self.last = new_link
-self.dummy.next = new_link
+    new_link = Link(element, self.dummy.next)
+    if self.last == self.dummy:
+        self.last = new_link
+    self.dummy.next = new_link
 ```
 
 当我们在空列表前添加元素时，又出现了一个特殊情况，但我们将在下一节中解决它。问题在于，当我们进行前置添加时，`last` 引用指向虚拟元素。那么它应该被更新为指向新链接。如果它已经指向一个非虚拟链接，则应保持指向该链接。
 
 此方法仅更新引用，因此它以常数时间运行。
 
-### 移除最后一个元素
+## 移除最后一个元素
 
 如何实现移除序列中最后一个元素的操作？对于 Python 列表，你可以使用 `pop()` 方法来实现，因此让我们为列表实现一个 `remove_last()` 方法：
 
 ```
 def remove_last(self):
-self.sequence.pop()
+    self.sequence.pop()
 ```
 
 只要序列不为空，该方法就会移除序列中的最后一个元素；如果序列为空，则会引发 `IndexError` 异常。`pop()` 方法的时间复杂度是常数时间——通常，只要你只修改 Python `list` 的末尾，操作就是常数时间。
@@ -361,16 +359,16 @@ self.sequence.pop()
 
 ```
 def remove_last(self):
-if self.dummy.next is None:
-raise IndexError("Empty sequence")
-link = self.dummy
-while link.next != self.last:
-link = link.next
-link.next = None
-self.last = link
+    if self.dummy.next is None:
+        raise IndexError("Empty sequence")
+    link = self.dummy
+    while link.next != self.last:
+        link = link.next
+    link.next = None
+    self.last = link
 ```
 
-由于我们需要扫描整个列表，运行时间为 *O*(*n*)。
+由于我们需要扫描整个列表，运行时间为 `O(n)`。
 
 修改列表末尾的问题在于我们无法看到最后一个元素之前的元素。我们的链接只指向下一个链接，而不是前一个链接。在下一节中，我们将改变这一点，实现*双向链表*。
 
@@ -378,239 +376,236 @@ self.last = link
 
 ```
 class ListSequence(object):
-def __init__(self):
-self.sequence = []
-def append(self, element):
-self.sequence.append(element)
-def prepend(self, element):
-self.sequence.insert(0, element)
-def get_at_index(self, index):
-if index < 0:
-raise IndexError("Negative index")
-return self.sequence[index]
-def set_at_index(self, index, value):
-if index < 0:
-raise IndexError("Negative index")
-self.sequence[index] = value
-def extend(self, other):
-self.sequence.extend(other.sequence)
-def remove_last(self):
-self.sequence.pop()
-def remove_first(self):
-self.sequence.pop(0)
-def __repr__(self):
-return repr(self.sequence)
+    def __init__(self):
+        self.sequence = []
+    def append(self, element):
+        self.sequence.append(element)
+    def prepend(self, element):
+        self.sequence.insert(0, element)
+    def get_at_index(self, index):
+        if index < 0:
+            raise IndexError("Negative index")
+        return self.sequence[index]
+    def set_at_index(self, index, value):
+        if index < 0:
+            raise IndexError("Negative index")
+        self.sequence[index] = value
+    def extend(self, other):
+        self.sequence.extend(other.sequence)
+    def remove_last(self):
+        self.sequence.pop()
+    def remove_first(self):
+        self.sequence.pop(0)
+    def __repr__(self):
+        return repr(self.sequence)
+
 class Link(object):
-def __init__(self, element, next):
-self.element = element
-self.next = next
-def __repr__(self):
-return 'Link({}, {})'.format(
-repr(self.element),
-repr(self.next)
-)
+    def __init__(self, element, next):
+        self.element = element
+        self.next = next
+    def __repr__(self):
+        return 'Link({}, {})'.format(
+            repr(self.element),
+            repr(self.next)
+        )
+
 class LinkedListSequence(object):
-def __init__(self):
-self.dummy = Link(None, None)
-self.last = self.dummy
-def append(self, element):
-self.last.next = Link(element, None)
-self.last = self.last.next
-def prepend(self, element):
-new_link = Link(element, self.dummy.next)
-if self.last == self.dummy:
-self.last = new_link
-self.dummy.next = new_link
-def get_at_index(self, index):
-if index < 0:
-raise IndexError("Negative index")
-link = self.dummy.next
-while link is not None:
-if index == 0:
-return link.element
-link = link.next
-index -= 1
-raise IndexError("Index out of bounds")
-def set_at_index(self, index, value):
-if index < 0:
-raise IndexError("Negative index")
-link = self.dummy.next
-while link is not None:
-if index == 0:
-link.element = value
-return
-link = link.next
-index -= 1
-raise IndexError("Index out of bounds")
-def extend(self, other):
-self.last.next = other.dummy.next
-if other.last != other.dummy:
-self.last = other.last
-def remove_first(self):
-if self.dummy.next is None:
-raise IndexError("Empty sequence")
-self.dummy.next = self.dummy.next.next
-if self.dummy.next is None:
-self.last = self.dummy
-def remove_last(self):
-if self.dummy.next is None:
-raise IndexError("Empty sequence")
-link = self.dummy
-while link.next != self.last:
-link = link.next
-link.next = None
-self.last = link
-def __repr__(self):
-return repr(self.dummy.next)
+    def __init__(self):
+        self.dummy = Link(None, None)
+        self.last = self.dummy
+    def append(self, element):
+        self.last.next = Link(element, None)
+        self.last = self.last.next
+    def prepend(self, element):
+        new_link = Link(element, self.dummy.next)
+        if self.last == self.dummy:
+            self.last = new_link
+        self.dummy.next = new_link
+    def get_at_index(self, index):
+        if index < 0:
+            raise IndexError("Negative index")
+        link = self.dummy.next
+        while link is not None:
+            if index == 0:
+                return link.element
+            link = link.next
+            index -= 1
+        raise IndexError("Index out of bounds")
+    def set_at_index(self, index, value):
+        if index < 0:
+            raise IndexError("Negative index")
+        link = self.dummy.next
+        while link is not None:
+            if index == 0:
+                link.element = value
+                return
+            link = link.next
+            index -= 1
+        raise IndexError("Index out of bounds")
+    def extend(self, other):
+        self.last.next = other.dummy.next
+        if other.last != other.dummy:
+            self.last = other.last
+    def remove_first(self):
+        if self.dummy.next is None:
+            raise IndexError("Empty sequence")
+        self.dummy.next = self.dummy.next.next
+        if self.dummy.next is None:
+            self.last = self.dummy
+    def remove_last(self):
+        if self.dummy.next is None:
+            raise IndexError("Empty sequence")
+        link = self.dummy
+        while link.next != self.last:
+            link = link.next
+        link.next = None
+        self.last = link
+    def __repr__(self):
+        return repr(self.dummy.next)
 ```
 
 ## 双向链表
 
 为了在常数时间内删除列表中的最后一个元素，`last` 引用必须能够访问它前面的链接。因此，一种自然的方法是向我们的链接添加一个引用，使它们既能访问列表中的下一个链接，也能访问前一个链接：
 
-```
+```python
 class DoublyLink(object):
-def __init__(self, element, previous, next):
-self.element = element
-self.previous = previous
-self.next = next
-def __repr__(self):
-return 'DoublyLink({}, {})'.format(
-repr(self.element),
-repr(self.next)
-)
+    def __init__(self, element, previous, next):
+        self.element = element
+        self.previous = previous
+        self.next = next
+
+    def __repr__(self):
+        return 'DoublyLink({}, {})'.format(
+            repr(self.element),
+            repr(self.next)
+        )
 ```
 
 在 `__repr__()` 中，我只打印链接的 `next`。尝试同时获取前一个和下一个会导致无限递归，因为如果我们尝试打印下一个，而那个又尝试打印它的前一个引用，那么我们就回到了起点。
 
+### 构造与初始化
+
 当我们构造一个序列时，我们创建一个虚拟的双向链接而不是单向链接，但除此之外，没有任何变化：
 
-```
+```python
 class DoublyLinkedListSequence(object):
-def __init__(self):
-self.dummy = DoublyLink(None, None, None)
-self.last = self.dummy
+    def __init__(self):
+        self.dummy = DoublyLink(None, None, None)
+        self.last = self.dummy
 ```
+
+### 添加元素
 
 更新 `append()` 也很直接。我们创建一个包含新元素的新链接，并将最后一个链接作为其 `previous` 指针。然后我们将 `last` 移动到新链接：
 
-```
+```python
 def append(self, element):
-self.last.next = DoublyLink(element, self.last, None)
-self.last = self.last.next
+    self.last.next = DoublyLink(element, self.last, None)
+    self.last = self.last.next
 ```
 
-在 prepend 时，我们必须创建一个链接，其前一个链接是虚拟链接，`dummy` 指向的链接是其 `next` 链接。然后 `dummy` 必须指向新链接，因为现在它应该是列表的第一个链接。最后，我们需要将新链接的 `next` 链接的 `previous` 链接设置为指向新链接（这有点拗口，但请参见图 13-3，其中虚线边表示旧指针，实线边表示当前/新指针）。然而，当列表为空时，我们有一个特殊情况，即当 `dummy` 的 `next` 链接是 `None` 时；请参见图 13-4。我们不能让 `None` 指回新链接，因此那里没有指针需要更新，并且由于列表为空时 `last` 指向虚拟链接，我们必须移动它，使其指向新链接：
+在 `prepend()` 时，我们必须创建一个链接，其前一个链接是虚拟链接，`dummy` 指向的链接是其 `next` 链接。然后 `dummy` 必须指向新链接，因为现在它应该是列表的第一个链接。最后，我们需要将新链接的 `next` 链接的 `previous` 链接设置为指向新链接（这有点拗口，但请参见图 13-3，其中虚线边表示旧指针，实线边表示当前/新指针）。然而，当列表为空时，我们有一个特殊情况，即当 `dummy` 的 `next` 链接是 `None` 时；请参见图 13-4。我们不能让 `None` 指回新链接，因此那里没有指针需要更新，并且由于列表为空时 `last` 指向虚拟链接，我们必须移动它，使其指向新链接：
 
-```
+```python
 def prepend(self, element):
-new_link = DoublyLink(element,
-self.dummy,
-self.dummy.next)
-self.dummy.next = new_link
-if new_link.next is not None:
-new_link.next.previous = new_link
-if self.last == self.dummy:
-self.last = new_link
+    new_link = DoublyLink(element,
+                          self.dummy,
+                          self.dummy.next)
+    self.dummy.next = new_link
+    if new_link.next is not None:
+        new_link.next.previous = new_link
+    if self.last == self.dummy:
+        self.last = new_link
 ```
+
+![`../images/511167_1_En_13_Chapter/511167_1_En_13_Fig3_HTML.png`](img/511167_1_En_13_Fig3_HTML.png)
+
+**图 13-3** 在双向链表前插入的一般情况
+
+![`../images/511167_1_En_13_Chapter/511167_1_En_13_Fig4_HTML.png`](img/511167_1_En_13_Fig4_HTML.png)
+
+**图 13-4** 在双向链表头部插入元素的特殊情况
+
+### 按索引访问与修改
 
 我们不需要为 `get_at_index()` 和 `set_at_index()` 更改任何内容。它们使用 `next` 引用跟踪链接，我们仍然可以使用双向链表做到这一点：
 
-```
+```python
 def get_at_index(self, index):
-if index < 0:
-raise IndexError("Negative index")
-link = self.dummy.next
-while link is not None:
-if index == 0:
-return link.element
-link = link.next
-index -= 1
-raise IndexError("Index out of bounds")
-def set_at_index(self, index, value) :
+    if index < 0:
+        raise IndexError("Negative index")
+    link = self.dummy.next
+    while link is not None:
+        if index == 0:
+            return link.element
+        link = link.next
+        index -= 1
+    raise IndexError("Index out of bounds")
+
+def set_at_index(self, index, value):
+    if index < 0:
+        raise IndexError("Negative index")
+    link = self.dummy.next
+    while link is not None:
+        if index == 0:
+            link.element = value
+            return
+        link = link.next
+        index -= 1
+    raise IndexError("Index out of bounds")
 ```
 
-![../images/511167_1_En_13_Chapter/511167_1_En_13_Fig3_HTML.png](img/511167_1_En_13_Fig3_HTML.png)
-
-图 13-3
-
-在双向链表前插入的一般情况
-
-```
-if index < 0:
-raise IndexError("Negative index")
-link = self.dummy.next
-while link is not None:
-if index == 0:
-link.element = value
-return
-link = link.next
-index -= 1
-raise IndexError("Index out of bounds")
-```
+### 移除元素
 
 要移除列表中的第一个元素，我们必须将 `dummy` 的 `next` 引用移动到指向列表中的第二个链接。列表中至少会有一个链接，因为我们显式地测试了空列表，所以执行 `dummy.next.next` 来获取第二个链接是安全的。然后我们需要更新第二个链接的 `previous` 指针，使其指向 `dummy`；请参见图 13-5 顶部的一般情况。如果列表中只有一个链接，我们就有另一个特殊情况。我们无法更新第二个链接上的 `previous`——它不存在，因为该链接是 `None`。我们还需要将 `last` 移动到指向 `dummy`，因为移除后列表将为空。
 
-![../images/511167_1_En_13_Chapter/511167_1_En_13_Fig5_HTML.png](img/511167_1_En_13_Fig5_HTML.png)
+![`../images/511167_1_En_13_Chapter/511167_1_En_13_Fig5_HTML.png`](img/511167_1_En_13_Fig5_HTML.png)
 
-图 13-5
+**图 13-5** 移除双向链表中的第一个元素
 
-移除双向链表中的第一个元素
-
-![../images/511167_1_En_13_Chapter/511167_1_En_13_Fig4_HTML.png](img/511167_1_En_13_Fig4_HTML.png)
-
-图 13-4
-
-在双向链表头部插入元素的特殊情况
-
-```
+```python
 def remove_first(self):
-if self.dummy.next is None:
-raise IndexError("Empty sequence")
-self.dummy.next = self.dummy.next.next
-if self.dummy.next is not None:
-self.dummy.next.previous = self.dummy
-if self.dummy.next is None:
-self.last = self.dummy
+    if self.dummy.next is None:
+        raise IndexError("Empty sequence")
+    self.dummy.next = self.dummy.next.next
+    if self.dummy.next is not None:
+        self.dummy.next.previous = self.dummy
+    if self.dummy.next is None:
+        self.last = self.dummy
 ```
 
 特殊情况开始增多，在情况好转之前会先变得更糟。但最终会好转。
 
 令人惊讶的是，对于移除最后一个元素，我们并没有遇到特殊情况；见图 13-6。我们需要获取 `last` 的 `previous` 并将其指向 `None`，然后移动 `last`，使其指向新的最后一个链接。如果链表中只有一个元素，我们也可以执行相同操作。在这种情况下，`last.previous` 是虚拟链接，但这不会改变任何东西：
 
-![../images/511167_1_En_13_Chapter/511167_1_En_13_Fig6_HTML.png](img/511167_1_En_13_Fig6_HTML.png)
+![`../images/511167_1_En_13_Chapter/511167_1_En_13_Fig6_HTML.png`](img/511167_1_En_13_Fig6_HTML.png)
 
-图 13-6
+**图 13-6** 移除双向链表中的最后一个元素
 
-移除双向链表中的最后一个元素
-
-```
+```python
 def remove_last(self):
-if self.dummy.next is None:
-raise IndexError("Empty sequence")
-self.last.previous.next = None
-self.last = self.last.previous
+    if self.dummy.next is None:
+        raise IndexError("Empty sequence")
+    self.last.previous.next = None
+    self.last = self.last.previous
 ```
+
+### 扩展链表
 
 对于 `extend()` 方法，我们需要将第一个链表的最后一个链接的 `next` 指针指向第二个链表的第一个链接，将该链接的 `previous` 指针指向第一个链表的最后一个元素，然后移动 `last`，使其指向第二个链表的最后一个链接；见图 13-7。但是，如果另一个链表为空，则此操作无效。此时我们会将 `last` 指针指向一个虚拟元素，这是我们不希望发生的。然而，如果第二个链表为空，我们可以不执行任何操作就完成扩展，因此处理这个特殊情况很容易：
 
-```
+![`../images/511167_1_En_13_Chapter/511167_1_En_13_Fig7_HTML.png`](img/511167_1_En_13_Fig7_HTML.png)
+
+**图 13-7** 扩展双向链表
+
+```python
 def extend(self, other):
-if other.last != other.dummy:
-
-# 如果 other 不为空
-self.last.next = other.dummy.next
-```
-
-![../images/511167_1_En_13_Chapter/511167_1_En_13_Fig7_HTML.png](img/511167_1_En_13_Fig7_HTML.png)
-
-图 13-7
-
-扩展双向链表
-
-```
-other.dummy.next.previous = self.last
-self.last = other.last
+    if other.last != other.dummy:
+        # 如果 other 不为空
+        self.last.next = other.dummy.next
+        other.dummy.next.previous = self.last
+        self.last = other.last
 ```
 
 这个 `extend()` 方法与 `list` 的实现差异更大。第一个实现创建的链表共享链接，因此对一个链表的修改会影响另一个。而这个实现会*销毁*第二个链表。当我们修改其第一个链接中的 `previous` 指针时，就破坏了序列，我们为其实现的许多操作将不再有效。如果这是可以接受的，那么你就得到了一个 *O*(1) 的扩展操作，但如果需要保留第二个序列，则必须在线性时间内复制它。
@@ -629,53 +624,58 @@ self.last = other.last
 
 ```
 class DoublyLinkedListSequence(object):
-def __init__(self):
-self.first = DoublyLink(None, None, None)
-self.last = DoublyLink(None, None, None)
-self.first.next = self.last
-self.last.previous = self.first
-def __repr__(self):
-return repr(self.first.next)
+    def __init__(self):
+        self.first = DoublyLink(None, None, None)
+        self.last = DoublyLink(None, None, None)
+        self.first.next = self.last
+        self.last.previous = self.first
+    def __repr__(self):
+        return repr(self.first.next)
 ```
 
 `__repr__()` 方法也会打印链表末尾的虚拟节点。这样做比尝试修复它更容易，并且对调试目的没有影响。
+
+### 遍历与访问方法
 
 两个遍历链表的方法基本保持不变。我们需要迭代直到遇到尾部虚拟节点而不是 `None`，这是唯一的改动：
 
 ```
 def get_at_index(self, index):
-if index < 0:
-raise IndexError("Negative index")
-link = self.first.next
-while link is not self.last:
-if index == 0:
-return link.element
-link = link.next
-index -= 1
-raise IndexError("Index out of bounds")
+    if index < 0:
+        raise IndexError("Negative index")
+    link = self.first.next
+    while link is not self.last:
+        if index == 0:
+            return link.element
+        link = link.next
+        index -= 1
+    raise IndexError("Index out of bounds")
+
 def set_at_index(self, index, value):
-if index < 0:
-raise IndexError("Negative index")
-link = self.first.next
-while link is not self.last:
-if index == 0:
-link.element = value
-return
-link = link.next
-index -= 1
-raise IndexError("Index out of bounds")
+    if index < 0:
+        raise IndexError("Negative index")
+    link = self.first.next
+    while link is not self.last:
+        if index == 0:
+            link.element = value
+            return
+        link = link.next
+        index -= 1
+    raise IndexError("Index out of bounds")
 ```
+
+### 插入与移除操作
 
 我们不再需要在链表开头和结尾插入时进行区分处理。我们可以编写一个函数，只要一个链接后面有另一个链接，它就能在该链接之后任意位置插入一个元素。我们创建一个新链接。它的 `previous` 引用是我们要在其后插入的链接 `link`，它的 `next` 引用是 `link.next`。之后，我们只需更新新链接的 `previous.next` 和 `next.previous` 指针，使它们都指向新链接：
 
 ```
 def insert_after(link, element):
-new_link = DoublyLink(element, link, link.next)
-new_link.previous.next = new_link
-new_link.next.previous = new_link
+    new_link = DoublyLink(element, link, link.next)
+    new_link.previous.next = new_link
+    new_link.next.previous = new_link
 ```
 
-**练习：** 画出一个链表和一个插入操作，并说服自己这是可行的。
+练习：画出一个链表和一个插入操作，并说服自己这是可行的。
 
 然后我们可以使用 `insert_after()` 来实现 `append()` 和 `prepend()` 方法。
 
@@ -683,63 +683,71 @@ new_link.next.previous = new_link
 
 ```
 def append(self, element):
-insert_after(self.last.previous, element)
+    insert_after(self.last.previous, element)
+
 def prepend(self, element):
-insert_after(self.first, element)
+    insert_after(self.first, element)
 ```
 
 类似于 `insert_after()`，我们可以实现一个移除链接的函数。如果你有一个链接的引用，并且知道它有前驱和后继链接，你可以修改该链接的两个邻居，使它们的 `next` 和 `prev` 引用分别绕过它：
 
 ```
 def remove_link(link):
-link.previous.next = link.next
-link.next.previous = link.previous
+    link.previous.next = link.next
+    link.next.previous = link.previous
 ```
 
 如果列表为空，我们就无法调用此函数。此时我们必须指向第一个或最后一个哑节点，而它们两侧都没有链接，但在 `remove_first()` 和 `remove_last()` 中，我们无论如何都会检查序列是否为空，因此可以抛出异常。如果序列不为空，我们就可以调用 `remove_link()`。要移除第一个元素，我们传入 `self.first.next` 调用它；要移除最后一个元素，则传入 `self.last.previous`：
 
 ```
 def remove_first(self):
-if self.first.next == self.last:
-raise IndexError("Empty sequence")
-remove_link(self.first.next)
+    if self.first.next == self.last:
+        raise IndexError("Empty sequence")
+    remove_link(self.first.next)
+
 def remove_last(self):
-if self.first.next == self.last:
-raise IndexError("Empty sequence")
-remove_link(self.last.previous)
+    if self.first.next == self.last:
+        raise IndexError("Empty sequence")
+    remove_link(self.last.previous)
 ```
 
-既然我们既能前插和后插，又能移除首尾元素，那么不能*获取*两端的值就显得有点愚蠢了。当然，我们总可以用 `get_at_index()` 获取第一个元素，如果能获取序列长度，也能得到最后一个元素，但既然我们可以直接访问两端，那么实现访问它们的方法会更简单。
+### 获取首尾元素
+
+既然我们既能前插和后插，又能移除首尾元素，那么不能获取两端的值就显得有点愚蠢了。当然，我们总可以用 `get_at_index()` 获取第一个元素，如果能获取序列长度，也能得到最后一个元素，但既然我们可以直接访问两端，那么实现访问它们的方法会更简单。
 
 对于列表序列，这些方法的实现很简单：
 
 ```
 def get_first(self):
-return self.sequence[0]
+    return self.sequence[0]
+
 def get_last(self):
-return self.sequence[-1]
+    return self.sequence[-1]
 ```
 
 如果序列为空，这些方法会抛出 `IndexError`，因此对于链表实现，我们也应该做同样处理。对于链表，我们从 `first` 的 `next` 获取第一个值，从 `last` 的 `previous` 获取最后一个值：
 
 ```
 def get_first(self):
-if self.first.next == self.last:
-raise IndexError("Empty sequence")
-return self.first.next.element
+    if self.first.next == self.last:
+        raise IndexError("Empty sequence")
+    return self.first.next.element
+
 def get_last(self):
-if self.first.next == self.last:
-raise IndexError("Empty sequence")
-return self.last.previous.element
+    if self.first.next == self.last:
+        raise IndexError("Empty sequence")
+    return self.last.previous.element
 ```
+
+### 扩展与通用插入
 
 对于 `extend()`，你可以将最后一个真实链接 `self.last.previous` 连接到 `other` 中的第一个真实链接 `other.first.next`，然后移动 `self.last`，使其指向 `other.last`。这会移除现有的终端哑节点，并用另一个终端哑节点替换它，但由于真实链接仍然被哑节点包围，这不会引起任何问题：
 
 ```
 def extend(self, other):
-self.last.previous.next = other.first.next
-other.first.next.previous = self.last.previous
-self.last = other.last
+    self.last.previous.next = other.first.next
+    other.first.next.previous = self.last.previous
+    self.last = other.last
 ```
 
 通过使用两个哑节点，我们简化了大部分方法，剩下的三个方法复杂度与之前相同。很抱歉，在展示优雅的解决方案（我本可以直接展示给你）之前，我带你走过了所有包含特殊情况的代码。但我在教学中有过不好的经历：在展示优雅解决方案之前，没有先说明为什么它们比更直接的实现更优雅。我希望你现在能理解为什么在这里添加哑节点是个好主意。
@@ -748,36 +756,36 @@ self.last = other.last
 
 ```
 def insert_list_after(link, begin, end):
-end.next = link.next
-end.next.previous = end
-begin.previous = link
-begin.previous.next = begin
+    end.next = link.next
+    end.next.previous = end
+    begin.previous = link
+    begin.previous.next = begin
 ```
 
 这里，通过引用任意列表（真实链接，而非终端哑节点）的开始和结束，我们可以将该列表连接到我们列表中任意链接的后面。单个元素的列表也是一个链接，因此我们可以使用此函数重新实现 `insert_after()`：
 
 ```
 def insert_after(link, element):
-new_link = DoublyLink(element, None, None)
-insert_list_after(link, new_link, new_link)
+    new_link = DoublyLink(element, None, None)
+    insert_list_after(link, new_link, new_link)
 ```
 
 然后我们可以将 `extend()` 实现为：
 
 ```
 def extend(self, other):
-insert_list_after(self.last.previous,
-other.first.next,
-other.last.previous)
+    insert_list_after(self.last.previous,
+                      other.first.next,
+                      other.last.previous)
 ```
 
 这个解决方案并不比之前的更简单，但 `insert_list_after()` 更通用。例如，我们可以用它来实现一个方法，在指定索引处插入整个序列。`ListSequence` 类的实现可能如下所示：
 
 ```
 def insert_sequence_at(self, index, other):
-if index >= len(self.sequence):
-raise IndexError("Index out of bounds")
-self.sequence[index:index] = other.sequence
+    if index >= len(self.sequence):
+        raise IndexError("Index out of bounds")
+    self.sequence[index:index] = other.sequence
 ```
 
 使用 Python 列表，你可以对列表切片进行赋值，如果赋值给一个空切片（即切片起始和结束 `index:index` 相同时得到的结果），就会在该位置插入一个列表。Python 会复制两个列表来完成插入，因此该操作的时间复杂度为 *O*(*n*)。
@@ -786,118 +794,136 @@ self.sequence[index:index] = other.sequence
 
 ```
 def get_link(self, index):
-if index < 0:
-raise IndexError("Negative index")
-link = self.first.next
-while link is not self.last:
-if index == 0:
-return link
-link = link.next
-index -= 1
-raise IndexError("Index out of bounds")
+    if index < 0:
+        raise IndexError("Negative index")
+    link = self.first.next
+    while link is not self.last:
+        if index == 0:
+            return link
+        link = link.next
+        index -= 1
+    raise IndexError("Index out of bounds")
+
 def get_at_index(self, index):
-return self.get_link(index).element
+    return self.get_link(index).element
+
 def set_at_index(self, index, value):
-self.get_link(index).element = value
+    self.get_link(index).element = value
 ```
 
 一旦我们有了一个链接，就可以使用 `insert_list_after()` 在那里插入一个序列。我们只需要获取端点，即 `other.first.next` 和 `other.last.previous`。因此，我们可以像这样为链表实现 `insert_sequence_at()`：
 
 ```
 def insert_sequence_at(self, index, other):
-link = self.get_link(index)
-insert_list_after(link,
-other.first.next,
-other.last.previous)
+    link = self.get_link(index)
+    insert_list_after(link,
+                      other.first.next,
+                      other.last.previous)
 ```
 
 插入新序列是常数时间操作，但查找链接需要线性时间，因此这也是一个 *O*(*n*) 操作。然而，在某些应用中，我们可以在算法中保留链接，并且能够在常数时间内移除和插入序列会很有用。我们在这里不会看到这些应用，对于本章实现的序列抽象数据结构，每次通过索引访问链表时，我们都需要付出线性时间的代价。
+
+### 性能总结与选择
 
 在我们的实现中，两种实现的 `append()` 都是常数时间。对于 `prepend()`，列表实现是线性时间，链表实现是常数时间。`list` 实现的 `get_at_index()` 和 `set_at_index()` 是常数时间，链表实现是线性时间。移除第一个元素对于链表是常数时间，对于 `list` 实现是线性时间；而移除最后一个元素，两种实现都是常数时间。扩展列表对于 `list` 实现是线性时间，对于链表是常数时间；正如我们刚才所见，在索引处插入列表对于两种实现都是线性时间。
 
 你应该优先选择哪种实现，取决于你需要哪些操作更快。这取决于你正在实现的算法，虽然总是存在权衡，但有时哪种最好是很明显的——如果你需要多次按索引更新，就不应该选择链表。其他时候，你需要更详细地分析算法，或者必须测量性能后才能做出正确选择。
 
+### 最终实现
+
 总结我们的双向链表实现，我们最终得到这个类：
 
 ```
 def insert_list_after(link, begin, end):
-end.next = link.next
-end.next.previous = end
-begin.previous = link
-link.next = begin
+    end.next = link.next
+    end.next.previous = end
+    begin.previous = link
+    link.next = begin
+
 def insert_after(link, element):
-new_link = DoublyLink(element, None, None)
-insert_list_after(link, new_link, new_link)
+    new_link = DoublyLink(element, None, None)
+    insert_list_after(link, new_link, new_link)
+
 def remove_link(link):
-link.previous.next = link.next
-link.next.previous = link.previous
+    link.previous.next = link.next
+    link.next.previous = link.previous
+
 class DoublyLinkedListSequence(object):
-def __init__(self):
-self.first = DoublyLink(None, None, None)
-self.last = DoublyLink(None, None, None)
-self.first.next = self.last
-self.last.previous = self.first
-def append(self, element):
-insert_after(self.last.previous, element)
-def prepend(self, element):
-insert_after(self.first, element)
-def get_at_index(self, index):
-return self.get_link(index).element
-def set_at_index(self, index, value):
-self.get_link(index).element = value
-def extend(self, other):
-insert_list_after(self.last.previous,
-other.first.next,
-other.last.previous)
-def insert_sequence_at(self, index, other):
-link = self.get_link(index)
-insert_list_after(link,
-other.first.next,
-other.last.previous)
-def remove_first(self):
-if self.first.next == self.last:
-raise IndexError("Empty sequence")
-remove_link(self.first.next)
-def remove_last(self):
-if self.first.next == self.last:
-raise IndexError("Empty sequence")
-remove_link(self.last.previous)
-def __repr__(self):
-return repr(self.first.next)
+    def __init__(self):
+        self.first = DoublyLink(None, None, None)
+        self.last = DoublyLink(None, None, None)
+        self.first.next = self.last
+        self.last.previous = self.first
+
+    def append(self, element):
+        insert_after(self.last.previous, element)
+
+    def prepend(self, element):
+        insert_after(self.first, element)
+
+    def get_at_index(self, index):
+        return self.get_link(index).element
+
+    def set_at_index(self, index, value):
+        self.get_link(index).element = value
+
+    def extend(self, other):
+        insert_list_after(self.last.previous,
+                          other.first.next,
+                          other.last.previous)
+
+    def insert_sequence_at(self, index, other):
+        link = self.get_link(index)
+        insert_list_after(link,
+                          other.first.next,
+                          other.last.previous)
+
+    def remove_first(self):
+        if self.first.next == self.last:
+            raise IndexError("Empty sequence")
+        remove_link(self.first.next)
+
+    def remove_last(self):
+        if self.first.next == self.last:
+            raise IndexError("Empty sequence")
+        remove_link(self.last.previous)
+
+    def __repr__(self):
+        return repr(self.first.next)
 ```
 
-**练习：** 现在我们有了第一个和最后一个哑元元素，但第一个哑元之前和最后一个哑元之后永远不会有任何元素，因此我们可以将这两个哑元合并为一个。真正的元素从哑元的 `next` 引用开始，当 `next` 引用再次指向哑元时结束。这种结构被称为*循环*列表，并且它的特殊情况更少。请修改实现以使用循环列表（你只需要做*非常*小的改动）。
+练习：现在我们有了第一个和最后一个哑元元素，但第一个哑元之前和最后一个哑元之后永远不会有任何元素，因此我们可以将这两个哑元合并为一个。真正的元素从哑元的 `next` 引用开始，当 `next` 引用再次指向哑元时结束。这种结构被称为循环列表，并且它的特殊情况更少。请修改实现以使用循环列表（你只需要做非常小的改动）。
 
 ## 关于垃圾回收的一点说明
 
-我们之前没有讨论过这个问题，虽然它与序列本身无关，但现在我们必须讨论它，因为我们刚刚遇到了双向链表的一个潜在问题。而我们需要讨论的是*垃圾回收*。
+我们之前没有讨论过这个问题，虽然它与序列本身无关，但现在我们必须讨论它，因为我们刚刚遇到了双向链表的一个潜在问题。而我们需要讨论的是垃圾回收。
 
 在 Python 和大多数现代编程语言中，你通常不必担心这个问题。然而，如果你曾经使用较老的语言编程，这确实是一个问题，并且需要小心处理。问题在于：当你创建一个对象时，该对象可能会持有从 Python 或操作系统获取的资源，并且当它不再被使用时，需要归还这些资源。否则，你的计算机会耗尽资源，这是一件坏事。这些资源可以是你打开的文件、建立的网络连接，以及至少是对象占用的内存。
 
 例如，如果你打开一个文件（使用函数 `open()`），你会从操作系统获得一个资源，而要归还该资源，你需要再次关闭文件。像下面这样是不好的做法：
 
-```
+```python
 for line in open("my-file.txt"):
-print(line.rstrip())
+    print(line.rstrip())
 ```
 
 因为我们没有关闭文件。更好的解决方案是在使用后关闭文件：
 
-```
+```python
 f = open("my-file.txt")
 for line in f:
-print(line.rstrip())
+    print(line.rstrip())
 f.close()
 ```
 
 这样可以在使用完资源后立即释放它。
 
-Python 有一种特殊的语法，可以更容易地处理资源并避免忘记释放它们，称为*上下文管理器*，其语法如下：
+Python 有一种特殊的语法，可以更容易地处理资源并避免忘记释放它们，称为上下文管理器，其语法如下：
 
-```
-with open('my-file.txt') as f
-for line in f:
-print(line.rstrip())
+```python
+with open('my-file.txt') as f:
+    for line in f:
+        print(line.rstrip())
 ```
 
 打开文件时，资源被命名为 `f`，并且它存在于 `with` 块内部。一旦离开这个块，`f` 就会消失，Python 会收回它所持有的资源。
@@ -906,19 +932,19 @@ print(line.rstrip())
 
 在本书中，我们不会担心这类资源——但在处理文件时请使用 `with` 语法。不过，我鼓励你在使用其他可能持有资源的对象时查阅文档，但最可能的情况是，你主要会使用文件，而这是你应该养成习惯的做法。
 
-然而，我们将关注对象持有的内存资源以及 Python 如何释放它们。我们不像一些较老的语言那样显式释放资源，而是使用所谓的*垃圾回收器*来为我们处理。即使我们不使用 `with`，垃圾回收器也会为我们释放文件资源，所以不必过于担心忘记它，但它可能会在你使用完文件之后才释放。使用 `with` 更好，因为你在使用完资源后立即释放它们。这就是 `with` 的目的。
+然而，我们将关注对象持有的内存资源以及 Python 如何释放它们。我们不像一些较老的语言那样显式释放资源，而是使用所谓的垃圾回收器来为我们处理。即使我们不使用 `with`，垃圾回收器也会为我们释放文件资源，所以不必过于担心忘记它，但它可能会在你使用完文件之后才释放。使用 `with` 更好，因为你在使用完资源后立即释放它们。这就是 `with` 的目的。
 
 但我们不会为我们创建的每个对象都使用 `with` 块，那么随着程序的运行，我们是否会分配越来越多的内存来保存对象呢？不，对于对象，我们确实依赖垃圾回收器。
 
-使用 Python 的标准实现 CPython，你会遇到两种不同的垃圾回收器。其中一种采用名为*引用计数*的方法，这是最高效的垃圾回收方式，被许多语言采用，但也存在一个严重缺陷。其工作原理如下：Python 会追踪有多少引用（变量或属性）指向任意给定对象。如果某个对象的引用数为零，程序就永远无法访问该对象，因此显然没有必要保留它。当你通过赋值给变量、将对象传递给函数、或将对象添加到其他对象或类中来增加对某个对象的引用时，引用计数就会增加。当引用超出作用域，或引用某个对象的其他对象不再存在时，引用计数就会减少。当计数归零时，Python 会释放所有资源并销毁该对象。
+使用 Python 的标准实现 CPython，你会遇到两种不同的垃圾回收器。其中一种采用名为引用计数的方法，这是最高效的垃圾回收方式，被许多语言采用，但也存在一个严重缺陷。其工作原理如下：Python 会追踪有多少引用（变量或属性）指向任意给定对象。如果某个对象的引用数为零，程序就永远无法访问该对象，因此显然没有必要保留它。当你通过赋值给变量、将对象传递给函数、或将对象添加到其他对象或类中来增加对某个对象的引用时，引用计数就会增加。当引用超出作用域，或引用某个对象的其他对象不再存在时，引用计数就会减少。当计数归零时，Python 会释放所有资源并销毁该对象。
 
 到目前为止，嗯，直到我们实现双向链表之前，这个策略都完美运行。但在我们的双向链表中，存在同时指向前一个和后一个节点的链接。如果你有一个指向前一个节点的引用，而它又有一个指向你的引用，那么你的引用计数始终至少为 1，即使没有其他对象引用这些节点也是如此。你可能没有任何变量能让你获取到这个节点，但由于引用计数不为零，它不会被回收。
 
 对于前面的文件，不存在这种循环引用，因此当 `f` 超出作用域时，文件会被垃圾回收——这就是我之前说你不必过于担心的原因。但对于双向链表，我们确实存在阻止垃圾回收的引用，因此我们永远无法释放这些节点。如果我们构建非常长的链表，即使之后删除了它们，节点资源仍会被占用，在长时间运行的程序中，这可能会耗尽计算机的整个内存。
 
-当我说这些对象*永远*不会被释放时，我是在夸张。Python 有另一种垃圾回收算法可能会捕获它们，如果所有方法都失败，程序终止时也会释放资源。如果你依赖于此（这本身没有问题），可以通过 `gc` 模块显式触发垃圾回收：
+当我说这些对象永远不会被释放时，我是在夸张。Python 有另一种垃圾回收算法可能会捕获它们，如果所有方法都失败，程序终止时也会释放资源。如果你依赖于此（这本身没有问题），可以通过 `gc` 模块显式触发垃圾回收：
 
-```
+```python
 import gc
 gc.collect()
 ```
@@ -929,67 +955,75 @@ gc.collect()
 
 当你移除对序列的最后一个引用时，可以利用它来触发垃圾回收。此时节点仍然存在，因为你仍然持有对第一个和最后一个虚拟节点的引用，但如果你移除这些节点，所有剩余节点就会处于悬空状态。它们本应被删除，但循环引用结构阻止了这一点。如果你调用 `gc.collect()`，就能清除它们：
 
-```
+```python
 def __del__(self):
-self.first = None
-self.last = None
-gc.collect()
+    self.first = None
+    self.last = None
+    gc.collect()
 ```
 
 如果你不显式触发垃圾回收，你的对象最终会被释放，但不会立即释放。你可能会在不再需要资源后长时间持有它们，这会影响代码的性能。
 
-有一种更好的方法处理循环引用，它使用引用计数算法，并在你不再需要对象时立即释放它们。我们需要将某些引用设为*弱引用*，这意味着它们是对对象的正确引用，但不会增加引用计数。使用这些引用时必须小心，因为如果对一个对象的所有引用都是弱引用，那么该对象就会被销毁。如果你需要一个对象，请至少保留一个真正的引用。
+有一种更好的方法处理循环引用，它使用引用计数算法，并在你不再需要对象时立即释放它们。我们需要将某些引用设为弱引用，这意味着它们是对对象的正确引用，但不会增加引用计数。使用这些引用时必须小心，因为如果对一个对象的所有引用都是弱引用，那么该对象就会被销毁。如果你需要一个对象，请至少保留一个真正的引用。
 
 如果我们使用 `previous` 或 `next`（但不能同时使用）作为弱引用，就不会遇到麻烦。我们使用的节点将同时拥有这两个引用，除了没有 `previous` 的第一个虚拟节点和没有 `next` 引用的最后一个虚拟节点。不过，我们在序列对象中持有这两个节点的引用，因此在垃圾回收序列之前，我们不会丢失它们。
 
 现在我们不能允许其他对象直接访问某个对象的 `previous` 属性，因为我们需要确保只持有弱引用（而我们使用节点进行的各种操作并不能保证这一点）。此外，弱引用的工作方式与其他引用并不完全相同。你需要包装引用来使用它们，并且需要使用 `__call__()`（函数调用）接口来获取底层对象。因此，我们必须实现用于获取和设置 `previous` 属性的方法：
 
-```
+```python
 import weakref
+
 class DoublyLink(object):
-def __init__(self, element, previous, next):
-self.element = element
-self.set_previous(previous)
-self.next = next
-def get_previous(self):
-if self._previous is None:
-return None
-else:
-return self._previous()
-def set_previous(self, ref):
-if ref is None:
-self._previous = None
-else:
-self._previous = weakref.ref(ref)
+    def __init__(self, element, previous, next):
+        self.element = element
+        self.set_previous(previous)
+        self.next = next
+
+    def get_previous(self):
+        if self._previous is None:
+            return None
+        else:
+            return self._previous()
+
+    def set_previous(self, ref):
+        if ref is None:
+            self._previous = None
+        else:
+            self._previous = weakref.ref(ref)
 ```
 
 我们需要显式处理 `None`，因为无法为其创建弱引用。这只是 Python 处理 `None` 的方式的一部分。即使可以，`None` 也不允许我们在 getter 中使用弱引用所需的函数调用语法。
 
 这样是可行的，但在操作列表时，我们对 `next` 和 `previous` 区别对待，这在美学上并不令人满意。有一种更好的方法。我们可以实现 setter 和 getter，使它们看起来像访问和赋值属性。如果这样做，我们就可以保持其余代码不变；它们已经使用了正确的语法。有多种方法可以实现这一点，但最简单的是使用 Python 的 `property` 类：
 
-```
+```python
 import weakref
+
 class DoublyLink(object):
-def __init__(self, element, previous, next):
-self.element = element
-self.set_previous(previous)
-self.next = next
-def get_previous(self):
-if self._previous is None:
-return None
-else:
-return self._previous()
-def set_previous(self, ref):
-if ref is None:
-self._previous = None
-else:
-self._previous = weakref.ref(ref)
-previous = property(get_previous, set_previous)
-def __repr__(self):
-return 'DoubleLink({}, {})'.format(
-repr(self.element),
-repr(self.next)
-)
+    def __init__(self, element, previous, next):
+        self.element = element
+        self.set_previous(previous)
+        self.next = next
+
+    def get_previous(self):
+        if self._previous is None:
+            return None
+        else:
+            return self._previous()
+
+    def set_previous(self, ref):
+        if ref is None:
+            self._previous = None
+        else:
+            self._previous = weakref.ref(ref)
+
+    previous = property(get_previous, set_previous)
+
+    def __repr__(self):
+        return 'DoubleLink({}, {})'.format(
+            repr(self.element),
+            repr(self.next)
+        )
 ```
 
 我们在第 11 章中简要介绍过属性。当我们调用 `property` 时，会得到一个可以访问和写入的对象。它使用另一种魔法方法接口来实现这一点——即我们在第 11 章中看到的描述符——但我们在这里无需担心。只需知道它为我们提供了可以通过与访问属性相同的接口来访问的东西。当我们读取属性 `link.previous` 时，会调用 getter 方法 `get_previous()`；当我们写入属性 `link.previous = another_link` 时，会调用 `set_previous()`。我们将该对象赋值给一个类变量，因此当我们编写 `obj.previous` 时，会获取该对象，而 `property` 中的魔法就会接管。
@@ -1000,72 +1034,78 @@ repr(self.next)
 
 我们已经实现了序列，但讽刺的是，我们并没有一种简单的方法来遍历它们。我们可以通过索引获取元素，但每次使用链表时，这都是一次线性时间操作，而我们无法逐个元素地遍历序列。这显然是我们应该修复的问题，但如何为此设计一个接口呢？
 
-一种策略是创建所谓的*迭代器*。这是一个能让我们在元素间移动的对象，它隐藏了序列的实现方式，因此我们可以多态地使用它，并且在每个位置，它都能提供当前元素。我们可以定义迭代器应具备的操作，类似于我们定义序列应提供什么功能。任何满足该接口的对象都是迭代器，无论其如何实现。对于我们的序列迭代器，我们可以说，我们需要一个函数来测试是否还有更多元素，以及另一个函数来提供当前值并递增迭代器。对于 `list` 实现，它看起来像这样：
+一种策略是创建所谓的迭代器。这是一个能让我们在元素间移动的对象，它隐藏了序列的实现方式，因此我们可以多态地使用它，并且在每个位置，它都能提供当前元素。我们可以定义迭代器应具备的操作，类似于我们定义序列应提供什么功能。任何满足该接口的对象都是迭代器，无论其如何实现。对于我们的序列迭代器，我们可以说，我们需要一个函数来测试是否还有更多元素，以及另一个函数来提供当前值并递增迭代器。对于 `list` 实现，它看起来像这样：
 
-```
+```python
 class ListSequenceIterator(object):
-def __init__(self, seq):
-self.seq = seq
-self.index = 0
-def has_more(self):
-return self.index < len(self.seq.sequence)
-def next(self):
-self.index += 1
-return self.seq.sequence[self.index - 1]
+    def __init__(self, seq):
+        self.seq = seq
+        self.index = 0
+
+    def has_more(self):
+        return self.index < len(self.seq.sequence)
+
+    def next(self):
+        self.index += 1
+        return self.seq.sequence[self.index - 1]
 ```
 
 我们保存要迭代的序列和当前索引。只要索引未到达列表末尾，我们就还有更多元素，并且通过递增索引来推进迭代器。由于我们需要返回当前元素，同时还要递增索引，因此我们必须先递增索引。所以，我们通过递增后的索引减一来访问底层列表。
 
 我们可以自己创建一个 `ListSequenceIterator`，将序列作为其构造函数参数，但更好的做法是在序列类中添加一个方法。这样，类的设计者将来可以灵活地替换迭代器，并且当你向序列请求迭代器时，总能获得最佳的迭代器。因此，我们可以将这个方法添加到 `ListSequence` 中：
 
-```
+```python
 def iterator(self):
-return ListSequenceIterator(self)
+    return ListSequenceIterator(self)
 ```
 
 有了迭代器，我们可以通过如下代码遍历序列的所有元素：
 
-```
+```python
 iter = seq.iterator()
 while iter.has_more():
-print(iter.next())
+    print(iter.next())
 ```
 
 链表的实现同样直接。对于迭代器，我们可以保存当前链接（初始为 `first.next`）和终端哑节点。然后，通过检查链接是否指向哑节点来判断迭代是否完成。当我们推进迭代器时，将链接移动到其 `next` 引用。此时需要返回的值位于其 `previous` 链接处，因此我们返回它：
 
-```
+```python
 class DoublyLinkedListSequenceIterator(object):
-def __init__(self, seq):
-self.last = seq.last
-self.link = seq.first.next
-def has_more(self):
-return self.link != self.last
-def next(self):
-self.link = self.link.next
-return self.link.previous.element
+    def __init__(self, seq):
+        self.last = seq.last
+        self.link = seq.first.next
+
+    def has_more(self):
+        return self.link != self.last
+
+    def next(self):
+        self.link = self.link.next
+        return self.link.previous.element
 ```
 
 对于序列类，我们需要返回这个迭代器，因此其 `iterator()` 方法如下：
 
-```
+```python
 def iterator(self):
-return DoublyLinkedListSequenceIterator(self)
+    return DoublyLinkedListSequenceIterator(self)
 ```
 
 迭代器不仅限于遍历此类序列数据结构。它们可以实现任何你想要遍历的对象序列。它们甚至可以处理无限长的序列。例如，我们可以从第 11 章和第 6 章中取出计数器示例。在那里，我们有一个函数或对象，用于统计我们调用函数或方法的次数。现在，让我们编写一个具有相同功能的迭代器。它看起来像这样：
 
-```
+```python
 class Counter(object):
-def __init__(self):
-self.counter = 0
-def has_more(self):
-return True
-def next(self):
-self.counter += 1
-return self.counter - 1
+    def __init__(self):
+        self.counter = 0
+
+    def has_more(self):
+        return True
+
+    def next(self):
+        self.counter += 1
+        return self.counter - 1
 ```
 
-对于计数器，*总是*有更多元素，因此 `has_more()` 始终返回 `True`。`next()` 方法很简单，因为它只是递增计数器并返回之前的值。它必须是之前的值，因为我们必须先递增才能返回。
+对于计数器，总是有更多元素，因此 `has_more()` 始终返回 `True`。`next()` 方法很简单，因为它只是递增计数器并返回之前的值。它必须是之前的值，因为我们必须先递增才能返回。
 
 任何时候，当你想要将某些东西视为序列时，都可以使用迭代器。Python 使用迭代器让你访问各种数据结构（如列表和字典）中的数据，但它也提供了以各种方式操作迭代器的接口，从其他迭代器创建新迭代器，类似于我们使用高阶函数将一个或多个函数转换为新函数。现在，让我们看看 Python 如何实现迭代器。
 
@@ -1073,93 +1113,99 @@ return self.counter - 1
 
 虽然使用 `while` 循环来操作迭代器是可行的，但在 Python 中，我们更期望通过 `for` 循环来遍历序列。然而，我们目前还没有办法让 `for` 循环直接使用我们定义的那两个迭代器方法。在某些编程语言中，这可能就无计可施了，但 Python 会将大多数对象视为可能实现了某个接口。我们编写的算法可以作用于抽象数据结构，而所有实现了正确方法的数据结构都能适用于该算法。同样地，只要对象实现了正确的方法集，Python 的语言结构也能使用这些对象。如果你按照正确的接口实现了迭代器，Python 的 `for` 循环就能愉快地与之配合工作（实际上，`for` 循环只与迭代器配合工作）。
 
+### 实现迭代器协议
+
 要实现一个迭代器，你需要实现两个方法。不过，并不是我们刚才实现的那两个。出于某些技术原因（此处不深入探讨），迭代器必须提供一种将自身转换为迭代器的方法。如果你已经有一个迭代器，并且需要创建一个新的，最简单的方法就是直接返回这个迭代器本身。这通常就是你的做法，但该机制的存在是为了处理更复杂的情况。那么，很自然地，迭代器需要能够递增到下一个值。Python 并没有使用一个函数来测试是否还有更多元素，而是依赖于抛出 `StopIteration` 类型的异常来指示没有更多元素了。
 
 如果我们按照 Python 对迭代器的期望来重写 `list` 序列迭代器，代码会像这样：
 
-```
+```python
 class ListSequenceIterator(object):
-def __init__(self, seq):
-self.seq = seq
-self.index = 0
-def __iter__(self):
-return self
-def __next__(self):
-if self.index >= len(self.seq.sequence):
-raise StopIteration()
-self.index += 1
-return self.seq.sequence[self.index - 1]
+    def __init__(self, seq):
+        self.seq = seq
+        self.index = 0
+    def __iter__(self):
+        return self
+    def __next__(self):
+        if self.index >= len(self.seq.sequence):
+            raise StopIteration()
+        self.index += 1
+        return self.seq.sequence[self.index - 1]
 ```
 
 `__iter__()` 方法告诉 Python 如何将迭代器转换为迭代器，而 `__next__()` 方法则让 Python 能够在 `for` 循环中递增迭代器。
 
 现在，我们可以在序列上调用 `iterator()` 并使用 `for` 循环来遍历元素：
 
-```
+```python
 for x in seq.iterator():
-print(x)
+    print(x)
 ```
+
+### 序列协议与 `for` 循环
 
 当然，我们期望能够像遍历 Python 列表那样直接遍历序列，那么如何让 Python 接受这种写法呢？
 
-```
+```python
 for x in seq:
-print(x)
+    print(x)
 ```
 
 实际上，对于 `for` 循环来说，`in` 右侧的对象本身不必是迭代器，但它必须能够被转换为迭代器。如果一个对象拥有返回迭代器的 `__iter__()` 方法，你就可以将其转换为迭代器。因此，如果我们为序列实现这样一个方法：
 
-```
+```python
 def __iter__(self):
-return ListSequenceIterator(self)
+    return ListSequenceIterator(self)
 ```
 
 那么我们就可以在 `for` 循环中遍历序列，就像遍历内置列表一样。
 
 当然，假设我们需要创建一个遍历序列元素的迭代器。在这种情况下，我们也可以直接获取底层 `list` 对象的迭代器——它的效果与我们自己的迭代器完全相同——所以我们不妨这样做：
 
-```
+```python
 def __iter__(self):
-return iter(self.sequence)
+    return iter(self.sequence)
 ```
 
 `iter()` 函数本质上与在其输入上调用 `__iter__()` 方法的作用相同，只是它能处理的输入类型更健壮一些。当你希望从一个对象获取迭代器时，请使用 `iter()`，因为它更灵活；而当你希望告诉 Python 如何遍历一个对象时，请实现 `__iter__()` 方法。要告诉 Python 你可以遍历某个对象，你需要为其提供一个迭代器，而 `__iter__()` 方法正是实现这一目的的方式。一个真正的迭代器也必须实现 `__iter__()`，此外还必须拥有 `__next__()` 方法来实现递增。
 
 针对链表序列的 Python 迭代器，它必须实现 `__iter__()` 和 `__next__()`，代码会像这样：
 
-```
+```python
 class DoublyLinkedListSequenceIterator(object):
-def __init__(self, seq):
-self.last = seq.last
-self.link = seq.first.next
-def __iter__(self):
-return self
-def __next__(self):
-if self.link == self.last:
-raise StopIteration()
-self.link = self.link.next
-return self.link.previous.element
+    def __init__(self, seq):
+        self.last = seq.last
+        self.link = seq.first.next
+    def __iter__(self):
+        return self
+    def __next__(self):
+        if self.link == self.last:
+            raise StopIteration()
+        self.link = self.link.next
+        return self.link.previous.element
 ```
 
 链表序列必须有一个如下所示的 `__iter__()` 方法：
 
-```
+```python
 def __iter__(self):
-return DoublyLinkedListSequenceIterator(self)
+    return DoublyLinkedListSequenceIterator(self)
 ```
+
+### 其他语言特性
 
 如果你实现了正确的方法，就可以使用 `for` 循环来遍历迭代器，同时还能免费获得其他语言特性。例如，你可以使用 `in` 来检查某个元素是否在序列中：
 
-```
+```python
 if 2 in seq:
-print("Yup, two is in the sequence.")
+    print("Yup, two is in the sequence.")
 ```
 
 如果 Python 发现 `in` 右侧的对象是可迭代的，它就会进行迭代，并检查 `in` 左侧的元素是否在序列中。对于许多数据结构，有更快的方法来判断它们是否包含某个元素，我们将在下一章中看到这些方法。如果是这种情况，你可以告诉 Python 使用那个方法。不过，如果我们只能遍历序列，那么只要实现了迭代器，就可以通过 `in` 关键字免费获得线性搜索。
 
 Python 有几种可以从迭代器初始化的数据结构。`list` 类型就是其中之一，因此我们现在可以像这样将序列转换为列表：
 
-```
+```python
 print(list(seq))
 ```
 
@@ -1167,64 +1213,68 @@ print(list(seq))
 
 通常，你不希望将迭代器转换为 `list`，因为这意味着要复制所有元素。迭代器会逐个遍历所有元素，而这通常就是你所需要的全部操作。
 
+### 获取长度与索引访问
+
 我们的序列数据类型长度是有限的，因此提供一个获取长度的方法可能会很有用。对于所有内置数据结构，我们都使用 `len()` 函数来获取长度，所以我们希望也能这样做。不幸的是，对于 `len()`，我们无法因为提供了迭代器就免费获得实现。迭代器不一定在有限次递增后终止——我们可以实现成它们永远不会抛出 `StopIteration` 异常——因此 Python 不会将它们与 `len()` 一起使用。但我们可以通过实现 `__len__()` 方法来告诉 Python 我们知道如何获取序列的长度。
 
 对于基于列表的实现，我们可以直接返回底层列表的长度：
 
-```
+```python
 def __len__(self):
-return len(self.sequence)
+    return len(self.sequence)
 ```
 
 对于链表版本，我们遍历链表并统计有多少个链接：
 
-```
+```python
 def __len__(self):
-length = 0
-link = self.first.next
-while link != self.last:
-length += 1
-link = link.next
-return length
+    length = 0
+    link = self.first.next
+    while link != self.last:
+        length += 1
+        link = link.next
+    return length
 ```
 
 一旦我们有了这两个方法，就可以使用 `len()` 获取任一类型序列的长度：
 
-```
+```python
 print(len(seq))
 ```
 
 那么，如何通过索引设置和获取值呢？在 Python 中，我们期望这样的语法：
 
-```
+```python
 x[idx] = value
 print(x[idx])
 ```
 
 但我们的类使用的是 `get_at_index()` 和 `set_at_index()`。同样，有一些魔法方法可以告诉 Python 当我们尝试使用下标语法时该怎么做。它们被称为 `__getitem__()` 和 `__setitem__()`，对于我们的两个类，我们可以用它们来调用 `get_at_index()` 和 `set_at_index()`：
 
-```
+```python
 def __getitem__(self, index):
-return self.get_at_index(index)
+    return self.get_at_index(index)
 def __setitem__(self, index, element):
-self.set_at_index(index, element)
+    self.set_at_index(index, element)
 ```
+
+### 回退机制与性能考虑
 
 Python 对其语言构造所需的接口相当宽松。即使你使用的类型不直接支持，它也会找到方法给你想要的结果。我们在 `in` 上看到了这一点，如果你没有告诉它存在更好的方法，它会自动进行线性搜索。迭代器也是如此。假设你给一个类提供了通过索引访问元素的方法，即使用 `__getitem__()`。如果你随后想要遍历该类的对象，Python 会使用 `__getitem__()`，一个接一个地按索引访问，直到遇到 `IndexError` 异常。因此，以下代码将为我们输出 *i* < 10 时的 2 × *i*：
 
-```
+```python
 class Foo(object):
-def __getitem__(self, i):
-if i < 10: return 2 * i
-raise IndexError()
+    def __getitem__(self, i):
+        if i < 10: return 2 * i
+        raise IndexError()
 foo = Foo()
 for i in foo:
-print(i)
+    print(i)
 ```
 
 这也适用于通过这种方式可遍历的元素进行线性搜索，因此你还可以这样写：
 
-```
+```python
 2 in foo # True
 3 in foo # False
 ```
@@ -1235,60 +1285,60 @@ print(i)
 
 ## 生成器
 
-迭代器是一种通用技巧，可在大多数编程语言中使用。它们与语言语法结构的集成程度各不相同——你并非总能实现正确的接口，然后让数据结构表现得像内置类型。但在实践中，你总是可以实现迭代器。不过，Python 和其他一些高级语言内置了简化迭代器实现的特性。在 Python 中，这种结构被称为*生成器*。
+迭代器是一种通用技巧，可在大多数编程语言中使用。它们与语言语法结构的集成程度各不相同——你并非总能实现正确的接口，然后让数据结构表现得像内置类型。但在实践中，你总是可以实现迭代器。不过，Python 和其他一些高级语言内置了简化迭代器实现的特性。在 Python 中，这种结构被称为`生成器`。
 
-生成器看起来像是函数和迭代器的混合体。你编写一个带有特殊关键字 `yield` 的函数，当调用该函数时，你会得到一个迭代器。该迭代器的工作方式如下：每次对迭代器调用 `next`（例如在 `for` 循环中），生成器中的代码就会执行到下一个 `yield` 语句。第一次递增时，会从生成器开头执行代码直到第一个 `yield`；第二次则从第一个 `yield` 执行到下一个，以此类推。`yield` 语句的工作方式类似于 `return` 语句。你 `yield` 一个值，该值就是迭代器中的下一个元素。当生成器代码执行完毕或执行了 `return` 语句时，迭代器就会停止。
+生成器看起来像是函数和迭代器的混合体。你编写一个带有特殊关键字`yield`的函数，当调用该函数时，你会得到一个迭代器。该迭代器的工作方式如下：每次对迭代器调用`next`（例如在`for`循环中），生成器中的代码就会执行到下一个`yield`语句。第一次递增时，会从生成器开头执行代码直到第一个`yield`；第二次则从第一个`yield`执行到下一个，以此类推。`yield`语句的工作方式类似于`return`语句。你`yield`一个值，该值就是迭代器中的下一个元素。当生成器代码执行完毕或执行了`return`语句时，迭代器就会停止。
 
 考虑这个生成器：
 
-```
+```python
 def animals():
     yield "Baboon"
     yield "Zebra"
     yield "Panda"
 ```
 
-你生成了三个值，因此当你用 `animals()` 创建实例时，会得到一个迭代器，它在到达末尾之前会提供三个值。试试看：
+你生成了三个值，因此当你用`animals()`创建实例时，会得到一个迭代器，它在到达末尾之前会提供三个值。试试看：
 
-```
+```python
 for animal in animals():
     print(animal)
 ```
 
-当你测试一个生成有限序列的生成器时，可以将其转换为 `list` 对象来打印。这能提供更清晰的输出。这样做很容易，因为你可以用迭代器来初始化列表，而生成器实例正是迭代器，所以你可以使用：
+当你测试一个生成有限序列的生成器时，可以将其转换为`list`对象来打印。这能提供更清晰的输出。这样做很容易，因为你可以用迭代器来初始化列表，而生成器实例正是迭代器，所以你可以使用：
 
-```
+```python
 print(list(animals()))
 ```
 
 你会得到：
 
-```
+```python
 ['Baboon', 'Zebra', 'Panda']
 ```
 
-这比遍历并打印每个元素更容易看清序列内容。你不能直接打印生成器对象本身。嗯，其实可以。你可以写 `print(animals())`，但输出会像这样：
+这比遍历并打印每个元素更容易看清序列内容。你不能直接打印生成器对象本身。嗯，其实可以。你可以写`print(animals())`，但输出会像这样：
 
-```
+```python
 <generator object animals at 0x...>
 ```
 
 这毫无用处，不值得这么做。
 
-`animals()` 生成器有三个 `yield` 语句并产生三种动物，但之前我说每次递增是从一个 `yield` 到下一个 `yield`，这并不完全准确。它执行的是从一个 `yield` 语句到下一个 `yield` 语句之间的代码，而这些代码不一定非得是代码中独立的 `yield` 语句。例如，如果你遍历一个列表并 `yield` 每个元素，生成器的工作方式是一样的：
+`animals()`生成器有三个`yield`语句并产生三种动物，但之前我说每次递增是从一个`yield`到下一个`yield`，这并不完全准确。它执行的是从一个`yield`语句到下一个`yield`语句之间的代码，而这些代码不一定非得是代码中独立的`yield`语句。例如，如果你遍历一个列表并`yield`每个元素，生成器的工作方式是一样的：
 
-```
+```python
 def animals():
     for x in ["Baboon", "Zebra", "Panda"]:
         yield x
 print(list(animals()))
 ```
 
-每次递增迭代器时，你都会从上次离开的位置继续运行生成器代码，直到它再次调用 `yield`。
+每次递增迭代器时，你都会从上次离开的位置继续运行生成器代码，直到它再次调用`yield`。
 
-你可以从生成器中遍历的另一个迭代器中进行 `yield`，因此可以这样做：
+你可以从生成器中遍历的另一个迭代器中进行`yield`，因此可以这样做：
 
-```
+```python
 def more_animals():
     for x in animals():
         yield x
@@ -1296,19 +1346,19 @@ def more_animals():
         yield x
 ```
 
-不过，如果你只是想原封不动地从另一个生成器中 `yield` 元素，也有相应的语法：
+不过，如果你只是想原封不动地从另一个生成器中`yield`元素，也有相应的语法：
 
-```
+```python
 def more_animals():
     yield from animals()
     yield from animals()
 ```
 
-`yield from` 命令表示迭代器现在应该遍历另一个迭代器，并从中 `yield` 所有元素。
+`yield from`命令表示迭代器现在应该遍历另一个迭代器，并从中`yield`所有元素。
 
 你可以轻松地从生成器生成无限序列；只需使用无限循环即可。这是一个计数器生成器：
 
-```
+```python
 def counter():
     count = 0
     while True:
@@ -1316,11 +1366,11 @@ def counter():
         count += 1
 ```
 
-与我们的迭代器实现不同，我们不需要在 `yield` 之前递增计数器。生成器会在下次递增时运行 `yield` 之后的代码，因此我们可以在那里递增 `count`。
+与我们的迭代器实现不同，我们不需要在`yield`之前递增计数器。生成器会在下次递增时运行`yield`之后的代码，因此我们可以在那里递增`count`。
 
-现在你不能调用 `print(list(counter()))`，因为那样会得到一个无限大的列表，但我们可以编写另一个*修改*迭代器的生成器：
+现在你不能调用`print(list(counter()))`，因为那样会得到一个无限大的列表，但我们可以编写另一个`修改`迭代器的生成器：
 
-```
+```python
 def take(iterator, n):
     remaining = n
     for x in iterator:
@@ -1330,39 +1380,39 @@ def take(iterator, n):
         remaining -= 1
 ```
 
-这个迭代器会遍历其输入迭代器并从中产出元素，但它会持续计数已取出的元素数量。当达到限制时，它会返回，从而终止迭代器。结合使用 `counter()` 和 `take()`，你可以编写如下代码：
+这个迭代器会遍历其输入迭代器并从中产出元素，但它会持续计数已取出的元素数量。当达到限制时，它会返回，从而终止迭代器。结合使用`counter()`和`take()`，你可以编写如下代码：
 
-```
+```python
 print(list(take(counter(), 10)))
 ```
 
 试试看。
-生成器还有另一种有时很有用的语法，它看起来与列表推导式完全一样，只不过你使用圆括号 `()` 而不是方括号。
+生成器还有另一种有时很有用的语法，它看起来与列表推导式完全一样，只不过你使用圆括号`()`而不是方括号。
 
 这会创建一个列表：
 
-```
+```python
 [x**2 for x in take(counter(), 10)]
 ```
 
 而下面这个则会创建一个生成器：
 
-```
+```python
 (x**2 for x in take(counter(), 10))
 ```
 
 在这两种情况下差别不大，但当你遍历生成器时，你会逐个生成表达式的结果，而不会像列表那样一次性生成所有元素。这意味着我们可以将它们用于无限序列：
 
-```
+```python
 def square(iterator):
-return (x**2 for x in iterator)
+    return (x**2 for x in iterator)
 def even(iterator):
-return (x for x in iterator if x % 2 == 0)
+    return (x for x in iterator if x % 2 == 0)
 ```
 
 这两个函数可以修改无限序列，这是可行的，因为我们每次只求值一个元素。如果需要，你可以组合多个迭代器修饰符：
 
-```
+```python
 square_counts = square(counter())
 print(list(take(square_counts, 10)))
 even_counts = even(counter())
@@ -1371,29 +1421,28 @@ even_square_counts = even(square(counter()))
 print(list(take(even_square_counts, 10)))
 ```
 
-当你开始使用生成器代替列表时，只需要注意一件事：你只能遍历生成器对象一次。如果你使用 `for` 循环遍历列表两次，它会按预期工作，但如果你对生成器对象这样做，则不会。一旦你到达迭代的末尾，就结束了。
-如果你尝试再次迭代，迭代器已经位于末尾，因此 `for` 循环会立即终止。如果你想再次遍历序列，需要创建一个新的生成器对象。如果你提前终止迭代，也会发生类似的情况，就像我们在前面的代码中调用 `take()` 时那样。如果我们尝试遍历一个已提前终止的对象，它会从上次中断的地方继续（这通常是迭代器所期望的行为，但如果不小心，可能会带来麻烦）。你可以用前面的代码试试。如果你在倒数第二行使用 `even(square_counts)`，你会发现 `square_counts` 会从代码第二行之后中断的地方继续，因此最后一行会得到不同的结果。
+当你开始使用生成器代替列表时，只需要注意一件事：你只能遍历生成器对象一次。如果你使用`for`循环遍历列表两次，它会按预期工作，但如果你对生成器对象这样做，则不会。一旦你到达迭代的末尾，就结束了。
+如果你尝试再次迭代，迭代器已经位于末尾，因此`for`循环会立即终止。如果你想再次遍历序列，需要创建一个新的生成器对象。如果你提前终止迭代，也会发生类似的情况，就像我们在前面的代码中调用`take()`时那样。如果我们尝试遍历一个已提前终止的对象，它会从上次中断的地方继续（这通常是迭代器所期望的行为，但如果不小心，可能会带来麻烦）。你可以用前面的代码试试。如果你在倒数第二行使用`even(square_counts)`，你会发现`square_counts`会从代码第二行之后中断的地方继续，因此最后一行会得到不同的结果。
 
 这并非大问题，但偶尔你会看到有人编写期望生成器对象像列表一样工作的代码。例如，你可能会尝试这样的代码：
 
-```
+```python
 def more_animals():
-x = animals()
-yield from x
-yield from x
+    x = animals()
+    yield from x
+    yield from x
 ```
 
-它只会输出一次动物列表，而不是两次。我只有在将生成器对象或生成器表达式（那些看起来像列表推导式的表达式）赋值给变量时，才见过这类错误。当你每次需要时都调用迭代器，就不会发生这种情况。因此，如果你将生成器对象赋值给变量，请务必小心。当然，对于一般的迭代器也是如此，但我从未见过因此产生的错误。对于迭代器，你通常直接在 `for` 循环中使用对象，而不会保存它。如果你保存了，就会遇到同样的问题。对于生成器，由于生成器表达式的存在，这种情况会发生。请小心处理；记住每次需要迭代器时都要调用生成器。
+它只会输出一次动物列表，而不是两次。我只有在将生成器对象或生成器表达式（那些看起来像列表推导式的表达式）赋值给变量时，才见过这类错误。当你每次需要时都调用迭代器，就不会发生这种情况。因此，如果你将生成器对象赋值给变量，请务必小心。当然，对于一般的迭代器也是如此，但我从未见过因此产生的错误。对于迭代器，你通常直接在`for`循环中使用对象，而不会保存它。如果你保存了，就会遇到同样的问题。对于生成器，由于生成器表达式的存在，这种情况会发生。请小心处理；记住每次需要迭代器时都要调用生成器。
 
 为了结束本章，让我们回过头来将链表迭代器重写为生成器。它看起来像这样：
 
-```
+```python
 def __iter__(self):
-link = self.first.next
-while link != self.last:
-yield link.element
-link = link.next
+    link = self.first.next
+    while link != self.last:
+        yield link.element
+        link = link.next
 ```
 
-当 `for` 循环调用 `__iter__()` 时，它会调用一个生成器，因此它得到一个迭代器——无需将任何内容包装在类中，也无需在返回值之前将链接移动到其 `next` 引用。生成器会处理这一切。
-
+当`for`循环调用`__iter__()`时，它会调用一个生成器，因此它得到一个迭代器——无需将任何内容包装在类中，也无需在返回值之前将链接移动到其`next`引用。生成器会处理这一切。

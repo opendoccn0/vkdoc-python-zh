@@ -4,7 +4,7 @@
 
 假设我们有一些需要处理的医疗数据，对于每位患者，我们都有几项测量值。在这个例子中，我们简化一下，假设每位患者都有姓名、身高和体重。为此，我们可以使用一个元组列表：
 
-```
+```python
 patients = [
 ("Henry", 173, 72),
 ("George", 166, 89),
@@ -14,7 +14,7 @@ patients = [
 
 身高以厘米为单位，体重以千克为单位，因此从数据中，你大概能猜到身高是第二个索引，体重是第三个索引。要获取 George 的体重，我们可以这样查找：
 
-```
+```python
 patients[1][2]
 ```
 
@@ -24,7 +24,7 @@ patients[1][2]
 
 当然，我们可以定义保存索引的变量：
 
-```
+```python
 name = 0
 height = 1
 weight = 2
@@ -34,11 +34,11 @@ weight = 2
 
 ## 类
 
-你可能会用到的所有编程语言都有创建新数据类型的机制。Python 的机制是*类*。这是一个在所谓的*面向对象语言*中使用的概念，而类能做的事情远多于本书中我们将要使用的范围。如果你要进行严肃的 Python 编程，你绝对需要了解类能做什么。不过，我会建议你参考 Python 的官方文档或专门针对 Python 编程的书籍来深入学习。我们在这里只使用类来定义简单的数据类型。
+你可能会用到的所有编程语言都有创建新数据类型的机制。Python 的机制是类。这是一个在所谓的面向对象语言中使用的概念，而类能做的事情远多于本书中我们将要使用的范围。如果你要进行严肃的 Python 编程，你绝对需要了解类能做什么。不过，我会建议你参考 Python 的官方文档或专门针对 Python 编程的书籍来深入学习。我们在这里只使用类来定义简单的数据类型。
 
-你可以把类看作一种函数，它能为你生成特定类型的对象，同时定义你能对这些类型的对象做些什么。如果我们为病人定义一个类，那么我们就可以用它来创建病人对象。定义类的语法与你定义函数的语法类似。对于我们的 Patient 类，我们可以这样做：
+你可以把类看作一种函数，它能为你生成特定类型的对象，同时定义你能对这些类型的对象做些什么。如果我们为病人定义一个类，那么我们就可以用它来创建病人对象。定义类的语法与你定义函数的语法类似。对于我们的 `Patient` 类，我们可以这样做：
 
-```
+```python
 class Patient(object):
     pass
 ```
@@ -49,13 +49,13 @@ class Patient(object):
 
 要创建一个 `Patient` 类型的对象，你使用的语法与调用函数相同：
 
-```
+```python
 george = Patient()
 ```
 
 现在 `george` 是一个 `Patient` 类型的对象。如果你打印它，你会得到一些类似乱码的信息，比如：
 
-```
+```python
 print(george)
 <__main__.Patient object at 0x10fbd62d0>
 ```
@@ -64,9 +64,9 @@ print(george)
 
 到目前为止，这毫无用处。
 
-然而，对象拥有自己的*命名空间*。这是作用域的另一种说法，只是它们不像函数那样具有嵌套作用域。我们可以给它们内部的变量赋值：
+然而，对象拥有自己的命名空间。这是作用域的另一种说法，只是它们不像函数那样具有嵌套作用域。我们可以给它们内部的变量赋值：
 
-```
+```python
 george.name = "George"
 george.height = 166
 george.weight = 89
@@ -74,7 +74,7 @@ george.weight = 89
 
 现在，我们可以像这样创建我们的病人列表：
 
-```
+```python
 henry = Patient()
 henry.name = "Henry"
 henry.height = 173
@@ -96,19 +96,21 @@ patients = [
 
 现在你可以像这样获取 George 的体重：
 
-```
+```python
 patients[1].weight
 ```
 
-我们放入对象命名空间中的变量被称为*属性*。
+我们放入对象命名空间中的变量被称为属性。
 
 我们摆脱了使用索引来访问测量值的方式，但这付出了高昂的代价。现在创建病人比使用元组时更困难。当然，有更好的方法，否则没人会使用类。
 
-我们可以向类中添加一个称为*构造器*的东西。它是一个负责初始化新对象的函数。我们将编写一个函数来设置病人的三个值。我们必须将它写在类主体中，并且必须将其命名为 `__init__()`，因为这是 Python 在需要构造器时查找的名称。构造器可以接受任意数量的参数，只要至少有一个参数，并且第一个参数必须是你要初始化的对象。
+### 构造器
+
+我们可以向类中添加一个称为构造器的东西。它是一个负责初始化新对象的函数。我们将编写一个函数来设置病人的三个值。我们必须将它写在类主体中，并且必须将其命名为 `__init__()`，因为这是 Python 在需要构造器时查找的名称。构造器可以接受任意数量的参数，只要至少有一个参数，并且第一个参数必须是你要初始化的对象。
 
 对于病人，我们更新类：
 
-```
+```python
 class Patient(object):
     def __init__(self, name, height, weight):
         self.name = name
@@ -118,7 +120,7 @@ class Patient(object):
 
 现在我们可以像使用元组一样初始化我们的列表，只不过每个元素都需要调用 `Patient()`：
 
-```
+```python
 patients = [
     Patient("Henry", 173, 72),
     Patient("George", 166, 89),
@@ -130,16 +132,18 @@ patients = [
 
 诚然，我们还没有完全摆脱元组。但现在我们有了无需记住索引就能访问测量值的方法，并且我们为病人提供了一个独立的类型。如果你有一个对象，你可以获取它的类型，对于病人来说，那就是 `Patient`：
 
-```
+```python
 print(type(george))
 <class '__main__.Patient'>
 ```
 
 你可以用这个来检查一个对象是否具有正确的类型，但这并不常用，而且通常有更好的方式来编写代码，所以你不需要测试类型。但如果你需要，也可以这样做。如果你对所有数据都使用元组，你就没有这个选项。你没有任何简单的方法来检查一个元组是病人而另一个是汽车。
 
+### 对象表示
+
 当我们打印一个病人对象时，我们会得到一段乱码文本，正如我们之前所见。我们可以通过告诉 Python 如何以文本形式表示对象来解决这个问题。为此，我们需要在类主体中再添加一个函数，这个函数叫做 `__repr__()`。它只接受对象作为输入——记住我们总是把这个对象称为 `self`——然后它应该返回我们想要的文本。一个好的经验法则是返回你用来创建该对象的文本；在这种情况下，我们希望返回看起来像调用 `Patient()` 类的内容：
 
-```
+```python
 class Patient(object):
     def __init__(self, name, height, weight):
         self.name = name
@@ -153,7 +157,7 @@ class Patient(object):
 
 现在，我们得到了更友好的病人输出：
 
-```
+```python
 print(george)
 Patient('George', 166, 89)
 ```
@@ -162,7 +166,7 @@ Patient('George', 166, 89)
 
 另一种表示——你通过一个名为 `__str__()` 的函数来实现——应该提供一种“人类可读”的表示。这种表示应该更易于你自己阅读。当你 `print()` 一个对象时，Python 会调用这个函数。我们之前得到 `__repr__()` 字符串的原因在于，当你没有实现 `__str__()` 时，它会调用 `__repr__()`。如果我们实现了 `__str__()`，你会看到不同的打印结果：
 
-```
+```python
 class Patient(object):
     def __init__(self, name, height, weight):
         self.name = name
@@ -184,7 +188,7 @@ print(george)
 
 如果你在 Python 的命令提示符下直接输入一个对象，你会得到 `__repr__()` 的表示形式；而如果你使用 `print()`，则会得到 `__str__()` 的表示形式。你也可以分别使用 `repr()` 或 `str()` 函数来显式地获取其中一种表示形式。运行以下代码，你就能看到它们的区别：
 
-```
+```python
 print(str(george))
 print(repr(george))
 ```
@@ -199,58 +203,63 @@ print(repr(george))
 
 考虑下面这个来自第 6 章的例子，我对其稍作简化：
 
-```
+```python
 def raises_error(x):
-if x  0:
-raise Exception("Positive", x)
-return 42
+    if x > 0:
+        raise Exception("Positive", x)
+    return 42
+
 def g(x):
+    try:
+        return raises_error(x)
+    except Exception as e:
+        if e.args[0] == "Negative":
+            print("g:", e.args[0])
+            return raises_error(0)
+        else:
+            raise
+
 try:
-return raises_error(x)
+    print(g(-1))
+    print(g(1))
 except Exception as e:
-if e.args[0] == "Negative":
-print("g:", e.args[0])
-return raises_error(0)
-else:
-raise
-try:
-print(g(-1))
-print(g(1))
-except Exception as e:
-print("Outer")
+    print("Outer")
 ```
 
 我们有一个函数，它会针对两种错误抛出异常：当输入为负数时和当输入为正数时。函数 `g()` 处理负数的情况，而正数导致的错误则在全局层面处理。
 
 由于我们处理的是两种错误，更好的做法是定义两种异常类型，而不是使用异常类中的一个属性。我们可以像这样定义负数和正数错误类：
 
-```
+```python
 class NegativeError(Exception):
-pass
+    pass
+
 class PositiveError(Exception):
-pass
+    pass
 ```
 
-这些定义与其他类定义类似，但我们必须将 `Exception` 放在括号内，而不是 `object`。类定义中的括号语法意味着你定义的类型也属于括号内指定的类型。当我们使用 `object` 时，我们是在说我们的类对象是“对象”；这是最基本的类型，而 Python 中一切都是对象，所以这并没有说明太多信息。如果你想将一个类用作异常，你必须通过声明它是 `Exception` 的一种来定义它，这正是我们在这里所做的。这是面向对象编程语言中所谓的*继承*的一部分，关于这个主题，你可以写满整本书（也确实有人这么做了）。我们只会在下一章中简要介绍它。现在，你只需要知道，如果你在定义异常，应该使用 `Exception`；否则，使用 `object`。
+这些定义与其他类定义类似，但我们必须将 `Exception` 放在括号内，而不是 `object`。类定义中的括号语法意味着你定义的类型也属于括号内指定的类型。当我们使用 `object` 时，我们是在说我们的类对象是“对象”；这是最基本的类型，而 Python 中一切都是对象，所以这并没有说明太多信息。如果你想将一个类用作异常，你必须通过声明它是 `Exception` 的一种来定义它，这正是我们在这里所做的。这是面向对象编程语言中所谓的`继承`的一部分，关于这个主题，你可以写满整本书（也确实有人这么做了）。我们只会在下一章中简要介绍它。现在，你只需要知道，如果你在定义异常，应该使用 `Exception`；否则，使用 `object`。
 
 如果我们更新代码以使用新的异常类型，它看起来像这样：
 
-```
+```python
 def raises_error(x):
-if x  0:
-raise PositiveError()
-return 42
+    if x > 0:
+        raise PositiveError()
+    return 42
+
 def g(x):
+    try:
+        return raises_error(x)
+    except NegativeError:
+        print("g: Negative")
+        return raises_error(0)
+
 try:
-return raises_error(x)
-except NegativeError:
-print("g: Negative")
-return raises_error(0)
-try:
-print(g(-1))
-print(g(1))
+    print(g(-1))
+    print(g(1))
 except Exception as e:
-print("Outer")
+    print("Outer")
 ```
 
 代码大致相同，但在 `g()` 中，我们不再测试异常的内容，也不再重新抛出异常。当我们编写 `except NegativeError` 时，我们告诉 Python 我们*只*想捕获这种类型的异常，因此我们知道只有遇到这种错误时才会进入 `except` 块。
@@ -263,23 +272,27 @@ Python 会检查我们能处理哪些异常，如果发现我们无法处理 `Po
 
 现在考虑这段代码，它看起来简单得令人难以置信，但却向你展示了两个新的 Python 特性：
 
-```
+```python
 class ErrorOne(Exception):
-pass
+    pass
+
 class ErrorTwo(Exception):
-pass
+    pass
+
 class ErrorThree(Exception):
-pass
+    pass
+
 errors = [ErrorOne, ErrorTwo, ErrorThree]
+
 for error in errors:
-try:
-raise error()
-except ErrorOne:
-print("ErrorOne")
-except ErrorTwo:
-print("ErrorTwo")
-except ErrorThree:
-print("ErrorThree")
+    try:
+        raise error()
+    except ErrorOne:
+        print("ErrorOne")
+    except ErrorTwo:
+        print("ErrorTwo")
+    except ErrorThree:
+        print("ErrorThree")
 ```
 
 我们定义了三种异常类型，并将它们放入一个列表中。这是我们之前没见过的一个特性。回想一下，尽管函数在定义时有特殊的语法，但它们只是我们在定义过程中赋值给变量的对象。我们可以将函数赋值给其他变量，可以将它们作为参数传递给其他函数，如果需要，还可以将它们放入列表中。
@@ -294,20 +307,20 @@ print("ErrorThree")
 
 ## 方法
 
-所有编程语言都有某种机制来定义新的数据结构类型。然而，在使用 Python 这类语言时，你不仅能给自定义数据类型命名，还能做更多事情。你可以为它们添加功能，从而将数据及其操作函数紧密地结合在一起。这是通过*方法*来实现的。
+所有编程语言都有某种机制来定义新的数据结构类型。然而，在使用 Python 这类语言时，你不仅能给自定义数据类型命名，还能做更多事情。你可以为它们添加功能，从而将数据及其操作函数紧密地结合在一起。这是通过`方法`来实现的。
 
-我在上一节中将 `__init__()`、`__repr__()` 和 `__str__()` 称为“函数”，但这在技术上是错误的。它们是类的*方法*。函数和方法之间没有太大区别，除了调用方式不同，而且对于这三个函数，我们并不会显式调用它们。所以当时没必要纠结术语。不过，定义在类内部的函数被称为方法，当我们定义自己的方法并调用它们时，会使用不同的语法。而方法正是我们现在要探索的内容。
+我在上一节中将 `__init__()`、`__repr__()` 和 `__str__()` 称为“函数”，但这在技术上是错误的。它们是类的`方法`。函数和方法之间没有太大区别，除了调用方式不同，而且对于这三个函数，我们并不会显式调用它们。所以当时没必要纠结术语。不过，定义在类内部的函数被称为方法，当我们定义自己的方法并调用它们时，会使用不同的语法。而方法正是我们现在要探索的内容。
 
 假设我们想计算病人的 BMI。计算公式是体重（公斤）除以身高（米）的平方。我们之前用厘米记录病人的身高，所以需要将身高乘以 100 来换算成米。我们可以用这个函数来计算 BMI：
 
-```
+```python
 def bmi(patient):
     return patient.weight / (patient.height * 100)**2
 ```
 
 然后就能得到乔治的 BMI：
 
-```
+```python
 bmi(george)
 ```
 
@@ -315,7 +328,7 @@ bmi(george)
 
 要编写一个*方法*而非函数，我们只需将函数定义移到类体中。当然，此时应该使用 `self` 作为对象的参数，但除此之外，我们不需要修改代码：
 
-```
+```python
 class Patient(object):
     # __init__() 和 __repr__() 的代码仍然放在这里
     def bmi(self):
@@ -324,13 +337,13 @@ class Patient(object):
 
 我们看到的方法和函数之间的唯一区别在于调用方式。我们用 `bmi(george)` 调用了函数。要调用方法，你需要这样写：
 
-```
+```python
 george.bmi()
 ```
 
 请注意，即使方法接受一个参数，我们在调用方法时也没有提供参数。方法的第一个参数始终是对象本身，Python 知道你想要哪个对象，因为你在调用时将它放在了点号前面。所以以下三种调用是等价的：
 
-```
+```python
 bmi(george)
 Patient.bmi(george)
 george.bmi()
@@ -342,7 +355,7 @@ george.bmi()
 
 在本书中，你已经使用过几种方法了。从第 1 章开始，我们看到了用于修改列表的方法：
 
-```
+```python
 x.append(42)
 x.insert(0, 13)
 x.remove(2)
@@ -352,7 +365,7 @@ x.remove(2)
 
 让我们再看一个类的例子。回想一下我们讨论嵌套函数时，创建了一个计数器函数：
 
-```
+```python
 def counter():
     x = [0]
     def tick():
@@ -367,7 +380,7 @@ print(c1(), c2(), c1(), c1(), c2())
 
 对于它的功能来说，这是一个很好的解决方案；每次调用它时，它都会递增计数器。但我们也创建了一个版本，其中我们得到了两个函数，一个用于递增，一个用于获取当前值：
 
-```
+```python
 def counter():
     x = [0]
     def tick():
@@ -381,7 +394,7 @@ tick, val = counter()
 
 更自然的实现方式是拥有一个计数器类型，其中包含用于递增和获取计数器值的方法：
 
-```
+```python
 class Counter(object):
     def __init__(self):
         self.counter = 0
@@ -402,11 +415,11 @@ print(c.value())
 
 然而，有些学派认为永远不应该直接访问属性，而应该始终通过方法来访问。这样做的原因是，你可以对对象的使用者隐藏对象包含的实际数据，从而允许你更改数据的表示方式，而不会破坏任何使用该对象的现有代码。
 
-使用方法，你可以始终确保数据的一致性，并且可以随时更改底层表示。如果直接访问属性，使用者可能会使对象处于不一致的状态，并且如果你更改了表示方式，那么所有使用者都需要更新他们的代码。这在 Python 中不是一个主要问题，因为它有一种机制，可以将属性更改为方法，而无需更改使用者可以访问的对象的接口。出于这个原因，我建议你尽可能直接使用属性；如果以后类发生了变化，还有其他机制可以保留接口。如果你需要将对对象的这种访问替换为方法，请查阅 Python 文档中的*属性（properties）*。
+使用方法，你可以始终确保数据的一致性，并且可以随时更改底层表示。如果直接访问属性，使用者可能会使对象处于不一致的状态，并且如果你更改了表示方式，那么所有使用者都需要更新他们的代码。这在 Python 中不是一个主要问题，因为它有一种机制，可以将属性更改为方法，而无需更改使用者可以访问的对象的接口。出于这个原因，我建议你尽可能直接使用属性；如果以后类发生了变化，还有其他机制可以保留接口。如果你需要将对对象的这种访问替换为方法，请查阅 Python 文档中的`属性（properties）`。
 
 考虑另一个例子：银行账户。它有一个余额，你可以存入和取出金额。一个用于此的类可能如下所示：
 
-```
+```python
 class Account(object):
     def __init__(self, initial_balance):
         self.balance = initial_balance
@@ -426,7 +439,7 @@ class Account(object):
 
 另一个例子是一个可用于记录事件的对象：
 
-```
+```python
 from datetime import datetime
 
 class Log(object):
@@ -458,21 +471,21 @@ class Log(object):
 
 ```
 def sum_of_areas(shapes):
-result = 0
-for shape in shapes:
-result += shape.area()
-return result
+    result = 0
+    for shape in shapes:
+        result += shape.area()
+    return result
 ```
 
-这个函数适用于所有拥有 `area()` 方法的对象。因此，我们需要为我们的形状类型定义 area 方法。对于矩形，可以是这样的类：
+这个函数适用于所有拥有 `area()` 方法的对象。因此，我们需要为我们的形状类型定义 `area` 方法。对于矩形，可以是这样的类：
 
 ```
 class Rectangle(object):
-def __init__(self, width, height):
-self.width = width
-self.height = height
-def area(self):
-return self.width * self.height
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+    def area(self):
+        return self.width * self.height
 ```
 
 而对于圆形，可以是这样的类：
@@ -480,67 +493,72 @@ return self.width * self.height
 ```
 import math
 class Circle(object):
-def __init__(self, radius):
-self.radius = radius
-def area(self):
-return math.pi * self.radius**2
+    def __init__(self, radius):
+        self.radius = radius
+    def area(self):
+        return math.pi * self.radius**2
 ```
 
-`sum_of_areas()` 函数之所以能工作，是因为我们可以为我们拥有的不同形状类型定义 area 方法。它不需要知道我们为哪些形状定义了类型；它只需要知道它可以调用 `shape.area()`。这些方法使我们能够编写一个多态函数。
+`sum_of_areas()` 函数之所以能工作，是因为我们可以为我们拥有的不同形状类型定义 `area` 方法。它不需要知道我们为哪些形状定义了类型；它只需要知道它可以调用 `shape.area()`。这些方法使我们能够编写一个多态函数。
 
 如果我们没有方法，就需要分别处理不同的形状类型。我们可能不得不编写类似这样的代码：
 
 ```
 def sum_of_areas(shapes):
-result = 0
-for shape in shapes:
-if type(shape) == Circle:
-result += math.pi * shape.radius**2
-if type(shape) == Rectangle:
-result += shape.width * shape.height
-return result
+    result = 0
+    for shape in shapes:
+        if type(shape) == Circle:
+            result += math.pi * shape.radius**2
+        if type(shape) == Rectangle:
+            result += shape.width * shape.height
+    return result
 ```
 
 如果我们有许多需要计算形状面积的函数，我们不应该这样做，而是应该将代码移到一个函数中，结果会类似这样：
 
 ```
 def area(shape):
-if type(shape) == Circle:
-return math.pi * shape.radius**2
-if type(shape) == Rectangle:
-return shape.width * shape.height
+    if type(shape) == Circle:
+        return math.pi * shape.radius**2
+    if type(shape) == Rectangle:
+        return shape.width * shape.height
+
 def sum_of_areas(shapes):
-result = 0
-for shape in shapes:
-result += area(shape)
-return result
+    result = 0
+    for shape in shapes:
+        result += area(shape)
+    return result
 ```
 
-这样也能工作。`sum_of_areas()` 看起来几乎一样，但可能还有更多像 `area()` 这样的函数需要处理不同的形状。而且，如果将来我们引入一种新的形状类型，我们需要找到*所有*这样的函数，并让它们能处理这种新类型。
+这样也能工作。`sum_of_areas()` 看起来几乎一样，但可能还有更多像 `area()` 这样的函数需要处理不同的形状。而且，如果将来我们引入一种新的形状类型，我们需要找到所有这样的函数，并让它们能处理这种新类型。
 
 有了方法，我们可以将特定于类型的代码放在一个类中，所有其他函数都可以使用我们在那里定义的操作。无论我们添加多少次新的形状类型，多态函数都会像往常一样工作，我们永远不需要更新那些检查类型的函数，因为现在它们已经没有必要了。
 
-函数操作对象所需的一组方法有时被称为*接口*，某些编程语言在定义和使用接口方面非常严格。Python 则不然——只要你定义了所需的方法，这就足够了。这给你带来了更多责任，因为你必须确保已经实现了所有需要的方法，而 Python 不会在你的代码运行之前为你检查这一点，你的程序可能会因此崩溃。但只要你小心谨慎，这种灵活性使得编写代码变得简单快捷。
+函数操作对象所需的一组方法有时被称为`接口`，某些编程语言在定义和使用接口方面非常严格。Python 则不然——只要你定义了所需的方法，这就足够了。这给你带来了更多责任，因为你必须确保已经实现了所有需要的方法，而 Python 不会在你的代码运行之前为你检查这一点，你的程序可能会因此崩溃。但只要你小心谨慎，这种灵活性使得编写代码变得简单快捷。
 
 举一个类似的例子，我们可能处理不同种类的动物，并且想听听它们的声音。如果我们给它们都提供一个用于此目的的方法，我们就不需要在任何代码中检查它们的类型；只需调用那个方法：
 
 ```
 class Duck(object):
-def say(self):
-print("嘎嘎！")
+    def say(self):
+        print("嘎嘎！")
+
 class Dog(object):
-def say(self):
-print("汪汪！")
+    def say(self):
+        print("汪汪！")
+
 class Worm(object):
-def say(self):
-print("...")
+    def say(self):
+        print("...")
+
 animals = [
-Duck(),
-Dog(),
-Worm()
+    Duck(),
+    Dog(),
+    Worm()
 ]
+
 for animal in animals:
-animal.say()
+    animal.say()
 ```
 
 如果你添加一种新的动物，你需要给它一个 `say()` 方法，但除此之外，所有现有的代码都会像以前一样运行。
@@ -549,9 +567,9 @@ animal.say()
 
 ## 抽象数据结构
 
-*抽象数据结构*是一个比类和多态更古老的概念，可以追溯到早期的算法设计。不过，这些术语本质上含义相同。只是你在阅读算法相关内容时更可能听到“抽象数据结构”这个术语，而在阅读软件设计相关内容时更可能听到接口和多态。
+`抽象数据结构`是一个比类和多态更古老的概念，可以追溯到早期的算法设计。不过，这些术语本质上含义相同。只是你在阅读算法相关内容时更可能听到“抽象数据结构”这个术语，而在阅读软件设计相关内容时更可能听到`接口`和`多态`。
 
-*具体*数据结构是数据的表示形式，结合了我们可以用来查询和修改这些数据的操作。列表、元组、集合和字典都是数据结构，我们自己定义的类也是。*抽象*数据结构是对一个类型应具有的操作的定义，而不是它们的实现。可以将其视为对象必须拥有的方法的描述，以便我们的多态函数能够工作。它仅仅是对接口的描述。
+`具体`数据结构是数据的表示形式，结合了我们可以用来查询和修改这些数据的操作。列表、元组、集合和字典都是数据结构，我们自己定义的类也是。`抽象`数据结构是对一个类型应具有的操作的定义，而不是它们的实现。可以将其视为对象必须拥有的方法的描述，以便我们的多态函数能够工作。它仅仅是对接口的描述。
 
 当我们将抽象数据结构与算法一起使用时，这样做是因为算法可能需要以某种未指定的方式表示数据，只要算法能对数据执行某些操作，具体如何表示并不重要。具体实现在实际复杂度和渐近复杂度上可能有所不同。然而，只要具体实现满足我们对抽象数据结构的要求，算法的正确性就能得到保证。
 
@@ -599,21 +617,26 @@ obj1 * obj2
 
 ```
 import itertools
+
 class Polynomial(object):
     def __init__(self, coefficients):
         self.coefficients = coefficients
+
     def __repr__(self):
         return 'Polynomial({})'.format(self.coefficients)
+
     def __str__(self):
         terms = []
         for pow, coef in enumerate(self.coefficients):
             terms.append("{}*xˆ{}".format(coef, pow))
         return ' + '.join(terms)
+
     def __call__(self, x):
         res = 0
         for pow, coef in enumerate(self.coefficients):
             res += coef * x**pow
         return res
+
     def __add__(self, other):
         coefficients_pairs = \
             itertools.zip_longest(self.coefficients,
@@ -649,29 +672,29 @@ poly3 = poly1 + poly2
 
 当我们编写类似 `obj.attribute = value` 的代码时，就是在向对象中添加属性。因此，当我们编写以下代码时：
 
-```
+```python
 class Patient(object):
-def __init__(self, name, height, weight):
-self.name = name
-self.height = height
-self.weight = weight
+    def __init__(self, name, height, weight):
+        self.name = name
+        self.height = height
+        self.weight = weight
 ```
 
 我们定义了一个构造函数，它会用姓名、身高和体重来初始化新对象。虽然不太常用，但你也可以向类本身添加属性。类也有自己的命名空间，你可以在其中放置变量。如果在类定义体内给变量赋值，该变量就会存在于类的命名空间中，例如：
 
-```
+```python
 class Patient(object):
-all_patients = []
-def __init__(self, name, height, weight):
-self.name = name
-self.height = height
-self.weight = weight
-self.all_patients.append(self)
+    all_patients = []
+    def __init__(self, name, height, weight):
+        self.name = name
+        self.height = height
+        self.weight = weight
+        self.all_patients.append(self)
 ```
 
 这里，我们向类添加了一个列表，而不是类的各个独立对象。我们可以通过对象看到类变量，因此可以使用 `self.all_patients` 来获取该列表，但这个列表并不存在于对象中，而是存在于类中。你可以通过类名或类的对象来获取它：
 
-```
+```python
 george = Patient("George", 166, 89)
 edward = Patient("Edward", 181, 79)
 print(Patient.all_patients)
@@ -686,20 +709,20 @@ print(george.all_patients)
 
 考虑以下代码：
 
-```
+```python
 class MyClass(object):
-a = "A"
-def __init__(self):
-self.b = "B"
-self.__class__.c = "C"
-d = "D"
+    a = "A"
+    def __init__(self):
+        self.b = "B"
+        self.__class__.c = "C"
+    d = "D"
 ```
 
 这里，我们定义了一个类全局变量 `a`，并且只有在创建对象时，我们才在 `__init__()` 中赋予它对象特定的值 `self.b`。如果我们想通过对象写入类变量，不能直接这样做。如果你写入 `obj.x = y`，你写入的是对象 `obj`。但我们可以获取对象的类 `obj.__class__`，然后写入该类。这就是我们对 `c` 所做的操作。如果我们在方法中直接给变量赋值，那么该变量就是局部变量，本例中的 `d` 就是如此，这与函数中的情况一样。
 
 你放入对象的变量，例如 `self.b = "B"`，会进入一个字典，你可以通过 `obj.__dict__` 获取对象 `obj` 的字典：
 
-```
+```python
 obj = MyClass("foo")
 obj.__dict__
 ```
@@ -708,7 +731,7 @@ obj.__dict__
 
 类也是一个对象，它也有一个字典，你可以通过以下方式获取：
 
-```
+```python
 MyClass.__dict__
 ```
 
@@ -722,20 +745,20 @@ MyClass.__dict__
 
 如果你愿意，也可以简单地将函数放入类中：
 
-```
+```python
 def print_func(x, y):
-print(x.x + y)
+    print(x.x + y)
 class MyClass(object):
-def __init__(self, x):
-self.x = x
-def method(self, y):
-print(self.x + y)
-function = print_func
+    def __init__(self, x):
+        self.x = x
+    def method(self, y):
+        print(self.x + y)
+    function = print_func
 ```
 
 这里，我们有一个全局函数 `print_func()`，在 `MyClass` 类的对象中，我们有类变量 `method` 和 `function`。第一个是在类体内定义的，第二个是我们直接赋值的。不过，它们的工作方式相同。如果我们有一个 `MyClass` 类型的对象，那么我们可以获取 `method` 和 `function`，并且可以调用它们：
 
-```
+```python
 obj = MyClass("foo")
 print_func(obj, "bar")
 MyClass.method(obj, "bar")
@@ -750,26 +773,26 @@ obj.function("bar")
 
 正是在你从对象中获取方法时，你绑定了第一个参数。你不需要在此之前调用它。因此，你可以提取一个带有两个参数的方法，其中第一个是 `self`，现在你得到一个只接受一个参数的函数，因为第一个参数已经被绑定了：
 
-```
+```python
 f = obj.function
 f("bar")
 ```
 
 如果你通过类而不是间接通过对象获取方法，则不会绑定第一个参数，此时你需要显式地将一个对象作为第一个参数传递给它：
 
-```
+```python
 MyClass.method(obj, "bar")
 MyClass.function(obj, "bar")
 ```
 
 但这并非全部真相。我关于类的规则——你在类中定义变量，如果这些变量持有可调用的对象，那么类似 `obj.method` 的写法会绑定第一个参数——是正确的。但这仅适用于*类变量*，而非对象属性。如果你将一个函数放入对象中：
 
-```
+```python
 def f(x,y):
-return x + y
+    return x + y
 class MyClass(object):
-def __init__(self):
-self.f = f
+    def __init__(self):
+        self.f = f
 obj = MyClass()
 obj.f(1, 2)
 ```
@@ -790,24 +813,26 @@ obj.f(1, 2)
 
 除非你在开发复杂的框架，否则默认行为将覆盖你 95% 的代码。在剩余的 5% 中，有 4.9% 使用了所谓的*描述符*，读完本节后你可以放心地跳转到那个标题的章节。这些描述符利用了接下来三节中的魔法，但你可以在不理解其工作原理的情况下使用它们。我将接下来的三节纳入本书，是因为它们能让你一窥面向对象编程中我们未涉及的力量和灵活性，但如果你愿意，可以跳过它们，仍然能跟上本书后续内容。
 
+### 属性查找机制
+
 让我们构建一个类并创建一个对象，来看看属性查找是如何工作的：
 
-```
+```python
 class MyClass(object):
-x, y = "foo", "bar"
-def m(self):
-pass
-def __init__(self):
-self.x = "qux"
-self.z = "qax"
-def f(x): pass
-self.f = f
+    x, y = "foo", "bar"
+    def m(self):
+        pass
+    def __init__(self):
+        self.x = "qux"
+        self.z = "qax"
+    def f(x): pass
+    self.f = f
 obj = MyClass()
 ```
 
 如果你检查对象和类的字典：
 
-```
+```python
 print(obj.__dict__)
 print(MyClass.__dict__)
 ```
@@ -816,7 +841,7 @@ print(MyClass.__dict__)
 
 当你为属性赋值时：
 
-```
+```python
 obj.foo = "bar"
 MyClass.baz = "foo"
 ```
@@ -841,11 +866,11 @@ MyClass.baz = "foo"
 
 ## 对象、类与元类
 
-获取属性的规则是 Python 特有的，尽管其他语言也有类似规则。其背后的概念模型是面向对象语言中类的终极模型；许多语言只是近似实现，而像 Python 这样完全实现的语言寥寥无几。这并不是你编写 Python 代码*必须*了解的知识——即使从未思考过它，你也能愉快地编程，但如果不具备相应的思维模型来理解，某些 Python 特性可能会显得像魔法一样。如果你愿意接受偶尔发生的神奇现象，完全可以跳过本节；但若继续阅读，你将看到一种优雅的方式来思考对象和类。
+获取属性的规则是 Python 特有的，尽管其他语言也有类似规则。其背后的概念模型是面向对象语言中类的终极模型；许多语言只是近似实现，而像 Python 这样完全实现的语言寥寥无几。这并不是你编写 Python 代码`必须`了解的知识——即使从未思考过它，你也能愉快地编程，但如果不具备相应的思维模型来理解，某些 Python 特性可能会显得像魔法一样。如果你愿意接受偶尔发生的神奇现象，完全可以跳过本节；但若继续阅读，你将看到一种优雅的方式来思考对象和类。
 
 对象和类的工作规则既简单又复杂。简单是因为实际上只有一条规则，复杂则是因为这条规则被用来实现复杂的行为。这条规则就是：一切皆对象，所有对象都有定义其行为的类。
 
-这也意味着类也是对象，并且它们也有类（称为*元类*，因为它们是类的类）。正如类定义了对象的行为，元类定义了类的行为。我们对对象能执行的每个操作都由对象的类定义；我们对类能执行的每个操作都由类的元类定义。
+这也意味着类也是对象，并且它们也有类（称为元类，因为它们是类的类）。正如类定义了对象的行为，元类定义了类的行为。我们对对象能执行的每个操作都由对象的类定义；我们对类能执行的每个操作都由类的元类定义。
 
 当你请求对象的属性 `obj.attribute` 时，对象的类定义了此操作的含义（下一节将具体说明）。这与类定义两个对象相加 `x + y` 或打印对象 `print(x)` 的含义并无不同，这些操作都是通过魔法方法实现的。同样，如果你请求类的属性 `MyClass.attribute`，则由 `MyClass` 的元类定义其含义。
 
@@ -856,7 +881,6 @@ MyClass.baz = "foo"
 你极少需要编写元类。它们在某些框架中被使用，在这些框架中，重新定义类的行为能极大简化使用框架时必须编写的代码，但除此之外，元类几乎没有其他用途。除了玩弄语言特性之外，我想我这辈子大概只写过一两个元类，甚至不确定那是否是最佳方案。但元类确实存在；它们定义了类的行为，而我们定义的所有类都使用默认的元类，名为 `type`。当我们在 `class` 声明中的括号里写上 `object` 时，就会得到这个默认元类。如果我们使用继承自 `object` 的父类，也会得到它，但关于继承的更多内容将在下一章讨论。`type` 的类（即其元类）就是 `type` 本身，因此在这里，我们就遇到了那个阻止我们无限追溯类的元类的循环。
 
 尝试执行以下代码：
-
 ```
 class MyClass(object):
     pass
@@ -864,13 +888,10 @@ print(type(MyClass))
 obj = MyClass()
 print(type(obj))
 ```
-
 第一个 `print` 语句会输出 `<class 'type'>`，第二个会输出 `<class '__main__.MyClass'>`（其中 `__main__` 可能因代码所在文件不同而有所变化）。这意味着 `MyClass` 的类型（即它的类）是 `type`，而实例 `obj` 的类是 `MyClass`。对于你对实例 `obj` 执行的任何操作，Python 都会询问 `MyClass` 如何处理。由于在类定义中包含了 `object`，你会免费获得一些功能，因此你的对象能做的事情比你显式定义在 `MyClass` 中的更多。但 `MyClass` 和 `object` 的联合功能决定了类为 `MyClass` 的对象的行为。在图 11-1 中，你可以看到 `obj`、`MyClass` 和 `type` 如何作为对象和类相互关联。
 
 ![../images/511167_1_En_11_Chapter/511167_1_En_11_Fig1_HTML.png](img/511167_1_En_11_Fig1_HTML.png)
-
 图 11-1
-
 类型为 MyClass 的对象的类与元类
 
 当你创建对象时，它的类决定了如何创建。默认情况下，正如我们之前所见，它会通过一些魔法创建对象，然后调用 `__init__()` 以便你进行自己的初始化设置。之后对象创建完成，你就可以获取它了。
@@ -888,45 +909,41 @@ print(type(obj))
 简单的答案是，获取属性涉及调用一个魔法方法；它被称为 `__getattribute__()`，并且方法可以做任何它们想做的事情。不同的类可以实现不同的版本——我们之前看到的默认行为之所以存在，是因为我们在类定义中写了 `(object)`——而类与对象的行为可以不同，因为它们的元类可以实现不同的 `__getattribute__()` 方法。
 
 尝试实现这个类
-
 ```
 class MyClass(object):
-foo = "bar"
-def __getattribute__(self, name):
-print(self, "wants", name)
-return 42
+    foo = "bar"
+    def __getattribute__(self, name):
+        print(self, "wants", name)
+        return 42
 ```
-
 然后运行这段代码：
-
 ```
 obj = MyClass()
 print(obj.foo)
 print(obj.bar)
 print(MyClass.foo)
 ```
-
 你会看到，访问 `obj.foo` 和 `obj.bar` 会分别以名称 `foo` 和 `bar` 调用 `__getattribute__()`，并且你会得到返回值 42。对象字典中是否包含 `foo` 或 `bar` 并不重要，因为我们实现的 `__getattribute__()` 并不会去查找字典。它不必这样做；这只是默认实现的行为。
 
 当我们访问 `MyClass.foo` 时，我们得到的是默认行为。我们向类中添加了 `__getattribute__()`，这改变了 `obj.attribute` 的行为，但类本身仍然使用其元类的实现。
 
 如果你想改变向类请求属性时的行为，你必须修改元类中的 `__getattribute__()`。以下代码实现了这一点：
-
 ```
 class Meta(type):
-def __getattribute__(self, name):
-print("Your class", self, "is trying to get", name)
-return 13
+    def __getattribute__(self, name):
+        print("Your class", self, "is trying to get", name)
+        return 13
+
 class MyClass(object, metaclass = Meta):
-def __getattribute__(self, name):
-print(self, "wants", name)
-return 42
+    def __getattribute__(self, name):
+        print(self, "wants", name)
+        return 42
+
 obj = MyClass()
 print(obj.foo)
 print(obj.bar)
 print(MyClass.foo)
 ```
-
 由于我们的 `MyClass` 是一种 `object`，`Meta` 是一种 `type`，而 `type` 正是我们用于元类的对象种类。我们通过在类定义中指定 `metaclass = Meta` 选项，来声明它应该是 `MyClass` 的元类。我不会进一步深入元类的行为。
 
 使用这段代码，最后一行 `print(MyClass.foo)` 会调用 `Meta` 中的 `__getattribute__()` 方法。
@@ -934,85 +951,81 @@ print(MyClass.foo)
 考虑到 `__getattribute__()` 的默认行为（我们先在对象的字典中查找，然后在类的字典中查找），我们可能会问自己，第二步是否就是向类请求属性，从而调用它的 `__getattribute__()`。
 
 运行这段代码来找出答案：
-
 ```
 class Meta(type):
-def __getattribute__(self, name):
-print("Your class", self, "is trying to get", name)
-return 13
+    def __getattribute__(self, name):
+        print("Your class", self, "is trying to get", name)
+        return 13
+
 class MyClass(object, metaclass = Meta):
-foo = "bar"
+    foo = "bar"
+
 obj = MyClass()
 print(obj.foo)
 ```
-
 你会发现，当我们请求 `obj.foo` 时，我们得到了类变量 `foo`，但*并没有*调用 `Meta` 的 `__getattribute__()`。无论默认实现做了什么，它都没有以这种方式向元类请求帮助。当然，它并非必须这样做，但它本可以；然而它没有。
 
 要调用元类的 `__getattribute__()`，我们需要向类本身请求属性，而由于该方法没有被运行，我们并没有这样做。默认的查找实现能够访问类的字典，而完全不需要调用 `__getattribute__()`（因此它甚至不能通过 `self.__class__.__dict__` 来实现，因为那将是在请求属性 `__dict__`）。^(³⁴)
 
 这引出了编写你自己的 `__getattribute__()` 时的一个问题：你*每次*尝试获取属性时都会调用它。如果你试图像下面这样实现类似于默认行为的功能：
-
 ```
 class MyClass(object):
-foo = "bar"
-def __getattribute__(self, name):
-if name in self.__dict__:
-return self.__dict__[name]
-else:
-return self.__class__.__dict__[name]
+    foo = "bar"
+    def __getattribute__(self, name):
+        if name in self.__dict__:
+            return self.__dict__[name]
+        else:
+            return self.__class__.__dict__[name]
+
 obj = MyClass()
 print(obj.foo)
 ```
-
 你会遇到无限递归。当我们尝试查找 `self.__dict__` 时，会调用 `__getattribute__()`，然后它会尝试获取 `self.__dict__`，这又会调用 `__getattribute__()`，如此循环往复。
 
 你可以通过使用绕开这个问题的默认实现来避免它：
-
 ```
 class MyClass(object):
-foo = "bar"
-def __getattribute__(self, name):
-d = super().__getattribute__("__dict__")
-cls_d = super().__getattribute__("__class__").__dict__
-return d[name] if name in d else cls_d[name]
+    foo = "bar"
+    def __getattribute__(self, name):
+        d = super().__getattribute__("__dict__")
+        cls_d = super().__getattribute__("__class__").__dict__
+        return d[name] if name in d else cls_d[name]
+
 obj = MyClass()
 print(obj.foo)
 ```
-
 `super().__getattribute__()` 是继承机制的一部分（参见下一章），它告诉 Python 使用我们从类定义中写 `(object)` 所得到的方法，而不是我们自己实现的方法。它使用了“超类实现”。这允许我们访问属性而不调用我们自己的方法，从而避免了无限递归。
 
 如果我们以这种方式实现了自己的属性查找，当然，我们仍然无法获得完整的默认行为。我们可以获取对象字典和类字典中的变量，但我们无法绑定方法。尝试比较以下代码：
-
 ```
 class MyClass(object):
-def m(self): pass
-def __getattribute__(self, name):
-d = super().__getattribute__("__class__").__dict__
-res = super().__getattribute__(name)
-return d[name], res
+    def m(self): pass
+    def __getattribute__(self, name):
+        d = super().__getattribute__("__class__").__dict__
+        res = super().__getattribute__(name)
+        return d[name], res
+
 obj = MyClass()
 print(obj.m)
 ```
-
 在这里，我们从 `obj.m` 得到两个值：我们在类字典中找到的对象，以及如果我们使用默认的 `__getattribute__()` 会得到的对象。第二个是绑定方法；第一个只是函数 `MyClass.m`。
 
 还有另一种介入属性查找的方法，它不会替换默认的 `__getattribute__()` 方法，但允许我们在查找方法失败时进行捕获。如果属性查找在对象、类或超类（当存在继承时）中找不到该属性，那么它通常会引发异常，但如果我们定义了魔法方法 `__getattr__()`，它就会转而调用该方法。
 
 尝试运行这段代码：
-
 ```
 class MyClass(object):
-foo = "foo"
-def __init__(self):
-self.bar = "bar"
-def __getattr__(self, name):
-print("You tried to get", name)
+    foo = "foo"
+    def __init__(self):
+        self.bar = "bar"
+    def __getattr__(self, name):
+        print("You tried to get", name)
+
 obj = MyClass()
 obj.foo
 obj.bar
 obj.baz
 ```
-
 我们没有实现 `__getattribute__()` 方法，因此我们得到的是默认行为。当我们请求 `obj.foo` 时，我们得到类变量；当我们请求 `obj.bar` 时，我们得到对象变量；而当我们请求 `obj.baz` 时，通常我们会得到一个异常，但相反，Python 调用了 `__getattr__()` 方法。
 
 在极少数情况下，你可能想要改变属性访问的工作方式，通常你可以通过 `__getattr__()` 来处理。如果你想在*常规查找之前*修改行为，这还不够——这时你确实需要 `__getattribute__()`——但 `__getattr__()` 几乎总是两者中更好的选择。话虽如此，你极少需要用到其中任何一个。
@@ -1024,33 +1037,30 @@ obj.baz
 在设置属性时，我们也可以重新定义其行为。与 `__getattribute__()` 和 `__getattr__()` 不同，我们不需要为此准备两个独立的方法，因为同时保留通用方法和字典中未存储属性时调用的方法并无意义。设置属性时也不会遇到递归问题，因为通常很容易避免递归写入。
 
 **切勿这样做**，否则会导致无限递归：
-
 ```
 def __setattr__(self, name, value):
-print("你试图将", name, "设置为", "value")
-self.do_not_do_this = 42
+    print("你试图将", name, "设置为", "value")
+    self.do_not_do_this = 42
 ```
-
 不过，你可以使用对象的字典，因为 `self.__dict__` 是读取属性而非赋值，因此可以这样操作：
-
 ```
 class MyClass(object):
-def __init__(self):
-self.foo = 42
-def __getattr__(self, name):
-print("你试图获取", name)
-return "没有这个属性！"
-def __setattr__(self, name, value):
-print("你让我将", name, "设置为", value,
-"(但实际设置了'foo')")
-self.__dict__[name] = 'foo'
+    def __init__(self):
+        self.foo = 42
+    def __getattr__(self, name):
+        print("你试图获取", name)
+        return "没有这个属性！"
+    def __setattr__(self, name, value):
+        print("你让我将", name, "设置为", value,
+              "(但实际设置了'foo')")
+        self.__dict__[name] = 'foo'
+
 obj = MyClass()
 print(obj.foo)
 print(obj.bar)
 obj.bar = 42
 print(obj.bar)
 ```
-
 当我们创建 `obj` 时，对 `self.foo` 的赋值会调用 `__setattr__()`。该方法确实将“foo”放入了字典，但它作弊了，忽略了实际传入的值。我们得到的是“foo”而不是 42。当我们获取属性时，`__getattribute__()` 从字典中取出该值（得到“foo”），但不会调用 `__getattr__()`。只有在访问 `obj.bar` 时（且调用返回 `None`），才会调用 `__getattr__()`。随后我们对 `obj.bar` 赋值，`__setattr__()` 将字典中的“bar”映射为“foo”，最终我们获取到的就是这个值（且不会调用 `__getattr__()`）。
 
 **练习：** 请坐下来仔细研读这段代码，画出属性访问和赋值的工作流程，并标注各函数被调用的时机。虽然我已描述过，但逐步推演仍是很好的练习，能确保你真正理解。
@@ -1061,19 +1071,19 @@ print(obj.bar)
 
 想象一下，我们有一个处理几何对象的应用程序，其中一种对象是圆形。出于某种原因，我们需要知道它们的半径和面积。一个不错的实现可能如下：
 
-```
+```python
 import math
 class Circle(object):
-def __init__(self, radius):
-self.radius = radius
-self.area = math.pi * radius**2
+    def __init__(self, radius):
+        self.radius = radius
+        self.area = math.pi * radius**2
 ```
 
 我们将这两个属性作为实例属性，并在构造函数中设置。如果从不修改它们，这是一个很好的设计（如果半径从不改变，一次性计算面积也是合理的）。
 
 但假设数月或数年后，我们确实需要修改半径。这时就出现了潜在问题。如果执行以下代码：
 
-```
+```python
 circ = Circle(2)
 print(circ.radius, circ.area)
 circ.radius = 4
@@ -1086,23 +1096,23 @@ print(circ.radius, circ.area)
 
 一种方法是在请求面积时始终重新计算，可以通过方法实现：
 
-```
+```python
 class Circle(object):
-def __init__(self, radius):
-self.radius = radius
-def get_area(self):
-return math.pi * self.radius**2
+    def __init__(self, radius):
+        self.radius = radius
+    def get_area(self):
+        return math.pi * self.radius**2
 ```
 
 另一种方法（如果你需要面积的频率远高于更新半径的频率，并希望节省一点计算时间）是在每次设置半径时更新面积：
 
-```
+```python
 class Circle(object):
-def set_radius(self, radius):
-self.radius = radius
-self.area = math.pi * radius**2
-def __init__(self, radius):
-self.set_radius(radius)
+    def set_radius(self, radius):
+        self.radius = radius
+        self.area = math.pi * radius**2
+    def __init__(self, radius):
+        self.set_radius(radius)
 ```
 
 两种方法都不错，但用户必须为第一个类调用 `get_area()` 而非使用 `area` 属性，为第二个解决方案调用 `circ.set_radius(value)` 而非直接写 `circ.radius = value`。使用第一种方案时，用户访问 `circ.area` 会报错，因为不再有 `area` 属性；使用第二种方案时，`circ.radius = value` 会引发异常，并破坏对象的一致性。无论使用哪个版本，你都需要回到所有现有代码中，将其更新为新接口。这很烦人。
@@ -1111,51 +1121,51 @@ self.set_radius(radius)
 
 如果我们想修改 `circ.area`，使其始终根据半径计算面积，可以利用 `__getattr__()`：
 
-```
+```python
 class Circle(object):
-def __init__(self, radius):
-self.radius = radius
-def __getattr__(self, name):
-if name == 'area':
-return math.pi * self.radius**2
-else:
-return super().__getattribute__(name)
+    def __init__(self, radius):
+        self.radius = radius
+    def __getattr__(self, name):
+        if name == 'area':
+            return math.pi * self.radius**2
+        else:
+            return super().__getattribute__(name)
 ```
 
 在这里，只要 `area` 不在对象的字典中，我们调用 `circ.area` 时就会计算面积。如果你希望确保用户永远不会手动设置 `area`，可以更新 `__setattr__()` 来阻止它：
 
-```
+```python
 class Circle(object):
-def __init__(self, radius):
-self.radius = radius
-def __setattr__(self, name, value):
-if name == 'area':
-print("no way!")
-else:
-super().__setattr__(name, value)
-def __getattr__(self, name):
-if name == 'area':
-return math.pi * self.radius**2
-else:
-return super().__getattribute__(name)
+    def __init__(self, radius):
+        self.radius = radius
+    def __setattr__(self, name, value):
+        if name == 'area':
+            print("no way!")
+        else:
+            super().__setattr__(name, value)
+    def __getattr__(self, name):
+        if name == 'area':
+            return math.pi * self.radius**2
+        else:
+            return super().__getattribute__(name)
 ```
 
 现在，显式设置 `area` 是不可能的^(³⁵)，但你可以将其作为对象属性 `circ.area` 来请求，并会得到计算后的返回值。
 
 如果我们想采用另一种方法，并介入尝试更新半径时的操作，可以这样写：
 
-```
+```python
 class Circle(object):
-def __setattr__(self, name, value):
-if name == 'radius':
-self.__dict__['radius'] = value
-self.__dict__['area'] = math.pi * value**2
-elif name == 'area':
-print("no way!")
-else:
-super().__setattr__(name, value)
-def __init__(self, radius):
-self.radius = radius
+    def __setattr__(self, name, value):
+        if name == 'radius':
+            self.__dict__['radius'] = value
+            self.__dict__['area'] = math.pi * value**2
+        elif name == 'area':
+            print("no way!")
+        else:
+            super().__setattr__(name, value)
+    def __init__(self, radius):
+        self.radius = radius
 ```
 
 使用这个类，我们可以设置半径，这将触发面积的计算。该类将同时拥有 `radius` 和 `area` 属性，我们可以像访问普通属性一样访问它们，但除了设置半径之外，无法以任何其他方式更改它们。
@@ -1166,57 +1176,57 @@ self.radius = radius
 
 下面是我们通常实现始终计算面积的类的方式：
 
-```
+```python
 import math
 class Circle(object):
-def __init__(self, radius):
-self.radius = radius
-def get_area(self):
-return math.pi * self.radius**2
+    def __init__(self, radius):
+        self.radius = radius
+    def get_area(self):
+        return math.pi * self.radius**2
 
-# 这就是魔法所在
-area = property(get_area)
+    # 这就是魔法所在
+    area = property(get_area)
 ```
 
 魔法发生在包含 `property()` 的那一行。在这里，我们说属性 `area`（它是一个类变量，但不必担心这一点）是一个通过调用 `property(get_area)` 创建的对象。`property()` 是一个类，但我们暂时不需要详细研究它。它只是给我们一个对象，我们将其作为 `area` 存储在 `Circle` 类中。当我们访问属性时：
 
-```
+```python
 circ = Circle(2)
 print(circ.radius, circ.area)
 ```
 
 `circ.area` 会调用我们传递给 `property` 的方法，即 `get_area()`。因此，通过创建一个 `property` 对象并将其放入我们的类中，我们告诉 Python 在尝试获取该属性时调用我们的方法。如果你尝试写入 `area`，即 `circ.area = 42`，将会得到一个错误。我们创建的 `property` 对象允许我们通过调用方法来读取值，但不允许写入。我们无法写入，因为我们没有告诉它如何写入。如果我们还想支持写入，就需要第二个方法：
 
-```
+```python
 import math
 class Circle(object):
-def __init__(self, radius):
-self.radius = radius
-def get_radius(self):
-return self._radius
-def set_radius(self, value):
-self._radius = value
-self.area = math.pi * self._radius**2
+    def __init__(self, radius):
+        self.radius = radius
+    def get_radius(self):
+        return self._radius
+    def set_radius(self, value):
+        self._radius = value
+        self.area = math.pi * self._radius**2
 
-# 这就是魔法所在
-radius = property(get_radius, set_radius)
+    # 这就是魔法所在
+    radius = property(get_radius, set_radius)
 ```
 
 这里，我们改为修改了 `radius` 属性。现在它是一个 property，因为我们给了它两个方法，第一个方法会在尝试读取半径时被调用，第二个方法会在写入半径时被调用。在这些方法中，我们使用 `self._radius`（注意下划线）来存储实际值。我们不能使用 `self.radius`，因为那会调用其中一个方法，从而导致无限递归。典型的解决方案是，如果你需要，就将值存储在一个以下划线开头的属性中。
 
 `property` 类实际上允许最多三个方法。第一个是我们读取属性时想要调用的方法，第二个是写入属性时想要调用的方法，第三个是尝试删除属性时想要调用的方法（例如，如果我们写 `del circ.radius`）。如果你没有提供某个方法，或者使用了 `None`，那么尝试执行相应的操作将会导致错误。因此，举例来说，如果我们允许用户写入 `radius` 但不允许读取（无论出于何种奇怪的原因），我们可以将类修改为：
 
-```
+```python
 import math
 class Circle(object):
-def __init__(self, radius):
-self.radius = radius
-def set_radius(self, value):
-self._radius = value
-self.area = math.pi * self._radius**2
+    def __init__(self, radius):
+        self.radius = radius
+    def set_radius(self, value):
+        self._radius = value
+        self.area = math.pi * self._radius**2
 
-# 这就是魔法所在
-radius = property(None, set_radius)
+    # 这就是魔法所在
+    radius = property(None, set_radius)
 ```
 
 使用 property，你可以为一个属性定义一到三个方法，让 Python 在读取、写入或删除该属性时调用这些方法。你无需为了做到这一点而修改属性的魔法方法，并且可以独立于所有其他属性来处理每个属性。
@@ -1251,7 +1261,7 @@ property 的工作方式依赖于另一套规则，即 Python 如何使用其默
 
 回顾第 7 章，如果你有一个函数 `f()` 并编写：
 
-```
+```python
 def g():
     pass
 g = f(g)
@@ -1265,7 +1275,7 @@ g = f(g)
 
 访问描述符
 
-```
+```python
 @f
 def g():
     pass
@@ -1273,7 +1283,7 @@ def g():
 
 这（实际上）意味着相同的事情。这种用于装饰函数的语法同样适用于方法。我们可以编写一个装饰器来记录每个方法调用，如下所示：
 
-```
+```python
 from datetime import datetime
 def logged(method):
     def other_method(*args, **kwargs):
@@ -1285,7 +1295,7 @@ def logged(method):
 
 并像这样使用它：
 
-```
+```python
 class Foo(object):
     @logged
     def say_hi(self):
@@ -1294,9 +1304,11 @@ class Foo(object):
 
 当我们在类定义内部使用装饰器时，我们用它来调用一个方法，但这没有实际区别。我们从 `logged()` 返回一个函数，但我们将该结果写入类中的 `say_hi`，一旦一个函数被放入类中，它就完全是一个方法了。这两种可调用对象类型之间的差异非常微小，你完全无需关心。
 
+## 类装饰器
+
 装饰器不一定非得是函数。你可以使用与函数相同的语法来调用类，并且由于 `@decorator` 表示法只是调用函数并将结果赋值给变量的简写形式，如果调用表示法相同，那么装饰器就能工作。因此，我们也可以编写一个类装饰器。使用装饰器的结果是一个对象，其构造函数将函数或方法作为输入。我们可以重写 `logger` 装饰器，以便将日志条目收集到一个列表中，稍后打印出来：
 
-```
+```python
 from datetime import datetime
 class logged(object):
     log = []
@@ -1319,9 +1331,11 @@ print(logged.log)
 
 在这个类中，我将日志列表设为类的一部分，而不是实例变量，这样我就可以通过 `logged.log` 获取它。你也可以将其设为实例变量。使用当前的解决方案，所有被装饰的函数共享一个日志；如果你在 `__init__()` 中将其设置为 `self.log`，从而将日志设为实例变量，那么每个被装饰的函数都会有自己独立的日志。
 
+## 描述符协议
+
 现在你可能会想，既然我们可以对函数和方法都使用装饰器，并且可以返回函数和对象，那么我们也应该能够将新的 `logger()` 装饰器用于方法。恐怕没那么快。回想一下，函数和方法，当它们位于类中并且我们通过类的对象访问它们时，它们的第一个参数会被绑定。其他类型的对象不会以这种方式被绑定。我们定义的 `logger` 是一个类；当我们将其用作装饰器时，我们得到的是该类的一个对象，而不是一个函数或方法。因此，我们不会自动绑定它。如果你尝试这样做，会得到一个错误：
 
-```
+```python
 class Foo(object):
     @logged
     def say_hi(self):
@@ -1333,26 +1347,26 @@ foo.say_hi()
 
 我们需要告诉 Python 这类对象应该被绑定。为此，我们可以使用描述符规则。我们需要定义一个名为 `__get__()` 的方法，当访问 logger 对象时，该方法会被调用。当你在类中有一个对象 `x`，并写下 `obj.x` 时，Python 会首先检查 `x` 是否实现了 `__get__()`。如果是，则返回调用该方法的结果。只有当它没有 `__get__()` 时，才会返回对象本身。我们可以添加一个 `__get__()` 方法，以便在调用 `logged` 方法时绑定对象：
 
-```
+```python
 class logged(object):
-def __init__(self, f):
-self.log = []
-self.f = f
-def __call__(self, *args, **kwargs):
-now = datetime.now()
-self.log.append("{}: calling {}".format(now, self.f.__name__))
-return self.f(*args, **kwargs)
-def __get__(self, obj, cls):
-def bound(*args, **kwargs):
-return self(obj, *args, **kwargs)
-return bound
+    def __init__(self, f):
+        self.log = []
+        self.f = f
+    def __call__(self, *args, **kwargs):
+        now = datetime.now()
+        self.log.append("{}: calling {}".format(now, self.f.__name__))
+        return self.f(*args, **kwargs)
+    def __get__(self, obj, cls):
+        def bound(*args, **kwargs):
+            return self(obj, *args, **kwargs)
+        return bound
 ```
 
 这里，我将 `log` 对象放在实例中，以尝试一些新东西。如果你愿意，也可以将其放回类变量中。`__call__()` 方法没有改变；它按原样工作得很好，而 `__get__()` 方法包装了对对象本身的调用，从而绑定了 `self`。
 
 这对于一个既能用于函数又能用于方法的装饰器来说已经足够了，但 `__get__()` 的一个问题是，该方法的返回值始终是你访问装饰对象时得到的结果。现在你无法通过常规方式获取对象本身。如果你写下
 
-```
+```python
 foo = Foo()
 foo.say_hi
 ```
@@ -1361,36 +1375,37 @@ foo.say_hi
 
 你仍然可以获取该对象，例如，通过类的 `__dict__`：
 
-```
+```python
 Foo.__dict__['say_hi'].log
 ```
 
 这绕过了描述符规则，但你无法再直接获取该属性。不过，我们可以利用协议的另一特性，找到一种更优雅的方式来获取日志。如果我们通过类访问属性，仍然会调用 `__get__()` 方法，但 `obj` 参数将为 `None`。因此，我们可以据此判断是通过对象还是通过类访问 logged 方法，从而在第一种情况下返回绑定方法，在第二种情况下返回日志：
 
-```
+```python
 from datetime import datetime
 class logged(object):
-def __init__(self, f):
-self.log = []
-self.f = f
-def __call__(self, *args, **kwargs):
-now = datetime.now()
-self.log.append(f"{now}: calling {self.f.__name__}")
-return self.f(*args, **kwargs)
-def __get__(self, obj, cls):
-if obj is None: # 我们通过类访问
-return self.log
+    def __init__(self, f):
+        self.log = []
+        self.f = f
+    def __call__(self, *args, **kwargs):
+        now = datetime.now()
+        self.log.append(f"{now}: calling {self.f.__name__}")
+        return self.f(*args, **kwargs)
+    def __get__(self, obj, cls):
+        if obj is None: # 我们通过类访问
+            return self.log
 
-# 如果执行到这里，obj 不为 None，因此返回
+        # 如果执行到这里，obj 不为 None，因此返回
+        # 一个绑定方法。
+        def bound(*args, **kwargs):
+            return self(obj, *args, **kwargs)
+        return bound
 
-# 一个绑定方法。
-def bound(*args, **kwargs):
-return self(obj, *args, **kwargs)
-return bound
 class Foo(object):
-@logged
-def say_hi(self):
-print("hi")
+    @logged
+    def say_hi(self):
+        print("hi")
+
 x = Foo()
 x.say_hi() # 获取并调用绑定方法
 print(Foo.say_hi) # 获取日志项列表
@@ -1399,4 +1414,3 @@ print(Foo.say_hi) # 获取日志项列表
 Python 标准库中有大量用于修改方法和类的装饰器。其中许多利用描述符规则为你的代码实现有用的抽象。本书不会逐一介绍它们，但我们会偶尔使用一些。随着你 Python 经验的增长，你会学到更多。
 
 脚注 1   2
-

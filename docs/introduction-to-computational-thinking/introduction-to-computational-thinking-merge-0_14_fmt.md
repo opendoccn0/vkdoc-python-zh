@@ -23,7 +23,7 @@ s = set([1, 2, 3])
 
 ```
 for x in s:
-print(x)
+    print(x)
 ```
 
 然而，在开始之前，有一个问题需要解决，那就是两个对象相同意味着什么。当我们向集合中插入对象时，我们不希望有多个我们认为相同的对象的副本。对于前面使用的数字，这没问题，因为 Python 知道 2 等于 2，并且与 3 不同，但如果你想要一个由你自己定义的数据结构组成的集合，就不那么简单了。这是因为对象*标识*和*相等性*之间存在区别。
@@ -32,10 +32,10 @@ print(x)
 
 ```
 class Patient(object):
-def __init__(self, name, height, weight):
-self.name = name
-self.height = height
-self.weight = weight
+    def __init__(self, name, height, weight):
+        self.name = name
+        self.height = height
+        self.weight = weight
 ```
 
 现在，尝试运行这段代码：
@@ -86,14 +86,14 @@ print([] == []) # True
 
 ```
 class Patient(object):
-def __init__(self, name, height, weight):
-self.name = name
-self.height = height
-self.weight = weight
-def __eq__(self, other):
-return self.name == other.name and \
-self.height == other.height and \
-self.weight == other.weight
+    def __init__(self, name, height, weight):
+        self.name = name
+        self.height = height
+        self.weight = weight
+    def __eq__(self, other):
+        return self.name == other.name and \
+               self.height == other.height and \
+               self.weight == other.weight
 ```
 
 现在，你会得到 `henry` 和 `Patient("Henry", 173, 72)` 是相等的：
@@ -105,41 +105,41 @@ print(henry == Patient("Henry", 173, 72)) # True
 对于我们的集合，我们将规定需要的就是这种类型的相等性。
 根据我们用来实现集合的底层数据结构，还会有进一步的要求。抽象数据结构“集合”的接口并非完全由我们实现的操作来定义。这并不理想，但这是我们为效率必须付出的代价。不过，我们将从集合开始，其中相等性是对象的唯一要求（如果你希望相等性意味着对象相同，也可以使用默认行为）。
 
-### 使用内置列表的集合
+## 使用内置列表的集合
 
 内置的 `list` 已经具备了构建抽象数据结构所需的操作，实现可以如下所示：
 
 ```
 class ListSet(object):
-def __init__(self, seq = ()):
-self.data = list(seq)
-def add(self, element):
-self.data.append(element)
-def remove(self, element):
-self.data.remove(element)
-def __iter__(self):
-return iter(self.data)
-def __contains__(self, element):
-return element in self.data
-def __repr__(self):
-return 'ListSet(' + repr(self.data) + ')'
+    def __init__(self, seq = ()):
+        self.data = list(seq)
+    def add(self, element):
+        self.data.append(element)
+    def remove(self, element):
+        self.data.remove(element)
+    def __iter__(self):
+        return iter(self.data)
+    def __contains__(self, element):
+        return element in self.data
+    def __repr__(self):
+        return 'ListSet(' + repr(self.data) + ')'
 ```
 
 `add()` 的实现使用了列表的 `append()` 方法，因为列表没有 `add()` 方法。而且它并没有完全按照预期工作：无论该元素是否已在列表中，它都会添加。对于集合来说，这不是我们想要的（也不是 Python 的 `set` 所做的）。我们可以在追加之前进行显式检查来避免这个问题：
 
 ```
 def add(self, element):
-if element not in self:
-self.data.append(element)
+    if element not in self:
+        self.data.append(element)
 ```
 
 如果构造函数中传入的序列包含重复元素，`__init__()` 也存在同样的问题。我们也需要移除这些重复项。我们可以使用 `add()` 将它们插入到底层 `list` 对象中，以确保没有重复：
 
 ```
 def __init__(self, seq = ()):
-self.data = []
-for element in seq:
-self.add(element)
+    self.data = []
+    for element in seq:
+        self.add(element)
 ```
 
 这会导致构造函数的时间复杂度为二次方——每次插入都需要搜索整个列表。我们可以利用 `set` 类来作弊，先将所有元素插入其中，然后从这些元素构建列表，但如果我们打算使用 `set` 类，就没有理由再使用 `list` 了，所以我不会这样做。这里的练习是观察不同操作具有不同复杂度的实现，如果我们使用这样的序列，确实会得到二次方的运行时间。
@@ -150,18 +150,18 @@ self.add(element)
 
 ```
 def remove(self, element):
-if element in self:
-self.data.remove(element)
+    if element in self:
+        self.data.remove(element)
 ```
 
 或者，你可以捕获异常并引发另一个异常，以使它们具有相同的接口。Python 的内置集合会引发 `KeyError` 异常，因此我们将使用相同的异常。然后将 `remove()` 更新为：
 
 ```
 def remove(self, element):
-try:
-self.data.remove(element)
-except ValueError:
-raise KeyError()
+    try:
+        self.data.remove(element)
+    except ValueError:
+        raise KeyError()
 ```
 
 对于不同的集合，`__repr__()` 方法不会做相同的事情，但这没关系。我们不认为它们是接口的一部分，因为它们主要用于方便调试和实验，并且它们应该提供一个字符串，我们可以用这个字符串重新创建集合对象。如果两个不同的类给出相同的字符串表示，那就不可能做到这一点。我们不希望算法依赖于它们，而且我们可能也不希望在我们编写的任何算法内部为特定实现打印对象。
@@ -172,32 +172,32 @@ raise KeyError()
 
 ```
 class ListSet(object):
-def __init__(self, seq = ()):
-self.data = list(seq)
-def add(self, element):
-if element not in self:
-self.data.append(element)
-def remove(self, element):
-try:
-idx = self.data.index(element)
-self.data.pop(idx)
-except ValueError:
-raise KeyError()
-def __iter__(self):
-return iter(self.data)
-def __contains__(self, element):
-for x in self.data:
-if x == element:
-return True
-return False
-def __repr__(self):
-return 'ListSet(' + repr(self.data) + ')'
+    def __init__(self, seq = ()):
+        self.data = list(seq)
+    def add(self, element):
+        if element not in self:
+            self.data.append(element)
+    def remove(self, element):
+        try:
+            idx = self.data.index(element)
+            self.data.pop(idx)
+        except ValueError:
+            raise KeyError()
+    def __iter__(self):
+        return iter(self.data)
+    def __contains__(self, element):
+        for x in self.data:
+            if x == element:
+                return True
+        return False
+    def __repr__(self):
+        return 'ListSet(' + repr(self.data) + ')'
 ```
 
 **练习：** 在这种实现下，`add()` 的复杂度是多少？
 **练习：** 对于 `ListSet`，`__contains__()` 方法是一个线性时间操作，但如果我们改用二分查找，就可以实现对数时间操作。然而，这要求我们在插入时保持列表有序。如果你将一个元素追加到有序列表末尾，然后通过交换将其下移到正确位置（类似于插入排序中的元素交换方式），那么你就可以通过线性时间的插入操作来保持列表有序。请实现这一功能。考虑到只有保持列表有序才能实现 `__contains__()`，这是否会改变 `add()` 的复杂度？请解释。
 
-链表集合
+## 链表集合
 
 我们能用链表实现集合吗？当然可以。我们已经看到，我们可以向链表序列中添加元素并再次删除它们，而且不难看出如何对链表进行线性搜索，因此我们可以通过这种方式实现 `__contains__()`。链表实现可能如下所示：
 
@@ -247,11 +247,14 @@ return 'LinkedListSet(link_iterator(' + repr(self.links) + '))'
 ```
 
 我将主要功能提取为函数，是因为我希望在递归的 `Link` 数据结构上使用递归函数。你可以实现一个迭代版本，并将功能保留在方法中——如果你的集合很大且递归深度过高，这将是必要的——但我会将此留作练习。
+
 **练习：** 实现 `contains` 和 `remove` 的迭代版本。其他函数保持原样即可；`add()` 在使用 `__contains__()` 方法后只是简单地在前面插入元素，而 `__init__()` 已经是迭代的了。
+
 `link_iterator()` 函数本可以作为 `__iter__()` 方法中的一个生成器，但我将其用作函数，这样我就可以在 `__repr__()` 方法中从链表生成迭代器。否则，我需要将链表结构转换为另一种迭代器，以便通过 `__repr__()` 输出，或者干脆放弃，接受 `__repr__()` 无法提供能从中获取新对象的文本表示这一事实。
+
 **练习：** 在这种实现中，各操作的复杂度是多少？
 
-搜索树
+## 搜索树
 
 前两节中基于 `set` 的集合具有常数时间的操作，但通过迭代器构建集合或生成迭代器除外，这两者都是线性时间操作。`list` 和链表实现的所有操作都是线性时间的。我们将在本章后面的“哈希表”一节中看到如何实现常数时间操作。首先，我们将探索一种具有潜在对数时间插入、查找和删除操作的数据结构：*搜索树*。
 
@@ -277,8 +280,7 @@ repr(self.right)
 
 ![../images/511167_1_En_14_Chapter/511167_1_En_14_Fig1_HTML.png](img/511167_1_En_14_Fig1_HTML.png)
 
-图 14-1
-示例搜索树
+图 14-1 示例搜索树
 
 ```
 tree = \
@@ -297,8 +299,7 @@ print(tree)
 
 ![../images/511167_1_En_14_Chapter/511167_1_En_14_Fig2_HTML.png](img/511167_1_En_14_Fig2_HTML.png)
 
-图 14-2
-数字 1、3、6 和 8 的三种备选搜索树
+图 14-2 数字 1、3、6 和 8 的三种备选搜索树
 
 ```
 def contains(node, value):
@@ -314,7 +315,7 @@ return contains(node.right, value)
 
 一个元素集合的搜索树并不是唯一的。关于值如何与子树关联的要求允许许多不同的树拓扑结构。在图 14-2 中，你可以看到图 14-1 中那棵树的三种替代方案。它们都满足要求，我们可以在其中同样好地进行搜索。
 
-插入
+### 插入
 
 要在树中插入一个值，我们也可以递归地思考。向空树中插入意味着创建一个带有空子树的新节点。如果我们到达一个持有要插入值的节点，那么我们就完成了，因为该值已经存在。否则，我们必须将值插入左子树或右子树，我们根据新值与节点中值的比较结果来选择向左还是向右——如果新值较小，它属于左子树；如果较大，则应放入右子树：
 
@@ -334,20 +335,19 @@ left = node.left,
 right = insert(node.right, value))
 ```
 
-删除
+### 删除
+
 删除元素稍微复杂一些。如果包含该值的节点至少有一个空子树，操作就很简单，如图 14-3 所示。如果树本身为空，从中删除元素应返回一棵空树。如果持有要删除值的节点有一个非空子树，我们可以用其子树替换该节点。如果整棵树满足搜索树不变性，那么持有要删除值的子树也满足该性质。子树中的所有值要么小于父节点中的值（如果是左子树），要么大于父节点中的值（如果是右子树）。这包括要删除节点所拥有的那个子树中的所有值。用其子树替换持有该值的节点将维持不变性。图 14-3 展示了当要删除的节点位于左子树时的情况；位于右子树的情况类似。
 
 然而，我们并不总是这么幸运，因为节点可能同时拥有左子树和右子树。在这种情况下，我们这样做：当进入要删除的节点时，我们将用一个满足值和子树不变性的值来替换该值。如果我们向左走一步——并且我们知道在这种情况下存在一个非空左子树——那么我们可以沿着树向下移动，只跟随右子树的引用。当我们无法继续前进时，就找到了左子树中的最大值。每次向右移动，我们都会得到一个更大的值，而我们所探索路径左侧的所有值都更小，包括该子树中最右侧节点的左子树。我们可以取那个值并将其放入第一个节点中；见图 14-4。
 
 ![../images/511167_1_En_14_Chapter/511167_1_En_14_Fig4_HTML.png](img/511167_1_En_14_Fig4_HTML.png)
 
-图 14-4
-在搜索树中删除值的一般情况
+图 14-4 在搜索树中删除值的一般情况
 
 ![../images/511167_1_En_14_Chapter/511167_1_En_14_Fig3_HTML.png](img/511167_1_En_14_Fig3_HTML.png)
 
-图 14-3
-当节点最多有一个子树时删除该节点
+图 14-3 当节点最多有一个子树时删除该节点
 
 现在我们已经去掉了要删除的值，并且搜索树的不变性得以维持。不过，我们有了两个最左侧值的副本，因此需要删除其中一个。根据定义，最底部的那个值没有右子树（因为它是最右侧的），所以我们可以使用前面的规则从左子树中删除它：
 
@@ -365,6 +365,11 @@ left = node.left,
 right = remove(node.right, value))
 ```
 
+# 搜索树的实现
+
+## 递归实现
+
+```python
 # 我们有 value == node.value
 if node.left is None:
     return node.right
@@ -383,11 +388,11 @@ def rightmost_value(node):
 
 实际上，我在这里并没有修改节点中的值，而是创建了一个新节点。稍后我会解释原因。
 
-迭代器
+## 迭代器
 
 我们的集合接口要求能够对树进行迭代，如何实现这一点可能不那么显而易见，但生成器和递归可以帮我们做到：
 
-```
+```python
 def tree_iter(node):
     if node is None: return # 迭代结束
     yield from tree_iter(node.left)
@@ -396,19 +401,24 @@ def tree_iter(node):
 ```
 
 我们不需要从空树中产出任何内容，因此在此处停止迭代。否则，我们使用 `yield from` 来获取并产出递归调用返回的所有左子树节点；然后产出当前节点的值，最后产出右子树中的所有节点。
+
 如果我们按此顺序产出值，那么得到的结果就是有序的。因此，我们立刻就有了一个新的排序算法，至少在不存在重复值时是这样：将要排序的元素插入搜索树，然后按正确顺序取出。我们无法处理重复值的原因在于，我们在实现中强制了集合行为，但搜索树本身允许重复值存在，届时该算法便可适用于通用排序。
+
 其复杂度等于插入 *n* 个元素所需的时间加上再次取出它们所需的时间。递归生成器以线性时间运行，实际上每个节点的工作量是常数（加上递归调用），而如果搜索树有 *n* 个元素，那么节点数也是 *n*。插入 *n* 个元素的时间是插入一个元素时间的 *n* 倍。
+
 我们所能期望的最佳情况是插入操作耗时呈对数级。这将为我们带来一种 *O*(*n* log *n*) 的比较型排序，而这已经是最优可能。如果达到这一点，我们就做到了人力（以及数学上）所能达到的最佳水平。因此，让我们来审视一下已实现的三个操作。
 
-分析
+## 分析
+
 所有三个操作——`contains()`、`insert()` 和 `remove()`——都涉及沿树向下进行固定次数的搜索（`remove()` 可能需要三次：一次查找节点，一次查找最右节点，一次删除它；其他操作只需一次）。在每次搜索中，每个节点上花费的时间是常数。因此，操作的成本与树的深度成正比。
+
 树的深度是多少？这取决于树的平衡程度。如果一棵树只有右子树或只有左子树，如图 14-2 中最左和最右的树那样，那么从根节点到最深叶子节点需要经过 *n* 个节点。如果树是这样的形状，搜索操作的时间复杂度为 *O*(*n*)。那么排序算法的时间复杂度将是 *O*(*n*²)，而我们正在实现的集合操作也将花费线性时间。如果树是平衡的，即每个节点左右两侧的节点数大致相等，那么深度就是对数级的。其论证与我们在分析二分查找时相同：向下搜索时，每次递归调用都会将问题规模减半，而在到达单个元素之前，将 *n* 减半的次数不会超过 *O*(log *n*) 次。如果树是平衡的，所有操作的时间复杂度都是 *O*(log *n*)，而利用搜索树进行排序则能得到 *O*(*n* log *n*) 的算法。
 
-将操作封装到集合类中
+## 将操作封装到集合类中
 
 我们已经拥有了集合抽象数据结构所需的所有操作，但它们是以函数形式存在的，因此我们应该将它们封装到一个类中。这相对简单：
 
-```
+```python
 class SearchTreeSet(object):
     def __init__(self, seq = ()):
         self.tree = None
@@ -432,18 +442,21 @@ class SearchTreeSet(object):
 
 ![../images/511167_1_En_14_Chapter/511167_1_En_14_Fig5_HTML.png](img/511167_1_En_14_Fig5_HTML.png)
 
-图 14-5
-搜索树上的两个持久化操作
+图 14-5 搜索树上的两个持久化操作
 
-持久化与临时性数据结构
+## 持久化与临时性数据结构
+
 在所有函数中，我都没有修改任何节点，尽管我在解释 `remove()` 算法时，描述得好像是将最右值放入了要删除的节点中。我并没有那样做。在所有函数中，我都是在递归返回时构建新树。这样做部分是为了避免处理无法更新的空节点时遇到的大多数特殊情况，但更主要的原因是，我现在想向您介绍两种不同的数据结构：*持久化* 和 *临时性*。
+
 持久化数据结构是指，无论对其执行多少次操作，它都保持不变；而临时性数据结构则是指，每次操作都可能改变数据结构。听起来可能有些疯狂，我们竟然会对永远无法修改的数据结构感兴趣，尤其是当我们想要实现像集合这样，本质上需要添加或删除元素来修改它们的东西时。然而，持久化并非完全如此。它的意思是，如果我有一个数据结构的引用，而你对它执行了一个操作，我的数据结构不会改变——你的操作结果会反映在你的那份上。
+
 考虑图 14-5，我们从一棵只有一个引用的树开始。我们插入一个元素并将结果保存到另一个变量中，但从第一个变量的视角来看，树并没有改变。它持有一棵树，而另一个变量持有另一棵树。树的部分节点是共享的；这里共享的是值为 1 和 8 的节点，一般来说，任何不在递归路径上的节点都会被共享——毕竟，我们只在函数调用返回时才构建新树，因此只能在那里创建新节点。插入操作之后，我们对第二棵树执行了一个操作，删除了数字 6，最终得到了另一棵新树。不过，前两棵树仍然存在，如果我们想使用它们，完全可以。
+
 这就是数据结构持久化的含义。当我们执行一个操作时，会得到一个新的数据结构，而不会改变其他变量正在引用的任何内容。
 
 第 13 章中的单向链表几乎就是一种持久化数据结构。如果我们纯粹以递归方式实现它们，可以通过构建一个新链表来插入或删除一个链接，同时保持原链表不变：
 
-```
+```python
 def append(link, element):
     if link is None:
         return Link(element, None)
@@ -464,40 +477,45 @@ def remove(link, element):
 
 **练习：** 验证这些函数构建了一个新链表，但原链表保持不变。
 **练习：** 编写一个函数，在不修改链接的情况下更改某个索引处的值，并返回一个新链表。
+
 对于双向链表，我们无法以这种方式实现持久化数据结构。在添加或删除值时，我们必须更新 `previous` 链接，而这会破坏现有的结构。如果操作破坏了数据结构，导致其他引用看到了更改，那么我们就说该数据结构是 *临时性* 的。我们封装搜索树的类是临时性的，但这仅仅是因为每次操作都更新了它的 `tree` 属性。我们可以改为返回新的集合，这样它又会变成持久化的——只是这不符合我们为集合约定的接口。
-为什么我们要关心持久化与临时性数据结构的区别？老实说，在本书中我们不会深入探讨，但在某些应用中，使用持久化结构会更方便。例如，假设你有一个算法，其代码会对数据结构进行多次更新，但这段代码可能会抛出异常。如果异常被抛出，你通常不知道数据结构是否处于一致状态；你不知道代码在异常发生前对它做了什么。如果你想回到调用失败代码之前的状态，可能会相当棘手。然而，如果你使用持久化数据结构，调用前的结构在异常抛出时仍然可用，因为你运行的代码只生成了新的数据结构，并没有改变你已有的数据。持久化数据结构另一个大放异彩的领域是并发，多个线程同时操作同一份数据（本书不讨论此话题）。在这种情况下，如果线程操作的是持久化数据结构，它们可以共享数据，同时只看到自己的更改。持久化数据结构不仅仅是学术兴趣，它们在实践中也很有用。只是本书的篇幅不允许我们深入探讨这些主题。
+
+为什么我们要关心持久化与临时性数据结构的区别？老实说，在本书中我们不会深入探讨，但在某些应用中，使用持久化结构会更方便。例如，假设你有一个算法，其代码会对数据结构进行多次更新，但这段代码可能会抛出异常。如果异常被抛出，你通常不知道数据结构是否处于一致状态；你不知道代码在异常发生前对它做了什么。如果你想回到调用失败代码之前的状态，可能会相当棘手。然而，如果你使用持久化数据结构，调用前的结构在异常抛出时仍然可用，因为你运行的代码只生成了新的数据结构，并没有改变你已有的数据。
+
+持久化数据结构另一个大放异彩的领域是并发，多个线程同时操作同一份数据（本书不讨论此话题）。在这种情况下，如果线程操作的是持久化数据结构，它们可以共享数据，同时只看到自己的更改。持久化数据结构不仅仅是学术兴趣，它们在实践中也很有用。只是本书的篇幅不允许我们深入探讨这些主题。
+
 当然，你总是可以复制数据结构中的所有元素并创建一个新的，从这个意义上说，你总是可以构建持久化结构。然而，这通常代价高昂，正如其听起来那样。当我们关心持久化数据结构时，是指我们能够以更低的成本创建新副本，同时保留部分原始结构。如果我们有一个平衡搜索树，并使用上述实现进行操作，那么每次操作都能在对数时间内得到一个完全独立的新集合。
+
 一个经验法则是：如果你能使用递归来实现对数据结构的操作，并在递归返回时构建新的节点、链接等，那么你就可以实现持久化数据结构。通常，这样做不会带来显著的时间开销，尽管原地修改同一结构的迭代算法在实践中更快。无论搜索树是否是临时性的，你都能获得对数时间的操作，因此从渐近意义上讲，获得持久化结构并不会损失太多时间。对于某些数据结构，你无法实现持久化，因为操作必须破坏性地修改底层数据——我们稍后会看到的哈希表就是这样工作的——而对于某些数据结构，破坏性操作可以比持久化操作更快。
 
-一种迭代解法
+## 一种迭代解法
+
 现在，我们转向搜索树的迭代实现，并在操作中修改节点，从而得到一个临时性数据结构。迭代方法通常比递归方法更快，这也是值得考虑这种方法的原因。我们还避免了递归调用中栈空间耗尽的问题——尽管，如果我们能保持树的平衡，并且递归深度不超过 *O*(log *n*)，这不太可能成为问题。尽管如此，我们仍需了解一种替代方案。
 
 我们的三个操作——`contains()`、`insert()` 和 `remove()`——都将使用此函数来获取要操作的节点：
 
-```
+```python
 def find_node(node, value):
     p, n = None, node
     while n:
         if n.value == value:
             return n
         elif n.value > value:
-```
-
-# 向左移动
-p, n = n, n.left
-elif n.value < value:
-
-# 向右移动
-p, n = n, n.right
-return p
+            # 向左移动
+            p, n = n, n.left
+        elif n.value < value:
+            # 向右移动
+            p, n = n, n.right
+    return p
 ```
 
 该函数用于查找某个值所在的节点（如果该值存在于树中），否则返回应插入该值的父节点（如果我们打算插入的话）。
-它的操作就是沿着树向下遍历，根据节点中的值和我们要搜索的值决定向左或向右移动，然后如果节点包含该值则返回该节点，如果因为必须进入空子树而无法继续向下，则返回该节点。它通过`while`循环而非递归实现，但本质上是相同的搜索过程。我们用变量`p`跟踪当前节点的父节点。初始时将其设为`None`，但每次向下移动树时都会更新它。如果调用函数时`n`为`None`，我们将其视为错误；在第一次迭代中，我们要么返回`n`（而非`p`），要么将`p`设置为有效节点。当向左或向右移动时，我们将`p`设为`n`，从而记住`n`现在所引用的新节点的父节点。如果搜索过程中`n`变为`None`，则返回`p`。
 
-一旦有了这个函数，`contains()`函数的实现就非常简单了：
+它的操作就是沿着树向下遍历，根据节点中的值和我们要搜索的值决定向左或向右移动，然后如果节点包含该值则返回该节点，如果因为必须进入空子树而无法继续向下，则返回该节点。它通过 `while` 循环而非递归实现，但本质上是相同的搜索过程。我们用变量 `p` 跟踪当前节点的父节点。初始时将其设为 `None`，但每次向下移动树时都会更新它。如果调用函数时 `n` 为 `None`，我们将其视为错误；在第一次迭代中，我们要么返回 `n`（而非 `p`），要么将 `p` 设置为有效节点。当向左或向右移动时，我们将 `p` 设为 `n`，从而记住 `n` 现在所引用的新节点的父节点。如果搜索过程中 `n` 变为 `None`，则返回 `p`。
 
-```
+一旦有了这个函数，`contains()` 函数的实现就非常简单了：
+
+```python
 def contains(node, value):
     return find_node(node, value).value == value
 ```
@@ -506,7 +524,7 @@ def contains(node, value):
 
 插入操作也并不复杂。我们获取该值应处的节点，如果它已经存在，则操作完成。否则，我们需要将该节点中的空子树替换为一个包含该值的新节点：
 
-```
+```python
 def insert(node, value):
     n = find_node(node, value)
     if n.value == value:
@@ -517,9 +535,9 @@ def insert(node, value):
         n.right = Node(value)
 ```
 
-现在，对于`remove()`函数，我们遇到了一个问题。在递归解法中，我们返回一个已从子树中移除该值的树，并在递归返回时，将这棵树插入到父节点的正确位置。如果我们使用`find_node()`找到要删除的节点，我们就没有对父节点的引用，因此无法更新它。从节点获取父节点最简单的方法是在节点中添加对父节点的引用，所以我们这样做：
+现在，对于 `remove()` 函数，我们遇到了一个问题。在递归解法中，我们返回一个已从子树中移除该值的树，并在递归返回时，将这棵树插入到父节点的正确位置。如果我们使用 `find_node()` 找到要删除的节点，我们就没有对父节点的引用，因此无法更新它。从节点获取父节点最简单的方法是在节点中添加对父节点的引用，所以我们这样做：
 
-```
+```python
 class Node(object):
     def __init__(self, value,
                  parent = None,
@@ -529,8 +547,7 @@ class Node(object):
         self.parent = parent
         self.left = left
         self.right = right
-
-# 保证一致性
+        # 保证一致性
         if self.left is not None:
             self.left.parent = self
         if self.right is not None:
@@ -543,12 +560,11 @@ class Node(object):
         )
 ```
 
-这产生了一个循环数据结构：子节点指向父节点，父节点又指回子节点，这会影响垃圾回收的效率（回顾我们在第 13 章中的讨论）。对于搜索树，当我们显式删除节点时，不必担心这个问题。每当我们从树中移除一个节点时，当我们向父节点插入新的子树时，我们会替换父节点中指向被删除节点的指针。这打破了循环结构，被删除的节点将被垃圾回收。但是，如果我们在树中仍有子树存在的情况下删除对树根的引用，那么循环结构仍然存在，这可能是我们需要处理的问题。
-我现在将忽略它，因为节点最终总会被垃圾回收，但我将在本节末尾回到这个问题。
+这产生了一个循环数据结构：子节点指向父节点，父节点又指回子节点，这会影响垃圾回收的效率（回顾我们在第 13 章中的讨论）。对于搜索树，当我们显式删除节点时，不必担心这个问题。每当我们从树中移除一个节点时，当我们向父节点插入新的子树时，我们会替换父节点中指向被删除节点的指针。这打破了循环结构，被删除的节点将被垃圾回收。但是，如果我们在树中仍有子树存在的情况下删除对树根的引用，那么循环结构仍然存在，这可能是我们需要处理的问题。我现在将忽略它，因为节点最终总会被垃圾回收，但我将在本节末尾回到这个问题。
 
-我们需要在向树中添加节点时设置父节点引用，因此我们修改`insert()`来实现这一点：
+我们需要在向树中添加节点时设置父节点引用，因此我们修改 `insert()` 来实现这一点：
 
-```
+```python
 def insert(node, value):
     n = find_node(node, value)
     if n.value == value:
@@ -561,14 +577,14 @@ def insert(node, value):
 
 谈到删除操作，我们需要一个函数来获取子树中最右侧的节点，我们可以通过迭代方式轻松实现，即沿着树向下遍历，直到到达一个没有右子树的节点：
 
-```
+```python
 def get_rightmost(node):
     while node.right is not None:
         node = node.right
     return node
 ```
 
-你也可以使用`get_node()`函数来获取；如果`n`是我们要删除的节点，`get_node(n.left, n.value)`会搜索一个比`n.left`中所有值都大的`n.value`（根据搜索树的不变性），这也会给出`n.left`中最右侧的值。我们不能用空树调用这个函数，但在`remove()`函数中，如果原始节点没有左子树，我们永远不会获取最右侧的节点。
+你也可以使用 `get_node()` 函数来获取；如果 `n` 是我们要删除的节点，`get_node(n.left, n.value)` 会搜索一个比 `n.left` 中所有值都大的 `n.value`（根据搜索树的不变性），这也会给出 `n.left` 中最右侧的值。我们不能用空树调用这个函数，但在 `remove()` 函数中，如果原始节点没有左子树，我们永远不会获取最右侧的节点。
 
 用另一个子树替换一个子树，就像我们在删除节点时做的那样（回顾图 14-4），在递归解法中很容易：如果我们向左递归调用，我们会得到新的左子树；如果向右递归，我们会得到新的右子树。对于我们现在想要的解法，我们需要更改节点父节点中的引用。在那里，我们需要确定应该替换左子树还是右子树。我们使用以下函数来实现：
 
@@ -610,27 +626,27 @@ def remove(node, value):
 
 ```
 class SearchTreeSet(object):
-def __init__(self, seq = ()):
-self.tree = Node(None) # 虚拟节点
-for value in seq:
-self.add(value)
-def add(self, element):
-if self.tree.left is None:
-self.tree.left = Node(element, parent = self.tree)
-else:
-insert(self.tree.left, element)
-def remove(self, element):
-if self.tree.left is None:
-raise KeyError()
-remove(self.tree.left, element)
-def __iter__(self):
-return tree_iter(self.tree.left)
-def __contains__(self, element):
-if self.tree.left is None:
-return False
-return contains(self.tree.left, element)
-def __repr__(self):
-return 'SearchTreeSet(tree_iter(' + repr(self.tree.left) + '))'
+    def __init__(self, seq = ()):
+        self.tree = Node(None) # 虚拟节点
+        for value in seq:
+            self.add(value)
+    def add(self, element):
+        if self.tree.left is None:
+            self.tree.left = Node(element, parent = self.tree)
+        else:
+            insert(self.tree.left, element)
+    def remove(self, element):
+        if self.tree.left is None:
+            raise KeyError()
+        remove(self.tree.left, element)
+    def __iter__(self):
+        return tree_iter(self.tree.left)
+    def __contains__(self, element):
+        if self.tree.left is None:
+            return False
+        return contains(self.tree.left, element)
+    def __repr__(self):
+        return 'SearchTreeSet(tree_iter(' + repr(self.tree.left) + '))'
 ```
 
 ### 用于消除特殊情况的虚拟值
@@ -641,29 +657,29 @@ return 'SearchTreeSet(tree_iter(' + repr(self.tree.left) + '))'
 
 ```
 class Greater(object):
-def __lt__(self, other):
-return False
-def __eq__(self, other):
-return False
-def __gt__(self, other):
-return True
+    def __lt__(self, other):
+        return False
+    def __eq__(self, other):
+        return False
+    def __gt__(self, other):
+        return True
 class SearchTreeSet(object):
-def __init__(self, seq = ()):
-self.tree = Node(Greater()) # 虚拟节点
-for value in seq:
-self.add(value)
-def add(self, element):
-insert(self.tree, element)
-def remove(self, element):
-remove(self.tree, element)
-def __iter__(self):
-return tree_iter(self.tree.left)
-def __contains__(self, element):
-return contains(self.tree, element)
-def __repr__(self):
-return 'SearchTreeSet(tree_iter(' + repr(self.tree.left) + '))'
-def __str__(self):
-return str(list(self))
+    def __init__(self, seq = ()):
+        self.tree = Node(Greater()) # 虚拟节点
+        for value in seq:
+            self.add(value)
+    def add(self, element):
+        insert(self.tree, element)
+    def remove(self, element):
+        remove(self.tree, element)
+    def __iter__(self):
+        return tree_iter(self.tree.left)
+    def __contains__(self, element):
+        return contains(self.tree, element)
+    def __repr__(self):
+        return 'SearchTreeSet(tree_iter(' + repr(self.tree.left) + '))'
+    def __str__(self):
+        return str(list(self))
 ```
 
 `Greater` 类在 `<`、`>` 和 `==` 比较中，将 `Greater` 对象放在左侧进行比较。如果将其放在比较的右侧，Python 仅在左侧对象未实现这些特殊方法时才会使用它们，否则将使用左侧对象的方法。因此，我在代码中小心地将树中的所有节点都放在比较的左侧。否则，这个技巧将不起作用，你就必须处理空树的特殊情况。
@@ -688,7 +704,8 @@ return str(list(self))
 
 **练习：** 为什么在构建搜索树时，排序或逆序数据是最坏情况？
 
-垃圾回收
+## 垃圾回收
+
 让我们通过讨论垃圾回收来结束本节内容。
 当我们删除一个集合时，会留下一棵带有循环引用的树，这会阻止引用计数垃圾回收器释放对象的资源。我们可以在删除`SearchTreeSet`对象时，通过移除对树的引用并调用`gc.collect()`来显式触发备用垃圾回收器。这与我们在第 13 章中对双向链表所做的操作类似。或者，我们可以再次使用弱引用。我将选择后者，因为我想向你展示另一个技巧。
 
@@ -701,20 +718,19 @@ return str(list(self))
 ```
 import weakref
 class WeakRefProperty(object):
-def __get__(self, obj, cls):
-value = obj.__dict__[id(self)]
-if type(value) is weakref.ref:
-return value()
-else:
-return value
-def __set__(self, obj, value):
-try:
-value = weakref.ref(value)
-except TypeError:
-
-# 无法创建弱引用
-pass
-obj.__dict__[id(self)] = value
+    def __get__(self, obj, cls):
+        value = obj.__dict__[id(self)]
+        if type(value) is weakref.ref:
+            return value()
+        else:
+            return value
+    def __set__(self, obj, value):
+        try:
+            value = weakref.ref(value)
+        except TypeError:
+            # 无法创建弱引用
+            pass
+        obj.__dict__[id(self)] = value
 ```
 
 这里有几个地方需要解释一下。`__get__()`中的参数是`WeakRefProperty`对象（`self`）。它将是一个类属性，并在该类的所有对象之间共享。然后是`obj.attribute`表达式中的对象，以及`WeakRefProperty`所在的类。
@@ -723,7 +739,7 @@ obj.__dict__[id(self)] = value
 
 ```
 class C(object):
-ref = WeakRefProperty()
+    ref = WeakRefProperty()
 obj = C()
 obj.ref
 ```
@@ -738,18 +754,20 @@ obj.ref
 
 ```
 class Node(object):
-parent = WeakRefProperty()
-def __init__(self, value,
-parent = None,
-left = None,
-right = None):
-self.value = value
-self.parent = parent
-self.left = left
-self.right = right
+    parent = WeakRefProperty()
+    def __init__(self, value,
+                 parent = None,
+                 left = None,
+                 right = None):
+        self.value = value
+        self.parent = parent
+        self.left = left
+        self.right = right
 ```
 
 # 保证一致性
+
+```python
 if self.left is not None:
     self.left.parent = self
 if self.right is not None:
@@ -764,8 +782,9 @@ def __repr__(self):
 
 只有 `parent = WeakRefProperty()` 这一行发生了变化。其余代码完全保持不变。类变量改变了访问 `parent` 属性的行为，但我们在代码中使用它的方式与普通对象属性完全相同。
 
-哈希表
-*哈希表*数据结构是 Python 的集合（set）和字典（dict）实现的基础，它拥有本章中我们将看到的集合实现中最快的操作速度。至少平均而言是如此。它类似于快速排序，其分析基于概率期望。其最坏情况复杂度是线性时间操作，但期望是常数时间。该数据结构基于一个简单的想法：你有一种方法可以将数据映射到数组的索引，从而在常数时间内访问到它。要让其工作，你只需要处理两件事：你需要弄清楚如何将值映射到索引，并且如果恰好将两个不同的值映射到同一个索引，你需要一种处理冲突的方法。这两方面都有许多变体，仅其中几种就能写满一整本书——我知道这一点，因为我写过这样一本书——但我们不会深入探讨它们。
+## 哈希表
+
+*哈希表*数据结构是 Python 的集合（`set`）和字典（`dict`）实现的基础，它拥有本章中我们将看到的集合实现中最快的操作速度。至少平均而言是如此。它类似于快速排序，其分析基于概率期望。其最坏情况复杂度是线性时间操作，但期望是常数时间。该数据结构基于一个简单的想法：你有一种方法可以将数据映射到数组的索引，从而在常数时间内访问到它。要让其工作，你只需要处理两件事：你需要弄清楚如何将值映射到索引，并且如果恰好将两个不同的值映射到同一个索引，你需要一种处理冲突的方法。这两方面都有许多变体，仅其中几种就能写满一整本书——我知道这一点，因为我写过这样一本书——但我们不会深入探讨它们。
 
 Python 已经为基本类型实现了映射操作。对于你自己的类型，默认行为使用对象标识，但如果你有不同的相等运算符，我会解释你需要做什么来为你的类型实现它。不过，这其中有技巧，我们不会深入探讨。对于冲突管理，我们将看到一种最简单的方法，我们已经具备了所需的所有材料。但首先，让我们探索该数据结构背后的基本思想。
 
@@ -777,7 +796,8 @@ Python 已经为基本类型实现了映射操作。对于你自己的类型，�
 
 对于第二个问题，我们将使用一个长度会根据放入列表的对象数量进行调整的小列表，并接受某些对象最终会落在同一个索引上。由于同一个索引可能包含多个元素，我们现在将这些索引称为*桶*。为了处理发生的冲突，我们需要一个*冲突策略*。
 
-哈希函数
+## 哈希函数
+
 哈希函数是一种将对象映射为数字的函数。我们不需要一个能将任何对象映射为数字的函数，但对于我们想要放入哈希表的所有对象，必须有一个哈希函数能为我们提供一个数字。
 
 我们使用哈希函数来选择对象应该位于列表中的哪个桶，因此，每当我们认为两个对象相等时，该函数必须将它们映射到同一个数字。我们还必须要求，无论我们对同一个对象做什么，它总是映射到相同的哈希值。否则，我们可能会在某个时刻基于哈希函数将其放入一个索引，但在之后修改对象并改变其哈希值后，尝试查找它时却找不到。
@@ -790,7 +810,7 @@ Python 已经为基本类型实现了映射操作。对于你自己的类型，�
 
 第一步，即哈希，Python 已经通过 `hash()` 函数支持了。尝试执行以下代码：
 
-```
+```python
 print(hash(42))
 print(hash("foobar"))
 print(hash(tuple()))
@@ -806,7 +826,7 @@ print(hash(tuple()))
 
 还记得本章开头我们为其实现了相等方法的 `Patient` 吗？如果我们没有那样做，我们可以对其进行哈希：
 
-```
+```python
 class Patient(object):
     def __init__(self, name, height, weight):
         self.name = name
@@ -817,7 +837,7 @@ hash(Patient("Henry", 173, 72))
 
 但添加 `__eq__()` 后，我们就不能了：
 
-```
+```python
 class Patient(object):
     def __init__(self, name, height, weight):
         self.name = name
@@ -836,7 +856,7 @@ hash(Patient("Henry", 173, 72)) # 报错
 
 对于 `Patient` 类，我们可以像这样实现 `__hash__()` 方法：
 
-```
+```python
 class Patient(object):
     def __init__(self, name, height, weight):
         self.name = name
@@ -858,176 +878,168 @@ class Patient(object):
 
 **练习：** 说服你自己，如果你提取一个数字的低位，你会得到 2 的幂的余数。如果你想对 `m` 取余，你可以使用位运算 `n & (m - 1)` 来实现。如果 `m` 是 2 的幂，那么它只有一个位被设置。在这种情况下，`m - 1` 是低于该位的所有位被设置，其余位为零。与 `n` 进行逻辑与运算会提取出低位。位运算比取余数快得多，因此你可以用它来实现非常快速的索引分桶。不过，在 Python 中这并不重要，因为它不会给我们提供那种闪电般快速的代码，使得这种优化有意义。为了保持简单，我在代码中只会使用取余数。
 
-冲突策略
+## 冲突策略
+
 现在我们可以将一个对象映射到一个哈希值，然后映射到列表中的一个桶，但是当有多个对象进入同一个桶时，我们该怎么办？文献中有许多策略，但最简单的是显而易见的那个：在每个桶中放置一个可以容纳元素的数据结构。在那里放一个集合是显而易见的选择，但由于我们现在正在实现一个集合，这样做感觉有点循环。我将使用 Python 的 `list`，但任何结构都可以。链表是一个常见的选择，因为它们简单且对于我们需要的操作来说速度很快。
 
 所有操作首先通过哈希值和索引映射获取一个桶，然后添加、移除或检查元素是否在桶中。哈希表集合的整体可以像这样实现：
 
-```
+```python
 class HashTableSet(object):
     def __init__(self, seq = ()):
-```
+        # 设置哈希表
+        self.size = 64
+        self.array = [[] for _ in range(self.size)]
 
-# 设置哈希表
-self.size = 64
-self.array = [[] for _ in range(self.size)]
+        # 插入序列中的元素
+        for value in seq:
+            self.add(value)
 
-# 插入序列中的元素
-for value in seq:
-self.add(value)
-def get_bin(self, element):
-hash_val = hash(element)
-index = hash_val % self.size
-return self.array[index]
-def add(self, element):
-bin = self.get_bin(element)
-if element not in bin:
-bin.append(element)
-def remove(self, element):
-bin = self.get_bin(element)
-if element not in bin:
-raise KeyError()
-bin.remove(element)
-def __iter__(self):
-for bin in self.array:
-yield from bin
-def __contains__(self, element):
-bin = self.get_bin(element)
-return element in bin
-def __repr__(self):
-return 'HashTableSet(' + repr(list(iter(self))) + ')'
+    def get_bin(self, element):
+        hash_val = hash(element)
+        index = hash_val % self.size
+        return self.array[index]
+
+    def add(self, element):
+        bin = self.get_bin(element)
+        if element not in bin:
+            bin.append(element)
+
+    def remove(self, element):
+        bin = self.get_bin(element)
+        if element not in bin:
+            raise KeyError()
+        bin.remove(element)
+
+    def __iter__(self):
+        for bin in self.array:
+            yield from bin
+
+    def __contains__(self, element):
+        bin = self.get_bin(element)
+        return element in bin
+
+    def __repr__(self):
+        return 'HashTableSet(' + repr(list(iter(self))) + ')'
 ```
 
 代码
 
-```
+```python
 [[] for _ in range(self.size)]
 ```
 
-创建了 `self.size` 个新列表。
-不要写成 `[[]] * self.size`，因为那只会给你 `self.size` 个指向
-同一个列表的引用。
-仅凭其简洁性，这种数据结构就颇具吸引力，而且正如我们所见，它
-也很高效。然而，其分析依赖于对哈希函数工作效果的假设。
-那么，复杂度是多少呢？我们所有的操作都包含一次哈希函数求值，
-然后对同一个槽执行相同的操作。我们无法对哈希函数做出任何断言，
-因为它们依赖于数据本身，而非集合的实现方式；但如果你无法实现一个
-高效的哈希函数，那么这种数据结构就不适合你。我们暂且假设它是常数时间，
-这应该是合理的，因为哈希函数当然不能依赖于我们向表中添加了多少元素。
-它可能非常慢，但仍然是常数时间。
-那么，所有操作的复杂度就与对列表的操作相同，而这些都是线性时间。
-是的，我们可以在 `add()` 中以常数时间向列表追加元素，
-但我们需要先搜索列表以避免插入时重复，所以即使在那里，我们也付出了线性代价。
-线性时间的操作听起来并不吸引人，那么我为什么说它是一种高效的数据结构呢？
-因为我们会扩展表，使得每个槽中预期的元素数量保持为常数。
+创建了 `self.size` 个新列表。不要写成 `[[]] * self.size`，因为那只会给你 `self.size` 个指向同一个列表的引用。
 
-分析
-在分析哈希表时，我们通常使用术语*负载*，即表中元素数量除以表的大小，
-作为分析的一个参数。对于某些冲突解决策略，当负载增加时，性能会急剧下降，
-但我们的策略会优雅地降级。这并不意味着它是更好的策略——其他策略在低负载时表现更优——
-但这确实意味着，如果我们向表中放入过多元素，不必担心运行时间会大幅爆炸。
+仅凭其简洁性，这种数据结构就颇具吸引力，而且正如我们所见，它也很高效。然而，其分析依赖于对哈希函数工作效果的假设。那么，复杂度是多少呢？我们所有的操作都包含一次哈希函数求值，然后对同一个槽执行相同的操作。我们无法对哈希函数做出任何断言，因为它们依赖于数据本身，而非集合的实现方式；但如果你无法实现一个高效的哈希函数，那么这种数据结构就不适合你。我们暂且假设它是常数时间，这应该是合理的，因为哈希函数当然不能依赖于我们向表中添加了多少元素。它可能非常慢，但仍然是常数时间。
 
-如果你将 *n* 个元素放入大小为 *m* 的表中，并且哈希函数和索引映射
-在 0 到 *m –* 1 范围内给我们一个均匀分布，那么每个槽预计会有
-*n/m* 个元素（即负载）。这不是常数时间，但至少我们将线性时间操作
-除以了一个因子 *m*。
-如果我们能将 *n/m* 保持在一个常数以下，就能获得常数时间操作，
-而要做到这一点，只需让 *m* 随着 *n* 的增长而增长。
-我们可以选择任何阈值，但例如，如果我们总是希望 *n* ≤ *m/*2，
-那么每个槽预计少于一个元素，操作预计就是常数时间。
+那么，所有操作的复杂度就与对列表的操作相同，而这些都是线性时间。是的，我们可以在 `add()` 中以常数时间向列表追加元素，但我们需要先搜索列表以避免插入时重复，所以即使在那里，我们也付出了线性代价。线性时间的操作听起来并不吸引人，那么我为什么说它是一种高效的数据结构呢？因为我们会扩展表，使得每个槽中预期的元素数量保持为常数。
 
-调整大小
-每次添加元素时调整表的大小很简单，但调整大小并不便宜。
-我们必须移动*所有*对象，因为它们映射到的索引可能已经改变。
-它们的哈希值相同，但当我们例如比之前多看一个比特位时，映射就会改变。
-因此，我们必须调整大小，但不能太频繁，才能获得常数时间操作。
-调整大小操作将花费线性时间，因为我们必须移动所有对象（并用新大小初始化一个新列表）。
-所以我们无法做出*所有*操作都是常数时间的分析。相反，我们可以进行*摊销*分析，
-这意味着当我们完成 *n* 次操作时，我们对花费的总时间设定一个上限。
-这种分析与我们在第 4 章中讨论的类似，当时我们论证了可以
-以常数时间向列表追加元素。
-每次我们插入一个元素时，这是一个常数时间操作，但我们假装它比实际稍贵一些。
-例如，我们可以说插入操作花费了一次“计算”，但我们还在银行里存了四次，
-因此该操作的成本是“五次”计算（仍然是常数时间）。经过 *n/*2 次操作后，
-我们在银行里有 2*n* 可用于调整大小。因此，如果我们以两倍因子扩展表，
-花费 2*n* 时间，在插入 *n*/2 个元素后，我们只用了
-5*n* 次“计算”，所以总时间在 *O*(*n*) 内。由于 *n* 次操作在 *O*(*n*) 内，
-我们就获得了摊销常数时间性能。
-那么当元素数量减少时，调整大小又如何呢？拥有一个包含少量元素的大表本身并没有什么问题，
-只是浪费内存，但既然我们已经在处理调整大小，我们也不妨考虑缩小表的大小。
-这里我们必须小心。如果每次 *n* = *m/*2 时我们都扩展表，
-那么当 *n* 小于 *m/*2 时，我们不能缩小它。如果我们在添加和删除元素之间切换，
-就有可能在扩展和缩小之间交替。我们需要一个比 *m*/2 更低的阈值来进行缩小。
+## 分析
 
-如果你有一系列操作，最终得到一个大小为 *m* 的表，那么你执行的最少操作次数是
-*m/*2 次插入，但你已经将这些操作花费在了调整大小上。
-表中有 *n* = *m/*2 个元素，你的银行账户是空的。你可能在过程中删除了元素，
-那么银行里会多一点，但这是最坏的情况。如果我们规定当 *n* = *m/*4 时缩小，
-我们或许就能为这次操作存够钱，这次操作将花费 *m/*2 来为表构建新列表。
+在分析哈希表时，我们通常使用术语*负载*，即表中元素数量除以表的大小，作为分析的一个参数。对于某些冲突解决策略，当负载增加时，性能会急剧下降，但我们的策略会优雅地降级。这并不意味着它是更好的策略——其他策略在低负载时表现更优——但这确实意味着，如果我们向表中放入过多元素，不必担心运行时间会大幅爆炸。
+
+如果你将 *n* 个元素放入大小为 *m* 的表中，并且哈希函数和索引映射在 0 到 *m –* 1 范围内给我们一个均匀分布，那么每个槽预计会有 *n/m* 个元素（即负载）。这不是常数时间，但至少我们将线性时间操作除以了一个因子 *m*。
+
+如果我们能将 *n/m* 保持在一个常数以下，就能获得常数时间操作，而要做到这一点，只需让 *m* 随着 *n* 的增长而增长。我们可以选择任何阈值，但例如，如果我们总是希望 *n* ≤ *m/*2，那么每个槽预计少于一个元素，操作预计就是常数时间。
+
+## 调整大小
+
+每次添加元素时调整表的大小很简单，但调整大小并不便宜。我们必须移动*所有*对象，因为它们映射到的索引可能已经改变。它们的哈希值相同，但当我们例如比之前多看一个比特位时，映射就会改变。因此，我们必须调整大小，但不能太频繁，才能获得常数时间操作。调整大小操作将花费线性时间，因为我们必须移动所有对象（并用新大小初始化一个新列表）。所以我们无法做出*所有*操作都是常数时间的分析。相反，我们可以进行*摊销*分析，这意味着当我们完成 *n* 次操作时，我们对花费的总时间设定一个上限。这种分析与我们在第 4 章中讨论的类似，当时我们论证了可以以常数时间向列表追加元素。
+
+每次我们插入一个元素时，这是一个常数时间操作，但我们假装它比实际稍贵一些。例如，我们可以说插入操作花费了一次“计算”，但我们还在银行里存了四次，因此该操作的成本是“五次”计算（仍然是常数时间）。经过 *n/*2 次操作后，我们在银行里有 2*n* 可用于调整大小。因此，如果我们以两倍因子扩展表，花费 2*n* 时间，在插入 *n*/2 个元素后，我们只用了 5*n* 次“计算”，所以总时间在 *O*(*n*) 内。由于 *n* 次操作在 *O*(*n*) 内，我们就获得了摊销常数时间性能。
+
+那么当元素数量减少时，调整大小又如何呢？拥有一个包含少量元素的大表本身并没有什么问题，只是浪费内存，但既然我们已经在处理调整大小，我们也不妨考虑缩小表的大小。这里我们必须小心。如果每次 *n* = *m/*2 时我们都扩展表，那么当 *n* 小于 *m/*2 时，我们不能缩小它。如果我们在添加和删除元素之间切换，就有可能在扩展和缩小之间交替。我们需要一个比 *m*/2 更低的阈值来进行缩小。
+
+# 摊销分析与哈希表实现
+
+如果你有一系列操作，最终得到一个大小为 `m` 的表，那么你执行的最少操作次数是 `m/2` 次插入，但你已经将这些操作花费在了调整大小上。
+表中有 `n = m/2` 个元素，你的银行账户是空的。你可能在过程中删除了元素，
+那么银行里会多一点，但这是最坏的情况。如果我们规定当 `n = m/4` 时缩小，
+我们或许就能为这次操作存够钱，这次操作将花费 `m/2` 来为表构建新列表。
 最坏的情况是你只进行删除。如果我们在过程中添加插入操作，就能为银行存更多钱。
-因此，要从 *m/*2 降到 *m/*4，我们至少要进行 *m/*4 次删除，
-这本身花费 *m/*4，然后还要为 *m/*2 存钱。所以每次删除存两次计算，
+因此，要从 `m/2` 降到 `m/4`，我们至少要进行 `m/4` 次删除，
+这本身花费 `m/4`，然后还要为 `m/2` 存钱。所以每次删除存两次计算，
 我们就再次获得了摊销常数时间。
+
+## 哈希表实现
 
 我在下面用调整大小功能扩展了哈希表：
 
-```
+```python
 def next_power_of_two(n):
+    # 不是最高效的解决方案
+    # 但可能是最简单的
+    power = 1
+    while power < n:
+        power *= 2
+    return power
 
-# 不是最高效的解决方案
+class HashTableSet(object):
+    def __init__(self, seq=None, initial_size=8):
+        # 确保初始大小为 2 的幂
+        initial_size = next_power_of_two(initial_size)
 
-# 但可能是最简单的
-power = 1
-while power  initial_size:
-initial_size = next_power_of_two(2 * len(seq))
+        # 如果提供了序列，确保表足够大
+        if seq is not None:
+            initial_size = next_power_of_two(2 * len(seq))
 
-# 设置哈希表
-self.size = initial_size
-self.used = 0
-self.array = [[] for _ in range(initial_size)]
+        # 设置哈希表
+        self.size = initial_size
+        self.used = 0
+        self.array = [[] for _ in range(initial_size)]
 
-# 插入序列元素
-for value in seq:
-    self.add(value)
-def get_bin(self, element):
-    hash_val = hash(element)
-    index = hash_val % self.size
-    return self.array[index]
-def resize(self, new_size):
-    old_array = self.array
-    self.size = new_size
-    self.used = 0
-    self.array = [list() for _ in range(new_size)]
-    for bin in old_array:
-        for x in bin:
-            self.add(x)
-def add(self, element):
-    bin = self.get_bin(element)
-    if element not in bin:
-        bin.append(element)
-        self.used += 1
-        if self.used > self.size / 2:
-            self.resize(int(2 * self.size))
-def remove(self, element):
-    bin = self.get_bin(element)
-    if element not in bin:
-        raise KeyError()
-    bin.remove(element)
-    self.used -= 1
-    if self.used < self.size / 4:
-        self.resize(int(self.size / 2))
-def __iter__(self):
-    for bin in self.array:
-        yield from bin
-def __contains__(self, element):
-    bin = self.get_bin(element)
-    return element in bin
-def __repr__(self):
-    return 'HashTableSet(' + repr(list(iter(self))) + ')'
+        # 插入序列元素
+        for value in seq:
+            self.add(value)
+
+    def get_bin(self, element):
+        hash_val = hash(element)
+        index = hash_val % self.size
+        return self.array[index]
+
+    def resize(self, new_size):
+        old_array = self.array
+        self.size = new_size
+        self.used = 0
+        self.array = [list() for _ in range(new_size)]
+        for bin in old_array:
+            for x in bin:
+                self.add(x)
+
+    def add(self, element):
+        bin = self.get_bin(element)
+        if element not in bin:
+            bin.append(element)
+            self.used += 1
+            if self.used > self.size / 2:
+                self.resize(int(2 * self.size))
+
+    def remove(self, element):
+        bin = self.get_bin(element)
+        if element not in bin:
+            raise KeyError()
+        bin.remove(element)
+        self.used -= 1
+        if self.used < self.size / 4:
+            self.resize(int(self.size / 2))
+
+    def __iter__(self):
+        for bin in self.array:
+            yield from bin
+
+    def __contains__(self, element):
+        bin = self.get_bin(element)
+        return element in bin
+
+    def __repr__(self):
+        return 'HashTableSet(' + repr(list(iter(self))) + ')'
 ```
 
 我希望表的大小是 2 的幂，因为提取低位比特比计算模运算更高效。不过，在实现中我仍然使用了模运算，因此在构造函数中向上取整并非严格必要。但我还是这样做了，以防将来决定使用位操作版本来进行映射。
 如果我们选择使用质数作为表的大小，就不能这样将大小加倍或减半。因为质数在数轴上的分布并非如此。如果你想采用那种方式，可以使用一个大小约为两倍关系的质数表。
+
+### 练习
 
 **练习：** 为集合实现 `__len__()` 方法。
 
@@ -1035,11 +1047,11 @@ def __repr__(self):
 
 ## 字典
 
-从集合过渡到字典并不是一个棘手的步骤。你可以将字典视为一个保存键值对的集合。它并不*完全*是这样，因为对于集合，我们需要通过整个数据来访问元素，而不仅仅是键，但差异可以忽略不计。下面，我基于哈希表集合实现了一个字典。我鼓励你尝试基于我们见过的其他集合之一来实现字典。
+从集合过渡到字典并不是一个棘手的步骤。你可以将字典视为一个保存键值对的集合。它并不完全是这样，因为对于集合，我们需要通过整个数据来访问元素，而不仅仅是键，但差异可以忽略不计。下面，我基于哈希表集合实现了一个字典。我鼓励你尝试基于我们见过的其他集合之一来实现字典。
 
 Python 中字典的语法是：
 
-```
+```python
 table[key] = val
 print(table[key])
 key in table
@@ -1052,9 +1064,8 @@ del key
 
 除了桶中包含键值对，并且我们需要更新键值对而不是仅仅从列表中删除元素之外，与之前的哈希表相比没有太多变化。我相信你能解读代码并理解哈希字典的工作原理：
 
-```
+```python
 def next_power_of_two(n):
-
     # 不是最高效的解决方案
     # 但可能是最简单的
     power = 1
@@ -1085,10 +1096,12 @@ class HashTableDict(object):
         # 插入序列元素
         for key, val in seq:
             self[key] = val
+
     def get_bin(self, key):
         hash_val = hash(key)
         index = hash_val % self.size
         return self.array[index]
+
     def resize(self, new_size):
         old_array = self.array
         self.size = new_size
@@ -1097,6 +1110,7 @@ class HashTableDict(object):
         for bin in old_array:
             for key, val in bin:
                 self[key] = val
+
     def __setitem__(self, key, value):
         bin = self.get_bin(key)
         idx = get_bin_index(bin, key)
@@ -1107,6 +1121,7 @@ class HashTableDict(object):
                 self.resize(2 * self.size)
         else:
             bin[idx] = (key, value)
+
     def __getitem__(self, key):
         bin = self.get_bin(key)
         idx = get_bin_index(bin, key)
@@ -1115,6 +1130,7 @@ class HashTableDict(object):
         else:
             k, v = bin[idx]
             return v
+
     def __delitem__(self, key):
         bin = self.get_bin(key)
         idx = get_bin_index(bin, key)
@@ -1125,15 +1141,17 @@ class HashTableDict(object):
             self.used -= 1
             if self.used < self.size / 4:
                 self.resize(int(self.size / 2))
+
     def __contains__(self, key):
         bin = self.get_bin(key)
         idx = get_bin_index(bin, key)
         return idx is not None
+
     def __iter__(self):
         for bin in self.array:
             for k, v in bin:
                 yield k
+
     def __repr__(self):
         return 'HashTableDict(' + repr(list(iter(self))) + ')'
 ```
-
