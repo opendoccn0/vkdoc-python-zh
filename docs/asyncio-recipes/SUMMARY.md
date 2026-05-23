@@ -1,5 +1,5 @@
 +   [Asyncio 秘籍](README.md)
-+   [动机](asyncio-recipes_00.md)
++   [**引言**](asyncio-recipes_00.md)
 +   [1. 准备食谱](asyncio-recipes_01.md)
 +   [2. 与事件循环一起工作](asyncio-recipes_02.md)
 +   [3. 使用协程和 Async/Await](asyncio-recipes_03.md)
