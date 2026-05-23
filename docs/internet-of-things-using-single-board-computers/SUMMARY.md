@@ -1,5 +1,5 @@
 +   [物联网单板计算机使用指南](README.md)
-+   [资助信息](internet-of-things-using-single-board-computers_00.md)
++   [前言](internet-of-things-using-single-board-computers_00.md)
 +   [1. 物联网与传感器概述](internet-of-things-using-single-board-computers_01.md)
 +   [2. 物联网传感器及其接口协议](internet-of-things-using-single-board-computers_02.md)
 +   [3. 编程单板计算机](internet-of-things-using-single-board-computers_03.md)
