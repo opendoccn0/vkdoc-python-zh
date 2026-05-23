@@ -110,8 +110,6 @@ student5 = 'Chris Smith'
 
 列表中的每一项都有一个特殊的名称。
 
-
-
 ### 定义
 
  **元素**（*element*）是列表中的单个成员。（在列表中也被称为*项*。）
@@ -291,8 +289,6 @@ myList[2]
 
 第一个——“`myList` 元素 2”——可能是最直接的。
 
-
-
 ## 使用变量或表达式作为列表的索引
 
 索引也可以写成变量或表达式。事实上，大多数情况下，我们都是通过这种方式访问列表中的元素。下面是一个简单的代码片段，演示了这种方法。我们将要求用户输入一个整数，并将其作为购物列表的索引：
@@ -403,6 +399,7 @@ cherries
 `<name> <verb>` 穿过森林，希望能逃脱 `<adjective> <noun>`。
 
 ```
+
 # MadLib (version 1)
 while True:
 name = input('Enter a name: ')
@@ -413,6 +410,7 @@ sentence = name + ' ' + verb + ' through the forest, hoping to escape the ' + ad
 print()
 print(sentence)
 print()
+
 # See if the user wants to quit or continue
 answer = input('Type "q" to quit, or anything else (even Return/Enter) to continue: ')
 if answer == 'q':
@@ -440,8 +438,6 @@ Bye
 >>>
 ```
 
-
-
 ## 为我们的疯狂填词游戏添加列表
 
 现在，我们要修改程序。不再让用户输入名字，而是构建一个名字池，并从中随机选择一个名字给用户。这个预定义的名字池将以列表的形式构建。我们可以使用任何名字，但为了让疯狂填词游戏更有趣，我们的列表将如下所示：
@@ -462,6 +458,7 @@ randomIndex = random.randrange(, )
 再次强调，我们的目标是选择一个随机数作为列表中元素的索引。对于包含九个名字的列表，我们会调用 `random.randrange`，并传入 0 和 9。它将返回一个 0 到 8 之间的随机整数（最大到 8，不包括 9）。最终的程序如下所示：
 
 ```
+
 # 疯狂填词（版本 2）
 import random
 namesList = ['怪人奥尔·扬科维奇', '忍者神龟', '超级女孩', \
@@ -477,6 +474,7 @@ sentence = name + ' ' + verb + ' 穿过森林，希望能逃脱 ' + adjective + 
 print()
 print(sentence)
 print()
+
 # 查看用户是否想退出或继续
 answer = input('输入 "q" 退出，或输入其他任意内容（甚至直接按回车/换行）继续：')
 if answer == 'q':
@@ -507,6 +505,7 @@ len()
 我们的购物清单上有五个元素，但同样，这些元素的编号是从 0 到 4。如果我们想使用 `random.randrange` 来随机选择一个元素，我们肯定希望使用 0 作为下限值，因为索引总是从 0 开始。但 `random.randrange` 还需要一个 `<上限值（不包含）>` 参数。列表的 `len` 非常适合作为此调用的上限值，因为它给出的值恰好比列表的最后一个索引大 1。让我们将 `len` 函数整合到我们的疯狂填词程序中：
 
 ```
+
 # 疯狂填词（版本 3）
 import random
 namesList = ['怪人奥尔·扬科维奇', '忍者神龟', '超级女孩', \
@@ -523,6 +522,7 @@ sentence = name + ' ' + verb + ' 穿过森林，希望能逃脱 ' + adjective + 
 print()
 print(sentence)
 print()
+
 # 查看用户是否想退出或继续
 answer = input('输入 "q" 退出，或输入其他任意内容（甚至直接按回车/换行）继续：')
 if answer == 'q':
@@ -539,6 +539,7 @@ print('再见')
 以下是我们使用名字、动词、形容词和名词列表的疯狂填词程序。我尽量选择了滑稽的词语来生成幽默的句子：
 
 ```
+
 # 疯狂填词（版本 4）
 import random
 namesList = ['怪人奥尔·扬科维奇', '忍者神龟', '超级女孩', \
@@ -564,6 +565,7 @@ sentence = name + ' ' + verb + ' 穿过森林，希望能逃脱 ' + adjective + 
 print()
 print(sentence)
 print()
+
 # 查看用户是否想退出或继续
 answer = input('输入 "q" 退出，或输入其他任意内容（甚至直接按回车/换行）继续：')
 if answer == 'q':
@@ -587,13 +589,12 @@ print('再见')
 再见
 ```
 
-
-
 ## 将列表作为函数参数使用
 
 在前面的代码中，你可能已经注意到一种模式。对于四个列表（`nounsList`、`verbsList`、`adjectivesList` 和 `nounsList`），我们编写的代码本质上是相同的。每当我们想要选择一个随机元素时，都会选择一个随机索引，然后找到该索引对应的元素。虽然这显然可行，但每当我们看到重复的相同代码时，这通常是一个信号，表明它很可能适合改造成一个函数。在这种情况下，与其重复四次相同的操作，不如构建一个从列表中随机选择元素的函数，然后调用它四次：
 
 ```
+
 # 疯狂填词（版本 5）
 import random
 def chooseRandomFromList(aList):
@@ -616,6 +617,7 @@ sentence = name + ' ' + verb + ' 穿过森林，希望能逃离 ' + adjective + 
 print()
 print(sentence)
 print()
+
 # 查看用户是否想退出或继续
 answer = input('输入 "q" 退出，或输入其他任何内容（甚至直接按回车/换行）继续：')
 if answer == 'q':
@@ -727,8 +729,6 @@ print('祝你好运 ' + teammate)
 >>>
 ```
 
-
-
 ## 编程挑战 2
 
 在此挑战中，你将有机会使用 `for` 循环遍历一个列表。编写一个程序，从一个数字列表开始。例如，编写如下列表：
@@ -742,6 +742,7 @@ numbersList = [23, -10, 37, 4.5, 0, 123.4]
 以下是解决方案：
 
 ```
+
 # 计算列表中数字的总和
 numbersList = [23, -10, 37, 4.5, 0, 123.4]
 total = 0
@@ -787,6 +788,7 @@ print(number)
 以下是该挑战的解决方案：
 
 ```
+
 # 计算从 1 到用户输入数字的总和
 usersNumber = input('请输入一个整数：')
 usersNumber = int(usersNumber)
@@ -822,8 +824,6 @@ print('从 1 到', usersNumber, '的数字总和是', total)
 
 在 Python 2 中，`range` 函数的工作方式不同。它会创建并返回一个列表。如果请求的范围很大，该列表可能会占用大量内存。在 Python 3 中，`range` 函数不会返回列表。相反，`range` 已成为一种称为生成器的新类型。*生成器*会在需要下一个数字时生成序列中的下一个数字。因此，在 Python 3 的 `for` 循环中使用 `range` 时，你的循环很可能比 Python 2 中的等效代码运行得更快。（Python 2 中的 `xrange` 函数相当于 Python 3 中的 `range` 函数。）
 
-
-
 ## 科学模拟
 
 在科学界，计算机常被用于模拟大量试验的结果。在每次试验中，一个或多个数据会从所有可能值中被赋予随机值。科学家随后观察多次试验的结果，以判断是否能识别出某种模式。
@@ -843,10 +843,13 @@ print('从 1 到', usersNumber, '的数字总和是', total)
 以下是执行此模拟的代码。我们将要求用户输入轮数，并为每一轮模拟投掷两个骰子：
 
 ```
+
 # Dice: count doubles in user-defined number of rounds
 import random
+
 # simulate rolling a six-sided die and return its value
 def rollOneDie():
+
 # generate a random numbers between 1 and 6
 thisFace = random.randrange(1, 7)
 return thisFace
@@ -878,10 +881,13 @@ Out of 1000 you rolled 158 doubles, or 15.8 %
 如果我们想再次运行模拟，就必须重新运行程序。相反，让我们对代码进行修改，允许用户继续输入不同的轮数值：
 
 ```
+
 # Dice - count doubles in user-defined number of rounds ... repeated
 import random
+
 # simulate rolling a six-sided die and return its value
 def rollOneDie():
+
 # generate a random numbers between 1 and 6
 thisFace = random.randrange(1, 7)
 return thisFace
@@ -939,8 +945,6 @@ Python 提供了许多内置操作，允许你操作和搜索列表。这些操�
 ```
 .()
 ```
-
-
 
 ### 计算机科学中的“对象”
 
@@ -1069,10 +1073,10 @@ magic stones
 
 基于这种方法，我们可以用 Python 编写代码。驱动此程序的一个关键概念是，我们将用户的配料选择维护为一个 Python 列表。代码的每个部分都使用不同的列表操作来操作该列表。这是迄今为止我们看到的最长的程序。如果你慢慢阅读代码，看看它如何与伪代码匹配，应该不难理解：
 
-
-
 ```
+
 # 披萨配料程序
+
 # 显示配料列表的函数
 def showPizzaToppings(theList):
 print()
@@ -1084,6 +1088,7 @@ print()
 for thisItem in theList:  # 遍历列表，打印每一项
 print('   ' + thisItem)
 print() # 空行
+
 # 主代码
 print('欢迎来到我的披萨店，您可以在这里选择配料。')
 print('根据提示，输入您想执行操作的首字母或完整单词。')
@@ -1128,6 +1133,7 @@ delTopping = input('您想移除哪种配料：')
 if delTopping in toppingsList:  # 检查配料是否在列表中
 index = toppingsList.index(delTopping)  # 找到它的位置
 toppingsList.pop(index)    # 移除它
+
 # 以上代码仅移除该配料的第一个出现项。
 else:
 print(delTopping, '未找到')
@@ -1213,6 +1219,4 @@ Goodbye
 然后我们探讨了迭代的主题——即访问列表中所有元素的能力。为此，我们使用了 `for` 语句并构建了一个 `for` 循环。我们使用迭代来对列表中的数字求和。我们发现 `range` 函数可用于生成连续整数的列表，并且经常在 `for` 循环中使用。我们演示了如何使用 `range` 函数通过设定迭代次数来运行循环。
 
 最后，我们介绍了一些可用于修改和搜索列表内容的列表操作。我们以一个演示程序结束，该程序将披萨配料列表维护为一个列表，并使用这些列表操作来实现功能。
-
-
 

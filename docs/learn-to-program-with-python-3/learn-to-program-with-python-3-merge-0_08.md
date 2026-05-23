@@ -133,7 +133,9 @@ IndexError: string index out of range
 类似于我们遍历列表中所有元素的方式，我们经常需要遍历字符串中的所有字符。与我最初展示的用于遍历列表的 `while` 循环类似，我们可以构建一个相同的 `while` 循环来遍历字符串：
 
 ```
+
 # 遍历一个字符串
+
 # 这是错误的方法，仅用于展示概念！
 state = 'Mississippi'
 myIndex = 0
@@ -176,8 +178,6 @@ e
 f
 g
 ```
-
-
 
 ## 创建子字符串：切片
 
@@ -237,11 +237,14 @@ months = 'JanFebMarAprMayJunJulAugSepOctNovDec'
 为了让你走上正确的方向，我会给你这个任务的“脚手架”，把棘手的部分留给你：
 
 ```
+
 # 给定一个月份数字，找出该月份对应的三个字母缩写
 months = 'JanFebMarAprMayJunJulAugSepOctNovDec'
 monthNumber = input('输入一个月份数字 (1-12): ')
 monthNumber = int(monthNumber)
+
 # 一些生成适当起始和结束索引的代码。
+
 # 生成适当的切片
 monthAbbrev = months[startIndex : endIndex]
 print(monthAbbrev)
@@ -298,12 +301,14 @@ endIndex = startIndex + 3
 现在我们将这两行代码插入到我们的程序中，完整的解决方案如下：
 
 ```
+
 # 给定一个月份数字，找出该月份对应的三个字母缩写
 months = 'JanFebMarAprMayJunJulAugSepOctNovDec'
 monthNumber = input('输入一个月份数字 (1-12): ')
 monthNumber = int(monthNumber)
 startIndex = (monthNumber - 1) * 3
 endIndex = startIndex + 3
+
 # 生成适当的切片
 monthAbbrev = months[startIndex : endIndex]
 print(monthAbbrev)
@@ -379,8 +384,6 @@ This is a sample string
 >>>
 ```
 
-
-
 ## 字符串不可更改
 
 列表与字符串之间存在一个重大区别：字符串是*不可*更改的。请记住，我曾说过列表是可更改的，即*可变的*。在 Python 术语中，字符串是*不可变的*。你无法设置或更改字符串中的单个字符。例如，假设你想将字符串中的某个特定字符更改为其他字符。让我们尝试将给定字符串的第二个字符改为另一个字母：
@@ -427,6 +430,7 @@ print(countCharInString ('q', 'Mississippi'))  # 预期结果 0
 以下是一个解决方案：
 
 ```
+
 # 在另一个字符串中统计单个字符
 def countCharInString(findChar, targetString):
 count = 0
@@ -504,6 +508,7 @@ dir('abc')
 >>> userAnswer = input('输入 OK 以继续：')
 输入 OK 以继续：OK
 >>> if userAnswer.lower() == 'ok':
+
 # 用户回答了 OK，执行继续所需的操作
 ```
 
@@ -514,12 +519,11 @@ dir('abc')
 输入 yes 继续，输入 no 退出：yes
 >>> userInput = userInput.lower()
 >>> if userInput.startswith('y'):
+
 # 用户说了 yes，继续执行程序。
 ```
 
 在这个例子中，我们获取用户输入的任何内容并将其转换为小写。然后我们只查看第一个字符，看用户的答案是否以字母 *y* 开头。
-
-
 
 ## 编程挑战 3：目录格式
 
@@ -536,6 +540,7 @@ dir('abc')
 以下是解决方案：
 
 ```
+
 # 将“名 姓”转换为目录格式：
 fullName = input('请输入您的全名：')
 indexOfSpace = fullName.index(' ')
@@ -551,6 +556,7 @@ print(lastName + ', ' + firstName)
 以下是代码的另一个版本，它增加了一些防御性编程，以确保程序不会因为这些类型的错误而崩溃：
 
 ```
+
 # 读取“名 姓”，生成目录格式，并带有错误检测
 while True:
     fullName = input('请输入您的全名：')

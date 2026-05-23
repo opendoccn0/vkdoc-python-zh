@@ -114,8 +114,6 @@
 
 在 Python 中，例程（如上一节中描述的任何一种）被称为*用户自定义函数*，或者更简单地称为*函数*。
 
-
-
 ### 定义
 
 *函数*是一系列相关步骤（语句）的组合，用于完成一个更大的任务，通常在程序中的多个位置被调用。
@@ -173,6 +171,7 @@ def getGroceries():
     print('sugar')
     print('butter')
     print()   # 空行
+
 # 主代码从这里开始
 getGroceries()
 ```
@@ -195,6 +194,7 @@ def getGroceries():
     print('sugar')
     print('butter')
     print()   # 空行
+
 # 主代码从这里开始：
 getGroceries()
 getGroceries()
@@ -218,6 +218,7 @@ butter
 让我们稍微修改一下代码，以展示一个函数如何调用另一个函数。以下是实现这一点的另一个程序变体：
 
 ```
+
 # 这个函数只打印一行星号，后跟一个空行
 def separateRuns():
     print('******************')
@@ -228,6 +229,7 @@ def getGroceries():
     print('sugar')
     print('butter')
     separateRuns()     # 调用另一个函数
+
 # 主代码从这里开始：
 getGroceries()
 getGroceries()
@@ -251,8 +253,6 @@ butter
 以下是运行这段代码时发生的情况。Python 看到 `separateRuns` 的第一个 `def` 语句，并识别出这是一个函数的定义。Python 记住这个函数的位置，并跳过函数的主体（缩进的行）。接下来，它看到 `getGroceries` 函数的 `def` 语句。同样，它记住这个函数的位置，并跳过这个函数的主体。最终，它找到了可执行代码的第一行实际代码——对 `getGroceries()` 的第一次调用。
 
 当这一行运行时，因为它包含对一个函数的调用，Python 会记住它当前的位置，然后执行跳转到 `getGroceries` 函数的 `def` 语句。函数内部的每个 `print` 语句都会运行，并输出相应的值。在最后一个语句处，Python 发现对另一个函数 `separateRuns` 的调用。Python 记住它来自哪里，并将控制权转移到该函数中。`separateRuns` 函数首先打印一行星号（以表示一次运行的结束），然后打印一个空行（以将输出与其他运行分隔开）。由于该函数没有更多工作要做，控制权被转移回调用它的地方（在 `getGroceries` 内部）。由于这是 `getGroceries` 的最后一行，控制权又被转移回调用该函数的地方（在主代码中）。在下一行，Python 发现对 `getGroceries` 的另一次调用。控制权再次转移到该函数中，并且整个序列重复执行。在第二次调用 `getGroceries` 完成后，Python 发现没有更多代码行需要运行，程序终止。
-
-
 
 ## 在用户自定义函数中接收数据：参数
 
@@ -350,6 +350,7 @@ separateRuns()
 根据这个定义，我们现在必须用四个实参来调用我们的函数：
 
 ```
+
 # 现在用四个实参调用函数
 getGroceries('eggs', 'soap', 'lettuce', 'cat food')
 getGroceries('beer', 'milk', 'soda', 'peas')
@@ -398,6 +399,7 @@ cat food
 def addTwo(startingValue):
 endingValue = startingValue + 2
 print('The sum of', startingValue, 'and 2 is:', endingValue)
+
 # 用不同的实参调用函数两次
 addTwo(5)
 addTwo(10)
@@ -410,14 +412,13 @@ The sum of 5 and 2 is: 7
 The sum of 10 and 2 is: 12
 ```
 
-
-
 ## 构建一个计算平均值的函数
 
 让我们构建一个更实用、更贴近现实的函数。下面这个函数用于计算四个数字的平均值。同样，我们可以为参数变量使用任何合法的变量名——这里为了简单起见，我们只展示像 `param1`、`param2` 这样的名称：
 
 ```
 def calculateAverage(param1, param2, param3, param4):
+
 # 将数字相加，然后除以数字的个数
 total = param1 + param2 + param3 + param4
 average = total / 4.0
@@ -474,6 +475,7 @@ print('将 2 加到 5 和将 2 加到 10 的结果是:', sum1, '和', sum2)
 
 ```
 def calculateAverage(param1, param2, param3, param4):
+
 # 将数字相加，然后除以数字的个数
 total = param1 + param2 + param3 + param4
 average = total / 4.0
@@ -524,8 +526,6 @@ answer = number * number
 return answer    #  这会返回正确的答案
 ```
 
-
-
 ## 返回多个值
 
 Python 对 `return` 语句进行了进一步扩展。在大多数其他编程语言中，`return` 语句只能返回零个或一个值。而在 Python 中，就像你可以向函数传入任意数量的值一样，你也可以返回任意数量的值：
@@ -538,8 +538,10 @@ return , , , ...
 
 ```
 def myFunction(parameter1, parameter2):
+
 #
 # 函数体，进行计算
+
 # 为 answer1、answer2 和 answer3 赋值
 return answer1, answer2, answer3   # 将三个答案返回给调用者
 ```
@@ -571,6 +573,7 @@ print(name)
 
 ```
 def calculateAverage(param1, param2, param3, param4):
+
 # 将数字相加并除以数字的个数
 total = param1 + param2 + param3 + param4
 average = total / 4.0
@@ -623,6 +626,7 @@ return nDegreesF
 有了这些函数定义，我们现在可以构建一些主代码来交互式地使用这些函数。我们可以要求用户输入每个温标下的温度，然后将其转换并以另一种温标打印出来：
 
 ```
+
 # 要求用户输入待转换值的代码：
 usersTempF = input('请输入华氏度数值：')
 usersTempF = float(usersTempF)
@@ -652,8 +656,6 @@ print(usersTempC, '摄氏度等于：', convertedTempF, '华氏度。')
 
 在这段代码中，最内层的函数调用 `C2F` 首先运行，它将摄氏度值 123.45 转换为其等效的华氏度。然后，该值（无论是什么）被传入 `F2C` 函数，该函数将其转换回华氏度。结果就是我们开始时的数字。
 
-
-
 ## 函数在 Python 文件中的放置位置
 
 请注意，在所有函数和函数调用的示例中，定义函数的代码始终位于 Python 文件的顶部。程序的主代码（通常包含对这些函数的调用）则写在函数定义的下方。这就是典型故事的写法：在角色登场时，会先给出一些关于其个性的细节——或许会描述角色的外貌，或许会交代背景故事——然后才让角色开口说话。
@@ -682,6 +684,7 @@ print('The hypotenuse of the second triangle is:', secondTriangleHypot)
 每当你发现自己基本上在多个地方编写了相同的代码时，这应该立即触发你将此类代码改写成函数的操作。以下是前面代码的一个变体，但使用了函数并传递了参数：
 
 ```
+
 # 假设传入的值可以是表示字符串的值
 def calculateHypotenuse(side1, side2):
 side1= float(side1)
@@ -739,8 +742,6 @@ COST_PER_MILK_SHAKE = 3.00
 ## 作用域
 
 我们已经讨论过变量具有类型（整数、浮点数、布尔值、字符串）。但变量也有生命周期。让我们从另一个定义开始。
-
-
 
 ### 定义
 
@@ -841,8 +842,6 @@ NameError: name 'taxAmount' is not defined
 
 第三种作用域类型称为*类作用域*，它涉及变量在面向对象编程中如何在对象内部使用。不幸的是，这超出了本书的范围。
 
-
-
 ## 同名全局变量与局部变量
 
 请看以下代码：
@@ -902,6 +901,7 @@ print('flour')
 print('sugar')
 print('butter')
 separateRuns()     # 调用另一个函数
+
 # 主代码从这里开始：
 getGroceries()
 ```
@@ -939,8 +939,6 @@ NameError: global name 'someUndefinedVariable' is not defined
 当前行号显示在编辑器窗口的右下角
 
 图 4-2 所示的示例非常简单，仅用于说明回溯中可用的信息。当程序变得庞大时，代码通常涉及许多不同的函数调用，执行路径可能会经过多层函数调用。回溯中提供的信息对于追踪导致运行时错误的代码序列变得极其宝贵。
-
-
 
 ## 本章小结
 

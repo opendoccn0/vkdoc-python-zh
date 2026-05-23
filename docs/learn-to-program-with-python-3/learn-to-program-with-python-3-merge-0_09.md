@@ -58,8 +58,6 @@
 
 当你想读取或写入一个文本文件时，你必须首先确定你要写入或读取的是哪个文件。
 
-
-
 ### 定义
 
 *路径*（*path*）是一个字符串，用于在计算机上唯一标识一个文件。（有时也被称为*文件规格*（*filespec*），是*文件规范*（*file specification*）的简称。）
@@ -156,12 +154,14 @@ Macintosh HD/MyFolder/MySubFolder/MySubSubFolderMyFile/MyFile.txt
 fileHandle = open(filePath, 'r')  # r 表示读取
 data = fileHandle.read()  # 读入一个变量
 fileHandle.close()
+
 # 读取的文本现在存储在名为 data 的变量中
 ```
 
 以下是向文件写入文本的代码：
 
 ```
+
 # 要写入的文本包含在变量 textToWrite 中
 fileHandle = open(filePath, 'w')  # w 表示写入
 fileHandle.write(textToWrite)  # 从变量写出文本
@@ -188,8 +188,6 @@ exists = os.path.exists(filePath)  # 返回一个布尔值
 
 调用 `os.path.exists` 如果文件存在则返回 `True`，如果文件不存在则返回 `False`。
 
-
-
 ### OS 模块
 
 对于任何熟悉 UNIX 或希望编写等效于 shell 脚本（用于自动化）的人来说，`os` 模块都极其重要。`os` 模块允许你将许多 UNIX 命令作为 Python 语句来执行。以下是 `os` 模块允许你执行的部分操作：
@@ -214,7 +212,9 @@ exists = os.path.exists(filePath)  # 返回一个布尔值
 让我们先创建一个名为 `FileReadWrite.py` 的新 Python 源文件。我们将把以下代码放入其中：
 
 ```
+
 # FileReadWrite.py
+
 # 用于检查文件是否存在、从文件读取、向文件写入的函数
 import os
 def fileExists(filePath):
@@ -247,6 +247,7 @@ return data
 现在，我们将编写一些代码来使用这些函数。我们要编写的程序将获取一个示例字符串，将其写入文件，然后再读回来。在你粘贴到该文件中的三个函数之后，添加以下内容：
 
 ```
+
 # 之前从 FileReadWrite 粘贴的代码在此处
 DATA_FILE_PATH = 'TestData.txt'  # 文件路径作为常量
 stringToWriteOutToFile = 'abcdefghijkl'   # 内容可以是任何内容，这只是一个测试
@@ -290,8 +291,6 @@ value = random.randrange(0, 10)
 ```
 import FileReadWrite
 ```
-
-
 
 ### 注意
 
@@ -365,10 +364,13 @@ data = readFile('SomePathToAFileToRead')
 当我们认为方法能解决问题时，就将伪代码转换为真正的 Python 程序。我们将利用已构建的三个可重用函数：`fileExists`、`readFile` 和 `writeFile`。为清晰起见，我们使用一个常量来表示文件路径：
 
 ```
+
 # 递增测试
 from FileReadWrite import *
+
 # 这是一个常量——我们将全程使用的数据文件名
 DATA_FILE_PATH = 'CountData.txt'
+
 # 主程序——从文件读取，递增计数器，写入文件
 if not fileExists(DATA_FILE_PATH):
     # 未找到文件，这是第一次运行程序
@@ -425,8 +427,6 @@ else:
 
 你将作为编程挑战来编写游戏的第一个版本。
 
-
-
 ## 编程挑战 1
 
 构建一个简单的加法游戏。具体要求如下：
@@ -459,6 +459,7 @@ No, sorry, the correct answer was:   15
 你的代码应如下所示：
 
 ```
+
 # Adding game version 1
 import random
 firstNumber = random.randrange(0, 11)
@@ -519,9 +520,11 @@ Thanks for playing
 这是该挑战的解决方案：
 
 ```
+
 # Adding game version 2
 import random
 score = 0
+
 # Main loop
 while True:
 firstNumber = random.randrange(0, 11)
@@ -552,11 +555,14 @@ print('Thanks for playing')
 我将按如下方式展示此版本的代码，然后解释其中的改动：
 
 ```
+
 # Adding game version 3
+
 # Save only the score
 import random
 from FileReadWrite import *    # means import everything as though it were typed here
 DATA_FILE_PATH = 'GameData.txt'
+
 # Start up code
 if not fileExists(DATA_FILE_PATH):
 score = 0
@@ -565,6 +571,7 @@ else:
 score = readFile(DATA_FILE_PATH)
 score = int(score)
 print('Welcome back. Your saved score is:', score)
+
 # Main loop
 while True:
 firstNumber = random.randrange(0, 11)
@@ -616,8 +623,6 @@ from FileReadWrite import *
 *   正确回答的问题数量
 
 为了写入和读回多条信息，我们需要两个更多的内置函数：`split` 和 `join`。
-
-
 
 ## join 函数
 
@@ -692,11 +697,14 @@ Joe Schmoe,27,15,14
 以下是实现这些更改的最终版本代码。修改很大，但一切都应该是可以理解的：
 
 ```
+
 # 加法游戏版本 4
+
 # 保存大量数据
 import random
 from FileReadWrite import *    # 表示导入所有内容，就像在此处键入一样
 DATA_FILE_PATH = 'AddingGameData.txt'
+
 #  主程序从这里开始
 if not fileExists(DATA_FILE_PATH):
     userName = input('你一定是新用户，请输入你的名字：  ')
@@ -718,6 +726,7 @@ else:
     print('欢迎回来', userName, '很高兴再次见到你！ ')
     print('你当前的分数是： ', score)
     print()
+
 # 主循环
 while True:
     firstNumber = random.randrange(0, 11)
@@ -741,7 +750,9 @@ while True:
 print('感谢游玩')
 print()
 print('你尝试了', nProblems, '个问题，正确回答了', nCorrect)
+
 # 创建一个包含用户名、用户分数、nProblems、nCorrect 的列表，然后
+
 # 使用 join 从该列表创建一个字符串
 dataList = [userName, str(score), str(nProblems), str(nCorrect)]
 outputText = ','.join(dataList)
@@ -762,14 +773,14 @@ writeFile(DATA_FILE_PATH, outputText)
 
 尽管这个程序被设置为写出和读入四条数据，但你可以使用相同的技术写出任意数量的数据，并在以后读回它们。
 
-
-
 ## 逐行写入和读取文件
 
 在目前开发的代码中，你已经了解了如何从单个变量写入文本文件，或如何将文本文件读取到单个变量中。但有时我们希望逐行向文件写入数据，或逐行从文件读取数据。以下是五个需要添加到之前 `FileReadWrite.py` 文件底部的小函数。这些附加函数使我们能够以这种方式写入和读取文件：
 
 ```
+
 #   (之前的 fileExists、writeFile、readFile 代码)
+
 #
 #  用于打开文件、逐行写入和读取以及关闭文件的函数
 def openFileForWriting(filePath):
@@ -815,6 +826,7 @@ from FileReadWrite import *
 让我们看一个如何使用这些新函数的示例。在下面的代码中，我们将向名为 `MultiLineData.txt` 的文件写入三行文本。`FileReadWrite.py` 文件必须与我们的源文件位于同一文件夹中，因为它会被导入到源文件中：
 
 ```
+
 # 向文件写入多行文本
 from FileReadWrite import *
 DATA_FILE_PATH = 'MultiLineData.txt'
@@ -823,6 +835,7 @@ data1 = '这里是一些字符串数据'
 writeALine(myFileHandle, data1)
 data2 = '这里是第二行字符串数据'
 writeALine(myFileHandle, data2)
+
 # 可以添加一些代码将多个数据片段拼接成一个字符串
 data3 = '123,乔·施莫,123.45,0'
 writeALine(myFileHandle, data3)
@@ -846,6 +859,7 @@ closeFile(myFileHandle)
 要读取之前写入 `MultiLineData.txt` 文件的数据，我们可以编写如下程序：
 
 ```
+
 # 读取多行文本
 DATA_FILE_PATH = 'MultiLineData.txt'
 myFileHandle = openFileForReading(DATA_FILE_PATH)
@@ -855,6 +869,7 @@ data2 = readALine(myFileHandle)
 print(data2)
 data3 = readALine(myFileHandle)
 print(data3)
+
 # 可以添加代码将 data3 拆分成多个不同的数据片段
 closeFile(myFileHandle)
 ```
@@ -926,17 +941,18 @@ snorkel
 
 以下是多项选择测试程序的代码：
 
-
-
 ```
+
 # 多项选择题测试
 import random
 from FileReadWrite import *
 FILE_PATH = 'MultipleChoiceQuestions.txt'
 LETTERS_LIST = ['a', 'b', 'c', 'd']
+
 # 打开文件进行读取，读取标题行
 fileHandle = openFileForReading(FILE_PATH)
 titleText = readALine(fileHandle)
+
 # 确定题目数量
 nQuestions = readALine(fileHandle)
 nQuestions = int(nQuestions)
@@ -949,6 +965,7 @@ print()
 print("我们开始吧……")
 print()
 score = 0
+
 # 每次循环处理一道题
 for questionNumber in range(0, nQuestions):
 questionText = readALine(fileHandle)  # 读取一道题的题干
@@ -959,6 +976,7 @@ answers.append(thisAnswer)
 correctAnswer = answers[0]  # 保存正确答案
 random.shuffle(answers)  # 随机打乱 4 个选项
 indexOfCorrectAnswer = answers.index(correctAnswer) # 查找正确答案所在位置
+
 # 展示题目和四个随机排序的选项
 print
 print(str(questionNumber + 1) +'. ' + questionText) # 提问
@@ -968,6 +986,7 @@ thisAnswer = answers[index]
 thisAnswerLine = “ + thisLetter  + ')  ' + thisAnswer
 print(thisAnswerLine)
 print
+
 # 确保用户输入有效的字母选项
 while True:
 userAnswer = input('请输入你的答案（a, b, c, d）：')
@@ -976,9 +995,12 @@ if userAnswer in LETTERS_LIST:  # 有效答案
 break
 else:  # 无效答案
 print('请输入 a, b, c 或 d')
+
 # 查找用户答案对应的索引
+
 # 以下将 a 映射为 0，b 映射为 1，c 映射为 2，d 映射为 3
 indexOfUsersAnswer = LETTERS_LIST.index(userAnswer)
+
 # 给出反馈
 if indexOfCorrectAnswer == indexOfUsersAnswer:
 score = score + 1
@@ -989,6 +1011,7 @@ correctLetter = LETTERS_LIST[indexOfCorrectAnswer]
 print('正确答案是：', correctLetter + ')  ' + correctAnswer)
 print()
 print('你的得分是：', score)
+
 # 完成，显示正确率并关闭文件
 pctCorrect = (score * 100.)/ nQuestions
 print()
@@ -1054,8 +1077,6 @@ d)  我
 当你编写一个导入 `FileReadWrite.py` 的程序时，Python 会在 `__pycache__` 文件夹中查找 `FileReadWrite.pyc`。如果该文件夹中不存在该文件，Python 会读取你的 `FileReadWrite.py`，编译它，并生成该文件的字节码版本：`FileReadWrite.pyc`。然后它就会使用该文件的字节码版本。
 
 现在应该更清楚了：当你编写 `import` 语句时，你只需指定模块名称（例如 `FileReadWrite`），而无需包含文件扩展名。
-
-
 
 ## 总结
 

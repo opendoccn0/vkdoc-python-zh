@@ -44,8 +44,6 @@
 
 *   编程挑战
 
-
-
 ## 用户视角下的游戏
 
 与其从代码开始，不如先展示程序在用户眼中的运行效果：
@@ -195,19 +193,19 @@ while looping:
 
 ![images/371269_2_En_6_Figa_HTML.jpg](img/371269_2_En_6_Figa_HTML.jpg)
 
-
-
 ## 真实程序中的第一个循环
 
 让我们用循环来构建一个简单的程序。该程序会向用户询问一个目标数字。程序的目标是计算从 1 到该目标数字的所有数字之和。例如，如果用户输入 4，那么我们需要计算 1 + 2 + 3 + 4，并报告结果为 10：
 
 ```
+
 # 将 1 到目标数字之间的所有数字相加
 target = input('请输入一个目标数字：')
 target = int(target)
 total = 0
 nextNumberToAddIn = 1
 while nextNumberToAddIn <= target:
+
 # 加入下一个值
 total = total + nextNumberToAddIn  # 加入下一个数字
 print('已加入：', nextNumberToAddIn, '当前总和为：', total)
@@ -296,13 +294,16 @@ counter -= 1
 有几种方法可以实现这一点，但一种简单的方法是将程序的核心部分放在一个函数中。然后我们构建一个循环。在循环体中，我们调用该函数，并在循环结束时询问用户是否想再次运行。代码如下：
 
 ```
+
 # 计算总和 - 重复执行
 def calculateSum(target):
 total = 0
 nextNumberToAddIn = 1
 while nextNumberToAddIn <= target:
+
 # 加入下一个值
 total = total + nextNumberToAddIn
+
 # 递增
 nextNumberToAddIn = nextNumberToAddIn + 1
 return total
@@ -332,8 +333,6 @@ print('好的，再见')
 ```
 
 这个版本允许用户循环恰好运行三次，而无需询问用户是否想再次运行。请注意，进行此更改后，函数内部无需任何修改。
-
-
 
 ## Python 的内置包
 
@@ -405,8 +404,10 @@ random.randrange(<低端值>, <高端值>)
 以下是一些示例：
 
 ```
+
 # 1 到 10 之间的随机数
 aRandomNumber = random.randrange(1, 11)
+
 # 1 到 52 之间的随机数，用于从一副牌中选一张牌号
 anotherRandomNumber = random.randrange(1, 53)
 ```
@@ -416,6 +417,7 @@ anotherRandomNumber = random.randrange(1, 53)
 作为另一种语法，你可以只用一个参数调用 `randrange`：即“直到但不包括”的高端值。如果你只用一个参数进行调用，`randrange` 会假定范围的低端值为零：
 
 ```
+
 # 0 到 8 之间的随机数
 myRandomNumber = random.randrange(9)  # 等同于 random.randrange(0, 8)
 ```
@@ -425,6 +427,7 @@ myRandomNumber = random.randrange(9)  # 等同于 random.randrange(0, 8)
 现在是时候看一个使用随机数的好示例程序了。我们将模拟抛硬币若干次。程序会在一个循环中运行。每次循环，我们随机生成一个 0 或 1。然后进行映射。也就是说，如果我们随机得到 0，就表示反面。如果得到 1，就表示正面。循环结束后，我们报告结果：
 
 ```
+
 # 抛硬币程序
 import random
 nFlips = 0  # 用于统计抛掷次数
@@ -433,10 +436,13 @@ nHeads = 0  # 用于统计出现正面的次数
 maxFlips = input('你想抛多少次？ ')
 maxFlips = int(maxFlips)
 while nFlips < maxFlips:
+
 # 随机选择 0 或 1，因为抛硬币只能得到两种结果之一
 #（正面或反面）
 zeroOrOne = random.randrange(0, 2)
+
 # 如果得到 0，就认为是正面
+
 # 如果得到 1，就认为是反面
 if zeroOrOne == 0:
 nTails = nTails + 1
@@ -448,8 +454,6 @@ print('在', nFlips, '次抛硬币中，我们得到了：', nHeads, '次正面�
 ```
 
 注意，我们并没有直接随机选择正面或反面。我们是从一个涵盖所有可能结果的范围内随机选取，然后将数字结果映射到我们想要的结果上。在这个例子中，只有两种可能的结果，所以我们得到 0 或 1 的随机值，将 0 映射为反面，1 映射为正面。
-
-
 
 ## 随机数的其他应用示例
 
@@ -552,15 +556,15 @@ print('Finished')
 
 这种使用 `while True` 语句编写无限循环，并在找到退出条件时使用 `break` 退出循环的通用技术，极其有效且清晰。我编写的大部分循环都采用这种方式。
 
-
-
 ## 询问用户是否想重复：空字符串
 
 我们即将构建“猜数字”游戏。在游戏的演示版本中，你可能已经注意到，一旦一轮游戏结束（因为用户猜对了或用完了猜测次数），程序会询问用户是否想再玩一次。现在我们已经学会了构建这种带重复功能游戏所需的所有语句。例如，我们可以这样构建游戏循环：
 
 ```
 while True:
+
 # 执行各种操作，例如，玩一轮游戏
+
 # 现在询问用户是否想再来一次
 goAgain = input('按回车键退出，或输入其他任意内容继续：')
 if goAgain == "":  # 检查是否没有输入
@@ -606,25 +610,36 @@ print '游戏结束'
 对于这个程序，我们将从只编写用户猜测和比较逻辑代码开始。构建和测试包含随机化的程序可能很困难，因为代码每次运行时通常会走不同的分支。因此，为了开始构建我们的程序，让我们先硬编码一个目标数字 10。稍后，我们将修改代码以随机选择目标数字：
 
 ```
+
 # 猜数字 (版本 1)
+
 # 显示介绍
+
 # 选择随机目标
 target = 10     # 从一个已知值开始
+
 # 初始化猜测计数器
+
 # 无限循环
+
 # 询问用户进行猜测
 userGuess = input('猜一个数字：')
 userGuess = int(userGuess)
+
 # 增加猜测计数器
+
 # 如果用户猜对了，恭喜用户，游戏结束
 if userGuess == target:
 print('你猜对了！')
+
 # 如果用户猜得太低，告知用户
 elif userGuess < target:
 print('你猜的数字太低了。')
+
 # 如果用户猜得太高，告知用户
 else:
 print('你猜的数字太高了。')
+
 # 如果达到最大猜测次数，告知正确答案，游戏结束
 ```
 
@@ -649,38 +664,47 @@ print('你猜的数字太高了。')
 接下来，我们将添加代码来跟踪猜测次数，并允许用户进行多次猜测：
 
 ```
+
 # 猜数字 (版本 2)
+
 # 显示介绍
+
 # 选择随机目标
 target = 10     # 从一个已知值开始
+
 # 初始化猜测计数器
 guessCounter = 0
+
 # 无限循环
 while True:
+
 # 询问用户进行猜测
 userGuess = input('猜一个数字：')
 userGuess = int(userGuess)
+
 # 增加猜测计数器
 guessCounter = guessCounter + 1
+
 # 如果用户猜对了，恭喜用户，游戏结束
 if userGuess == target:
 print('你猜对了！')
 print('你只用了', guessCounter, '次就猜中了。')
 break
+
 # 如果用户猜得太低，告知用户
 elif userGuess < target:
 print('你猜的数字太低了。')
+
 # 如果用户猜得太高，告知用户
 else:
 print('你猜的数字太高了。')
+
 # 如果达到最大猜测次数，告知正确答案，游戏结束
 if guessCounter == 5:
 print('抱歉，你在 5 次猜测内没有猜中')
 print('数字是：', target)
 print('感谢游玩。')
 ```
-
-
 
 在这个版本中，我们通过引入一个新变量 `guessCounter` 来记录猜测次数。我们在顶部将其初始化为零。接着，我们添加了一个 `while True` 循环，以便用户可以进行多次猜测。然后，我们将下面的所有行缩进，使它们成为循环体。IDLE 提供了一种快捷方式，可以一次性完成此操作。首先，选中若干行代码（通过点击并拖动，或点击后按住 Shift 键再点击）。选中高亮后，点击“格式”菜单。第一个选项是“缩进区域”，其快捷键为 Control+]（Windows）或 Command+]（Mac）。从菜单中选择此选项或按下相应的快捷键，即可将所有选中的行缩进一个层级。请注意，下一个选项“格式 ➤ 取消缩进区域”则会将所有选中的代码向相反方向移动。
 
@@ -724,36 +748,47 @@ print('感谢游玩。')
 现在核心代码似乎运行良好，我们最后将添加随机化代码。我们还将通过构建介绍部分来完成程序，并添加一些常量使其更灵活：
 
 ```
+
 # 猜数字游戏（版本 3）
 import random
 MAX_GUESSES = 5  # 允许的最大猜测次数
 MAX_RANGE = 20 # 可能的最高数字
+
 # 显示介绍
 print('欢迎来到我的猜数字程序。')
 print('猜一个介于 1 到', MAX_RANGE, '之间的数字')
 print('你将有', MAX_GUESSES, '次猜测机会。')
+
 # 选择随机目标
 target = random.randrange(1, MAX_RANGE + 1)
+
 # 初始化猜测计数器
 guessCounter = 0
+
 # 无限循环
 while True:
+
 # 请用户输入一个猜测
 userGuess = input('猜一个数字：')
 userGuess = int(userGuess)
+
 # 递增猜测计数器
 guessCounter = guessCounter + 1
+
 # 如果用户猜对了，祝贺用户，游戏结束
 if userGuess == target:
 print('你猜对了！')
 print('你只用了', guessCounter, '次就猜中了。')
 break
+
 # 如果用户猜的数字太低，告知用户
 elif userGuess < target:
 print('你猜的数字太低了。')
+
 # 如果用户猜的数字太高，告知用户
 else:
 print('你猜的数字太高了。')
+
 # 如果达到最大猜测次数，告知正确答案，游戏结束
 if guessCounter == MAX_GUESSES:
 print('抱歉，你在', MAX_GUESSES, '次猜测内没有猜中。')
@@ -791,6 +826,7 @@ print('感谢游玩。')
 有两种可能的实现方式。如果游戏足够简单，你可以在一个循环内构建另一个循环。以下是伪代码：
 
 ```
+
 #
 多局游戏循环
 玩当前游戏的多个回合
@@ -805,42 +841,54 @@ print('感谢游玩。')
 让我们构建第二个版本。我们将所有处理一回合的代码移到一个名为 `playOneRound` 的函数中：
 
 ```
+
 # 猜数字游戏（版本 4）
 import random
 MAX_GUESSES = 5  # 允许的最大猜测次数
 MAX_RANGE = 20 # 可能的最高数字
+
 # 显示介绍
 print('欢迎来到我的猜数字程序。')
 print('猜一个介于 1 到', MAX_RANGE, '之间的数字')
 print('你将有', MAX_GUESSES, '次猜测机会。')
 def playOneRound():
+
 # 选择随机目标
 target = random.randrange(1, MAX_RANGE + 1)
+
 # 初始化猜测计数器
 guessCounter = 0
+
 # 无限循环
 while True:
+
 # 请用户输入一个猜测
 userGuess = input('猜一个数字：')
 userGuess = int(userGuess)
+
 # 递增猜测计数器
 guessCounter = guessCounter + 1
+
 # 如果用户猜对了，祝贺用户，游戏结束
 if userGuess == target:
 print('你猜对了！')
 print('你只用了', guessCounter, '次就猜中了。')
 break
+
 # 如果用户猜的数字太低，告知用户
 elif userGuess < target:
 print('你猜的数字太低了。')
+
 # 如果用户猜的数字太高，告知用户
 else:
 print('你猜的数字太高了。')
+
 # 如果达到最大猜测次数，告知正确答案，游戏结束
 if guessCounter == MAX_GUESSES:
 print('抱歉，你在', MAX_GUESSES, '次猜测内没有猜中。')
 print('数字是：', target)
 break
+
 # 主代码
 while True:
 playOneRound()  # 调用函数来玩一局游戏
@@ -851,8 +899,6 @@ print('感谢游玩。')
 ```
 
 我们已经将玩一局游戏的所有代码移到了一个函数内部（使用“格式 ➤ 缩进区域”来缩进所有这些代码）。然后我们构建了主代码，它由一个循环组成，该循环调用函数来玩一局游戏，并询问用户是否想再玩一次。这种方法生成的代码非常简单清晰。
-
-
 
 ## 使用 try/except 进行错误检测
 
@@ -929,47 +975,60 @@ print 'Finished'
 添加 `try/except` 块后，将能够检测并修正潜在的用户错误：
 
 ```
+
 # 猜数字（版本 5 - 最终版）
 import random
 MAX_GUESSES = 5  # 允许的最大猜测次数
 MAX_RANGE = 20 # 最大可能数字
+
 # 显示介绍
 print 'Welcome to my Guess the Number program.'
 print 'Guess my number between 1 and', MAX_RANGE
 print 'You will have', MAX_GUESSES, 'guesses.'
 def playOneRound():
+
 # 选择随机目标
 target = random.randrange(1, MAX_RANGE + 1)
+
 # 初始化猜测计数器
 guessCounter = 0
+
 # 无限循环
 while True:
+
 # 要求用户进行猜测
 userGuess = input('Take a guess: ')
+
 # 检查潜在错误
 try:
 userGuess = int(userGuess)
 except:
 print 'Hey, that was NOT an integer!'
 continue  # 将控制权转移回 while
+
 # 增加猜测计数器
 guessCounter = guessCounter + 1
+
 # 如果用户猜对了，祝贺用户，游戏结束
 if userGuess == target:
 print 'You got it!'
 print 'It only took you', guessCounter, 'guess(es).'
 break
+
 # 如果用户猜得太低，告知用户
 elif userGuess < target:
 print 'Your guess was too low.'
+
 # 如果用户猜得太高，告知用户
 else:
 print 'Your guess was too high.'
+
 # 如果达到最大猜测次数，告知正确答案，游戏结束
 if guessCounter == MAX_GUESSES:
 print 'Sorry, you did not get it in', MAX_GUESSES, 'guesses.'
 print 'The number was:', target
 break
+
 # 主代码
 while True:
 playOneRound()  # 调用函数进行一轮游戏
@@ -994,6 +1053,7 @@ number = int(number)
 except:
 print('That is not an integer, please try again.')
 continue
+
 # 一切正常
 return number
 def getFloatFromUser(prompt):
@@ -1004,6 +1064,7 @@ number = float(number)
 except:
 print('That is not a float, please try again.')
 continue
+
 # 一切正常
 return number
 myInteger = getIntegerFromUser('Please enter an integer: ')
@@ -1013,8 +1074,6 @@ print(myFloat)
 ```
 
 这两个函数几乎完全相同。唯一的区别在于：第一个函数用于要求用户输入整数，第二个函数则期望输入浮点数。你可以调用任一函数，并传入一个提示字符串，其中包含你希望用于要求用户输入数字的任何措辞。该函数会启动一个循环，只要用户*未*输入有效数字，就会持续循环。在循环内部，我们展示调用者传入的提示字符串。然后，我们有一个 `try` 块，在其中尝试将用户的字符串转换为数字。如果转换失败，控制权会转移到 `except` 块。在那里，我们输出错误信息，然后执行 `continue` 语句。这会将控制权交还给 `while` 语句，从而重新开始循环。
-
-
 
 ## 编程挑战
 
@@ -1027,6 +1086,7 @@ print(myFloat)
 以下是解决方案：
 
 ```
+
 # 要求用户输入一个给定范围内的整数
 def getIntegerInRange(prompt, lowEnd, includedHighEnd):
     while True:

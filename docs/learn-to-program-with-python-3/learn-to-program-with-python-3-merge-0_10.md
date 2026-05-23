@@ -68,8 +68,6 @@
 
 让我们记住我们刚刚做了什么，并将其与 Python 的世界联系起来。
 
-
-
 ## 伪装成浏览器
 
 在 Python 中，我们可以编写一个程序，使其有效地伪装成浏览器。也就是说，我们可以编写一个 Python 程序来发起相同的请求，而不是由浏览器向纳斯达克（或其他类似网站）发送请求获取信息。响应——所有 HTML 文本——将返回给我们的程序，我们可以将所有文本保存到一个变量中。但与浏览器渲染整个页面不同，我们只需查找我们想要的具体信息：股票价格。
@@ -149,8 +147,6 @@ http://?=&= 等等。
 
 最后一条信息是一个称为 API 密钥的标识符。
 
-
-
 ## API 密钥
 
 通过 API 提供数据的公司（及政府机构）通常会向使用其丰富 API 的程序员免费提供数据。但为了防止过度使用和/或潜在的恶意意图，组织通常要求你从他们那里获取一个识别密钥。*API 密钥*是一个唯一的字符串，用于标识你是发起请求的代码所属的个人。API 密钥通常通过填写在线表单免费获取。一旦获得 API 密钥，你需要在所有向该公司发起的 API 查询中使用它。如果你打算构建商业程序，或计划大量使用他们的 API，你可能需要向公司支付使用 API 密钥的费用。
@@ -204,6 +200,7 @@ http://?=&= 等等。
 以下是我们完整的程序，用于发起请求、获取响应并提取价格信息，该程序基于用户输入的任何股票代码：
 
 ```
+
 # Getting a stock quote
 import urllib.request
 API_KEY = 'xxxxx'  ##  
@@ -213,18 +210,23 @@ ending = '&apikey=' + API_KEY
 fullURL = baseURL + symbol + ending
 print()
 print('Sending URL:', fullURL)
+
 # open the URL
 connection = urllib.request.urlopen(fullURL)
+
 # read and convert bytes to a string
 responseString = connection.read().decode()
 print('Response is: ', responseString)
+
 # Look for a prefix in the response
 prefixString = '"2\. price": "'
+
 # do a little math to figure out the start and end index of the real price:
 prefixStringPosition = responseString.index(prefixString)
 prefixStringLength = len(prefixString)
 start = prefixStringPosition + prefixStringLength
 end = responseString.index('"', start)
+
 # extract the price using a slice, and return it
 price = responseString[start:end]
 return price
@@ -247,8 +249,6 @@ print('OK bye')
 ### 警告
 
 API 存在被滥用的可能性。如果你每小时对某个 API 的调用次数过多，或者调用速度过快，你可能会被禁止进行此类调用。拥有 API 的网站所有者通常会在一定时间范围内对允许的调用次数进行*限流*。请不要用你的代码滥用 API。
-
-
 
 ## 获取天气信息的示例程序
 
@@ -276,28 +276,34 @@ US
 
 ```
 import urllib.request
+
 # API 文档来自：http://openweathermap.org/API
+
 # 示例，尝试：api.openweathermap.org/data/2.5/weather?q=Phoenix&mode=xml&APPID=xxxxx
 API_KEY = 'xxxxx'  ##  <- 将 xxxxx 替换为你的 API 密钥
 def getInfo(city):
 URL = 'http://api.openweathermap.org/data/2.5/weather?q=' + city + '&mode=xml'+ '&APPID=' + API_KEY
 print("URL 请求是：" + URL)
 print()
+
 # 发起请求并将响应保存为字符串。
 connection = urllib.request.urlopen(URL)
 responseString = connection.read().decode()
 print(responseString)
 print()
 prefixString = '<temperature value="'
+
 # 做一些简单的数学计算来确定温度的起始和结束索引：
 prefixStringLength = len(prefixString)
 prefixStringPos = responseString.index(prefixString)
 start = prefixStringPos + prefixStringLength
 end = responseString.index('"', start)
+
 # 提取温度并返回
 degreesK = responseString[start : end]  # 这是开尔文度
 degreesK = float(degreesK)
 return degreesK
+
 # 从开尔文度转换为华氏度
 def convertKToF(degreesK):
 degreesF = (1.8 * (degreesK - 273.)) + 32
@@ -307,6 +313,7 @@ city = input('你想查询哪个城市的温度？ ')
 if city == “:
 break
 tempK = getInfo(city)
+
 # 从开尔文度转换为华氏度
 tempF = convertKToF(tempK)
 print(tempF)
@@ -322,8 +329,6 @@ print('再见')
 你想查询哪个城市的温度？ Boston
 38.714000000000034
 ```
-
-
 
 ## URL 编码
 

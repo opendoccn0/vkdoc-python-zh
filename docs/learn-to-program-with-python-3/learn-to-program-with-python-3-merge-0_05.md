@@ -114,8 +114,6 @@ getNewAuthor()
 
 请注意，所有在布尔表达式为 `True` 时执行的代码都是缩进的。这与我们使用 `def` 语句创建函数时发生的情况完全相同。当你输入一个 `if` 语句（以冒号结尾）时，IDLE 会自动缩进你随后输入的任何行。当你完成输入应在布尔表达式求值为 `True` 时执行的行后，按 Backspace 键（Windows）或 Delete 键（Mac）将光标移回匹配的 `if` 语句的缩进级别。
 
-
-
 ## 比较运算符
 
 需要注意的是，在进行相等性比较时，Python 要求使用两个等号（`==`），这通常被称为*比较运算符*。在朗读代码时，这个运算符读作“等于等于”——例如，“如果 `myVariable` 等于等于 5……”。请记住，单个等号（=）被称为*赋值运算符*。如果你尝试在 `if` 语句中使用单个等号，Python 会报错。示例如下：
@@ -190,9 +188,11 @@ print('OK, here we go.')
 当 `if` 语句中的布尔表达式求值为 `True` 时，缩进的代码块会运行。但缩进的代码块可以包含另一个 `if` 语句。如果缩进的 `if` 语句中的布尔表达式也求值为 `True`，那么与该 `if` 语句关联的缩进代码块就会运行。例如：
 
 ```
+
 # 在加油站购物
 totalGasPurchase = priceOfGas * nGallons
 amountLeftOver = startingAmountOfMoney – totalGasPurchase
+
 # 看看我们是否有足够的钱买一张强力球彩票
 if amountLeftOver > 2:
 feeling = evaluateEmotions()
@@ -202,8 +202,6 @@ amountLeftOver = amountLeftOver - 2
 ```
 
 在这个示例中，我们计算在加油站购买汽油的花费。支付汽油费用后，第一个 `if` 语句检查我们是否还剩超过两美元。如果是，则运行缩进的代码块。在该代码块中，我们调用一个函数来确定我们的整体情绪状态。然后我们使用一个嵌套的 `if` 语句来询问另一个问题：我们是否感到幸运。如果是，则运行与该 `if` 语句关联的缩进代码块。我们调用一个函数来购买一张强力球彩票，并调整我们剩余的钱数。你可以根据需要多次嵌套 `if` 语句。然而，过多的嵌套会使代码难以阅读。
-
-
 
 ## else 语句
 
@@ -229,6 +227,7 @@ else:   # 注意这里也有冒号
 下面是一个简单的例子。假设我们正在构建一个数学游戏，并提出了一个问题：*4 后面的整数是什么？* 显而易见的正确答案是 5。以下展示了如何使用 `if/else` 来评估用户的回答：
 
 ```
+
 # 假设问题的正确答案是 5
 if answerToQuestion == 5:
     print('答对了')
@@ -309,6 +308,7 @@ def createHeader(fullName, gender):
         title = 'Ms.'
     header = 'Dear ' + title + ' ' + fullName + ','  # 使用字符串拼接
     return header
+
 # 对函数进行几次测试调用
 print(createHeader('Joe Smith', 'm'))
 print(createHeader('Susan Jones', 'f'))
@@ -324,8 +324,6 @@ Dear Mr. Henry Jones,
 ```
 
 在这个程序中，传入性别为 `'m'` 的调用会返回包含 `Mr.` 的标题行，而传入性别为 `'f'` 的调用会返回包含 `Ms.` 的字符串。
-
-
 
 ## elif 语句
 
@@ -350,6 +348,7 @@ elif <条件>:
     <代码块>
 elif <条件>:
     <代码块>
+
 # 根据需要添加任意多个 elif ...
 else:
     <代码块>
@@ -429,6 +428,7 @@ Put on shorts
 下面是一个使用 `if/elif/else` 语句的实际例子。教师通常使用 0 到 100 的数字量表来给考试、项目和家庭作业评分。在学期末，最终的评分数字需要转换为字母等级。以下是一个可用于进行此转换的示例函数：
 
 ```
+
 # 将数字分数转换为字母等级：
 def letterGrade(score):
     if score >= 90:
@@ -458,8 +458,6 @@ print(letterGrade(95))  # 在一行语句中调用并打印
 
 在尝试构建或修复某些东西之前，先思考一下方法总是一个好主意，然后再开始实际工作。这在计算机编程中尤其如此，并且有一个专门的词与之相关：*算法*。
 
-
-
 ### 定义
 
  *算法*是解决问题的一系列步骤。
@@ -476,7 +474,9 @@ print(letterGrade(95))  # 在一行语句中调用并打印
 就是这样。这是一个非常简单的算法。现在，让我们将其转化为代码。编写这些小程序的通用方法是先构建一个函数来完成核心工作，然后构建多个对该函数的调用，传入测试数据以测试函数的所有路径。以下是实现绝对值的代码：
 
 ```
+
 # 绝对值程序
+
 # 生成数字绝对值的函数
 def absoluteValue(valueIn):
     if valueIn >= 0 :
@@ -484,6 +484,7 @@ def absoluteValue(valueIn):
     else:  # 必为负数，乘以负一得到正值
         valueOut = -1 * valueIn
     return valueOut
+
 # 测试用例
 result = absoluteValue(10.5)
 print('10.5 的绝对值是', result)
@@ -503,7 +504,9 @@ print('-8 的绝对值是', result)
 为了扩展主代码，我们可以添加一个交互式组件。也就是说，我们可以要求用户输入一个数字，在调用函数时使用该数字，并打印结果。以下是在主代码末尾添加此功能的修改版本：
 
 ```
+
 # 绝对值程序
+
 # 生成数字绝对值的函数
 def absoluteValue(valueIn):
     if valueIn >= 0 :
@@ -511,14 +514,17 @@ def absoluteValue(valueIn):
     else:
         valueOut = -1 * valueIn
     return valueOut
+
 # 测试用例
 result = absoluteValue(10.5)
 print('10.5 的绝对值是', result)
 result = absoluteValue(-8)
 print('-8 的绝对值是', result)
+
 # 获取用户输入并转换为浮点数
 userNumber = input('请输入一个数字：')
 userNumber = float(userNumber)
+
 # 使用用户输入的数字调用函数并打印结果
 result = absoluteValue(userNumber)
 print(userNumber, '的绝对值是', result)
@@ -572,8 +578,11 @@ xxx is zero
 `negativePositiveZero` 函数的算法很简单。比较数字是否小于零；如果不是，则比较是否大于零；如果不是，则默认它必须为零。以下是实现代码：
 
 ```
+
 # 判断一个数字是负数、正数还是零
+
 # 判断负数、正数或零的函数
+
 # 返回相应的字符串
 def negativePositiveZero(value):
     if value < 0.0:
@@ -583,6 +592,7 @@ def negativePositiveZero(value):
     else:   # 不是负数，不是正数，必为零
         answer = 'zero'
     return answer
+
 # 测试用例
 result = negativePositiveZero(-25.7)
 print('-25.7 is', result)
@@ -590,6 +600,7 @@ result = negativePositiveZero(0.0)
 print('0.0 is', result)
 result = negativePositiveZero(123.45)
 print('123.45 is', result)
+
 # 获取用户输入并调用函数。
 userValue = input('请输入一个数字：')
 userValue = float(userValue)
@@ -598,8 +609,6 @@ print(userValue, 'is', userResult)
 ```
 
 为了编写算法，使用 `if/elif/else`，其中 `if` 和 `elif` 分别比较负数和正数，留下默认情况为零。每次测试后，适当设置一个变量，并在函数末尾返回该变量的值。
-
-
 
 ### isSquare
 
@@ -629,7 +638,9 @@ xxx 和 yyy 不代表一个正方形
 该函数的算法很简单。如果两个数字（长度和宽度）相等，则它们代表一个正方形。如果不相等，则这两个数字不代表正方形：
 
 ```
+
 # 判断两个数字是否代表一个正方形
+
 # 函数用于判断长度和宽度是否代表一个正方形
 def isSquare(length, width):
     if length == width:
@@ -669,7 +680,9 @@ else:
 然而，请注意，报告每次函数调用结果的代码有很多重复。每当你看到这种重复时，通常可以构建另一个函数来消除它。以下是对之前代码的轻微重写，以消除冗余：
 
 ```
+
 # 判断两个数字是否代表一个正方形
+
 # 函数用于判断长度和宽度是否代表一个正方形
 def isSquare(length, width):
     if length == width:
@@ -732,7 +745,9 @@ xxx 是奇数
 那么问题就变成了如何在 Python 中实现“能被 2 整除”。还记得模运算符——百分号（%）吗？模运算符给出除法的余数。如果我们取一个数并对它使用模 2，我们可以得到除以 2 后的余数。如果余数为 0，那么原始数能被 2 整除——因此它是偶数。否则，余数必定是 1，原始数是奇数：
 
 ```
+
 # 判断一个给定的整数是偶数还是奇数：
+
 # 函数用于判断一个数是偶数还是奇数
 def isEven(valueIn):
     remainder = valueIn % 2
@@ -760,8 +775,6 @@ printEvenOrOdd(userNumber)
 ```
 
 模运算符使我们能够构建非常简洁的代码。我们使用一个中间函数来调用 `isEven` 函数并打印结果。
-
-
 
 ### isRectangle
 
@@ -791,8 +804,11 @@ printEvenOrOdd(userNumber)
 该函数的算法如下：如果左边等于右边，并且上边等于下边，那么它就是一个矩形；否则，这些数字不能构成一个矩形：
 
 ```
+
 # 判断四条边长是否构成一个矩形：
+
 # 函数用于判断四条边是否构成一个矩形
+
 # 如果左边等于右边，并且上边等于下边，则为矩形
 def isRectangle(left, top, right, bottom):
     if left == right:
@@ -842,11 +858,14 @@ if not open:
     # 已关闭
 if not broken:
     # 正常工作
+
 # 以下是在 if 语句中的典型用法
 if not(width == length):
     # 不是正方形
+
 # 可以在赋值语句中使用它：
 alive = not dead
+
 # 使用 not 来反转函数的输出：
 isOdd = not isEven(value)
 ```
@@ -873,6 +892,7 @@ if (location == '汉堡餐厅') and (nDollars > 4):
     # 可以买一个汉堡和薯条
 if (x >= 5) and (x <= 10):
     # x 在 5 到 10 之间
+
 # 假设三个布尔变量都已适当设置
 if learningPython and studyingHard and workingThroughExamples:
     # 可以成为一名专业的 Python 程序员
@@ -912,20 +932,22 @@ def isRect(left, top, right, bottom):
         return False
 ```
 
-
-
 ## 逻辑或运算符
 
 `or` 运算符同样适用于两个布尔值，并且允许你在单个 `if` 语句中进行多次比较。如果 `or` 运算符的*任意*一侧求值为 `True`，则 `if` 语句后面缩进的代码块将会执行。以下是一些示例：
 
 ```
 if (nDollars > 4) or dateIsPaying:
+
 # 可以买圣代冰淇淋
 if (studyingHoursPerDay > 4) or payOffTeacherForGoodGrade:
+
 # 你会在课堂上表现出色（开玩笑！）
 if (userCommand == 'q') or (userCommand == 'quit'):
+
 # 退出程序
 if (age > 65) or disabled:
+
 # 可以获得政府福利
 ```
 
@@ -954,6 +976,7 @@ Python 使用英文单词作为逻辑运算符 `and`、`or` 和 `not`，而其�
 
 ```
 if not inJail and cash >= 1000000 or haveHighPayingJob and downPayment >= 90000:
+
 # 可以在硅谷买房
 ```
 
@@ -963,6 +986,7 @@ if not inJail and cash >= 1000000 or haveHighPayingJob and downPayment >= 90000:
 
 ```
 if not(inJail) and ((cash >= 1000000) or (haveHighPayingJob and (downPayment >= 90000)):
+
 # 可以在硅谷买房
 ```
 
@@ -983,6 +1007,7 @@ adultFemale = False
 
 ```
 if adultFemale == True:
+
 # 给出一些特殊的评论/建议
 ```
 
@@ -990,12 +1015,11 @@ if adultFemale == True:
 
 ```
 if adultFemale:
+
 # 给出一些特殊的评论/建议
 ```
 
 第一种形式——将布尔值与 `True` 比较——并没有错。如果这样写对你来说更清晰，请随意使用。但随着你对布尔值的运用越来越熟练，你会认识到第二种方法，即仅使用布尔值本身，更为简单。
-
-
 
 ## 运费计算程序
 
@@ -1017,13 +1041,17 @@ if adultFemale:
 
 ```
 NOT_YET = 'We don't ship there yet'
+
 #  根据国家和数量确定运费的函数
 def calculateShipping(country, nWidgets):
 if (country == 'USA') or (country == 'US') or (country == 'United States'):
+
 # 计算美国运费
 elif country == 'Canada':
+
 # 计算加拿大运费
 else:
+
 # 我们不运往其他国家
 shippingCost = NOT_YET  #  特殊值，表示我们不运往此国家
 return shippingCost
@@ -1035,6 +1063,7 @@ return shippingCost
 
 ```
 NOT_YET = 'We don't ship there yet'
+
 #  根据国家和数量确定运费的函数
 def calculateShipping(country, nWidgets):
 if (country == 'USA') or (country == 'US') or (country == 'United States'):
@@ -1056,6 +1085,7 @@ shippingCost = 18.00
 else:
 shippingCost = 25.00
 else:
+
 # 我们不运往其他国家
 shippingCost = NOT_YET  #  特殊值，表示我们不运往此国家
 return shippingCost
@@ -1064,17 +1094,21 @@ return shippingCost
 针对美国和加拿大，我们通过嵌套的`if/elif/else`语句实现了额外的代码。对于这两个国家，我们检查订购的小零件数量，并将相应的值赋给`shippingCost`变量。在函数末尾，我们返回计算出的费用。最后，我们编写向用户提问的主代码，如下所示：
 
 ```
+
 # 获取用户输入，然后调用上述函数
 userWidgets = input('您要购买多少个小零件？ ')
 userWidgets = int(userWidgets) # 转换为整数
 userCountry = input('您要运往哪个国家？ ')
+
 # 此处可添加关于运输的其他问题
+
 # 调用函数查看运费
 amountForShipping = calculateShipping(userCountry, userWidgets)
 if amountForShipping == NOT_YET:
 print('抱歉，我们不运往', userCountry)
 else:
 print('运送您的包裹将花费 $', amountForShipping)
+
 # 此处可添加处理运输的更多代码
 ```
 
