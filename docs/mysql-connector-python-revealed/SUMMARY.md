@@ -1,5 +1,5 @@
 +   [MySQL Connector Python 揭秘](README.md)
-+   [目标读者](mysql-connector-python-revealed_00.md)
++   [引言](mysql-connector-python-revealed_00.md)
 +   [第一部分 准备工作](mysql-connector-python-revealed_01.md)
 +   [1. 引言与安装](mysql-connector-python-revealed_02.md)
 +   [第二部分 旧版 API](mysql-connector-python-revealed_03.md)
