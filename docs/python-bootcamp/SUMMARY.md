@@ -1,7 +1,5 @@
 +   [Python 训练营](README.md)
 +   [引言](python-bootcamp_01.md)
-+   [关于作者](python-bootcamp_02.md)
-+   [关于技术审校者](python-bootcamp_03.md)
 +   [第一部分 基础](python-bootcamp_04.md)
 +   [基础](python-bootcamp_05.md)
 +   [1. 准备工作](python-bootcamp_06.md)
