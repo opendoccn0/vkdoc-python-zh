@@ -1,26 +1,4 @@
-
-
-![](img/978-1-4842-9988-3_CoverFigure.jpg)
-
-ISBN 978-1-4842-9987-6 e-ISBN 978-1-4842-9988-3 [`doi.org/10.1007/978-1-4842-9988-3`](https://doi.org/10.1007/978-1-4842-9988-3) © James R. Payne 2019, 2024 Standard Apress 本出版物中使用的通用描述性名称、注册商标、商标、服务标志等，即使未作明确声明，也不意味着这些名称不受相关保护性法律和法规的约束，因此可自由使用。出版商、作者和编辑假定本书中的建议和信息在出版之日是真实准确的。出版商、作者和编辑均不对本书所含材料或可能存在的任何错误或遗漏提供明示或暗示的担保。出版商对已出版地图和机构归属中的管辖权主张保持中立。
-
-本 Apress 印记由注册公司 APress Media, LLC（Springer Nature 的一部分）出版。
-
-注册公司地址为：1 New York Plaza, New York, NY 10004, U.S.A.
-
-*献给我的妻子 Whitney Payne，感谢你始终相信我，并在我对着电脑大喊大叫时装作没听见。*
-
-*献给我的父母 Ronnie 和 Sharon Payne，以及我的兄弟（也叫 Ronnie Payne），你们的名字里都神秘地带有“ron”，并且总是告诉我，我可以成为任何我想成为的人，即使我告诉你们我想成为蝙蝠侠。*
-
-*献给 Dorjan Williams，多年前你帮助我创造了一个充满荒谬漫画角色的宇宙。献给 Eric Miller，你帮助我解决大大小小的问题，包括在我后院屠龙，这样我有时就能专注于完成工作。Nicholas Rini 向我介绍了编程和漫画书，没有他，这本书就不会存在。Nanci Packard 和 Wendy White 用那些大得几乎装不进书里的词汇给了我灵感。感谢老 Dev Shed 团队的成员：Jennifer Ruggieri——你帮我得到了那份让我写出这本书的工作（不止一次）——Charles Fagundes 和 Keith Lee，感谢你们在编码上的帮助，并（频繁地）提醒我，我的福杯满溢。Jose Escalante，我在这里感谢你，因为你是唯一能看到 John Cena 的人。Enrique Stone……你知道你做了什么。*
-
-*Jacquelyn Jurian，感谢你通过让我提醒你写作来提醒我写作。*
-
-*特别感谢 Sophie“斗牛犬”Payne 允许我在本书中使用她的肖像，并总是在厨房里做个好帮手。我们会永远怀念你。*
-
-*如果我不感谢疯狂的泰坦灭霸，那将是我的失职，他只需打个响指就帮我完成了这么多事。T 先生怜悯了这个傻瓜，而 Richard C.帮我“用海因教训他们！”最后，感谢几位激励我的作家：A. Lee Martinez、Neil Gaiman、Frank Miller、Alan Moore、Jim Starlin 和 Stephen King——你们就不能写快点吗？*
-
-引言
+# 引言
 
 ## 本书面向的读者
 

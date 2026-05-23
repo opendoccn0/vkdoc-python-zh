@@ -1,5 +1,5 @@
 +   [青少年 Python 编程](README.md)
-+   [本书面向的读者](python-for-teenagers-2e_00.md)
++   [引言](python-for-teenagers-2e_00.md)
 +   [1. 计算机编程与 Python 入门](python-for-teenagers-2e_01.md)
 +   [2. 一切尽在计算中](python-for-teenagers-2e_02.md)
 +   [3. 字符串处理](python-for-teenagers-2e_03.md)
