@@ -1,5 +1,5 @@
 +   [Blender Python 脚本编程](README.md)
-+   [本书面向对象](blender-scripting-with-python_0.md)
++   [**引言**](blender-scripting-with-python_0.md)
 +   [1. 在 Blender 脚本编程中入门](blender-scripting-with-python_1.md)
 +   [2. 从操作符和附加组件开始](blender-scripting-with-python_2.md)
 +   [3. 网格建模基础](blender-scripting-with-python_3.md)
