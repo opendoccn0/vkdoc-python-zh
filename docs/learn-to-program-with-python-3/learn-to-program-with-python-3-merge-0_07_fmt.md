@@ -15,51 +15,28 @@ student5 = 'Chris Smith'
 本章讨论以下主题：
 
 *   数据集合
-
 *   列表
-
 *   元素
-
 *   列表的 Python 语法
-
 *   空列表
-
 *   列表中元素的位置：索引
-
 *   访问列表中的元素
-
 *   使用变量或表达式作为列表的索引
-
 *   更改列表中的值
-
 *   使用负索引
-
 *   构建一个简单的 Mad Libs 游戏
-
 *   向我们的 Mad Libs 游戏添加列表
-
 *   确定列表中元素的数量：`len` 函数
-
 *   编程挑战 1
-
 *   在函数中使用列表参数
-
 *   访问列表中的所有元素：迭代
-
 *   `for` 语句和 `for` 循环
-
 *   编程挑战 2
-
 *   生成数字范围
-
 *   编程挑战 3
-
 *   科学模拟
-
 *   列表操作
-
 *   列表操作：一个库存示例
-
 *   披萨配料示例
 
 ## 数据集合
@@ -67,28 +44,21 @@ student5 = 'Chris Smith'
 表示一组学生只是现实世界中存储数据组的众多例子之一。以下是一些相关数据集合的更多示例：
 
 *   保存高分排行榜的电脑游戏
-
 *   维护你书签网站的浏览器程序
-
 *   记录你所有信用卡消费的信用卡公司
-
 *   你手机中的所有联系人和电话号码
-
 *   团队成员
-
 *   锦标赛中的队伍
-
 *   图书馆中的书籍
-
 *   学校俱乐部的名称
 
 ## 列表
 
-大多数编程语言允许你使用单个名称来表示这种类型的数据，而不是使用单独命名的变量来表示一组相关数据。在 Python 中，它被称为*列表*。列表是一种新的数据类型。
+大多数编程语言允许你使用单个名称来表示这种类型的数据，而不是使用单独命名的变量来表示一组相关数据。在 Python 中，它被称为`列表`。列表是一种新的数据类型。
 
 ### 定义
 
- *列表*是一个有序的数据集合，通过单个变量名来引用。（在大多数其他计算机语言中，相同的概念被称为*数组*。）
+`列表`是一个有序的数据集合，通过单个变量名来引用。（在大多数其他计算机语言中，相同的概念被称为`数组`。）
 
 这是一个由所有字符串组成的购物清单：
 
@@ -112,7 +82,7 @@ student5 = 'Chris Smith'
 
 ### 定义
 
- **元素**（*element*）是列表中的单个成员。（在列表中也被称为*项*。）
+`元素`（`element`）是列表中的单个成员。（在列表中也被称为`项`。）
 
 让我们再看一下购物清单：
 
@@ -170,10 +140,10 @@ mixedList = [True, 5, 'some string', 123.45]
 
 ## 空列表
 
-虽然列表可以有任意数量的元素，但还有一种特殊的列表，它由零个元素组成。这被称为*空列表*：
+虽然列表可以有任意数量的元素，但还有一种特殊的列表，它由零个元素组成。这被称为`空列表`：
 
 ```
->>> someList = []  # 将列表变量设置为空列表 – 没有元素
+>>> someList = []  # 将列表变量为空列表 – 没有元素
 >>> print(someList)
 []
 >>>
@@ -183,7 +153,7 @@ mixedList = [True, 5, 'some string', 123.45]
 
 ## 列表中元素的位置：索引
 
-你已经看到我们可以使用方括号语法创建列表，并且可以使用 `print` 语句打印列表，但列表的强大之处在于能够使用列表中的单个元素。因此，我们需要一种方法来*引用*（获取）列表中的任意单个元素。让我们再看一下我们的购物清单示例：
+你已经看到我们可以使用方括号语法创建列表，并且可以使用 `print` 语句打印列表，但列表的强大之处在于能够使用列表中的单个元素。因此，我们需要一种方法来`引用`（获取）列表中的任意单个元素。让我们再看一下我们的购物清单示例：
 
 ```
 >>> shoppingList = ['apples', 'bananas', 'cherries', 'dates', 'eggplant']
@@ -196,7 +166,7 @@ mixedList = [True, 5, 'some string', 123.45]
 
 ### 定义
 
- *索引*（*index*）是列表中元素的位置（或编号）。（有时被称为*下标*。）
+`索引`（`index`）是列表中元素的位置（或编号）。（有时被称为`下标`。）
 
 索引始终是一个整数值。因为每个元素都有一个索引（编号），我们可以通过使用其关联的编号或列表中的位置来引用列表中的任何元素。
 
@@ -233,7 +203,7 @@ Python
 
 ## 访问列表中的元素
 
-现在我们有一种方法可以用单个变量表示一个数据列表：将列表括在方括号中，用逗号分隔元素。但是我们需要某种方法来*获取*列表中的单个元素。我们这样做的方法是使用以下语法：
+现在我们有一种方法可以用单个变量表示一个数据列表：将列表括在方括号中，用逗号分隔元素。但是我们需要某种方法来`获取`列表中的单个元素。我们这样做的方法是使用以下语法：
 
 ```
 <列表名>[<索引>]
@@ -278,13 +248,9 @@ myList[2]
 与其将其读作“`myList` 括号 2 括号”，不如将其读作以下任何一种，可能会更清晰：
 
 *   `myList` 元素 2
-
 *   `myList` 中位置 2 的元素
-
 *   `myList` 的元素 2
-
 *   `myList` 的第三个元素
-
 *   `myList` sub 2（“老派”对下标的引用）
 
 第一个——“`myList` 元素 2”——可能是最直接的。
@@ -308,12 +274,12 @@ The element at index 3 is dates
 ```
 shoppingList = ['apples', 'bananas', 'cherries', 'dates', 'eggplant']
 while True:
-myIndex = input('Enter a number to use as an index: ')
-if myIndex == “:
-break
-myIndex = int(myIndex)
-myElement = shoppingList[myIndex]
-print('The element at index, myIndex, 'is', myElement)
+    myIndex = input('Enter a number to use as an index: ')
+    if myIndex == "":
+        break
+    myIndex = int(myIndex)
+    myElement = shoppingList[myIndex]
+    print('The element at index', myIndex, 'is', myElement)
 print('Bye')
 ```
 
@@ -337,8 +303,8 @@ The element at index 4 is eggplant
 ```
 Enter a number to use as an index: 100
 Traceback (most recent call last):
-File "/Learn to Program with Python/Chapter 7 Lists/Kalb Chapter 7 Code/IndexAsVariable.py", line 10, in 
-myElement = shoppingList[myIndex]
+  File "/Learn to Program with Python/Chapter 7 Lists/Kalb Chapter 7 Code/IndexAsVariable.py", line 10, in <module>
+    myElement = shoppingList[myIndex]
 IndexError: list index out of range
 ```
 
@@ -350,7 +316,7 @@ IndexError: list index out of range
 
 ## 修改列表中的值
 
-到目前为止，我展示的都是将列表索引引用放在赋值语句的右侧。这是你从列表中*获取*（或*检索*）值的方式。你也可以*设置*列表中的值——即通过将带有索引的列表变量放在赋值语句的左侧，来替换列表中某个元素的当前内容，如下所示：
+到目前为止，我展示的都是将列表索引引用放在赋值语句的右侧。这是你从列表中`获取`（或`检索`）值的方式。你也可以`设置`列表中的值——即通过将带有索引的列表变量放在赋值语句的左侧，来替换列表中某个元素的当前内容，如下所示：
 
 ```
 >>> shoppingList = ['apples', 'bananas', 'cherries', 'dates', 'eggplant']
@@ -362,7 +328,7 @@ IndexError: list index out of range
 
 这会将给定索引处的元素值更改为一个新值。注意，元素 2 原来是 `'cherries'`，但已被更改为 `'cucumbers'`。
 
-现在你知道了如何更改给定元素的值。稍后，我将向你展示如何更改列表中元素的数量。Python 开发者常说列表是*可变的*，这意味着它是可以更改的。
+现在你知道了如何更改给定元素的值。稍后，我将向你展示如何更改列表中元素的数量。Python 开发者常说列表是`可变的`，这意味着它是可以更改的。
 
 ## 使用负索引
 
@@ -394,27 +360,26 @@ cherries
 
 让我们来构建一个古老而流行的游戏：疯狂填词。我们将从获取用户输入开始，就像真正的疯狂填词游戏一样，并在我们的故事中使用用户的回答。这个游戏的初始版本与列表无关，但一旦我们构建了基础游戏，我们将对其进行修改以使用列表。
 
-这个程序的初始版本完全是关于字符串的。请记住，当我们想要将字符串拼接在一起时，这被称为*拼接*。而拼接运算符是字符串之间的加号。就像我们可以将一长串数字相加一样，我们也可以拼接多个字符串。在这个版本的疯狂填词中，我们的故事只是一个使用拼接构建的句子。我们的一句话故事如下：
+这个程序的初始版本完全是关于字符串的。请记住，当我们想要将字符串拼接在一起时，这被称为`拼接`。而拼接运算符是字符串之间的加号。就像我们可以将一长串数字相加一样，我们也可以拼接多个字符串。在这个版本的疯狂填词中，我们的故事只是一个使用拼接构建的句子。我们的一句话故事如下：
 
 `<name> <verb>` 穿过森林，希望能逃脱 `<adjective> <noun>`。
 
-```
-
+```python
 # MadLib (version 1)
 while True:
-name = input('Enter a name: ')
-verb = input('Enter a verb: ')
-adjective = input('Enter an adjective: ')
-noun = input('Enter a noun: ')
-sentence = name + ' ' + verb + ' through the forest, hoping to escape the ' + adjective + ' ' + noun + '.'
-print()
-print(sentence)
-print()
+    name = input('Enter a name: ')
+    verb = input('Enter a verb: ')
+    adjective = input('Enter an adjective: ')
+    noun = input('Enter a noun: ')
+    sentence = name + ' ' + verb + ' through the forest, hoping to escape the ' + adjective + ' ' + noun + '.'
+    print()
+    print(sentence)
+    print()
 
-# See if the user wants to quit or continue
-answer = input('Type "q" to quit, or anything else (even Return/Enter) to continue: ')
-if answer == 'q':
-break
+    # See if the user wants to quit or continue
+    answer = input('Type "q" to quit, or anything else (even Return/Enter) to continue: ')
+    if answer == 'q':
+        break
 print('Bye')
 ```
 
@@ -438,63 +403,62 @@ Bye
 >>>
 ```
 
-## 为我们的疯狂填词游戏添加列表
+### 为我们的疯狂填词游戏添加列表
 
 现在，我们要修改程序。不再让用户输入名字，而是构建一个名字池，并从中随机选择一个名字给用户。这个预定义的名字池将以列表的形式构建。我们可以使用任何名字，但为了让疯狂填词游戏更有趣，我们的列表将如下所示：
 
-```
+```python
 namesList = ['怪人奥尔·扬科维奇', '忍者神龟', '超级女孩', \
-'棉花糖鬼', '史莱克', '夏洛克·福尔摩斯', \
-'披头士乐队', '飞天小女警', '皮尔斯伯里面团男孩']
+             '棉花糖鬼', '史莱克', '夏洛克·福尔摩斯', \
+             '披头士乐队', '飞天小女警', '皮尔斯伯里面团男孩']
 ```
 
 接下来，我们要从这个列表中随机选择一个名字。这个列表包含九个元素。为了从列表中随机选择一个元素，我们需要生成一个介于 0 到 8 之间的随机索引（记住，列表索引从 0 开始）。在第 6 章中，我们了解到要生成随机数，需要使用 `random` 包中的 `randrange` 函数：
 
-```
+```python
 import random
 randomIndex = random.randrange(, )
 ```
 
 再次强调，我们的目标是选择一个随机数作为列表中元素的索引。对于包含九个名字的列表，我们会调用 `random.randrange`，并传入 0 和 9。它将返回一个 0 到 8 之间的随机整数（最大到 8，不包括 9）。最终的程序如下所示：
 
-```
-
+```python
 # 疯狂填词（版本 2）
 import random
 namesList = ['怪人奥尔·扬科维奇', '忍者神龟', '超级女孩', \
-'棉花糖鬼', '史莱克', '夏洛克·福尔摩斯', \
-'披头士乐队', '飞天小女警', '皮尔斯伯里面团男孩']
+             '棉花糖鬼', '史莱克', '夏洛克·福尔摩斯', \
+             '披头士乐队', '飞天小女警', '皮尔斯伯里面团男孩']
 while True:
-nameIndex = random.randrange(0, 9)  # 为 namesList 选择一个随机索引
-name = namesList[nameIndex]  # 使用索引选择一个随机名字
-verb = input('输入一个动词：')
-adjective = input('输入一个形容词：')
-noun = input('输入一个名词：')
-sentence = name + ' ' + verb + ' 穿过森林，希望能逃脱 ' + adjective + ' 的 ' + noun + '。'
-print()
-print(sentence)
-print()
+    nameIndex = random.randrange(0, 9)  # 为 namesList 选择一个随机索引
+    name = namesList[nameIndex]  # 使用索引选择一个随机名字
+    verb = input('输入一个动词：')
+    adjective = input('输入一个形容词：')
+    noun = input('输入一个名词：')
+    sentence = name + ' ' + verb + ' 穿过森林，希望能逃脱 ' + adjective + ' 的 ' + noun + '。'
+    print()
+    print(sentence)
+    print()
 
-# 查看用户是否想退出或继续
-answer = input('输入 "q" 退出，或输入其他任意内容（甚至直接按回车/换行）继续：')
-if answer == 'q':
-break
+    # 查看用户是否想退出或继续
+    answer = input('输入 "q" 退出，或输入其他任意内容（甚至直接按回车/换行）继续：')
+    if answer == 'q':
+        break
 print('再见')
 ```
 
 在这个版本中，我们添加了名字列表，并将要求用户输入名字的代码替换为从提供的列表中随机选取名字的代码。
 
-## 确定列表中的元素数量：len 函数
+### 确定列表中的元素数量：len 函数
 
-名字列表可以包含任意数量的名字。理想情况下，我们不想在代码中硬编码列表中的名字数量，而是希望编写能够处理列表中任意数量元素的代码。因此，我们需要一种方法来找出列表中有多少个元素。Python 有一个内置函数可以实现这一点，叫做 `len`（*length* 的缩写）。
+名字列表可以包含任意数量的名字。理想情况下，我们不想在代码中硬编码列表中的名字数量，而是希望编写能够处理列表中任意数量元素的代码。因此，我们需要一种方法来找出列表中有多少个元素。Python 有一个内置函数可以实现这一点，叫做 `len`（`length` 的缩写）。
 
-```
+```python
 len()
 ```
 
 要找出列表的长度——即列表中元素的数量——你需要调用 `len` 函数，并传入存储列表的变量名：
 
-```
+```python
 >>> shoppingList = ['苹果', '香蕉', '樱桃', '枣子', '茄子']
 >>> nElements = len(shoppingList)
 >>> print('我们的购物清单上有', nElements, '件商品。')
@@ -504,47 +468,45 @@ len()
 
 我们的购物清单上有五个元素，但同样，这些元素的编号是从 0 到 4。如果我们想使用 `random.randrange` 来随机选择一个元素，我们肯定希望使用 0 作为下限值，因为索引总是从 0 开始。但 `random.randrange` 还需要一个 `<上限值（不包含）>` 参数。列表的 `len` 非常适合作为此调用的上限值，因为它给出的值恰好比列表的最后一个索引大 1。让我们将 `len` 函数整合到我们的疯狂填词程序中：
 
-```
-
+```python
 # 疯狂填词（版本 3）
 import random
 namesList = ['怪人奥尔·扬科维奇', '忍者神龟', '超级女孩', \
-'棉花糖鬼', '史莱克', '夏洛克·福尔摩斯', \
-'披头士乐队', '飞天小女警', '皮尔斯伯里面团男孩', '我是山姆']
+             '棉花糖鬼', '史莱克', '夏洛克·福尔摩斯', \
+             '披头士乐队', '飞天小女警', '皮尔斯伯里面团男孩', '我是山姆']
 nNames = len(namesList)  # 找出名字列表中有多少个名字
 while True:
-nameIndex = random.randrange(0, nNames)  # 为 namesList 选择一个随机索引
-name = namesList[nameIndex]  # 使用索引选择一个随机名字
-verb = input('输入一个动词：')
-adjective = input('输入一个形容词：')
-noun = input('输入一个名词：')
-sentence = name + ' ' + verb + ' 穿过森林，希望能逃脱 ' + adjective + ' 的 ' + noun + '。'
-print()
-print(sentence)
-print()
+    nameIndex = random.randrange(0, nNames)  # 为 namesList 选择一个随机索引
+    name = namesList[nameIndex]  # 使用索引选择一个随机名字
+    verb = input('输入一个动词：')
+    adjective = input('输入一个形容词：')
+    noun = input('输入一个名词：')
+    sentence = name + ' ' + verb + ' 穿过森林，希望能逃脱 ' + adjective + ' 的 ' + noun + '。'
+    print()
+    print(sentence)
+    print()
 
-# 查看用户是否想退出或继续
-answer = input('输入 "q" 退出，或输入其他任意内容（甚至直接按回车/换行）继续：')
-if answer == 'q':
-break
+    # 查看用户是否想退出或继续
+    answer = input('输入 "q" 退出，或输入其他任意内容（甚至直接按回车/换行）继续：')
+    if answer == 'q':
+        break
 print('再见')
 ```
 
 请注意，在这个版本中，我们在名字列表里又添加了一个名字。同时，我们使用了 `len` 函数来设置一个变量 `nNames`，使其等于名字列表中元素的数量。最后，我们在调用 `randrange` 时使用了这个变量。通过这种方法，我们可以在列表中添加任意数量的名字，代码会在运行时自动为我们进行调整。
 
-## 编程挑战 1
+### 编程挑战 1
 
 类似于修改程序以使用名字列表，让我们修改程序，使其包含一个动词列表、一个形容词列表和一个名词列表。程序应随机选择一个名字、一个动词、一个形容词和一个名词。你可以在每个列表中放入任意数量的元素，程序应创建并打印一个完全随机化的疯狂填词。
 
 以下是我们使用名字、动词、形容词和名词列表的疯狂填词程序。我尽量选择了滑稽的词语来生成幽默的句子：
 
-```
-
+```python
 # 疯狂填词（版本 4）
 import random
 namesList = ['怪人奥尔·扬科维奇', '忍者神龟', '超级女孩', \
-'棉花糖鬼', '史莱克', '夏洛克·福尔摩斯', \
-'披头士乐队', '飞天小女警', '皮尔斯伯里面团男孩', '我是山姆']
+             '棉花糖鬼', '史莱克', '夏洛克·福尔摩斯', \
+             '披头士乐队', '飞天小女警', '皮尔斯伯里面团男孩', '我是山姆']
 nNames = len(namesList)  # 找出名字列表中有多少个名字
 verbsList = ['尖叫着', '打嗝', '奔跑', '笨重地走', '滚动', '吃', '大笑', '抱怨', '吹口哨']
 nVerbs = len(verbsList)
@@ -553,23 +515,23 @@ nAdjectives = len(adjectivesList)
 nounsList = ['食人魔', '恐龙', '飞盘', '机器人', '钉枪', '热狗小贩', '乌龟', '牛仔小丑', '独角兽', '圣诞帽', '垃圾桶']
 nNouns = len(nounsList)
 while True:
-nameIndex = random.randrange(0, nNames)  # 为 namesList 选择一个随机索引
-name = namesList[nameIndex]  # 使用索引选择一个随机名字
-verbIndex = random.randrange(0, nVerbs)
-verb = verbsList[verbIndex]
-adjectiveIndex = random.randrange(0, nAdjectives)
-adjective = adjectivesList[adjectiveIndex]
-nounIndex = random.randrange(0, nNouns)
-noun = nounsList[nounIndex]
-sentence = name + ' ' + verb + ' 穿过森林，希望能逃脱 ' + adjective + ' 的 ' + noun + '。'
-print()
-print(sentence)
-print()
+    nameIndex = random.randrange(0, nNames)  # 为 namesList 选择一个随机索引
+    name = namesList[nameIndex]  # 使用索引选择一个随机名字
+    verbIndex = random.randrange(0, nVerbs)
+    verb = verbsList[verbIndex]
+    adjectiveIndex = random.randrange(0, nAdjectives)
+    adjective = adjectivesList[adjectiveIndex]
+    nounIndex = random.randrange(0, nNouns)
+    noun = nounsList[nounIndex]
+    sentence = name + ' ' + verb + ' 穿过森林，希望能逃脱 ' + adjective + ' 的 ' + noun + '。'
+    print()
+    print(sentence)
+    print()
 
-# 查看用户是否想退出或继续
-answer = input('输入 "q" 退出，或输入其他任意内容（甚至直接按回车/换行）继续：')
-if answer == 'q':
-break
+    # 查看用户是否想退出或继续
+    answer = input('输入 "q" 退出，或输入其他任意内容（甚至直接按回车/换行）继续：')
+    if answer == 'q':
+        break
 print('再见')
 ```
 
@@ -589,39 +551,38 @@ print('再见')
 再见
 ```
 
-## 将列表作为函数参数使用
+### 将列表作为函数参数使用
 
 在前面的代码中，你可能已经注意到一种模式。对于四个列表（`nounsList`、`verbsList`、`adjectivesList` 和 `nounsList`），我们编写的代码本质上是相同的。每当我们想要选择一个随机元素时，都会选择一个随机索引，然后找到该索引对应的元素。虽然这显然可行，但每当我们看到重复的相同代码时，这通常是一个信号，表明它很可能适合改造成一个函数。在这种情况下，与其重复四次相同的操作，不如构建一个从列表中随机选择元素的函数，然后调用它四次：
 
-```
-
+```python
 # 疯狂填词（版本 5）
 import random
 def chooseRandomFromList(aList):
-nItems = len(aList)
-randomIndex = random.randrange(0, nItems)
-randomElement = aList[randomIndex]
-return randomElement
+    nItems = len(aList)
+    randomIndex = random.randrange(0, nItems)
+    randomElement = aList[randomIndex]
+    return randomElement
 namesList = ['怪人奥尔·扬科维奇', '忍者神龟', '超级女孩', \
-'棉花糖人', '史莱克', '夏洛克·福尔摩斯', \
-'披头士乐队', '飞天小女警', '皮尔斯伯里面团男孩', '山姆-我是']
+             '棉花糖人', '史莱克', '夏洛克·福尔摩斯', \
+             '披头士乐队', '飞天小女警', '皮尔斯伯里面团男孩', '山姆-我是']
 verbsList = ['尖叫', '打嗝', '奔跑', '笨重地走', '滚动', '吃', '大笑', '抱怨', '吹口哨']
 adjectivesList = ['紫色的', '巨大的', '懒惰的', '卷发的', '无线的', '十英尺高的']
 nounsList = ['食人魔', '恐龙', '飞盘', '机器人', '钉枪', '热狗小贩', '乌龟', '牛仔小丑', '独角兽', '圣诞帽', '垃圾桶']
 while True:
-name = chooseRandomFromList(namesList)
-verb = chooseRandomFromList(verbsList)
-adjective = chooseRandomFromList(adjectivesList)
-noun = chooseRandomFromList(nounsList)
-sentence = name + ' ' + verb + ' 穿过森林，希望能逃离 ' + adjective + ' ' + noun + '。'
-print()
-print(sentence)
-print()
+    name = chooseRandomFromList(namesList)
+    verb = chooseRandomFromList(verbsList)
+    adjective = chooseRandomFromList(adjectivesList)
+    noun = chooseRandomFromList(nounsList)
+    sentence = name + ' ' + verb + ' 穿过森林，希望能逃离 ' + adjective + ' ' + noun + '。'
+    print()
+    print(sentence)
+    print()
 
-# 查看用户是否想退出或继续
-answer = input('输入 "q" 退出，或输入其他任何内容（甚至直接按回车/换行）继续：')
-if answer == 'q':
-break
+    # 查看用户是否想退出或继续
+    answer = input('输入 "q" 退出，或输入其他任何内容（甚至直接按回车/换行）继续：')
+    if answer == 'q':
+        break
 print('再见')
 ```
 
@@ -629,13 +590,13 @@ print('再见')
 
 事实证明，Python 实际上在 `random` 包中提供了一个内置函数来实现这个功能。这个函数叫做 `choice`。要从列表中获取随机选择，你可以像这样调用：
 
-```
+```python
 random.choice()
 ```
 
 下面是一个简单的例子：
 
-```
+```python
 >>> optionsList = ['石头', '布', '剪刀', '蜥蜴', '斯波克']
 >>> anOption = random.choice(optionsList)
 >>> print(anOption)
@@ -643,29 +604,29 @@ random.choice()
 >>>
 ```
 
-## 访问列表的所有元素：迭代
+### 访问列表的所有元素：迭代
 
 使用诸如 `someList[someIndex]` 这样的括号语法，我们可以访问列表中的任何元素。但我们还需要一种方法来访问列表中的*所有*元素。作为一个简单的例子，假设我们只想打印出列表中所有元素的值。我们可以这样写：
 
-```
+```python
 print(myList)
 ```
 
 这没问题。但它会以 Python 列表语法（包括方括号和逗号）打印列表，并且所有元素都是水平打印的。如果我们想每行打印一个元素呢？或者如果列表包含数字，我们想将它们相加呢？我们需要某种方法来获取列表中的所有元素，但一次只获取一个。这被称为迭代。
 
-### 定义
+#### 定义
 
- *迭代* 意味着遍历或访问列表中的所有元素。
+`迭代` 意味着遍历或访问列表中的所有元素。
 
 使用我们已经知道的代码，我们可以使用 `while` 语句构建一个循环来完成这项工作。以下是一些代码，用于逐行打印我们的购物清单。（这仅用于演示目的——它*不是*最佳方法。）
 
-```
+```python
 shoppingList = ['苹果', '香蕉', '樱桃', '枣子', '茄子']
 nItems = len(shoppingList)
 myIndex = 0  # 从第零个元素的索引开始
 while myIndex < nItems:
-print(shoppingList[myIndex])
-myIndex = myIndex + 1  # 递增索引
+    print(shoppingList[myIndex])
+    myIndex = myIndex + 1  # 递增索引
 ```
 
 这里的思路是创建一个从零开始的 `myIndex` 变量。每次循环时，我们使用该变量作为索引，获取该位置的元素并打印它。然后我们递增该变量，为下一次循环做准备。这段代码产生了正确的结果，但看起来有点“笨拙”。你需要记住很多细节并确保它们都正确，才能使这个循环正常工作。
@@ -694,10 +655,7 @@ for name in namesList:
 `for` 循环的流程图如图 7-1 所示。
 
 ![images/371269_2_En_7_Fig1_HTML.jpg](img/371269_2_En_7_Fig1_HTML.jpg)
-
-图 7-1
-
-`for` 循环的流程图
+图 7-1 `for` 循环的流程图
 
 请注意，你不需要使用任何索引来获取列表中每个元素的值。`for` 循环会自动为你完成这项工作。它处理了繁琐的记账工作。这种语法极其优雅且简单。
 
@@ -706,7 +664,7 @@ for name in namesList:
 ```
 shoppingList = ['苹果', '香蕉', '樱桃', '枣子', '茄子']
 for anItem in shoppingList:
-print(anItem)
+    print(anItem)
 ```
 
 在这个例子中，每次循环时，`anItem` 变量都会被赋予 `shoppingList` 中下一个元素的值，并且循环主体会在单独的一行上打印每个元素。
@@ -716,7 +674,7 @@ print(anItem)
 ```
 teammatesList = ['乔', '苏', '玛西娅', '莎莉']
 for teammate in teammatesList:
-print('祝你好运 ' + teammate)
+    print('祝你好运 ' + teammate)
 ```
 
 这段代码遍历了 `teammatesList`。每次遍历列表时，`teammatesList` 的下一个元素会被放入 `teammate` 变量中。在循环主体中，会为每个人打印一条单独的问候信息：
@@ -742,12 +700,11 @@ numbersList = [23, -10, 37, 4.5, 0, 123.4]
 以下是解决方案：
 
 ```
-
 # 计算列表中数字的总和
 numbersList = [23, -10, 37, 4.5, 0, 123.4]
 total = 0
 for number in numbersList:
-total = total + number
+    total = total + number
 print('所有数字的总和是：', total)
 ```
 
@@ -763,7 +720,7 @@ print('所有数字的总和是：', total)
 在许多情况下，你需要一个连续有序的整数序列。例如，假设你在进行一些数学运算，比如计算从 1 到 *n* 的数字之和。为了帮助解决此类问题，Python 内置了一个名为 `range` 的函数，它可以创建一个有序的整数序列。调用 `range` 函数的典型方式如下：
 
 ```
-range(, )
+range(<lowEnd>, <upToButNotIncludingHighEnd>)
 ```
 
 `range` 函数会生成一个数字集合，该集合包含 `<lowEnd>` 的值，并依次递增到 `<upToButNotIncludingHighEnd>` 的值，但不包含该值。这种定义数字范围的方式与 `random.randrange` 的工作方式相同。
@@ -776,7 +733,7 @@ range(, )
 
 ```
 for number in range(0, 10):
-print(number)
+    print(number)
 ```
 
 这个 `for` 语句会遍历从 0 到 9 的数字集合。每次循环时，它都会将下一个值赋给变量 `number`。这段代码会打印数字 0 到 9，每个数字单独占一行。
@@ -788,14 +745,13 @@ print(number)
 以下是该挑战的解决方案：
 
 ```
-
 # 计算从 1 到用户输入数字的总和
 usersNumber = input('请输入一个整数：')
 usersNumber = int(usersNumber)
 highEndOfRange = usersNumber + 1
 total = 0
 for number in range(1, highEndOfRange):
-total = total + number
+    total = total + number
 print('从 1 到', usersNumber, '的数字总和是', total)
 ```
 
@@ -833,41 +789,37 @@ print('从 1 到', usersNumber, '的数字总和是', total)
 首先，让我们做一点数学计算，看看预期的答案是多少。在每一轮中，第一个骰子可以取 1 到 6 之间的任何值，第二个骰子也是如此。图 7-2 展示了两个骰子所有可能的投掷结果。
 
 ![images/371269_2_En_7_Fig2_HTML.jpg](img/371269_2_En_7_Fig2_HTML.jpg)
-
-图 7-2
-
-两个骰子的可能投掷结果
+图 7-2 两个骰子的可能投掷结果
 
 在这张图中，左侧显示第一个骰子可能的点数，顶部显示第二个骰子可能的点数。在 36 种可能的组合中，有 6 种结果是双数。这意味着我们预期有 6/36，即 1/6，或 16.6666666%的投掷结果是双数。
 
 以下是执行此模拟的代码。我们将要求用户输入轮数，并为每一轮模拟投掷两个骰子：
 
 ```
-
 # Dice: count doubles in user-defined number of rounds
 import random
 
 # simulate rolling a six-sided die and return its value
 def rollOneDie():
+    # generate a random numbers between 1 and 6
+    thisFace = random.randrange(1, 7)
+    return thisFace
 
-# generate a random numbers between 1 and 6
-thisFace = random.randrange(1, 7)
-return thisFace
 nDoubles = 0
 maxRounds = input('How many rounds do you want to do? ')
 maxRounds = int(maxRounds)
 for roundNumber in range(0, maxRounds):
-die1 = rollOneDie()
-die2 = rollOneDie()
-if die1 == die2:
-nDoubles = nDoubles + 1
+    die1 = rollOneDie()
+    die2 = rollOneDie()
+    if die1 == die2:
+        nDoubles = nDoubles + 1
 percent = (nDoubles * 100.0) / maxRounds
 print('Out of', maxRounds, 'you rolled', nDoubles, 'doubles, or', percent, '%')
 ```
 
-在这个程序中，用户指定投掷两个骰子的轮数。举例来说，假设用户想要运行 10 轮骰子投掷。我们接收用户输入的 10，将其转换为整数，并在调用`range`函数时使用它。将 0 和 10 传递给`range`会构建一个从 0 到 9 的数字集合。这是从零开始计数的例子；0 到 9 共十个数字，因此代码将循环执行十次。`roundNumber`变量被赋予集合中下一个数字的值，但我们从未在此循环中使用该变量。（如果我们想报告每一轮的结果，可以在每次循环时打印该值。）这里的关键概念是，我们利用`range`函数来帮助我们以正确的次数执行循环。本质上，`for`循环充当了我们的计数器。
+在这个程序中，用户指定投掷两个骰子的轮数。举例来说，假设用户想要运行 10 轮骰子投掷。我们接收用户输入的 10，将其转换为整数，并在调用 `range` 函数时使用它。将 0 和 10 传递给 `range` 会构建一个从 0 到 9 的数字集合。这是从零开始计数的例子；0 到 9 共十个数字，因此代码将循环执行十次。`roundNumber` 变量被赋予集合中下一个数字的值，但我们从未在此循环中使用该变量。（如果我们想报告每一轮的结果，可以在每次循环时打印该值。）这里的关键概念是，我们利用 `range` 函数来帮助我们以正确的次数执行循环。本质上，`for` 循环充当了我们的计数器。
 
-在每一轮（每次循环）中，我们调用`rollOneDie`函数两次。`rollOneDie`如其名所示，模拟单个骰子的投掷。我们将结果赋值给两个不同的变量：`die1`和`die2`。如果这两个变量值相同，则说明掷出了双数，我们就增加双数的计数。循环结束后，我们计算百分比（乘以 100.0 确保这是浮点数计算），并打印结果。
+在每一轮（每次循环）中，我们调用 `rollOneDie` 函数两次。`rollOneDie` 如其名所示，模拟单个骰子的投掷。我们将结果赋值给两个不同的变量：`die1` 和 `die2`。如果这两个变量值相同，则说明掷出了双数，我们就增加双数的计数。循环结束后，我们计算百分比（乘以 100.0 确保这是浮点数计算），并打印结果。
 
 以下是示例运行的输出：
 
@@ -881,37 +833,36 @@ Out of 1000 you rolled 158 doubles, or 15.8 %
 如果我们想再次运行模拟，就必须重新运行程序。相反，让我们对代码进行修改，允许用户继续输入不同的轮数值：
 
 ```
-
 # Dice - count doubles in user-defined number of rounds ... repeated
 import random
 
 # simulate rolling a six-sided die and return its value
 def rollOneDie():
+    # generate a random numbers between 1 and 6
+    thisFace = random.randrange(1, 7)
+    return thisFace
 
-# generate a random numbers between 1 and 6
-thisFace = random.randrange(1, 7)
-return thisFace
 while True:
-nDoubles = 0
-maxRounds = input('How many rounds do you want to do? (Or ENTER to quit): ')
-if maxRounds == ":
-break
-try:
-maxRounds = int(maxRounds)
-except:
-print('Please enter an integer number.')
-continue  #  go back to the while statement
-for roundNumber in range(0, maxRounds):
-die1 = rollOneDie()
-die2 = rollOneDie()
-if die1 == die2:
-nDoubles = nDoubles + 1
-percent = (nDoubles * 100.0) / maxRounds
-print('Out of', maxRounds, 'you rolled', nDoubles, 'doubles, or', percent, '%')
+    nDoubles = 0
+    maxRounds = input('How many rounds do you want to do? (Or ENTER to quit): ')
+    if maxRounds == "":
+        break
+    try:
+        maxRounds = int(maxRounds)
+    except:
+        print('Please enter an integer number.')
+        continue  #  go back to the while statement
+    for roundNumber in range(0, maxRounds):
+        die1 = rollOneDie()
+        die2 = rollOneDie()
+        if die1 == die2:
+            nDoubles = nDoubles + 1
+    percent = (nDoubles * 100.0) / maxRounds
+    print('Out of', maxRounds, 'you rolled', nDoubles, 'doubles, or', percent, '%')
 print('OK Bye')
 ```
 
-在这个版本中，代码已被修改，主体部分现在位于一个更大的`while`循环内。每次进入外层`while`循环时，我们询问用户想要进行多少轮。程序还包含一个`try/except`块，以确保用户输入的值是整数。程序会持续运行模拟，直到用户按下 Enter（Windows）或 Return（Mac）键退出。
+在这个版本中，代码已被修改，主体部分现在位于一个更大的 `while` 循环内。每次进入外层 `while` 循环时，我们询问用户想要进行多少轮。程序还包含一个 `try/except` 块，以确保用户输入的值是整数。程序会持续运行模拟，直到用户按下 Enter（Windows）或 Return（Mac）键退出。
 
 以下是输入逐渐增大数值时的运行输出：
 
@@ -943,7 +894,7 @@ OK Bye
 Python 提供了许多内置操作，允许你操作和搜索列表。这些操作的语法与我们之前看到的略有不同。以下是通用语法：
 
 ```
-.()
+.<方法名>()
 ```
 
 ### 计算机科学中的“对象”
@@ -962,16 +913,16 @@ Python 提供了许多内置操作，允许你操作和搜索列表。这些操�
 
 | 操作 | 描述 |
 | --- | --- |
-| `<list>.append(<thing>)` | 将 `<thing>` 添加到列表末尾 |
-| `<list>.count(<thing>)` | 返回 `<thing>` 在 `<list>` 中出现的次数 |
-| `<list>.extend(<otherList>)` | 将 `<otherList>` 中的所有元素追加到 `<list>` 中 |
-| `<list>.index(<thing>)` | 返回 `<thing>` 在 `<list>` 中首次出现的索引 |
-| `<list>.insert(<thing>, <index>)` | 将 `<thing>` 插入到 `<list>` 的 `<index>` 位置 |
-| `<list>.pop()` | 移除并返回 `<list>` 中的最后一个元素 |
-| `<list>.pop(<index>)` | 移除并返回 `<list>` 中指定 `<index>` 处的元素 |
-| `<list>.remove(<thing>)` | 查找 `<thing>` 在 `<list>` 中首次出现的位置并移除它 |
-| `<list>.reverse()` | 反转 `<list>` 中所有元素的位置 |
-| `<list>.sort()` | 将 `<list>` 中的元素从低到高排序 |
+| `` `<list>.append(<thing>)` `` | 将 `<thing>` 添加到列表末尾 |
+| `` `<list>.count(<thing>)` `` | 返回 `<thing>` 在 `<list>` 中出现的次数 |
+| `` `<list>.extend(<otherList>)` `` | 将 `<otherList>` 中的所有元素追加到 `<list>` 中 |
+| `` `<list>.index(<thing>)` `` | 返回 `<thing>` 在 `<list>` 中首次出现的索引 |
+| `` `<list>.insert(<thing>, <index>)` `` | 将 `<thing>` 插入到 `<list>` 的 `<index>` 位置 |
+| `` `<list>.pop()` `` | 移除并返回 `<list>` 中的最后一个元素 |
+| `` `<list>.pop(<index>)` `` | 移除并返回 `<list>` 中指定 `<index>` 处的元素 |
+| `` `<list>.remove(<thing>)` `` | 查找 `<thing>` 在 `<list>` 中首次出现的位置并移除它 |
+| `` `<list>.reverse()` `` | 反转 `<list>` 中所有元素的位置 |
+| `` `<list>.sort()` `` | 将 `<list>` 中的元素从低到高排序 |
 
 所有列表操作的完整文档可以在官方 Python 文档的第 5.1 节中找到，网址为 [`https://docs.python.org/3/tutorial/datastructures.html`](https://docs.python.org/3/tutorial/datastructures.html)。
 
@@ -1028,15 +979,10 @@ magic stones
 在这个示例程序中，你经营一家披萨店。顾客可以在披萨上添加任何他们想要的配料。你的程序需要满足他们的需求。该程序将处理以下操作：
 
 *   `a` *或* `add`：添加一种配料
-
 *   `c` *或* `change`：更改一种配料
-
 *   `o` *或* `order`：订购当前披萨
-
 *   `q` *或* `quit`：退出程序
-
 *   `r` *或* `remove`：移除一种配料
-
 *   `s` *或* `startover`：重新开始制作当前披萨
 
 以下是程序的伪代码：
@@ -1074,20 +1020,19 @@ magic stones
 基于这种方法，我们可以用 Python 编写代码。驱动此程序的一个关键概念是，我们将用户的配料选择维护为一个 Python 列表。代码的每个部分都使用不同的列表操作来操作该列表。这是迄今为止我们看到的最长的程序。如果你慢慢阅读代码，看看它如何与伪代码匹配，应该不难理解：
 
 ```
-
 # 披萨配料程序
 
 # 显示配料列表的函数
 def showPizzaToppings(theList):
-print()
-if len(theList) == 0:
-print('您的披萨没有配料。')
-else:
-print('您的披萨配料如下：')
-print()
-for thisItem in theList:  # 遍历列表，打印每一项
-print('   ' + thisItem)
-print() # 空行
+    print()
+    if len(theList) == 0:
+        print('您的披萨没有配料。')
+    else:
+        print('您的披萨配料如下：')
+        print()
+        for thisItem in theList:  # 遍历列表，打印每一项
+            print('   ' + thisItem)
+        print() # 空行
 
 # 主代码
 print('欢迎来到我的披萨店，您可以在这里选择配料。')
@@ -1103,46 +1048,45 @@ print('s/startover    重新开始')
 print()
 toppingsList = [ ]  # 初始化为空列表
 while True:
-print('您想做什么？')
-menuChoice = input('   add, change, order, quit, remove, startover: ')
-if (menuChoice == 'a') or (menuChoice == 'add'):  # 添加配料
-newTopping = input('输入要添加的配料：')
-toppingsList.append(newTopping)  # append 将元素添加到列表末尾
-elif (menuChoice == 'c') or (menuChoice == 'change'):  # 更改配料
-oldTopping = input('您想更改哪种配料：')
-if oldTopping in toppingsList:  # 检查配料是否在列表中
-index = toppingsList.index(oldTopping)  # 找到它在列表中的位置
-newTopping = input('新的配料是什么：')
-toppingsList[index] = newTopping   # 在该索引处设置新值
-else:
-print(oldTopping, '未找到。')
-elif (menuChoice == 'o') or (menuChoice == 'order'):  # 订购披萨
-showPizzaToppings(toppingsList)
-print()
-print('感谢您的订单！')
-print()
-another = input('您还想再订一个披萨吗 (y/n) ? ')
-if another == 'y':
-toppingsList = [ ]  # 重置为空列表
-else:
-break
-elif (menuChoice == 'q') or (menuChoice == 'quit'): # 退出
-break
-elif (menuChoice == 'r') or (menuChoice == 'remove'):  # 移除配料
-delTopping = input('您想移除哪种配料：')
-if delTopping in toppingsList:  # 检查配料是否在列表中
-index = toppingsList.index(delTopping)  # 找到它的位置
-toppingsList.pop(index)    # 移除它
-
-# 以上代码仅移除该配料的第一个出现项。
-else:
-print(delTopping, '未找到')
-elif (menuChoice == 's') or (menuChoice == 'startover'):  # 重置为无配料
-print("好的，我们重新开始。")
-toppingsList = [ ]  # 重置为空列表
-else:
-print("呃……抱歉，我不确定您说了什么，请再试一次。")
-showPizzaToppings(toppingsList)  # 显示披萨上的配料列表
+    print('您想做什么？')
+    menuChoice = input('   add, change, order, quit, remove, startover: ')
+    if (menuChoice == 'a') or (menuChoice == 'add'):  # 添加配料
+        newTopping = input('输入要添加的配料：')
+        toppingsList.append(newTopping)  # append 将元素添加到列表末尾
+    elif (menuChoice == 'c') or (menuChoice == 'change'):  # 更改配料
+        oldTopping = input('您想更改哪种配料：')
+        if oldTopping in toppingsList:  # 检查配料是否在列表中
+            index = toppingsList.index(oldTopping)  # 找到它在列表中的位置
+            newTopping = input('新的配料是什么：')
+            toppingsList[index] = newTopping   # 在该索引处设置新值
+        else:
+            print(oldTopping, '未找到。')
+    elif (menuChoice == 'o') or (menuChoice == 'order'):  # 订购披萨
+        showPizzaToppings(toppingsList)
+        print()
+        print('感谢您的订单！')
+        print()
+        another = input('您还想再订一个披萨吗 (y/n) ? ')
+        if another == 'y':
+            toppingsList = [ ]  # 重置为空列表
+        else:
+            break
+    elif (menuChoice == 'q') or (menuChoice == 'quit'): # 退出
+        break
+    elif (menuChoice == 'r') or (menuChoice == 'remove'):  # 移除配料
+        delTopping = input('您想移除哪种配料：')
+        if delTopping in toppingsList:  # 检查配料是否在列表中
+            index = toppingsList.index(delTopping)  # 找到它的位置
+            toppingsList.pop(index)    # 移除它
+            # 以上代码仅移除该配料的第一个出现项。
+        else:
+            print(delTopping, '未找到')
+    elif (menuChoice == 's') or (menuChoice == 'startover'):  # 重置为无配料
+        print("好的，我们重新开始。")
+        toppingsList = [ ]  # 重置为空列表
+    else:
+        print("呃……抱歉，我不确定您说了什么，请再试一次。")
+    showPizzaToppings(toppingsList)  # 显示披萨上的配料列表
 print()
 print('再见')
 ```
@@ -1165,45 +1109,45 @@ What would you like to do?
 add, change, order, quit, remove, startover: add
 Type in a topping to add: mushrooms
 The toppings on your pizza are:
-mushrooms
+   mushrooms
 What would you like to do?
 add, change, order, quit, remove, startover: a
 Type in a topping to add: pineapples
 The toppings on your pizza are:
-mushrooms
-pineapples
+   mushrooms
+   pineapples
 What would you like to do?
 add, change, order, quit, remove, startover: uvwxyz
 Uh ... sorry, I'm not sure what you said, please try again.
 The toppings on your pizza are:
-mushrooms
-pineapples
+   mushrooms
+   pineapples
 What would you like to do?
 add, change, order, quit, remove, startover: add
 Type in a topping to add: bacon
 The toppings on your pizza are:
-mushrooms
-pineapples
-bacon
+   mushrooms
+   pineapples
+   bacon
 What would you like to do?
 add, change, order, quit, remove, startover: change
 What topping would you like to change: bacon
 What is the new topping: pepperoni
 The toppings on your pizza are:
-mushrooms
-pineapples
-pepperoni
+   mushrooms
+   pineapples
+   pepperoni
 What would you like to do?
 add, change, order, quit, remove, startover: r
 What topping would you like to remove: pineapples
 The toppings on your pizza are:
-mushrooms
-pepperoni
+   mushrooms
+   pepperoni
 What would you like to do?
 add, change, order, quit, remove, startover: o
 The toppings on your pizza are:
-mushrooms
-pepperoni
+   mushrooms
+   pepperoni
 Thanks for your order!
 Would you like to order another pizza (y/n) ? n
 Goodbye
@@ -1219,4 +1163,3 @@ Goodbye
 然后我们探讨了迭代的主题——即访问列表中所有元素的能力。为此，我们使用了 `for` 语句并构建了一个 `for` 循环。我们使用迭代来对列表中的数字求和。我们发现 `range` 函数可用于生成连续整数的列表，并且经常在 `for` 循环中使用。我们演示了如何使用 `range` 函数通过设定迭代次数来运行循环。
 
 最后，我们介绍了一些可用于修改和搜索列表内容的列表操作。我们以一个演示程序结束，该程序将披萨配料列表维护为一个列表，并使用这些列表操作来实现功能。
-

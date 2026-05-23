@@ -43,7 +43,7 @@
 
 *   将烤箱预热至 350 华氏度。
 *   将鸡蛋打入碗中。
-*   搅拌鸡蛋（高速，4 分钟）。
+*   搅拌（高速，4 分钟）。
 *   加入水。
 *   加入油。
 *   搅拌（中速，1 分钟）。
@@ -78,15 +78,15 @@
 
 *   将烤箱预热至 350 华氏度。
 *   将鸡蛋打入碗中。
-*   **搅拌（高速，4 分钟）。**
+*   搅拌（高速，4 分钟）。
 *   加入水。
 *   加入油。
-*   **搅拌（中速，1 分钟）。**
+*   搅拌（中速，1 分钟）。
 *   加入蛋糕粉。
 *   加入 Jell-O 布丁粉。
-*   **搅拌（中速，10 分钟）。**
+*   搅拌（中速，10 分钟）。
 *   加入巧克力豆。
-*   **搅拌（低速，1 分钟）。**
+*   搅拌（低速，1 分钟）。
 *   给邦特蛋糕模具涂油。
 *   将混合物倒入模具中。
 *   在 350 华氏度下烘烤 45 分钟。
@@ -94,7 +94,7 @@
 
 让我们仔细看看步骤中的*搅拌*这个词。我们可以将*搅拌*分解或定义为如下内容。
 
-***搅拌***，给定电动搅拌器的档位和分钟数：
+`搅拌`，给定电动搅拌器的档位和分钟数：
 
 将电动搅拌器打开到给定档位。
 
@@ -218,11 +218,11 @@ butter
 让我们稍微修改一下代码，以展示一个函数如何调用另一个函数。以下是实现这一点的另一个程序变体：
 
 ```
-
 # 这个函数只打印一行星号，后跟一个空行
 def separateRuns():
     print('******************')
     print()      # 空行
+
 def getGroceries():
     print('milk')
     print('flour')
@@ -264,11 +264,10 @@ butter
 
 *形参*是一个变量（在函数的 `def` 语句中定义），当函数启动时会被赋予一个值。（它也被称为*形参变量*。）
 
-回想一下我们巧克力蛋糕食谱的例子。在讨论那个食谱时，我们说过 *blend* 就像一个函数。blend 的定义是一系列步骤，这些步骤构成了一个更大的任务；它在我们的食谱中被多次使用。此外，请记住，在我们的巧克力蛋糕食谱中，每当指示我们进行混合时，总会指定两条信息：搅拌器的功率设置和搅拌器需要运行的分钟数。如果你将 *blend* 视为一个 Python 函数，那么每次调用时传入的两条数据都会在函数内部被接收和使用。`blend` 函数的 Python 版本可能如下所示：
+回想一下我们巧克力蛋糕食谱的例子。在讨论那个食谱时，我们说过 `blend` 就像一个函数。`blend` 的定义是一系列步骤，这些步骤构成了一个更大的任务；它在我们的食谱中被多次使用。此外，请记住，在我们的巧克力蛋糕食谱中，每当指示我们进行混合时，总会指定两条信息：搅拌器的功率设置和搅拌器需要运行的分钟数。如果你将 `blend` 视为一个 Python 函数，那么每次调用时传入的两条数据都会在函数内部被接收和使用。`blend` 函数的 Python 版本可能如下所示：
 
 ```
 def blend(powerSetting, nMinutes):
-
 ```
 
 在这个 `blend` 的定义中，`powerSetting` 和 `nMinutes` 是形参。它们是变量，其值在另一段代码调用该函数并开始运行时被赋值。以下是调用 `blend` 函数的不同示例。
@@ -299,18 +298,18 @@ blend(desiredSetting, numberOfMinutes)
 
 让我们在 Python 中实际尝试一下。我们将修改 `getGroceries` 函数，使其使用一个参数。也就是说，我们不总是打印 *milk* 作为购物清单的第一项，而是允许调用者调用 `getGroceries` 并传入一个要获取的物品——但我们仍然希望打印剩余三个硬编码的物品。调用者传入的任何内容都应作为第一项打印出来。为此，在 `getGroceries` 的定义中，我们包含一个参数，将其命名为 `item1`（只是一个示例名称——形参变量可以使用任何合法的变量名）：
 
-```
+```python
 def getGroceries(item1):    # 使用一个形参变量
-print(item1)  # 打印 item1 变量的内容
-print('flour')
-print('sugar')
-print('butter')
-separateRuns()
+    print(item1)  # 打印 item1 变量的内容
+    print('flour')
+    print('sugar')
+    print('butter')
+    separateRuns()
 ```
 
 以下是一些使用不同实参值调用 `getGroceries` 的示例：
 
-```
+```python
 getGroceries('eggs')
 getGroceries('beer')
 getGroceries('apples')
@@ -338,19 +337,18 @@ butter
 
 注意，每组的第一项是不同的，并且与传入的内容匹配。现在，让我们再次修改 `getGroceries`，这次让它接受四个参数。我们还将每个硬编码的 `print` 语句改为打印相应的形参：
 
-```
+```python
 def getGroceries(item1, item2, item3, item4):
-print(item1)
-print(item2)
-print(item3)
-print(item4)
-separateRuns()
+    print(item1)
+    print(item2)
+    print(item3)
+    print(item4)
+    separateRuns()
 ```
 
 根据这个定义，我们现在必须用四个实参来调用我们的函数：
 
-```
-
+```python
 # 现在用四个实参调用函数
 getGroceries('eggs', 'soap', 'lettuce', 'cat food')
 getGroceries('beer', 'milk', 'soda', 'peas')
@@ -373,7 +371,7 @@ peas
 
 我们调用的是同一个函数，但由于传递了不同的实参，函数执行了不同的操作；在这种情况下，它打印出了不同的结果。我们也可以使用变量作为任何实参来调用函数：
 
-```
+```python
 mustGet = 'paper plates'
 mustAlsoGet = 'chocolate candy bars'
 getGroceries(mustGet, mustAlsoGet, 'lettuce', 'cat food')
@@ -395,10 +393,10 @@ cat food
 
 让我们构建一个稍微实用一点的示例。下面，我们将构建一个函数，其目的是接受一个数值形参，将其加二，并打印结果：
 
-```
+```python
 def addTwo(startingValue):
-endingValue = startingValue + 2
-print('The sum of', startingValue, 'and 2 is:', endingValue)
+    endingValue = startingValue + 2
+    print('The sum of', startingValue, 'and 2 is:', endingValue)
 
 # 用不同的实参调用函数两次
 addTwo(5)
@@ -416,13 +414,13 @@ The sum of 10 and 2 is: 12
 
 让我们构建一个更实用、更贴近现实的函数。下面这个函数用于计算四个数字的平均值。同样，我们可以为参数变量使用任何合法的变量名——这里为了简单起见，我们只展示像 `param1`、`param2` 这样的名称：
 
-```
+```python
 def calculateAverage(param1, param2, param3, param4):
+    # 将数字相加，然后除以数字的个数
+    total = param1 + param2 + param3 + param4
+    average = total / 4.0
+    print('平均值是:', average)
 
-# 将数字相加，然后除以数字的个数
-total = param1 + param2 + param3 + param4
-average = total / 4.0
-print('平均值是:', average)
 calculateAverage(2, 3, 4, 5)
 calculateAverage(-3, 5.2, 15, 1000.8)
 calculateAverage(1.4, -2.5, 14.3, 200.5)
@@ -450,16 +448,17 @@ Python 通过缩进——或者更准确地说，通过缩进的结束——来�
 
 在 Python 中，当一个函数想要将结果返回给调用者时，它会使用 `return` 语句并指定要返回的值。其通用形式如下：
 
-```
-return 
+```python
+return
 ```
 
 调用者可以将返回的值用于任何需要的地方。通常，调用者会获取返回的值并将其存储在一个变量中。例如，下面是之前 `addTwo` 函数的一个修改版本，它返回一个数字值：
 
-```
+```python
 def addTwo(startingValue):
-endingValue = startingValue + 2
-return endingValue  # 将结果返回给调用者
+    endingValue = startingValue + 2
+    return endingValue  # 将结果返回给调用者
+
 sum1 = addTwo(5)
 sum2 = addTwo(10)
 print('将 2 加到 5 和将 2 加到 10 的结果是:', sum1, '和', sum2)
@@ -473,15 +472,15 @@ print('将 2 加到 5 和将 2 加到 10 的结果是:', sum1, '和', sum2)
 
 让我们修改之前的 `calculateAverage` 函数，使其不打印结果，而是将结果返回给调用者。我们可以这样做：
 
-```
+```python
 def calculateAverage(param1, param2, param3, param4):
+    # 将数字相加，然后除以数字的个数
+    total = param1 + param2 + param3 + param4
+    average = total / 4.0
+    return average    # 将答案返回给调用者
 
-# 将数字相加，然后除以数字的个数
-total = param1 + param2 + param3 + param4
-average = total / 4.0
-return average    # 将答案返回给调用者
 average1 = calculateAverage(2, 3, 4, 5)
-average2 = calculateAverage(-3, 5.2, 15,1000.8)
+average2 = calculateAverage(-3, 5.2, 15, 1000.8)
 average3 = calculateAverage(1.4, -2.5, 14.3, 200.5)
 print('三个平均值分别是:', average1, average2, average3)
 ```
@@ -492,20 +491,21 @@ print('三个平均值分别是:', average1, average2, average3)
 三个平均值分别是: 3.5 254.5 53.425
 ```
 
-## 不返回值：None
+### 不返回值：None
 
 当我们刚开始讨论函数时，我们看到了函数如何可以简单地结束而不使用任何 `return` 语句。当一个函数没有显式的 `return` 语句时，Python 会构建一个隐式的 `return` 语句，该语句不返回任何值。事实上，你可以编写一个不返回任何值的 `return` 语句：
 
-```
+```python
 return   # 未指定返回值
 ```
 
 但是，当执行一个没有返回任何值的 `return` 语句时，Python 实际上会返回一个特殊值 `None`。`None` 是一个 Python 关键字，意思是*没有值*。下面的函数将一个数字乘以自身（计算数字的平方）：
 
-```
+```python
 def square(number):
-answer = number * number
-return     #  注意：这是一个错误，没有返回答案
+    answer = number * number
+    return     #  注意：这是一个错误，没有返回答案
+
 userNumber = input('输入一个数字: ')
 userNumber = float(userNumber)   # 转换为浮点数
 numberSquared = square(userNumber)   # 调用函数并保存结果
@@ -520,35 +520,33 @@ print('你输入的数字的平方是', numberSquared)
 
 这当然不是你想要的或期望的结果。但是，如果你理解 `None` 是当函数有一个简单的 `return` 语句时返回的值，那么你就可以轻松地追踪到这种类型的错误并纠正它。以下是修正后的版本：
 
-```
+```python
 def square(number):
-answer = number * number
-return answer    #  这会返回正确的答案
+    answer = number * number
+    return answer    #  这会返回正确的答案
 ```
 
-## 返回多个值
+### 返回多个值
 
 Python 对 `return` 语句进行了进一步扩展。在大多数其他编程语言中，`return` 语句只能返回零个或一个值。而在 Python 中，就像你可以向函数传入任意数量的值一样，你也可以返回任意数量的值：
 
-```
+```python
 return , , , ...
 ```
 
 例如，你可以创建一个返回三个值的函数，如下所示：
 
-```
+```python
 def myFunction(parameter1, parameter2):
-
-#
-# 函数体，进行计算
-
-# 为 answer1、answer2 和 answer3 赋值
-return answer1, answer2, answer3   # 将三个答案返回给调用者
+    #
+    # 函数体，进行计算
+    # 为 answer1、answer2 和 answer3 赋值
+    return answer1, answer2, answer3   # 将三个答案返回给调用者
 ```
 
 然后，你可以通过如下代码调用 `myFunction`：
 
-```
+```python
 variable1, variable2, variable3 = myFunction(argument1, argument2)
 ```
 
@@ -556,11 +554,11 @@ variable1, variable2, variable3 = myFunction(argument1, argument2)
 
 关于 `return` 语句，还有一点需要澄清。无论函数执行何种类型的 `return` 语句（不返回值、返回一个值或多个值），代码的执行都会立即退出该函数，并将控制权返回到调用该函数的位置之后。如果 `return` 语句下方有任何代码，这些代码将不会被执行。这一点常常让新手程序员感到困惑。下面是一个简单的例子：
 
-```
+```python
 def sayHello(name):
-print('Hello')
-return
-print(name)
+    print('Hello')
+    return
+    print(name)
 ```
 
 当被调用时，此函数会打印单词 `Hello`，然后立即返回。第二个 `print` 语句不会执行。
@@ -571,19 +569,20 @@ print(name)
 
 例如，之前我们看到了一个计算平均值的函数。该函数接收一个数字序列，但函数不需要理解这些数字代表什么。它的工作只是计算平均值。只有调用该函数的代码需要知道它传入的值的含义。下面的程序包含了相同的 `calculateAverage` 函数。在主代码中，我们调用该函数来计算一场橄榄球比赛中两种不同的统计数据平均值：前四次冲球进攻获得的码数和前四次传球进攻获得的码数：
 
-```
+```python
 def calculateAverage(param1, param2, param3, param4):
+    # 将数字相加并除以数字的个数
+    total = param1 + param2 + param3 + param4
+    average = total / 4.0
+    return average # 将答案返回给调用者
 
-# 将数字相加并除以数字的个数
-total = param1 + param2 + param3 + param4
-average = total / 4.0
-return average # 将答案返回给调用者
 yardsOnRun1 = 4
 yardsOnRun2 = 6.5
 yardsOnRun3 = 2.5
 yardsOnRun4 = -2
 averageYardsPerRun = calculateAverage(yardsOnRun1, yardsOnRun2, yardsOnRun3, yardsOnRun4)
 print('每次冲球平均码数为：', averageYardsPerRun)
+
 yardsOnPass1 = 0
 yardsOnPass2 = 25.5
 yardsOnPass3 = 0
@@ -605,33 +604,32 @@ print('每次传球平均码数为：', averageYardsPerPass)
 为了将所有内容整合起来，让我们逐步创建两个非常有用的函数。在美国，温度使用华氏温标测量。世界上大多数其他地区使用摄氏（或百分度）温标。这两种温标差异很大，但可以使用两个简单的公式轻松进行转换。公式如下：
 
 华氏度转摄氏度：
-
 *   C = (F – 32) × (5/9)
 
 摄氏度转华氏度：
-
 *   F = (1.8 × C) + 32
 
 以下是两个执行这些转换的 Python 函数。对于这两个函数，我们传入一个温标下的值，每个函数返回另一个温标下的值：
 
-```
+```python
 def F2C(nDegreesF):
-nDegreesC = (nDegreesF - 32) * (5.0 / 9.0)
-return nDegreesC
+    nDegreesC = (nDegreesF - 32) * (5.0 / 9.0)
+    return nDegreesC
+
 def C2F(nDegreesC):
-nDegreesF = (1.8 * nDegreesC) + 32
-return nDegreesF
+    nDegreesF = (1.8 * nDegreesC) + 32
+    return nDegreesF
 ```
 
 有了这些函数定义，我们现在可以构建一些主代码来交互式地使用这些函数。我们可以要求用户输入每个温标下的温度，然后将其转换并以另一种温标打印出来：
 
-```
-
+```python
 # 要求用户输入待转换值的代码：
 usersTempF = input('请输入华氏度数值：')
 usersTempF = float(usersTempF)
 convertedTempC = F2C(usersTempF)
 print(usersTempF, '华氏度等于：', convertedTempC, '摄氏度。')
+
 usersTempC = input('请输入摄氏度数值：')
 usersTempC = float(usersTempC)
 convertedTempF = C2F(usersTempC)
@@ -649,7 +647,7 @@ print(usersTempC, '摄氏度等于：', convertedTempF, '华氏度。')
 
 这些函数产生的结果互为逆运算。以下是对这些函数使用任意值进行的一个有趣测试：
 
-```
+```python
 >>> print(F2C(C2F(123.45)))
 123.45
 ```
@@ -666,13 +664,14 @@ print(usersTempC, '摄氏度等于：', convertedTempF, '华氏度。')
 
 软件开发中的一个关键概念是，你永远不应该拥有多份相同的代码。在本书的前面部分，我们编写了用于计算直角三角形斜边（最长边）的 Python 代码。下面是一个示例，展示了我们想要向用户询问两组不同直角三角形边长时的代码可能是什么样子：
 
-```
+```python
 firstTriangleSide1 = input('Enter side 1: ')
 firstTriangleSide2 = input('Enter side 2: ')
 firstTriangleSide1 = float(firstTriangleSide1)
 firstTriangleSide2 = float(firstTriangleSide2)
 firstTriangleHypot = ((firstTriangleSide1 ** 2) + (firstTriangleSide2 ** 2)) ** 0.5
 print('The hypotenuse of the first triangle is:', firstTriangleHypot)
+
 secondTriangleSide1 = input('Enter the first side: ')
 secondTriangleSide2 = input('Enter second side: ')
 secondTriangleSide1 = float(secondTriangleSide1)
@@ -683,20 +682,22 @@ print('The hypotenuse of the second triangle is:', secondTriangleHypot)
 
 每当你发现自己基本上在多个地方编写了相同的代码时，这应该立即触发你将此类代码改写成函数的操作。以下是前面代码的一个变体，但使用了函数并传递了参数：
 
-```
-
+```python
 # 假设传入的值可以是表示字符串的值
 def calculateHypotenuse(side1, side2):
-side1= float(side1)
-side2 = float(side2)
-hypot = ((side1 ** 2) + (side2 ** 2)) ** 0.5
-return hypot
+    side1 = float(side1)
+    side2 = float(side2)
+    hypot = ((side1 ** 2) + (side2 ** 2)) ** 0.5
+    return hypot
+
 firstTriangleSide1 = input('Enter side 1: ')
 firstTriangleSide2 = input('Enter side 2: ')
 hypot1 = calculateHypotenuse(firstTriangleSide1, firstTriangleSide2) # 调用函数进行计算
+
 secondTriangeSide1 = input('Enter the first side: ')
 secondTriangeSide2 = input('Enter second side: ')
 hypot2 = calculateHypotenuse(secondTriangeSide1, secondTriangeSide2) # 调用函数进行计算
+
 print('The hypotenuse of the first triangle is: ', hypot1)
 print('The hypotenuse of the second triangle is: ', hypot2)
 ```
@@ -725,13 +726,13 @@ print('The hypotenuse of the second triangle is: ', hypot2)
 
 常量通过简单的赋值语句创建，通常放在程序的顶部——甚至在任何函数定义之前。示例如下：
 
-```
+```python
 costPerHamburger = 3.00
 ```
 
 创建常量并没有什么特别之处。它实际上只是另一个变量。我们如何确保没有其他代码更改这个值呢？不幸的是，没有办法阻止常量被更改。但是有一个被广泛接受的 Python 命名约定用于常量。当定义一个用作常量的变量时，创建一个所有字母都大写的名称，并用下划线连接单词。以这种方式命名变量，是向你和其他程序员发出信号，表明此变量是一个常量，其值不应被重新赋值。以下是一些可能在我们餐厅程序这样的程序中使用的示例：
 
-```
+```python
 COST_PER_HAMBURGER = 3.00
 COST_PER_HOT_DOG = 2.00
 COST_PER_MILK_SHAKE = 3.00
@@ -739,11 +740,11 @@ COST_PER_MILK_SHAKE = 3.00
 
 然后，我们将在计算中使用 `COST_PER_HAMBURGER`、`COST_PER_HOT_DOG`、`COST_PER_MILK_SHAKE` 等，而不是使用数字价格。这样，如果某个项目的成本发生变化，只需要更改一行代码：该常量的原始赋值语句。不需要其他任何更改，*并且*你的代码会变得更具可读性。这是应用 DRY 原则的另一个例子。
 
-## 作用域
+# 作用域
 
 我们已经讨论过变量具有类型（整数、浮点数、布尔值、字符串）。但变量也有生命周期。让我们从另一个定义开始。
 
-### 定义
+## 定义
 
 *作用域*是指变量处于活动状态的代码范围。
 
@@ -751,7 +752,7 @@ COST_PER_MILK_SHAKE = 3.00
 
 全局变量是在程序的主代码顶层创建的。它们具有所谓的*全局作用域*。全局变量会保持其值，并在整个程序中可用。以下是我们最近看过的关于调用函数的代码：
 
-```
+```python
 firstTriangleSide1 = input('Enter side 1: ')
 firstTriangleSide2 = input('Enter side 2: ')
 hypot1 = calculateHypotenuse(firstTriangleSide1, firstTriangleSide2) # 调用函数进行计算
@@ -772,15 +773,15 @@ print('The hypotenuse of the second triangle is:', hypot2)
 
 考虑以下计算购买一定数量小部件和大部件成本的程序示例。在这个程序中，小部件每个五美元，大部件每个八美元，税率为百分之九：
 
-```
+```python
 TAX_RATE = .09  # 9% 的税率
 COST_PER_SMALL_WIDGET = 5.00
 COST_PER_LARGE_WIDGET = 8.00
 def calculateCost(nSmallWidgets, nLargeWidgets):
-subTotal = (nSmallWidgets * COST_PER_SMALL_WIDGET) + (nLargeWidgets * COST_PER_LARGE_WIDGET)
-taxAmount = subTotal * TAX_RATE
-totalCost = subTotal + taxAmount
-return totalCost
+    subTotal = (nSmallWidgets * COST_PER_SMALL_WIDGET) + (nLargeWidgets * COST_PER_LARGE_WIDGET)
+    taxAmount = subTotal * TAX_RATE
+    totalCost = subTotal + taxAmount
+    return totalCost
 total1 = calculateCost(4, 8)  # 4 个小部件和 8 个大部件
 print('Total for the first order is', total1)
 total2 = calculateCost(12, 15)
@@ -791,15 +792,15 @@ print('Total for the second order is', total2)
 
 *局部变量*是在函数内部创建的。局部变量的作用域从它在函数中首次使用的位置开始，到该函数结束为止。当函数结束时，函数内部使用的任何局部变量都会字面意义上地消失。以下是相同的代码，但用于演示 `calculateCost` 函数内部的局部变量：
 
-```
+```python
 TAX_RATE = .09  # 9% 的税率
 COST_PER_SMALL_WIDGET = 5.00
 COST_PER_LARGE_WIDGET = 8.00
 def calculateCost(nSmallWidgets, nLargeWidgets):
-subTotal = (nSmallWidgets * COST_PER_SMALL_WIDGET) + (nLargeWidgets * COST_PER_LARGE_WIDGET)
-taxAmount = subTotal * TAX_RATE
-totalCost = subTotal + taxAmount
-return totalCost
+    subTotal = (nSmallWidgets * COST_PER_SMALL_WIDGET) + (nLargeWidgets * COST_PER_LARGE_WIDGET)
+    taxAmount = subTotal * TAX_RATE
+    totalCost = subTotal + taxAmount
+    return totalCost
 total1 = calculateCost(4, 8)  # 4 个小部件和 8 个大部件
 print('Total for first order is', total1)
 total2 = calculateCost(12, 15)
@@ -810,15 +811,15 @@ print('Total for second order is', total2)
 
 你无法在函数外部访问局部变量，因为这些变量已超出作用域且不再存在。在下面的代码中，主代码中多了一行，试图打印在函数内部计算出的税额。任何在程序主代码中访问局部变量的尝试都会导致错误消息：
 
-```
+```python
 TAX_RATE = .09  # 9% 的税率
 COST_PER_SMALL_WIDGET = 5.00
 COST_PER_LARGE_WIDGET = 8.00
 def calculateCost(nSmallWidgets, nLargeWidgets):
-subTotal = (nSmallWidgets * COST_PER_SMALL_WIDGET) + (nLargeWidgets * COST_PER_LARGE_WIDGET)
-taxAmount = subTotal * TAX_RATE
-totalCost = subTotal + taxAmount
-return totalCost
+    subTotal = (nSmallWidgets * COST_PER_SMALL_WIDGET) + (nLargeWidgets * COST_PER_LARGE_WIDGET)
+    taxAmount = subTotal * TAX_RATE
+    totalCost = subTotal + taxAmount
+    return totalCost
 total1 = calculateCost(4, 8)  # 4 个小部件和 8 个大部件
 print(taxAmount)            # 尝试从上述函数访问局部变量
 print('Total for first order is', total1)
@@ -828,11 +829,11 @@ print('Total for second order is', total2)
 
 这会生成以下错误：
 
-```
+```python
 Traceback (most recent call last):
-File "/Learn to Program with Python/Chapter 4 - User-Defined Functions/CostsWithTaxError.py",
-line 12, in 
-print(taxAmount)
+  File "/Learn to Program with Python/Chapter 4 - User-Defined Functions/CostsWithTaxError.py",
+    line 12, in <module>
+      print(taxAmount)
 NameError: name 'taxAmount' is not defined
 ```
 
@@ -846,9 +847,9 @@ NameError: name 'taxAmount' is not defined
 
 请看以下代码：
 
-```
+```python
 def myFunction():
-someVariable = 5
+    someVariable = 5
 someVariable = 10
 myFunction()
 print(someVariable)
@@ -864,10 +865,10 @@ print(someVariable)
 
 Python 处理此类全局/局部名称冲突的规则非常简单。它总是假定你在函数内部使用的是局部变量。如果你真的想在函数内部使用全局变量——我强烈建议你不要这样做——你可以先使用 `global` 语句告诉 Python 你想使用一个全局变量。以下是一个极不推荐的做法示例：
 
-```
+```python
 def myFunction():
-global someVariable    # 告诉 Python 你正在使用一个全局变量
-someVariable = someVariable + 1
+    global someVariable    # 告诉 Python 你正在使用一个全局变量
+    someVariable = someVariable + 1
 someVariable = 20
 myFunction()
 print(someVariable)
@@ -875,10 +876,10 @@ print(someVariable)
 
 运行这段代码会打印出值 21。但如果你想通过函数影响全局变量，更好的写法是：
 
-```
+```python
 def myFunction(aVariable):
-aVariable = aVariable + 1  # 修改局部（参数）变量
-return aVariable    # 并返回它
+    aVariable = aVariable + 1  # 修改局部（参数）变量
+    return aVariable    # 并返回它
 someVariable = 20
 someVariable = myFunction(someVariable)  # 传入全局变量，并重新赋值给结果
 print(someVariable)
@@ -890,17 +891,17 @@ print(someVariable)
 
 让我们通过一个简单的示例来演示函数中发生的运行时错误。以下是本章前面 `getGroceries` 程序的代码，只是这个版本多了一行导致运行时错误的代码。
 
-```
+```python
 def separateRuns():
-print('*****************')
-print(someUndefinedVariable)   # 会导致运行时错误
-print()      # 空行
+    print('*****************')
+    print(someUndefinedVariable)   # 会导致运行时错误
+    print()      # 空行
 def getGroceries():
-print('milk')
-print('flour')
-print('sugar')
-print('butter')
-separateRuns()     # 调用另一个函数
+    print('milk')
+    print('flour')
+    print('sugar')
+    print('butter')
+    separateRuns()     # 调用另一个函数
 
 # 主代码从这里开始：
 getGroceries()
@@ -908,7 +909,7 @@ getGroceries()
 
 主代码调用了 `getGroceries` 函数。该函数打印了一些内容，然后调用了 `separateRuns` 函数。在该函数内部，有一行代码试图打印 `someUndefinedVariable` 的值。由于这个变量从未被定义，它触发了运行时错误。当函数中发生运行时错误时，Python 会显示程序是如何到达导致错误的代码行的。让我们看看 Python 针对这个示例给出的信息。
 
-```
+```python
 >>>
 milk
 flour
@@ -916,12 +917,12 @@ sugar
 butter
 *****************
 Traceback (most recent call last):
-File "/Learn to Program with Python/Chapter 4 - User-Defined Functions/Kalb Code Chapter4/Traceback.py", line 15, in 
-getGroceries()
-File "/Learn to Program with Python/Chapter 4 - User-Defined Functions/Kalb Code Chapter4/Traceback.py", line 12, in getGroceries
-separateRuns()     # call another function
-File "/Learn to Program with Python/Chapter 4 - User-Defined Functions/Kalb Code Chapter4/Traceback.py", line 4, in separateRuns
-print(someUndefinedVariable)   # will cause a run time error
+  File "/Learn to Program with Python/Chapter 4 - User-Defined Functions/Kalb Code Chapter4/Traceback.py", line 15, in <module>
+    getGroceries()
+  File "/Learn to Program with Python/Chapter 4 - User-Defined Functions/Kalb Code Chapter4/Traceback.py", line 12, in getGroceries
+    separateRuns()     # call another function
+  File "/Learn to Program with Python/Chapter 4 - User-Defined Functions/Kalb Code Chapter4/Traceback.py", line 4, in separateRuns
+    print(someUndefinedVariable)   # will cause a run time error
 NameError: global name 'someUndefinedVariable' is not defined
 >>>
 ```
@@ -945,4 +946,3 @@ NameError: global name 'someUndefinedVariable' is not defined
 在本章中，你学习了函数调用的另一面：如何创建用户自定义函数。你看到了遵循食谱如何为构建软件提供了一个很好的类比。我们定义并构建了第一个函数。然后我们学习了如何接收传入函数的数据。我们构建了一些示例函数，以便理解数据如何通过参数在函数调用中传递，以及函数内部如何使用形参接收这些数据。接着，我们讨论了函数如何通过`return`语句返回一个或多个答案。
 
 本章接着讨论了在函数外部使用特定变量名，以及在函数内部使用通用变量名的方法。你看到了一些温度转换函数的示例。我们谈到了应该始终将函数放在 Python 文件的顶部，以及如何编写函数以避免编写多份相同的代码。我向你展示了使用常量如何使代码更易于阅读和修改。我还讨论了作用域：仅在函数内部可用的局部变量和处处可用的全局变量。本章最后解释了如何读取回溯信息中的内容，以找出程序是如何到达运行时错误发生点的。
-

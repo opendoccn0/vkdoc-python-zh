@@ -2,48 +2,29 @@
 
 到目前为止，我们讨论的每个程序，当程序结束时，计算机会忘记程序中发生的一切。你创建的每个变量、使用的每个字符串、每个布尔值、每个列表——全部消失。但是，如果你想保留程序中生成的一些数据，并保存起来以便以后再次运行程序时使用呢？或者，你可能想保存一些数据，以便另一个程序可以使用你生成的数据。
 
-如果你想在程序运行之间保留一些信息，你需要一种称为*持久化*数据的方法——你希望数据在计算机上保持可用。要做到这一点，你需要能够在计算机上读写文件。
+如果你想在程序运行之间保留一些信息，你需要一种称为`持久化`数据的方法——你希望数据在计算机上保持可用。要做到这一点，你需要能够在计算机上读写文件。
 
-本章讨论文件输入/输出，通常简称为*文件 I/O*，并涵盖以下主题：
+本章讨论文件输入/输出，通常简称为`文件 I/O`，并涵盖以下主题：
 
 *   在计算机上保存文件
-
 *   定义文件的路径
-
 *   从文件读取和写入文件
-
 *   文件句柄
-
 *   Python 的 `os` 包
-
 *   构建可重用的文件 I/O 函数
-
 *   使用我们的文件 I/O 函数的示例
-
 *   导入我们自己的模块
-
 *   将数据保存到文件并读回
-
 *   构建一个加法游戏
-
 *   编程挑战 1
-
 *   编程挑战 2
-
 *   向文件写入/从文件读取单条数据
-
 *   向文件写入/从文件读取多条数据
-
 *   `join` 函数
-
 *   `split` 函数
-
 *   加法游戏的最终版本
-
 *   逐行写入和读取文件
-
 *   示例：多项选择测试
-
 *   模块的编译版本
 
 ## 在计算机上保存文件
@@ -60,9 +41,9 @@
 
 ### 定义
 
-*路径*（*path*）是一个字符串，用于在计算机上唯一标识一个文件。（有时也被称为*文件规格*（*filespec*），是*文件规范*（*file specification*）的简称。）
+`路径`（`path`）是一个字符串，用于在计算机上唯一标识一个文件。（有时也被称为`文件规格`（`filespec`），是`文件规范`（`file specification`）的简称。）
 
-路径是一个字符串。指定路径有两种不同方式：绝对路径和相对路径。*绝对*路径是指从计算机文件系统的顶层开始，以文件名结尾的路径。例如，在 Windows 系统中，绝对路径可能如下所示：
+路径是一个字符串。指定路径有两种不同方式：绝对路径和相对路径。`绝对`路径是指从计算机文件系统的顶层开始，以文件名结尾的路径。例如，在 Windows 系统中，绝对路径可能如下所示：
 
 ```
 C:\MyFolder\MySubFolder\MySubSubFolder\MyFile.txt
@@ -76,23 +57,19 @@ Macintosh HD/MyFolder/MySubFolder/MySubSubFolderMyFile/MyFile.txt
 
 然而，Python 的一大优点在于它被设计为允许程序员编写可移植代码，这些代码可以在不同的计算机和不同的操作系统上使用。由于一台计算机上的路径可能与另一台计算机上的路径不匹配（因为驱动器号或驱动器名称不同，或者位于不同计算机的不同文件夹中），因此大多数使用绝对路径的代码都是不可移植的。
 
-因此，在本次讨论中，我们将使用相对路径。*相对*路径并非从计算机文件系统的顶层开始，而是从包含你的 Python 源文件的文件夹开始。我们说该路径是*相对于源文件位置的*。这意味着我们想要使用或创建的任何文件要么与你的 Python 源文件位于同一文件夹中，要么位于该文件夹下方的某个子文件夹中。
+因此，在本次讨论中，我们将使用相对路径。`相对`路径并非从计算机文件系统的顶层开始，而是从包含你的 Python 源文件的文件夹开始。我们说该路径是`相对于源文件位置的`。这意味着我们想要使用或创建的任何文件要么与你的 Python 源文件位于同一文件夹中，要么位于该文件夹下方的某个子文件夹中。
 
 为了理解其工作原理，我们假设一个如图 9-1 所示的文件夹结构。
 
 ![images/371269_2_En_9_Fig1_HTML.jpg](img/371269_2_En_9_Fig1_HTML.jpg)
 
-图 9-1
-
-文件夹的示例内容
+图 9-1 文件夹的示例内容
 
 在此示例中，我们有一个位于计算机上任意位置的父文件夹。在该文件夹中，有一个名为 `PythonSource.py` 的 Python 源文件和一个名为 `MyDataFile.txt` 的文本文件。除了这两个文件外，还有一个名为 `MyFolder` 的文件夹。在 `MyFolder` 内部，有另一个名为 `SomeDataFile.txt` 的数据文件和一个名为 `MySubFolder` 的文件夹。在 `MySubFolder` 内部，有一个名为 `OtherDataFile.txt` 的数据文件和一个子文件夹。从 `PythonSource.py` 文件的角度来看，图 9-2 显示了指向这三个不同数据文件的相对路径。
 
 ![images/371269_2_En_9_Fig2_HTML.jpg](img/371269_2_En_9_Fig2_HTML.jpg)
 
-图 9-2
-
-包含指向文本文件的相对路径的文件夹示例内容
+图 9-2 包含指向文本文件的相对路径的文件夹示例内容
 
 在最简单的情况下，如果你正在运行一个 Python 程序，并且想要使用同一文件夹中的文件，那么数据文件的路径就是该文件的名称（作为字符串）。在我们的示例中，如果我们正在运行 `PythonSource.py` 并且想要使用文件 `MyDataFile.txt`，我们会将路径指定为以下字符串：
 
@@ -100,7 +77,7 @@ Macintosh HD/MyFolder/MySubFolder/MySubSubFolderMyFile/MyFile.txt
 'MyDataFile.txt'
 ```
 
-但是，如果你想要使用位于 Python 程序所在文件夹内的文件，那么你需要指定文件夹名称、一个*正斜杠*（`/`）——通常简称为*斜杠*——然后是文件名，全部作为一个字符串。从 `PythonSource.py` 出发，我们通过以下路径访问 `SomeDataFile.txt`：
+但是，如果你想要使用位于 Python 程序所在文件夹内的文件，那么你需要指定文件夹名称、一个`正斜杠`（`/`）——通常简称为`斜杠`——然后是文件名，全部作为一个字符串。从 `PythonSource.py` 出发，我们通过以下路径访问 `SomeDataFile.txt`：
 
 ```
 'MyFolder/SomeDataFile.txt'
@@ -116,37 +93,31 @@ Macintosh HD/MyFolder/MySubFolder/MySubSubFolderMyFile/MyFile.txt
 
 ## 文件的读取与写入
 
-当你想要写入或读取文件时，首先需要告诉操作系统你想要*打开*文件进行读取或写入。对于读取，你将文件内容读入一个字符串变量。对于写入，你获取一个字符串变量的内容并将其写出到文件。完成读取或写入后，你需要关闭文件。
+当你想要写入或读取文件时，首先需要告诉操作系统你想要`打开`文件进行读取或写入。对于读取，你将文件内容读入一个字符串变量。对于写入，你获取一个字符串变量的内容并将其写出到文件。完成读取或写入后，你需要关闭文件。
 
 从文件中读取文本需要三个步骤：
 
 1.  打开文件进行读取
-
 2.  从文件中读取（通常读入一个字符串变量）
-
 3.  关闭文件
 
 向文件写入文本需要三个类似的步骤：
 
 1.  打开文件进行写入
-
 2.  将一个字符串（通常来自一个字符串变量）写入文件
-
 3.  关闭文件
 
 ## 文件句柄
 
-请注意，每当你处理文件时，首先需要打开文件。在所有操作系统中，当程序打开一个文件时，操作系统会返回一个*文件句柄*。与其给你一个关于文件句柄的正式定义，不如将其想象成图 9-3 所示的示意图。
+请注意，每当你处理文件时，首先需要打开文件。在所有操作系统中，当程序打开一个文件时，操作系统会返回一个`文件句柄`。与其给你一个关于文件句柄的正式定义，不如将其想象成图 9-3 所示的示意图。
 
 ![images/371269_2_En_9_Fig3_HTML.jpg](img/371269_2_En_9_Fig3_HTML.jpg)
 
-图 9-3
-
-将计算机上的文件想象成一个带手柄的袋子
+图 9-3 将计算机上的文件想象成一个带手柄的袋子
 
 图 9-3 中的袋子代表一个文件。任何时候你想往袋子里放东西或从袋子里取东西，你都必须抓住手柄。类似地，任何时候你想读取或写入计算机上的文件，你都必须使用操作系统在你打开文件时给你的文件句柄。当你使用完文件后，你必须使用文件句柄关闭文件；这就像松开袋子的手柄。
 
-以下是读取和写入文件所需的核心代码。我们最终会将这段代码*封装*成函数供你使用。现在，只需关注所涉及的基本步骤。
+以下是读取和写入文件所需的核心代码。我们最终会将这段代码`封装`成函数供你使用。现在，只需关注所涉及的基本步骤。
 
 以下是读取文件的代码：
 
@@ -161,7 +132,6 @@ fileHandle.close()
 以下是向文件写入文本的代码：
 
 ```
-
 # 要写入的文本包含在变量 textToWrite 中
 fileHandle = open(filePath, 'w')  # w 表示写入
 fileHandle.write(textToWrite)  # 从变量写出文本
@@ -212,26 +182,28 @@ exists = os.path.exists(filePath)  # 返回一个布尔值
 让我们先创建一个名为 `FileReadWrite.py` 的新 Python 源文件。我们将把以下代码放入其中：
 
 ```
-
 # FileReadWrite.py
 
 # 用于检查文件是否存在、从文件读取、向文件写入的函数
 import os
+
 def fileExists(filePath):
-exists = os.path.exists(filePath)
-return exists
+    exists = os.path.exists(filePath)
+    return exists
+
 def writeFile(filePath, textToWrite):
-fileHandle = open(filePath, 'w')
-fileHandle.write(textToWrite)
-fileHandle.close()
+    fileHandle = open(filePath, 'w')
+    fileHandle.write(textToWrite)
+    fileHandle.close()
+
 def readFile(filePath):
-if not fileExists(filePath):
-print('文件 ' + filePath + ' 不存在 - 无法读取。')
-return "
-fileHandle = open(filePath, 'r')
-data = fileHandle.read()
-fileHandle.close()
-return data
+    if not fileExists(filePath):
+        print('文件 ' + filePath + ' 不存在 - 无法读取。')
+        return ""
+    fileHandle = open(filePath, 'r')
+    data = fileHandle.read()
+    fileHandle.close()
+    return data
 ```
 
 这些函数为相关功能提供了非常便捷的封装。例如，既然我们已经编写了 `fileExists`，就不需要再记住 `os` 模块的细节（即需要使用 `os.path.exists`）。相反，我们构建了一个名称简洁明了的简单函数 `fileExists`。我们可以在任何项目中复用这个函数。
@@ -247,7 +219,6 @@ return data
 现在，我们将编写一些代码来使用这些函数。我们要编写的程序将获取一个示例字符串，将其写入文件，然后再读回来。在你粘贴到该文件中的三个函数之后，添加以下内容：
 
 ```
-
 # 之前从 FileReadWrite 粘贴的代码在此处
 DATA_FILE_PATH = 'TestData.txt'  # 文件路径作为常量
 stringToWriteOutToFile = 'abcdefghijkl'   # 内容可以是任何内容，这只是一个测试
@@ -305,7 +276,7 @@ FileReadWrite.writeFile('SomeFilePathToWriteTo', 'some test string')
 不过，`import` 语句还有另一种语法。这种替代语法允许你明确指定要导入哪些函数和/或变量。其形式如下：
 
 ```
-from  import , , ...
+from <moduleName> import <funcName1>, <funcName2>, ...
 ```
 
 如果使用 `from` 语法，那么在调用函数时，你*不需要*指定包名，只需使用函数名即可。其优势在于简洁。例如，如果你想调用 `readFile`，可以这样写：
@@ -322,7 +293,7 @@ data = readFile('SomePathToAFileToRead')
 作为一种更简单的方法，你可以通过如下代码行告诉 Python 导入整个代码文件：
 
 ```
-from  import *
+from <moduleName> import *
 ```
 
 星号（`*`）表示导入该文件的全部内容。例如，要导入 `FileReadWrite` 模块并读取文件，我们可以这样写：
@@ -336,9 +307,7 @@ data = readFile('SomePathToAFileToRead')
 
 ![images/371269_2_En_9_Fig4_HTML.jpg](img/371269_2_En_9_Fig4_HTML.jpg)
 
-图 9-4
-
-使用 `from` 语句导入另一个文件的内容
+图 9-4 使用 `from` 语句导入另一个文件的内容
 
 如果你计划使用外部 Python 文件的大部分或全部代码，请使用星号导入整个文件。当你导入的 Python 文件非常大，且只使用少量函数时，才应单独指定函数名称。
 
@@ -364,7 +333,6 @@ data = readFile('SomePathToAFileToRead')
 当我们认为方法能解决问题时，就将伪代码转换为真正的 Python 程序。我们将利用已构建的三个可重用函数：`fileExists`、`readFile` 和 `writeFile`。为清晰起见，我们使用一个常量来表示文件路径：
 
 ```
-
 # 递增测试
 from FileReadWrite import *
 
@@ -427,7 +395,7 @@ else:
 
 你将作为编程挑战来编写游戏的第一个版本。
 
-## 编程挑战 1
+### 编程挑战 1
 
 构建一个简单的加法游戏。具体要求如下：
 
@@ -436,7 +404,7 @@ else:
 2.  使用以下格式为用户构建并呈现一个加法问题：
 
     ```
-    What is  + ?
+    What is <num1> + <num2>?
     ```
 
 3.  将用户的答案与正确答案进行比较。
@@ -459,7 +427,6 @@ No, sorry, the correct answer was:   15
 你的代码应如下所示：
 
 ```
-
 # Adding game version 1
 import random
 firstNumber = random.randrange(0, 11)
@@ -469,14 +436,14 @@ question = 'What is:  ' + str(firstNumber) + ' + ' + str(secondNumber) + '?  '
 userAnswer = input(question)
 userAnswer = int(userAnswer)
 if userAnswer == correctAnswer:
-print('Yes, you got it!')
+    print('Yes, you got it!')
 else:
-print('No, sorry, the correct answer was:  ', correctAnswer)
+    print('No, sorry, the correct answer was:  ', correctAnswer)
 ```
 
 这个程序的关键在于生成两个在适当范围内的随机数，并将它们相加，以便你知道正确答案。然后，你询问用户的答案。最后，你将正确答案与用户的答案进行比较，并给出相应的反馈。
 
-## 编程挑战 2
+### 编程挑战 2
 
 一旦你成功运行了第一个挑战的代码，下一步就是修改它，使程序能够循环运行并记录分数。具体要求如下：
 
@@ -520,29 +487,28 @@ Thanks for playing
 这是该挑战的解决方案：
 
 ```
-
 # Adding game version 2
 import random
 score = 0
 
 # Main loop
 while True:
-firstNumber = random.randrange(0, 11)
-secondNumber = random.randrange(0, 11)
-correctAnswer = firstNumber + secondNumber
-question = 'What is:  ' + str(firstNumber) + ' + ' + str(secondNumber) + '?  '
-userAnswer = input(question)
-if userAnswer == ":
-break  # user wants to quit
-userAnswer = int(userAnswer)
-if userAnswer == correctAnswer:
-print('Yes, you got it!'(
-score = score + 2
-else:
-print('No, sorry, the correct answer was:  ', correctAnswer)
-score = score - 1
-print(Your current score is: ', score)
-print()
+    firstNumber = random.randrange(0, 11)
+    secondNumber = random.randrange(0, 11)
+    correctAnswer = firstNumber + secondNumber
+    question = 'What is:  ' + str(firstNumber) + ' + ' + str(secondNumber) + '?  '
+    userAnswer = input(question)
+    if userAnswer == "":
+        break  # user wants to quit
+    userAnswer = int(userAnswer)
+    if userAnswer == correctAnswer:
+        print('Yes, you got it!')
+        score = score + 2
+    else:
+        print('No, sorry, the correct answer was:  ', correctAnswer)
+        score = score - 1
+    print('Your current score is: ', score)
+    print()
 print('Thanks for playing')
 ```
 
@@ -554,8 +520,7 @@ print('Thanks for playing')
 
 我将按如下方式展示此版本的代码，然后解释其中的改动：
 
-```
-
+```python
 # Adding game version 3
 
 # Save only the score
@@ -565,46 +530,46 @@ DATA_FILE_PATH = 'GameData.txt'
 
 # Start up code
 if not fileExists(DATA_FILE_PATH):
-score = 0
-print('Hi, and welcome to the adding game.')
+    score = 0
+    print('Hi, and welcome to the adding game.')
 else:
-score = readFile(DATA_FILE_PATH)
-score = int(score)
-print('Welcome back. Your saved score is:', score)
+    score = readFile(DATA_FILE_PATH)
+    score = int(score)
+    print('Welcome back. Your saved score is:', score)
 
 # Main loop
 while True:
-firstNumber = random.randrange(0, 11)
-secondNumber = random.randrange(0, 11)
-correctAnswer = firstNumber + secondNumber
-question = 'What is:  ' + str(firstNumber) + ' + ' + str(secondNumber) + '?  '
-userAnswer = input(question)
-if userAnswer == “:
-break
-userAnswer = int(userAnswer)
-if userAnswer == correctAnswer:
-print('Yes, you got it!')
-score = score + 2
-else:
-print('No, sorry, the correct answer was:  ', correctAnswer)
-score = score - 1
-print('Your current score is: ', score)
-print()
-writeFile(DATA_FILE_PATH, str(score))
+    firstNumber = random.randrange(0, 11)
+    secondNumber = random.randrange(0, 11)
+    correctAnswer = firstNumber + secondNumber
+    question = 'What is:  ' + str(firstNumber) + ' + ' + str(secondNumber) + '?  '
+    userAnswer = input(question)
+    if userAnswer == "":
+        break
+    userAnswer = int(userAnswer)
+    if userAnswer == correctAnswer:
+        print('Yes, you got it!')
+        score = score + 2
+    else:
+        print('No, sorry, the correct answer was:  ', correctAnswer)
+        score = score - 1
+    print('Your current score is: ', score)
+    print()
+    writeFile(DATA_FILE_PATH, str(score))
 print('Thanks for playing')
 ```
 
 在这个版本中，关键的改动在程序的开头和结尾。我们在程序中做的第一件事是引入我们之前开发的代码，这些代码允许我们进行文件 I/O 操作。我们使用以下行导入代码：
 
-```
+```python
 from FileReadWrite import *
 ```
 
-这使我们能够访问之前编写的 `fileExists`、`readFile` 和 `writeFile` 函数。为了使这个 `import` 语句正常工作，我们正在开发的源文件和 `FileReadWrite.py` 文件必须位于同一个文件夹中。
+这使我们能够访问之前编写的 `fileExists()`、`readFile()` 和 `writeFile()` 函数。为了使这个 `import` 语句正常工作，我们正在开发的源文件和 `FileReadWrite.py` 文件必须位于同一个文件夹中。
 
 接下来，我们为文件路径定义一个常量。任何文件名都可以，所以我们选择一个非常清晰的名字 `GameData.txt`。由于内容是字符串数据，我们选择使用 `.txt` 扩展名，这意味着它只包含文本。
 
-当程序启动时，类似于我们之前的 `IncrementTest` 程序，我们检查数据文件是否存在（实际上是检查其不存在）。如果数据文件不存在，那么我们知道这是第一次运行程序。在这种情况下，我们欢迎用户进入游戏，并将 `score` 变量设置为 0。如果我们发现文件确实存在，我们将文件内容读取到 `score` 变量中。从文本文件读取的数据以文本形式进入，就像 `input` 产生文本一样。因此，我们必须将分数转换为整数。然后，我们欢迎用户回到游戏，并告诉他们之前的分数。
+当程序启动时，类似于我们之前的 `IncrementTest` 程序，我们检查数据文件是否存在（实际上是检查其不存在）。如果数据文件不存在，那么我们知道这是第一次运行程序。在这种情况下，我们欢迎用户进入游戏，并将 `score` 变量设置为 0。如果我们发现文件确实存在，我们将文件内容读取到 `score` 变量中。从文本文件读取的数据以文本形式进入，就像 `input()` 产生文本一样。因此，我们必须将分数转换为整数。然后，我们欢迎用户回到游戏，并告诉他们之前的分数。
 
 代码的核心部分与之前相同。用户想玩多少轮就玩多少轮。当用户准备退出程序时，我们获取当前分数并将其写入数据文件。最后，我们感谢用户的参与。
 
@@ -615,68 +580,57 @@ from FileReadWrite import *
 在游戏的最终版本中，我们将需要跟踪、写入并读回四条信息：
 
 *   用户名
-
 *   分数
-
 *   尝试的问题数量
-
 *   正确回答的问题数量
 
-为了写入和读回多条信息，我们需要两个更多的内置函数：`split` 和 `join`。
+为了写入和读回多条信息，我们需要两个更多的内置函数：`split()` 和 `join()`。
 
-## join 函数
+### join 函数
 
-让我们从 `join` 函数开始。我们要写入文件的数据必须是一个长文本字符串。如果要写出多条数据，就需要构建一个包含所有数据的字符串。我们将分两步完成：
+让我们从 `join()` 函数开始。我们要写入文件的数据必须是一个长文本字符串。如果要写出多条数据，就需要构建一个包含所有数据的字符串。我们将分两步完成：
 
 1.  获取所有要保存的数据（将任何数字转换为字符串版本），然后创建一个包含这些数据的列表。
-
 2.  将列表合并成一个字符串。
 
-`join` 函数的目的是获取一个（字符串）列表，并将所有元素连接起来，创建一个单一的长字符串。在生成的字符串中，每条原始数据之间都由你选择的字符分隔。逗号是分隔此类数据最常用的字符。`join` 是一个字符串操作，但它的语法有些奇特。它最常用于赋值语句中，如下所示：
+`join()` 函数的目的是获取一个（字符串）列表，并将所有元素连接起来，创建一个单一的长字符串。在生成的字符串中，每条原始数据之间都由你选择的字符分隔。逗号是分隔此类数据最常用的字符。`join()` 是一个字符串操作，但它的语法有些奇特。它最常用于赋值语句中，如下所示：
 
-```
- = .join()
+```python
+新字符串 = 分隔符.join(列表)
 ```
 
-`join` 获取（字符串）列表，并通过连接列表中的所有元素（由给定的分隔符分隔）来创建一个新字符串。以下是一个示例：
+`join()` 获取（字符串）列表，并通过连接列表中的所有元素（由给定的分隔符分隔）来创建一个新字符串。以下是一个示例：
 
-```
+```python
 >>> myList = ['abc', 'de', '123', 'fghi', '-3.21']
->>>
 >>> # 使用逗号作为分隔符
 >>> myString = ','.join(myList)
->>>
 >>> print(myString)
 abc,de,123,fghi,-3.21
->>>
 ```
 
-在这里你可以看到，`join` 函数获取了一个字符串数据列表，并创建了一个单一的逗号分隔字符串。
+在这里你可以看到，`join()` 函数获取了一个字符串数据列表，并创建了一个单一的逗号分隔字符串。
 
-## split 函数
+### split 函数
 
-另一个内置函数是 `split` 函数，它获取一个字符串，并在找到给定分隔符的每个位置将其拆分成列表中的多条数据。`split` 通常用于赋值语句中，如下所示：
+另一个内置函数是 `split()` 函数，它获取一个字符串，并在找到给定分隔符的每个位置将其拆分成列表中的多条数据。`split()` 通常用于赋值语句中，如下所示：
 
-```
- = .split()
+```python
+列表 = 字符串.split(分隔符)
 ```
 
 以下是一个示例：
 
-```
->>>
+```python
 >>> myString = 'abc,de,123,fghi,-3.21'
->>>
 >>> myList = myString.split(',')
->>>
 >>> print(myList)
 ['abc', 'de', '123', 'fghi', '-3.21']
->>>
 ```
 
-因为 `split` 是对字符串的操作，我们可以在从文件读取数据后使用它，并分离出写入文件时构成字符串的各个数据片段。
+因为 `split()` 是对字符串的操作，我们可以在从文件读取数据后使用它，并分离出写入文件时构成字符串的各个数据片段。
 
-由于语法原因，`split` 和 `join` 都被视为字符串操作。`join` 作用于分隔符，而 `split` 作用于要被拆分的字符串。但这些操作执行的是互补或相反的动作。可以这样理解：`join` 接收一个列表并生成一个字符串，而 `split` 接收一个字符串并生成一个列表。`join` 常用于写出到文件，而 `split` 常用于从文件读取数据。
+由于语法原因，`split()` 和 `join()` 都被视为字符串操作。`join()` 作用于分隔符，而 `split()` 作用于要被拆分的字符串。但这些操作执行的是互补或相反的动作。可以这样理解：`join()` 接收一个列表并生成一个字符串，而 `split()` 接收一个字符串并生成一个列表。`join()` 常用于写出到文件，而 `split()` 常用于从文件读取数据。
 
 ## 加法游戏的最终版本
 
@@ -684,20 +638,19 @@ abc,de,123,fghi,-3.21
 
 为了跟踪这些额外信息，我们将添加三个变量：`userName`、`nProblems` 和 `nCorrect`。当用户选择退出程序（按回车键）时，我们将添加一些代码，将我们想要记住的信息写出到一个文件中。作为文件内容的格式，我们将使用以下格式：
 
-```
-,,,
+```text
+用户名,分数,问题数,正确数
 ```
 
 例如，在玩了一次游戏并正确回答了 15 个问题中的 14 个之后，我们的用户 Joe Schmoe 的文件看起来像这样：
 
-```
+```text
 Joe Schmoe,27,15,14
 ```
 
 以下是实现这些更改的最终版本代码。修改很大，但一切都应该是可以理解的：
 
-```
-
+```python
 # 加法游戏版本 4
 
 # 保存大量数据
@@ -734,7 +687,7 @@ while True:
     correctAnswer = firstNumber + secondNumber
     question = '请问：  ' + str(firstNumber) + ' + ' + str(secondNumber) + '?  '
     userAnswer = input(question)
-    if userAnswer == “:
+    if userAnswer == "":
         break
     userAnswer = int(userAnswer)
     nProblems = nProblems + 1
@@ -752,7 +705,6 @@ print()
 print('你尝试了', nProblems, '个问题，正确回答了', nCorrect)
 
 # 创建一个包含用户名、用户分数、nProblems、nCorrect 的列表，然后
-
 # 使用 join 从该列表创建一个字符串
 dataList = [userName, str(score), str(nProblems), str(nCorrect)]
 outputText = ','.join(dataList)
@@ -765,11 +717,11 @@ writeFile(DATA_FILE_PATH, outputText)
 
 如果是第一次玩游戏，我们向用户打招呼，询问他们的名字，并将变量 `score`、`nProblems` 和 `nCorrect` 全部初始化为零。
 
-如果用户之前玩过游戏，我们使用之前开发的 `readFile` 函数读取文件内容，并对读取的数据使用 `split` 函数。这会生成一个列表。在创建的列表中，我们知道元素 0 包含用户名，元素 1 包含分数，元素 2 包含问题数量，元素 3 包含正确回答的问题数量。我们从列表中提取这些信息，并将它们存储到相同的三个变量中。最后，我们打印一些消息来欢迎用户回来，并告诉他们当前的分数。
+如果用户之前玩过游戏，我们使用之前开发的 `readFile()` 函数读取文件内容，并对读取的数据使用 `split()` 函数。这会生成一个列表。在创建的列表中，我们知道元素 0 包含用户名，元素 1 包含分数，元素 2 包含问题数量，元素 3 包含正确回答的问题数量。我们从列表中提取这些信息，并将它们存储到相同的三个变量中。最后，我们打印一些消息来欢迎用户回来，并告诉他们当前的分数。
 
 游戏的核心部分几乎相同，只是我们添加了代码来增加已问问题数量和正确回答的问题数量。
 
-当用户选择退出程序时，我们告诉他们已看到的问题数量和正确回答的数量。然后，我们获取要保存的数据，从中构建一个列表（同时确保每条信息都转换为字符串），然后使用 `join` 函数将该列表转换为一个逗号分隔的字符串。最后，我们使用之前开发的 `writeFile` 函数将该字符串写出到数据文件。
+当用户选择退出程序时，我们告诉他们已看到的问题数量和正确回答的数量。然后，我们获取要保存的数据，从中构建一个列表（同时确保每条信息都转换为字符串），然后使用 `join()` 函数将该列表转换为一个逗号分隔的字符串。最后，我们使用之前开发的 `writeFile()` 函数将该字符串写出到数据文件。
 
 尽管这个程序被设置为写出和读入四条数据，但你可以使用相同的技术写出任意数量的数据，并在以后读回它们。
 
@@ -777,8 +729,7 @@ writeFile(DATA_FILE_PATH, outputText)
 
 在目前开发的代码中，你已经了解了如何从单个变量写入文本文件，或如何将文本文件读取到单个变量中。但有时我们希望逐行向文件写入数据，或逐行从文件读取数据。以下是五个需要添加到之前 `FileReadWrite.py` 文件底部的小函数。这些附加函数使我们能够以这种方式写入和读取文件：
 
-```
-
+```python
 #   (之前的 fileExists、writeFile、readFile 代码)
 
 #
@@ -813,20 +764,19 @@ def closeFile(fileHandle):
 
 以下是使用这些函数的基本思路。如果你需要逐行写入数据，必须遵循前面概述的三个步骤：打开文件、写入文件、关闭文件。与通过单个调用完成这三个步骤（如我们使用 `writeFile` 时那样）不同，这里我们使用三个独立的函数来实现这三个步骤：
 
-*   `openFileForWriting`：以写入模式打开文件。
-*   `writeALine`：根据需要多次调用；每次调用写入一行文本。
-*   `closeFile`：关闭文件。
+*   `openFileForWriting()`：以写入模式打开文件。
+*   `writeALine()`：根据需要多次调用；每次调用写入一行文本。
+*   `closeFile()`：关闭文件。
 
 你可以随意阅读这三个函数的代码，但一旦知道它们能正确工作，就不需要记住实现的细节。通过将这些函数添加到之前的 `FileReadWrite.py` 文件中，这些函数就成为可重用库的一部分。正如本章前面所讨论的，要使这些函数在你的 Python 源文件中可用，你需要使用以下语句导入 `FileReadWrite` 包：
 
-```
+```python
 from FileReadWrite import *
 ```
 
 让我们看一个如何使用这些新函数的示例。在下面的代码中，我们将向名为 `MultiLineData.txt` 的文件写入三行文本。`FileReadWrite.py` 文件必须与我们的源文件位于同一文件夹中，因为它会被导入到源文件中：
 
-```
-
+```python
 # 向文件写入多行文本
 from FileReadWrite import *
 DATA_FILE_PATH = 'MultiLineData.txt'
@@ -842,7 +792,7 @@ writeALine(myFileHandle, data3)
 closeFile(myFileHandle)
 ```
 
-这段代码应该非常清晰。我们以写入模式打开文件，写入三行文本，然后关闭文件。使用这些函数的关键在于，调用打开文件函数会返回一个文件句柄。然后，你在每次调用 `writeALine` 时都使用这个文件句柄。写入完成后，通过调用 `closeFile` 并传入文件句柄来关闭文件。运行此程序会创建一个名为 `MultiLineData.txt` 的文本文件（位于程序所在文件夹），内容如下：
+这段代码应该非常清晰。我们以写入模式打开文件，写入三行文本，然后关闭文件。使用这些函数的关键在于，调用打开文件函数会返回一个文件句柄。然后，你在每次调用 `writeALine()` 时都使用这个文件句柄。写入完成后，通过调用 `closeFile()` 并传入文件句柄来关闭文件。运行此程序会创建一个名为 `MultiLineData.txt` 的文本文件（位于程序所在文件夹），内容如下：
 
 ```
 这里是一些字符串数据
@@ -852,14 +802,13 @@ closeFile(myFileHandle)
 
 如果我们有一个像 `MultiLineData.txt` 这样的文件，并希望将其读入程序，我们需要执行非常相似的步骤：以读取模式打开文件、读取数据、关闭文件。我们通过调用以下函数来读取数据：
 
-*   `openFileForReading`：以读取模式打开文件。
-*   `readALine`：根据需要多次调用；每次调用读取一行文本。
-*   `closeFile`：关闭文件。
+*   `openFileForReading()`：以读取模式打开文件。
+*   `readALine()`：根据需要多次调用；每次调用读取一行文本。
+*   `closeFile()`：关闭文件。
 
 要读取之前写入 `MultiLineData.txt` 文件的数据，我们可以编写如下程序：
 
-```
-
+```python
 # 读取多行文本
 DATA_FILE_PATH = 'MultiLineData.txt'
 myFileHandle = openFileForReading(DATA_FILE_PATH)
@@ -874,7 +823,7 @@ print(data3)
 closeFile(myFileHandle)
 ```
 
-同样，关键概念是由 `openFileForReading` 调用生成的文件句柄。我们在每次调用 `readALine` 时都使用这个文件句柄。读取完成后，我们调用 `closeFile`，并传入文件句柄。
+同样，关键概念是由 `openFileForReading()` 调用生成的文件句柄。我们在每次调用 `readALine()` 时都使用这个文件句柄。读取完成后，我们调用 `closeFile()`，并传入文件句柄。
 
 将所有函数打包到一个单独的文件（`FileReadWrite.py`）中，形成了一个很好的可重用包。我们只需要知道函数的名称以及每个函数需要传入什么数据。
 
@@ -891,7 +840,6 @@ closeFile(myFileHandle)
 我们首先决定每个多项选择题有四个可能的答案。我们将为问题文件定义如下布局：
 
 ```
-
 <标题行>
 <问题数量>
 <问题 1>
@@ -941,8 +889,7 @@ snorkel
 
 以下是多项选择测试程序的代码：
 
-```
-
+```python
 # 多项选择题测试
 import random
 from FileReadWrite import *
@@ -968,58 +915,57 @@ score = 0
 
 # 每次循环处理一道题
 for questionNumber in range(0, nQuestions):
-questionText = readALine(fileHandle)  # 读取一道题的题干
-answers =[]
-for i in range(0, 4):
-thisAnswer = readALine(fileHandle)  # 读取每个选项
-answers.append(thisAnswer)
-correctAnswer = answers[0]  # 保存正确答案
-random.shuffle(answers)  # 随机打乱 4 个选项
-indexOfCorrectAnswer = answers.index(correctAnswer) # 查找正确答案所在位置
+    questionText = readALine(fileHandle)  # 读取一道题的题干
+    answers = []
+    for i in range(0, 4):
+        thisAnswer = readALine(fileHandle)  # 读取每个选项
+        answers.append(thisAnswer)
+    correctAnswer = answers[0]  # 保存正确答案
+    random.shuffle(answers)  # 随机打乱 4 个选项
+    indexOfCorrectAnswer = answers.index(correctAnswer) # 查找正确答案所在位置
 
-# 展示题目和四个随机排序的选项
-print
-print(str(questionNumber + 1) +'. ' + questionText) # 提问
-for index in range(0, 4):
-thisLetter = LETTERS_LIST [index]
-thisAnswer = answers[index]
-thisAnswerLine = “ + thisLetter  + ')  ' + thisAnswer
-print(thisAnswerLine)
-print
+    # 展示题目和四个随机排序的选项
+    print()
+    print(str(questionNumber + 1) + '. ' + questionText) # 提问
+    for index in range(0, 4):
+        thisLetter = LETTERS_LIST[index]
+        thisAnswer = answers[index]
+        thisAnswerLine = "  " + thisLetter + ')  ' + thisAnswer
+        print(thisAnswerLine)
+    print()
 
-# 确保用户输入有效的字母选项
-while True:
-userAnswer = input('请输入你的答案（a, b, c, d）：')
-userAnswer = userAnswer.lower()  # 将用户输入转换为小写
-if userAnswer in LETTERS_LIST:  # 有效答案
-break
-else:  # 无效答案
-print('请输入 a, b, c 或 d')
+    # 确保用户输入有效的字母选项
+    while True:
+        userAnswer = input('请输入你的答案（a, b, c, d）：')
+        userAnswer = userAnswer.lower()  # 将用户输入转换为小写
+        if userAnswer in LETTERS_LIST:  # 有效答案
+            break
+        else:  # 无效答案
+            print('请输入 a, b, c 或 d')
 
-# 查找用户答案对应的索引
+    # 查找用户答案对应的索引
+    # 以下将 a 映射为 0，b 映射为 1，c 映射为 2，d 映射为 3
+    indexOfUsersAnswer = LETTERS_LIST.index(userAnswer)
 
-# 以下将 a 映射为 0，b 映射为 1，c 映射为 2，d 映射为 3
-indexOfUsersAnswer = LETTERS_LIST.index(userAnswer)
-
-# 给出反馈
-if indexOfCorrectAnswer == indexOfUsersAnswer:
-score = score + 1
-print('回答正确！'        )
-else:
-print("抱歉，回答错误。")
-correctLetter = LETTERS_LIST[indexOfCorrectAnswer]
-print('正确答案是：', correctLetter + ')  ' + correctAnswer)
-print()
-print('你的得分是：', score)
+    # 给出反馈
+    if indexOfCorrectAnswer == indexOfUsersAnswer:
+        score = score + 1
+        print('回答正确！')
+    else:
+        print("抱歉，回答错误。")
+        correctLetter = LETTERS_LIST[indexOfCorrectAnswer]
+        print('正确答案是：', correctLetter + ')  ' + correctAnswer)
+    print()
+    print('你的得分是：', score)
 
 # 完成，显示正确率并关闭文件
-pctCorrect = (score * 100.)/ nQuestions
+pctCorrect = (score * 100.) / nQuestions
 print()
 print('全部完成！你的正确率为：', str(pctCorrect) + '%')
 closeFile(fileHandle)
 ```
 
-我不会详细讲解这个程序的所有细节，因为它的注释已经很清楚了。唯一有点技巧的地方是找到正确答案的索引，并将其与用户所选答案的索引进行匹配。我们使用内置的列表 `index` 操作来查找正确答案在随机打乱后的列表中的位置。我们还使用 `index` 操作将用户输入的字母答案（*a*、*b*、*c* 或 *d*）映射为索引（0、1、2、3）。通过比较用户选择的索引和正确答案的索引，来判断用户是否答对了题目。运行该程序时，输出结果如下：
+我不会详细讲解这个程序的所有细节，因为它的注释已经很清楚了。唯一有点技巧的地方是找到正确答案的索引，并将其与用户所选答案的索引进行匹配。我们使用内置的列表 `index` 操作来查找正确答案在随机打乱后的列表中的位置。我们还使用 `index` 操作将用户输入的字母答案（`a`、`b`、`c` 或 `d`）映射为索引（0、1、2、3）。通过比较用户选择的索引和正确答案的索引，来判断用户是否答对了题目。运行该程序时，输出结果如下：
 
 ```
 >>>
@@ -1028,34 +974,34 @@ closeFile(fileHandle)
 共有 4 道题。
 我们开始吧……
 1. 华盛顿的白马是什么颜色？
-a)  红色
-b)  白色
-c)  蓝色
-d)  米色
+  a)  红色
+  b)  白色
+  c)  蓝色
+  d)  米色
 请输入你的答案（a, b, c, d）：b
 回答正确！
 你的得分是：1
 2. 一打中有多少个绿色中国花瓶？
-a)  10
-b)  -6
-c)  1
-d)  12
+  a)  10
+  b)  -6
+  c)  1
+  d)  12
 请输入你的答案（a, b, c, d）：d
 回答正确！
 你的得分是：2
 3. 阿拉巴马州的州歌是什么？
-a)  新泽西是我的归宿
-b)  我喜欢猴子
-c)  阿拉巴马
-d)  我的家在澳大利亚
+  a)  新泽西是我的归宿
+  b)  我喜欢猴子
+  c)  阿拉巴马
+  d)  我的家在澳大利亚
 请输入你的答案（a, b, c, d）：c
 回答正确！
 你的得分是：3
 4. 效忠誓词中的第一个动词是什么？
-a)  潜水
-b)  效忠
-c)  宣誓
-d)  我
+  a)  潜水
+  b)  效忠
+  c)  宣誓
+  d)  我
 请输入你的答案（a, b, c, d）：a
 抱歉，回答错误。
 正确答案是：c)  宣誓
@@ -1089,4 +1035,3 @@ d)  我
 关于文件 I/O 的最后一个主题是能够一次从文件中读取或写入一行数据。尽管我们仍然必须使用打开文件、读取或写入文件以及关闭文件这三个相同的步骤，但我们为这三个步骤构建了一组函数。你了解了如何使用在打开文件时提供的文件句柄，在后续调用中读取单行数据或写入单行数据，然后关闭文件。这种技术使我们能够使用文本文件读取和写入大量数据。我提供了一个构建通用选择题测试程序的示例，该程序通过将数据移入文本文件，实现了完全的内容无关性。
 
 最后，我们讨论了 Python 如何为导入到其他 Python 源文件中的 Python 模块创建编译版本。
-

@@ -5,21 +5,13 @@
 本章讨论以下主题：
 
 *   请求/响应模型
-
 *   获取股票价格
-
 *   伪装成浏览器
-
 *   API
-
 *   带值的请求
-
 *   API 密钥
-
 *   使用 API 获取股票价格信息的示例程序
-
 *   获取天气信息的示例程序
-
 *   URL 编码
 
 ## 请求/响应模型
@@ -28,9 +20,7 @@
 
 ![images/371269_2_En_10_Fig1_HTML.jpg](img/371269_2_En_10_Fig1_HTML.jpg)
 
-图 10-1
-
-客户端计算机向服务器发出请求
+图 10-1 客户端计算机向服务器发出请求
 
 当你在任何设备（计算机、平板电脑、手机等）上使用任何浏览器访问网站时，你正在使用的系统称为*客户端*，而托管该网站的计算机称为*服务器*。输入 URL 后，当你按下回车键时，客户端上的浏览器会发出一个称为*请求*的查询，该查询通过互联网发送。假设 URL 格式正确，该请求将被发送到 URL 中指定网站的相应服务器。然后，客户端上运行的浏览器等待服务器对该查询的答复。
 
@@ -38,9 +28,7 @@
 
 ![images/371269_2_En_10_Fig2_HTML.jpg](img/371269_2_En_10_Fig2_HTML.jpg)
 
-图 10-2
-
-服务器向客户端计算机发送回响应
+图 10-2 服务器向客户端计算机发送回响应
 
 响应由文本组成，这些文本以称为 HTML（*超文本标记语言*）的语言格式化。此外，响应还可以包含其他数据，例如图片、声音、视频等。在本讨论中，我们将只关注响应的 HTML 部分。当响应准备好后，它会从服务器发送回客户端的浏览器。
 
@@ -155,9 +143,7 @@ http://?=&= 等等。
 
 ![images/371269_2_En_10_Fig3_HTML.jpg](img/371269_2_En_10_Fig3_HTML.jpg)
 
-图 10-3
-
-从 Alpha Vantage 请求 API 密钥
+图 10-3 从 Alpha Vantage 请求 API 密钥
 
 如果你填写表单并按下“获取免费 API 密钥”按钮，你应该很快就会收到一封包含约 16 个字符字符串的电子邮件。这就是你的 API 密钥。你可以使用该密钥向 Alpha Vantage 发起 API 请求。
 
@@ -177,72 +163,73 @@ http://?=&= 等等。
 
 现在我们已经掌握了所有要素，可以构建一个使用 API 获取股票价格的程序了。如果我们使用刚才讨论的 API 并附带有效的 API 密钥进行调用，返回的答案将是一个如下所示的字符串：
 
-```
+```json
 {
 "Meta Data": {
-"1\. Information": "Batch Stock Market Quotes",
-"2\. Notes": "IEX Real-Time Price provided for free by IEX (https://iextrading.com/developer/).",
-"3\. Time Zone": "US/Eastern"
+"1. Information": "Batch Stock Market Quotes",
+"2. Notes": "IEX Real-Time Price provided for free by IEX (https://iextrading.com/developer/).",
+"3. Time Zone": "US/Eastern"
 },
 "Stock Quotes": [
 {
-"1\. symbol": "AAPL",
-"2\. price": "177.8500",
-"3\. volume": "20536464",
-"4\. timestamp": "2018-04-18 16:30:20"
+"1. symbol": "AAPL",
+"2. price": "177.8500",
+"3. volume": "20536464",
+"4. timestamp": "2018-04-18 16:30:20"
 }
 ]
 }
 ```
 
-在下一章中，我将向你展示这些信息是如何以一种特殊的文本格式（称为 JSON）呈现的。现在，我们只需将这些信息视为一个长字符串。我们可以看到今天的股票价格是 177.8500。但为了通用地从该字符串中找出股票价格，我们需要编写代码来构建一个切片以提取它。在上述字符串中，我们看到价格前面是字符串 `"2\. price":`，并以双引号结束。我们将编写一些代码来计算识别该切片所需的索引。
+在下一章中，我将向你展示这些信息是如何以一种特殊的文本格式（称为 JSON）呈现的。现在，我们只需将这些信息视为一个长字符串。我们可以看到今天的股票价格是 177.8500。但为了通用地从该字符串中找出股票价格，我们需要编写代码来构建一个切片以提取它。在上述字符串中，我们看到价格前面是字符串 `"2. price":`，并以双引号结束。我们将编写一些代码来计算识别该切片所需的索引。
 
 以下是我们完整的程序，用于发起请求、获取响应并提取价格信息，该程序基于用户输入的任何股票代码：
 
-```
-
+```python
 # Getting a stock quote
 import urllib.request
-API_KEY = 'xxxxx'  ##  
+API_KEY = 'xxxxx'  ##
 def getStockData(symbol):
-baseURL = 'https://www.alphavantage.co/query?function=BATCH_STOCK_QUOTES&symbols='
-ending = '&apikey=' + API_KEY
-fullURL = baseURL + symbol + ending
-print()
-print('Sending URL:', fullURL)
+    baseURL = 'https://www.alphavantage.co/query?function=BATCH_STOCK_QUOTES&symbols='
+    ending = '&apikey=' + API_KEY
+    fullURL = baseURL + symbol + ending
+    print()
+    print('Sending URL:', fullURL)
 
-# open the URL
-connection = urllib.request.urlopen(fullURL)
+    # open the URL
+    connection = urllib.request.urlopen(fullURL)
 
-# read and convert bytes to a string
-responseString = connection.read().decode()
-print('Response is: ', responseString)
+    # read and convert bytes to a string
+    responseString = connection.read().decode()
+    print('Response is: ', responseString)
 
-# Look for a prefix in the response
-prefixString = '"2\. price": "'
+    # Look for a prefix in the response
+    prefixString = '"2. price": "'
 
-# do a little math to figure out the start and end index of the real price:
-prefixStringPosition = responseString.index(prefixString)
-prefixStringLength = len(prefixString)
-start = prefixStringPosition + prefixStringLength
-end = responseString.index('"', start)
+    # do a little math to figure out the start and end index of the real price:
+    prefixStringPosition = responseString.index(prefixString)
+    prefixStringLength = len(prefixString)
+    start = prefixStringPosition + prefixStringLength
+    end = responseString.index('"', start)
 
-# extract the price using a slice, and return it
-price = responseString[start:end]
-return price
+    # extract the price using a slice, and return it
+    price = responseString[start:end]
+    return price
+
 while True:
-print()
-userSymbol = input('Enter a stock symbol (or press ENTER to quit): ')
-if userSymbol == '':
-break
-thisStockPrice = getStockData(userSymbol)
-print()
-print('The current price of', userSymbol, 'is:', thisStockPrice)
+    print()
+    userSymbol = input('Enter a stock symbol (or press ENTER to quit): ')
+    if userSymbol == '':
+        break
+    thisStockPrice = getStockData(userSymbol)
+    print()
+    print('The current price of', userSymbol, 'is:', thisStockPrice)
+
 print()
 print('OK bye')
 ```
 
-这个程序的代码非常直接。在底部，主代码有一个无限循环，我们在此询问用户输入股票代码。该代码被传递给 `getStockData` 函数。该函数构建一个完整的 URL，包括我们要执行的操作、股票代码以及我们的 API 密钥。该函数使用该 URL 通过互联网发起请求。服务器返回一个如前所述的长字符串。（我保留了显示发送的 URL 和返回的响应字符串的 `print` 语句——如果需要，你可以注释掉或删除这些行。）然后，该函数通过计算适当切片的起始和结束索引来提取股票价格。最后，它将价格返回给调用者。
+这个程序的代码非常直接。在底部，主代码有一个无限循环，我们在此询问用户输入股票代码。该代码被传递给 `getStockData()` 函数。该函数构建一个完整的 URL，包括我们要执行的操作、股票代码以及我们的 API 密钥。该函数使用该 URL 通过互联网发起请求。服务器返回一个如前所述的长字符串。（我保留了显示发送的 URL 和返回的响应字符串的 `print` 语句——如果需要，你可以注释掉或删除这些行。）然后，该函数通过计算适当切片的起始和结束索引来提取股票价格。最后，它将价格返回给调用者。
 
 这里重要的一点是，公司构建这样的 API，是为了让计算机和设备上运行的程序能够快速获取它们所需的数据。有些 API 仅供公司员工使用。其他一些，如 Alpha Vantage 的股票 API，则向公众开放。与可能随时更改屏幕布局的屏幕抓取技术不同，API 被设计为不会更改，尽管随着公司了解其用户（程序员）如何使用其数据，它可能会选择修改某些 API 细节和/或添加新的 API 调用。
 
@@ -264,8 +251,27 @@ api.openweathermap.org/data/2.5/weather?q=Phoenix&mode=xml&APPID=xxxxx
 
 使用该 URL，以下是返回的凤凰城当前天气信息示例：
 
-```
-US
+```xml
+<current>
+    <city id="5308692" name="Phoenix">
+        <coord lon="-112.07" lat="33.45"/>
+        <country>US</country>
+        <sun rise="2023-10-26T13:41:29" set="2023-10-27T00:28:36"/>
+    </city>
+    <temperature value="292.37" min="289.82" max="295.37" unit="kelvin"/>
+    <humidity value="30" unit="%"/>
+    <pressure value="1017" unit="hPa"/>
+    <wind>
+        <speed value="2.57" mps="2.57"/>
+        <gusts/>
+        <direction code="SSW" value="202.5004" name="SSW"/>
+    </wind>
+    <clouds value="1" name="clear sky"/>
+    <visibility value="10000"/>
+    <precipitation mode="no"/>
+    <weather number="800" value="clear sky" icon="01d"/>
+    <lastupdate value="2023-10-26T22:53:00"/>
+</current>
 ```
 
 那里有很多信息，可能看起来令人生畏。在下一章中，我将向你展示这些信息是如何以另一种名为 XML 的文本格式布局的。现在，我们只需将其视为一个长字符串。如果你仔细查看这个字符串，你会看到一个标签写着 `<temperature value="`。紧随其后的是实际温度。我们可以使用与获取股票数据相同的方法。也就是说，我们可以计算温度起始点和结束点的索引，并使用切片来提取我们想要的信息。
@@ -274,50 +280,54 @@ US
 
 以下完整程序允许用户输入任何主要城市的名称。该程序进行 API 调用以获取该城市的所有天气信息。在服务器响应后，程序提取温度信息并将其转换为华氏度值，然后报告给用户：
 
-```
+```python
 import urllib.request
 
 # API 文档来自：http://openweathermap.org/API
 
 # 示例，尝试：api.openweathermap.org/data/2.5/weather?q=Phoenix&mode=xml&APPID=xxxxx
 API_KEY = 'xxxxx'  ##  <- 将 xxxxx 替换为你的 API 密钥
+
 def getInfo(city):
-URL = 'http://api.openweathermap.org/data/2.5/weather?q=' + city + '&mode=xml'+ '&APPID=' + API_KEY
-print("URL 请求是：" + URL)
-print()
+    URL = 'http://api.openweathermap.org/data/2.5/weather?q=' + city + '&mode=xml'+ '&APPID=' + API_KEY
+    print("URL 请求是：" + URL)
+    print()
 
-# 发起请求并将响应保存为字符串。
-connection = urllib.request.urlopen(URL)
-responseString = connection.read().decode()
-print(responseString)
-print()
-prefixString = '<temperature value="'
+    # 发起请求并将响应保存为字符串。
+    connection = urllib.request.urlopen(URL)
+    responseString = connection.read().decode()
+    print(responseString)
+    print()
 
-# 做一些简单的数学计算来确定温度的起始和结束索引：
-prefixStringLength = len(prefixString)
-prefixStringPos = responseString.index(prefixString)
-start = prefixStringPos + prefixStringLength
-end = responseString.index('"', start)
+    prefixString = '<temperature value="'
 
-# 提取温度并返回
-degreesK = responseString[start : end]  # 这是开尔文度
-degreesK = float(degreesK)
-return degreesK
+    # 做一些简单的数学计算来确定温度的起始和结束索引：
+    prefixStringLength = len(prefixString)
+    prefixStringPos = responseString.index(prefixString)
+    start = prefixStringPos + prefixStringLength
+    end = responseString.index('"', start)
+
+    # 提取温度并返回
+    degreesK = responseString[start : end]  # 这是开尔文度
+    degreesK = float(degreesK)
+    return degreesK
 
 # 从开尔文度转换为华氏度
 def convertKToF(degreesK):
-degreesF = (1.8 * (degreesK - 273.)) + 32
-return degreesF
-while True:
-city = input('你想查询哪个城市的温度？ ')
-if city == “:
-break
-tempK = getInfo(city)
+    degreesF = (1.8 * (degreesK - 273.)) + 32
+    return degreesF
 
-# 从开尔文度转换为华氏度
-tempF = convertKToF(tempK)
-print(tempF)
-print()
+while True:
+    city = input('你想查询哪个城市的温度？ ')
+    if city == "":
+        break
+    tempK = getInfo(city)
+
+    # 从开尔文度转换为华氏度
+    tempF = convertKToF(tempK)
+    print(tempF)
+    print()
+
 print('再见')
 ```
 
@@ -336,9 +346,9 @@ print('再见')
 
 为了在参数值中包含空格，必须将空格字符转换为加号（+）或空格字符的数值。每个字符都被分配了一个唯一的数字。所有字符都可以用一个特殊的字符串来表示，该字符串以十六进制（基数为 16）数字的形式给出与该字符关联的数字。例如，空格字符的十六进制数字写作 `%20`。用另一个字符或字符序列替换一个字符的过程称为*编码*。
 
-如果我们只想对空格字符进行编码，我们可以将任何可能用作 URL 参数值的字符串对其应用字符串 `replace` 操作。例如：
+如果我们只想对空格字符进行编码，我们可以将任何可能用作 URL 参数值的字符串对其应用字符串 `replace()` 操作。例如：
 
-```
+```python
 >>> originalString = 'New Jersey'
 >>> encodedString = originalString.replace(' ', '+')
 >>> print(encodedString)
@@ -348,7 +358,7 @@ New+Jersey
 
 或者这样：
 
-```
+```python
 >>> originalString = 'New Jersey'
 >>> encodedString = originalString.replace(' ', '%20')
 >>> print(encodedString)
@@ -361,26 +371,22 @@ New%20Jersey
 还有许多其他字符也被认为在 URL 中使用不安全，包括以下字符：
 
 *   `"`（引号）
-
 *   `<` 和 `>`（小于号和大于号）
-
 *   `#`（井号）
-
 *   `%`（百分号）
-
 *   以及以下字符：`{`、`}`、`|`、`\`、`^`、`~`、`[`、`]`、`` ` ``
 
 要记住这么多字符并找到它们的十六进制替换表示形式是很麻烦的。幸运的是，有一个内置的 Python 函数可以为我们完成这项工作。如果我们认为要在 URL 中传递的参数值可能包含任何这些字符，那么在将该值构建到 URL 之前，我们可以使用 `urllib` 包中的以下函数：
 
-```
+```python
 import urllib.parse
-encodedString = urllib.parse.quote_plus()
+encodedString = urllib.parse.quote_plus(originalString)
 ```
 
 使用时，你传入原始字符串，它会返回一个可在 URL 中正常工作的编码版本字符串。例如，如果我们想发起一个 API 调用，其中要指定字符串 `'New Jersey'` 的值，我们可以这样编码：
 
-```
->>> import url.libparse
+```python
+>>> import urllib.parse
 >>> originalString = 'New Jersey'
 >>> encodedString = urllib.parse.quote_plus(originalString)
 >>> print(encodedString)
@@ -388,10 +394,10 @@ New+Jersey
 >>>
 ```
 
-这个调用将空格编码为加号，与你之前看到的字符串 `replace` 操作方式相同。然而，调用 `urllib.parse.quote_plus` 会为我们处理*所有*潜在不安全字符的编码。下面是一个例子：
+这个调用将空格编码为加号，与你之前看到的字符串 `replace()` 操作方式相同。然而，调用 `urllib.parse.quote_plus()` 会为我们处理*所有*潜在不安全字符的编码。下面是一个例子：
 
-```
->>> import url.libparse
+```python
+>>> import urllib.parse
 >>> originalString = 'The sales tax of "New Jersey" is > 1%'
 >>> encodedString = urllib.parse.quote_plus(originalString)
 >>> print(encodedString)
@@ -399,7 +405,7 @@ The+sales+tax+of+%22New+Jersey%22+is+%3E+1%25
 >>>
 ```
 
-作为此调用的结果，除了将空格编码为加号外，双引号字符已被转换为其十六进制形式（`%22`），大于号已更改为 `%3E`，百分号已被替换为 `%25`。使用 `urllib.parse.quote_plus` 完成此类编码后，你可以确保你的参数值在完整 URL 中传输到服务器是安全的。
+作为此调用的结果，除了将空格编码为加号外，双引号字符已被转换为其十六进制形式（`%22`），大于号已更改为 `%3E`，百分号已被替换为 `%25`。使用 `urllib.parse.quote_plus()` 完成此类编码后，你可以确保你的参数值在完整 URL 中传输到服务器是安全的。
 
 ## 总结
 
@@ -408,4 +414,3 @@ The+sales+tax+of+%22New+Jersey%22+is+%3E+1%25
 通过互联网获取数据的正确方法是使用 API。使用 API 使我们能够以更简洁的方式获取我们正在寻找的数据。许多公司通过颁发并要求使用 API 密钥来确保其 API 不被过度使用或恶意使用。我解释了如何构建一个（用于 API 的）URL，该 URL 包含一个基础 URL 并在末尾添加参数。使用 API，我向你展示了如何获取给定股票的价格。我还展示了一个使用 API 获取任何给定城市天气信息的程序。
 
 本章最后讨论了一种技术，用于确保潜在不安全的字符可以被编码，以便它们在请求中被正确传输。
-

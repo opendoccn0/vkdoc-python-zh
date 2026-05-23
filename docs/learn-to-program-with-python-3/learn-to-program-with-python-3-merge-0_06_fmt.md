@@ -1,47 +1,28 @@
-# 6. 循环
+# 6. 循环
 
 在本章中，我们将构建一个“猜数字”程序。计算机会在 1 到 20 之间随机选择一个数字，用户有五次机会猜出这个数字。每次猜错时，计算机会告知用户正确答案比其猜测的数字大还是小。如果用户在五次尝试内没有猜中，程序会告诉用户这个数字是多少。
 
 为了学习如何构建这样的游戏，本章涵盖以下主题：
 
 *   用户视角下的游戏
-
 *   循环
-
 *   `while`语句
-
 *   真实程序中的第一个循环
-
 *   递增与递减
-
 *   多次运行程序
-
 *   Python 内置包
-
 *   生成随机数
-
 *   模拟抛硬币
-
 *   使用随机数的其他示例
-
 *   创建无限循环
-
 *   构建循环的新风格：`while True`和`break`
-
 *   询问用户是否重复：空字符串
-
 *   伪代码
-
 *   构建我们的“猜数字”程序
-
 *   多次玩游戏
-
 *   使用`try/except`进行错误检查
-
 *   `continue`语句
-
 *   构建错误检查工具函数
-
 *   编程挑战
 
 ## 用户视角下的游戏
@@ -99,36 +80,28 @@
 
 ## 循环
 
-在程序的输出中，你可以看到用户被允许进行多次猜测。此外，用户还可以多次进行游戏。为了构建具有这种重复特性的代码，我们需要引入一个名为*循环*的新概念。
+在程序的输出中，你可以看到用户被允许进行多次猜测。此外，用户还可以多次进行游戏。为了构建具有这种重复特性的代码，我们需要引入一个名为`循环`的新概念。
 
 ### 定义
 
- *循环*是一段重复执行的代码块，直到满足某个特定条件为止。
+`循环`是一段重复执行的代码块，直到满足某个特定条件为止。
 
 图 6-1 展示了循环的流程图。
 
 ![images/371269_2_En_6_Fig1_HTML.jpg](img/371269_2_En_6_Fig1_HTML.jpg)
 
-图 6-1
-
-循环的流程图
+图 6-1 循环的流程图
 
 为了理解其工作原理，我们先从一个简单的现实生活例子开始：
 
 *   我饿了
-
 *   当饥饿时
     *   吃一口食物
-
     *   咀嚼
-
     *   吞咽
-
     *   如果口渴：
         *   喝一口水
-
     *   回到检查是否仍然饥饿的环节
-
 *   吃甜点！
 
 在这个例子中，我们重复地吃一口食物、咀嚼、吞咽，如果口渴就喝一口水。只要我们还饿，这个过程就会持续。当我们最终不再饥饿时，循环结束，然后吃甜点。
@@ -147,21 +120,20 @@
 
 在这个例子中，只要我儿子没有倒垃圾，我的愤怒值就会持续上升。
 
-## while 语句
+## `while`语句
 
 在 Python 中（与许多语言一样），循环是通过 `while` 语句实现的。这是 `while` 语句的通用形式：
 
 ```
 while <布尔表达式>:   # 只要表达式计算结果为 True
-
     <缩进的代码块>
 ```
 
-请注意，这种语法与 `if` 语句非常相似。`while` 语句包含一个布尔表达式，后跟一个冒号。`while` 语句之后是一个缩进的代码块。同样，与 `if` 语句类似，代码块可以根据需要任意短或任意长。该代码块通常被称为循环的*主体*。`while` 语句和缩进的代码块一起被称为 `while` 循环。只要 `while` 语句中的布尔表达式计算结果为 `True`，循环主体中的语句就会重复执行。当执行 `while` 语句时，如果布尔表达式计算结果为 `False`，则跳过循环主体，并继续执行循环主体之后的第一条语句。
+请注意，这种语法与 `if` 语句非常相似。`while` 语句包含一个布尔表达式，后跟一个冒号。`while` 语句之后是一个缩进的代码块。同样，与 `if` 语句类似，代码块可以根据需要任意短或任意长。该代码块通常被称为循环的`主体`。`while` 语句和缩进的代码块一起被称为 `while` 循环。只要 `while` 语句中的布尔表达式计算结果为 `True`，循环主体中的语句就会重复执行。当执行 `while` 语句时，如果布尔表达式计算结果为 `False`，则跳过循环主体，并继续执行循环主体之后的第一条语句。
 
 同样，与输入 `if` 语句时发生的情况类似，当你输入带有尾随冒号的 `while` 语句时，IDLE 会自动缩进，以便你构建循环主体。当你完成构成循环主体的语句输入后，可以按 Backspace（Windows）或 Delete（Mac）键将缩进级别退回四个空格。
 
-让我们从一个简单的 Python 示例开始。在以下代码中，我们将要求用户输入字母 *a*，并且会一直要求，直到用户输入字母 *a* 为止：
+让我们从一个简单的 Python 示例开始。在以下代码中，我们将要求用户输入字母 `a`，并且会一直要求，直到用户输入字母 `a` 为止：
 
 ```
 looping = True
@@ -183,9 +155,9 @@ while looping:
 
 这样效果相同，因为将布尔值与 `True` 进行比较等同于布尔值本身。
 
-在循环结束时，执行会自动回到循环顶部的 `while` 语句。只要 `looping` 变量的值为 `True`，缩进代码块中的代码行就会重复执行。因此，当我们希望循环结束时，循环内部必须有一些东西影响该表达式的值。在这个循环中，当用户输入字母 *a* 时，我们将 `looping` 设置为 `False`。当控制权回到 `while` 语句时，由于布尔表达式现在为 `False`，我们退出循环。因此，`while` 语句中的布尔表达式通常被称为*退出条件*——即可以退出循环的条件。
+在循环结束时，执行会自动回到循环顶部的 `while` 语句。只要 `looping` 变量的值为 `True`，缩进代码块中的代码行就会重复执行。因此，当我们希望循环结束时，循环内部必须有一些东西影响该表达式的值。在这个循环中，当用户输入字母 `a` 时，我们将 `looping` 设置为 `False`。当控制权回到 `while` 语句时，由于布尔表达式现在为 `False`，我们退出循环。因此，`while` 语句中的布尔表达式通常被称为`退出条件`——即可以退出循环的条件。
 
-但有趣的是，考虑一下如果我们从未将 `looping` 设置为 `False` 会发生什么。如果我们没有任何代码改变退出条件，那么我们将创建一个所谓的*无限循环*——一个永远运行的循环（或者直到你退出 IDLE 或关闭计算机）。
+但有趣的是，考虑一下如果我们从未将 `looping` 设置为 `False` 会发生什么。如果我们没有任何代码改变退出条件，那么我们将创建一个所谓的`无限循环`——一个永远运行的循环（或者直到你退出 IDLE 或关闭计算机）。
 
 ### 无限循环一号
 
@@ -198,18 +170,16 @@ while looping:
 让我们用循环来构建一个简单的程序。该程序会向用户询问一个目标数字。程序的目标是计算从 1 到该目标数字的所有数字之和。例如，如果用户输入 4，那么我们需要计算 1 + 2 + 3 + 4，并报告结果为 10：
 
 ```
-
 # 将 1 到目标数字之间的所有数字相加
 target = input('请输入一个目标数字：')
 target = int(target)
 total = 0
 nextNumberToAddIn = 1
 while nextNumberToAddIn <= target:
-
-# 加入下一个值
-total = total + nextNumberToAddIn  # 加入下一个数字
-print('已加入：', nextNumberToAddIn, '当前总和为：', total)
-nextNumberToAddIn = nextNumberToAddIn + 1
+    # 加入下一个值
+    total = total + nextNumberToAddIn  # 加入下一个数字
+    print('已加入：', nextNumberToAddIn, '当前总和为：', total)
+    nextNumberToAddIn = nextNumberToAddIn + 1
 print('从 1 到', target, '的数字之和为：', total)
 ```
 
@@ -245,9 +215,9 @@ nextNumberToAddIn = nextNumberToAddIn + 1
 
 ### 定义
 
- *递增* 是指变量对自身进行加法运算。
+`递增`是指变量对自身进行加法运算。
 
-默认情况下，当我们说 *递增* 时，意味着给变量加 1，但你可以递增任意数值。通过在循环中将变量递增 2，可以实现按 2 计数。
+默认情况下，当我们说`递增`时，意味着给变量加 1，但你可以递增任意数值。通过在循环中将变量递增 2，可以实现按 2 计数。
 
 在许多情况下，你会使用这种类型的语句来统计循环执行的次数，或者统计尝试做某件事直到成功或失败的次数。
 
@@ -263,15 +233,15 @@ counter = counter + 1
 counter += 1
 ```
 
-这行代码使用了一个新的运算符：*加等* 运算符。这两行代码执行完全相同的操作，并得到完全相同的结果。加等运算符通常被 C 语言程序员使用。在本书中，我们将使用第一种语法，因为它使用了简单的赋值运算符。
+这行代码使用了一个新的运算符：`加等`运算符。这两行代码执行完全相同的操作，并得到完全相同的结果。加等运算符通常被 C 语言程序员使用。在本书中，我们将使用第一种语法，因为它使用了简单的赋值运算符。
 
 想象一下，如果你为 NASA 工作，被要求编写火箭发射的倒计时代码。对于那段代码，你需要从一个较大的数字开始，然后逐一递减。有一个类似的词来描述这个动作：递减。
 
 ### 定义
 
- *递减* 是指变量对自身进行减法运算。
+`递减`是指变量对自身进行减法运算。
 
-同样，默认情况下，当我们单独使用 *递减* 这个词时，意味着按 1 递减。但就像递增一样，你可以递减任意数值。以下是使用标准赋值语句语法的示例：
+同样，默认情况下，当我们单独使用`递减`这个词时，意味着按 1 递减。但就像递增一样，你可以递减任意数值。以下是使用标准赋值语句语法的示例：
 
 ```
 counter = counter - 1
@@ -294,26 +264,24 @@ counter -= 1
 有几种方法可以实现这一点，但一种简单的方法是将程序的核心部分放在一个函数中。然后我们构建一个循环。在循环体中，我们调用该函数，并在循环结束时询问用户是否想再次运行。代码如下：
 
 ```
-
 # 计算总和 - 重复执行
 def calculateSum(target):
-total = 0
-nextNumberToAddIn = 1
-while nextNumberToAddIn <= target:
+    total = 0
+    nextNumberToAddIn = 1
+    while nextNumberToAddIn <= target:
+        # 加入下一个值
+        total = total + nextNumberToAddIn
+        # 递增
+        nextNumberToAddIn = nextNumberToAddIn + 1
+    return total
 
-# 加入下一个值
-total = total + nextNumberToAddIn
-
-# 递增
-nextNumberToAddIn = nextNumberToAddIn + 1
-return total
 answer = 'y'  # 初始化为 'y'，以便第一次进入循环
 while answer == 'y':
-usersTarget = input('请输入一个目标数字：')
-usersTarget = int(usersTarget)
-thisTotal = calculateSum(usersTarget)  # 调用我们的函数并获取返回值
-print('从 1 到', usersTarget, '的数字之和为：', thisTotal)
-answer = input('是否想再试一次 (y 或 n)：')
+    usersTarget = input('请输入一个目标数字：')
+    usersTarget = int(usersTarget)
+    thisTotal = calculateSum(usersTarget)  # 调用我们的函数并获取返回值
+    print('从 1 到', usersTarget, '的数字之和为：', thisTotal)
+    answer = input('是否想再试一次 (y 或 n)：')
 print('好的，再见')
 ```
 
@@ -324,11 +292,11 @@ print('好的，再见')
 ```
 nTimes = 0  # 初始化一个计数器
 while nTimes < 3:
-usersTarget = input('请输入一个目标数字：')
-usersTarget = int(usersTarget)
-thisTotal = calculateSum(usersTarget)
-print('从 1 到', usersTarget, '的数字之和为：', thisTotal)
-nTimes = nTimes + 1   # 递增计数器
+    usersTarget = input('请输入一个目标数字：')
+    usersTarget = int(usersTarget)
+    thisTotal = calculateSum(usersTarget)
+    print('从 1 到', usersTarget, '的数字之和为：', thisTotal)
+    nTimes = nTimes + 1   # 递增计数器
 print('好的，再见')
 ```
 
@@ -336,11 +304,11 @@ print('好的，再见')
 
 ## Python 的内置包
 
-让我们回到“猜数字”程序。接下来我们需要生成一个随机数。问题来了：一台每次运行程序时都完全按相同方式执行的计算机，如何能生成随机数呢？要回答这个问题，我们得进一步了解 Python 语言是如何构成的；具体来说，我们需要理解 Python 的*包*。
+让我们回到“猜数字”程序。接下来我们需要生成一个随机数。问题来了：一台每次运行程序时都完全按相同方式执行的计算机，如何能生成随机数呢？要回答这个问题，我们得进一步了解 Python 语言是如何构成的；具体来说，我们需要理解 Python 的`包`。
 
 为了让程序保持小巧，Python 基础语言只包含少量关键字（`if`、`elif`、`else`、`while`、`def` 等）和内置函数（`int`、`str`、`input` 等）。
 
-Python 还提供了一些内置的预编写代码包，供程序员使用。（在其他计算机语言中，这些包可能被称为*库*。）当你安装 Python 时，这些包会安装到计算机的硬盘上。它们共同构成了所谓的 Python 标准库。
+Python 还提供了一些内置的预编写代码包，供程序员使用。（在其他计算机语言中，这些包可能被称为`库`。）当你安装 Python 时，这些包会安装到计算机的硬盘上。它们共同构成了所谓的 Python 标准库。
 
 此外，还有全球各地的程序员编写的外部包，他们将自己的代码提供给其他程序员使用。要获取外部包，你需要从互联网下载。例如，其中一个包叫做 PyGame。PyGame 包含的代码允许 Python 程序员构建使用窗口图形、鼠标作为指向设备、播放声音等功能的游戏。这样的包有成千上万个。
 
@@ -348,9 +316,7 @@ Python 还提供了一些内置的预编写代码包，供程序员使用。（�
 
 ![images/371269_2_En_6_Fig2_HTML.jpg](img/371269_2_En_6_Fig2_HTML.jpg)
 
-图 6-2
-
-Python 基础语言、Python 标准库和外部可下载包
+图 6-2 Python 基础语言、Python 标准库和外部可下载包
 
 ## 生成随机数
 
@@ -404,7 +370,6 @@ random.randrange(<低端值>, <高端值>)
 以下是一些示例：
 
 ```
-
 # 1 到 10 之间的随机数
 aRandomNumber = random.randrange(1, 11)
 
@@ -417,7 +382,6 @@ anotherRandomNumber = random.randrange(1, 53)
 作为另一种语法，你可以只用一个参数调用 `randrange`：即“直到但不包括”的高端值。如果你只用一个参数进行调用，`randrange` 会假定范围的低端值为零：
 
 ```
-
 # 0 到 8 之间的随机数
 myRandomNumber = random.randrange(9)  # 等同于 random.randrange(0, 8)
 ```
@@ -427,7 +391,6 @@ myRandomNumber = random.randrange(9)  # 等同于 random.randrange(0, 8)
 现在是时候看一个使用随机数的好示例程序了。我们将模拟抛硬币若干次。程序会在一个循环中运行。每次循环，我们随机生成一个 0 或 1。然后进行映射。也就是说，如果我们随机得到 0，就表示反面。如果得到 1，就表示正面。循环结束后，我们报告结果：
 
 ```
-
 # 抛硬币程序
 import random
 nFlips = 0  # 用于统计抛掷次数
@@ -436,19 +399,16 @@ nHeads = 0  # 用于统计出现正面的次数
 maxFlips = input('你想抛多少次？ ')
 maxFlips = int(maxFlips)
 while nFlips < maxFlips:
-
-# 随机选择 0 或 1，因为抛硬币只能得到两种结果之一
-#（正面或反面）
-zeroOrOne = random.randrange(0, 2)
-
-# 如果得到 0，就认为是正面
-
-# 如果得到 1，就认为是反面
-if zeroOrOne == 0:
-nTails = nTails + 1
-else:
-nHeads = nHeads + 1
-nFlips = nFlips + 1
+    # 随机选择 0 或 1，因为抛硬币只能得到两种结果之一
+    #（正面或反面）
+    zeroOrOne = random.randrange(0, 2)
+    # 如果得到 0，就认为是正面
+    # 如果得到 1，就认为是反面
+    if zeroOrOne == 0:
+        nTails = nTails + 1
+    else:
+        nHeads = nHeads + 1
+    nFlips = nFlips + 1
 print()
 print('在', nFlips, '次抛硬币中，我们得到了：', nHeads, '次正面，和', nTails, '次反面。')
 ```
@@ -463,11 +423,11 @@ print('在', nFlips, '次抛硬币中，我们得到了：', nHeads, '次正面�
 import random
 choiceNumber = random.randrange(0, 3)  # 获取 0、1 或 2
 if choiceNumber == 0:
-randomChoice = 'rock'
+    randomChoice = 'rock'
 elif choiceNumber  == 1:
-randomChoice == 'paper':
+    randomChoice == 'paper':
 else:  # 既不是 0 也不是 1，那必然是 2
-randomChoice == 'scissors'
+    randomChoice == 'scissors'
 ```
 
 这里我们使用 `if/elif/else` 语句来处理 `random.randrange` 可能生成的所有数字，并将另一个变量设置为表示实际选择的字符串。
@@ -477,21 +437,21 @@ randomChoice == 'scissors'
 ```
 randomAnswer = random.randrange(0, 8)  # 随机选择一个 0 到 7 之间的数字
 if randomAnswer == 0:
-print('It is certain.')
+    print('It is certain.')
 elif randomAnswer == 1:
-print('Absolutely!')
+    print('Absolutely!')
 elif randomAnswer == 2:
-print('You may rely on it.')
+    print('You may rely on it.')
 elif randomAnswer == 3:
-print('Answer is foggy, ask again later.')
+    print('Answer is foggy, ask again later.')
 elif randomAnswer == 4:
-print('Concentrate and ask again.')
+    print('Concentrate and ask again.')
 elif randomAnswer == 5:
-print('Unsure at this point, try again.')
+    print('Unsure at this point, try again.')
 elif randomAnswer == 6:
-print('No way, dude!')
+    print('No way, dude!')
 else:    # 必然是 7
-print ('No, no, no, no, no.')
+    print ('No, no, no, no, no.')
 ```
 
 现在它的工作原理应该一目了然了。我们使用 `random.randrange` 生成一个 0 到 7 之间的随机数，然后根据生成的随机数，用 `if/elif ... elif/else` 语句选择一条要打印的消息。
@@ -505,11 +465,10 @@ print ('No, no, no, no, no.')
 ```
 looping = True
 while looping:
-
-if <退出条件>:
-looping = False     # 此时找到了退出条件
-else:
-
+    if <退出条件>:
+        looping = False     # 此时找到了退出条件
+    else:
+        # 正常执行的代码
 ```
 
 实际上，你已经找到了退出条件，但必须等到执行流程回到 `while` 语句时才能退出循环。不幸的是，这种风格往往使得编写循环后续的持续执行部分变得更加困难。如果退出条件尚未满足，需要运行的代码必须进行缩进。
@@ -524,25 +483,23 @@ else:
 
 ```
 while True:
-
+    # 循环体
 ```
 
 这个循环会永远运行下去。Python 提供了另一个名为 `break` 的语句，它仅由单词 `break` 组成。如果你的代码正在 `while` 循环中运行，并且执行到了 `break` 语句，控制权会立即转移到循环最后一行之后的第一条语句。有了 `break` 语句，我们现在可以用不同的思路来编写循环。我们不再需要在 `while` 语句中检查退出条件，而是可以在循环体的任何位置检查退出条件。如果找到退出条件，就使用 `break` 语句立即退出循环。图 6-3 中的流程图展示了其工作原理。
 
 ![images/371269_2_En_6_Fig3_HTML.jpg](img/371269_2_En_6_Fig3_HTML.jpg)
 
-图 6-3
-
-使用 `break` 语句的循环流程图
+图 6-3 使用 `break` 语句的循环流程图
 
 以下是一个简单的示例：
 
 ```
 while True:  # 无限循环
-line = input("Type anything, type 'done' to exit: ")
-if line == 'done':
-break  # 将控制权转移出循环
-print('You entered:', line)
+    line = input("Type anything, type 'done' to exit: ")
+    if line == 'done':
+        break  # 将控制权转移出循环
+    print('You entered:', line)
 print('Finished')
 ```
 
@@ -562,13 +519,11 @@ print('Finished')
 
 ```
 while True:
-
-# 执行各种操作，例如，玩一轮游戏
-
-# 现在询问用户是否想再来一次
-goAgain = input('按回车键退出，或输入其他任意内容继续：')
-if goAgain == "":  # 检查是否没有输入
-break  # 用户表示想退出
+    # 执行各种操作，例如，玩一轮游戏
+    # 现在询问用户是否想再来一次
+    goAgain = input('按回车键退出，或输入其他任意内容继续：')
+    if goAgain == "":  # 检查是否没有输入
+        break  # 用户表示想退出
 print '游戏结束'
 ```
 
@@ -593,12 +548,12 @@ print '游戏结束'
 选择随机目标
 初始化猜测计数器
 无限循环
-询问用户进行猜测
-增加猜测计数器
-如果用户猜对了，恭喜用户，游戏结束
-如果用户猜得太低，告知用户
-如果用户猜得太高，告知用户
-如果达到最大猜测次数，告知正确答案，游戏结束
+    询问用户进行猜测
+    增加猜测计数器
+    如果用户猜对了，恭喜用户，游戏结束
+    如果用户猜得太低，告知用户
+    如果用户猜得太高，告知用户
+    如果达到最大猜测次数，告知正确答案，游戏结束
 ```
 
 我们可以将这个伪代码中的每条语句转换成 IDLE 中的注释。我们可以将这些注释作为程序代码内部的大纲。
@@ -609,8 +564,7 @@ print '游戏结束'
 
 对于这个程序，我们将从只编写用户猜测和比较逻辑代码开始。构建和测试包含随机化的程序可能很困难，因为代码每次运行时通常会走不同的分支。因此，为了开始构建我们的程序，让我们先硬编码一个目标数字 10。稍后，我们将修改代码以随机选择目标数字：
 
-```
-
+```python
 # 猜数字 (版本 1)
 
 # 显示介绍
@@ -630,22 +584,22 @@ userGuess = int(userGuess)
 
 # 如果用户猜对了，恭喜用户，游戏结束
 if userGuess == target:
-print('你猜对了！')
+    print('你猜对了！')
 
 # 如果用户猜得太低，告知用户
 elif userGuess < target:
-print('你猜的数字太低了。')
+    print('你猜的数字太低了。')
 
 # 如果用户猜得太高，告知用户
 else:
-print('你猜的数字太高了。')
+    print('你猜的数字太高了。')
 
 # 如果达到最大猜测次数，告知正确答案，游戏结束
 ```
 
 检查用户的回应本质上是一个三分支：答案正确、答案太低或答案太高。我们使用 `if/elif/else` 来实现。然后我们测试这段代码，确保所有分支都能正常工作：
 
-```
+```python
 >>> ================================ 重启 ==============================
 >>>
 猜一个数字：5
@@ -663,8 +617,7 @@ print('你猜的数字太高了。')
 
 接下来，我们将添加代码来跟踪猜测次数，并允许用户进行多次猜测：
 
-```
-
+```python
 # 猜数字 (版本 2)
 
 # 显示介绍
@@ -678,41 +631,41 @@ guessCounter = 0
 # 无限循环
 while True:
 
-# 询问用户进行猜测
-userGuess = input('猜一个数字：')
-userGuess = int(userGuess)
+    # 询问用户进行猜测
+    userGuess = input('猜一个数字：')
+    userGuess = int(userGuess)
 
-# 增加猜测计数器
-guessCounter = guessCounter + 1
+    # 增加猜测计数器
+    guessCounter = guessCounter + 1
 
-# 如果用户猜对了，恭喜用户，游戏结束
-if userGuess == target:
-print('你猜对了！')
-print('你只用了', guessCounter, '次就猜中了。')
-break
+    # 如果用户猜对了，恭喜用户，游戏结束
+    if userGuess == target:
+        print('你猜对了！')
+        print('你只用了', guessCounter, '次就猜中了。')
+        break
 
-# 如果用户猜得太低，告知用户
-elif userGuess < target:
-print('你猜的数字太低了。')
+    # 如果用户猜得太低，告知用户
+    elif userGuess < target:
+        print('你猜的数字太低了。')
 
-# 如果用户猜得太高，告知用户
-else:
-print('你猜的数字太高了。')
+    # 如果用户猜得太高，告知用户
+    else:
+        print('你猜的数字太高了。')
 
-# 如果达到最大猜测次数，告知正确答案，游戏结束
-if guessCounter == 5:
-print('抱歉，你在 5 次猜测内没有猜中')
-print('数字是：', target)
-print('感谢游玩。')
+    # 如果达到最大猜测次数，告知正确答案，游戏结束
+    if guessCounter == 5:
+        print('抱歉，你在 5 次猜测内没有猜中')
+        print('数字是：', target)
+        print('感谢游玩。')
 ```
 
-在这个版本中，我们通过引入一个新变量 `guessCounter` 来记录猜测次数。我们在顶部将其初始化为零。接着，我们添加了一个 `while True` 循环，以便用户可以进行多次猜测。然后，我们将下面的所有行缩进，使它们成为循环体。IDLE 提供了一种快捷方式，可以一次性完成此操作。首先，选中若干行代码（通过点击并拖动，或点击后按住 Shift 键再点击）。选中高亮后，点击“格式”菜单。第一个选项是“缩进区域”，其快捷键为 Control+]（Windows）或 Command+]（Mac）。从菜单中选择此选项或按下相应的快捷键，即可将所有选中的行缩进一个层级。请注意，下一个选项“格式 ➤ 取消缩进区域”则会将所有选中的代码向相反方向移动。
+在这个版本中，我们通过引入一个新变量 `guessCounter` 来记录猜测次数。我们在顶部将其初始化为零。接着，我们添加了一个 `while True` 循环，以便用户可以进行多次猜测。然后，我们将下面的所有行缩进，使它们成为循环体。IDLE 提供了一种快捷方式，可以一次性完成此操作。首先，选中若干行代码（通过点击并拖动，或点击后按住 Shift 键再点击）。选中高亮后，点击“格式”菜单。第一个选项是“缩进区域”，其快捷键为 `Control+]`（Windows）或 `Command+]`（Mac）。从菜单中选择此选项或按下相应的快捷键，即可将所有选中的行缩进一个层级。请注意，下一个选项“格式 ➤ 取消缩进区域”则会将所有选中的代码向相反方向移动。
 
 有了 `while True` 循环，我们就有了一个无限循环。每次循环时，我们都会递增猜测计数器。该循环需要处理两种退出条件。首先，如果用户猜对了正确答案，我们告知用户并执行 `break` 语句以离开循环。其次，如果用户达到了最大猜测次数，我们向用户提供反馈，并通过另一个 `break` 语句退出循环。
 
 我们将对此代码运行两个测试。首先，我们将测试当用户猜对正确答案时代码是否仍然有效。我们将检查以确保猜测计数器工作正常，并且此退出条件能让你跳出循环：
 
-```
+```python
 >>>
 猜一个数字：5
 你猜的数字太低了。
@@ -727,7 +680,7 @@ print('感谢游玩。')
 
 现在，我们再次运行它。在这次运行中，我们知道正确答案是 10，因此我们将给出五个错误答案，以确保测试猜测次数和第二个退出条件的代码能正常工作：
 
-```
+```python
 >>>
 猜一个数字：1
 你猜的数字太低了。
@@ -747,8 +700,7 @@ print('感谢游玩。')
 
 现在核心代码似乎运行良好，我们最后将添加随机化代码。我们还将通过构建介绍部分来完成程序，并添加一些常量使其更灵活：
 
-```
-
+```python
 # 猜数字游戏（版本 3）
 import random
 MAX_GUESSES = 5  # 允许的最大猜测次数
@@ -768,32 +720,32 @@ guessCounter = 0
 # 无限循环
 while True:
 
-# 请用户输入一个猜测
-userGuess = input('猜一个数字：')
-userGuess = int(userGuess)
+    # 请用户输入一个猜测
+    userGuess = input('猜一个数字：')
+    userGuess = int(userGuess)
 
-# 递增猜测计数器
-guessCounter = guessCounter + 1
+    # 递增猜测计数器
+    guessCounter = guessCounter + 1
 
-# 如果用户猜对了，祝贺用户，游戏结束
-if userGuess == target:
-print('你猜对了！')
-print('你只用了', guessCounter, '次就猜中了。')
-break
+    # 如果用户猜对了，祝贺用户，游戏结束
+    if userGuess == target:
+        print('你猜对了！')
+        print('你只用了', guessCounter, '次就猜中了。')
+        break
 
-# 如果用户猜的数字太低，告知用户
-elif userGuess < target:
-print('你猜的数字太低了。')
+    # 如果用户猜的数字太低，告知用户
+    elif userGuess < target:
+        print('你猜的数字太低了。')
 
-# 如果用户猜的数字太高，告知用户
-else:
-print('你猜的数字太高了。')
+    # 如果用户猜的数字太高，告知用户
+    else:
+        print('你猜的数字太高了。')
 
-# 如果达到最大猜测次数，告知正确答案，游戏结束
-if guessCounter == MAX_GUESSES:
-print('抱歉，你在', MAX_GUESSES, '次猜测内没有猜中。')
-print('数字是：', target)
-break
+    # 如果达到最大猜测次数，告知正确答案，游戏结束
+    if guessCounter == MAX_GUESSES:
+        print('抱歉，你在', MAX_GUESSES, '次猜测内没有猜中。')
+        print('数字是：', target)
+        break
 print('感谢游玩。')
 ```
 
@@ -801,7 +753,7 @@ print('感谢游玩。')
 
 该程序现在实现了一轮游戏：
 
-```
+```python
 >>>
 欢迎来到我的猜数字程序。
 猜一个介于 1 到 20 之间的数字
@@ -825,13 +777,12 @@ print('感谢游玩。')
 
 有两种可能的实现方式。如果游戏足够简单，你可以在一个循环内构建另一个循环。以下是伪代码：
 
-```
-
+```python
 #
 多局游戏循环
-玩当前游戏的多个回合
-玩一回合或在游戏中移动
-询问用户是否想再玩一次，如果不想，则退出
+    玩当前游戏的多个回合
+    玩一回合或在游戏中移动
+    询问用户是否想再玩一次，如果不想，则退出
 ```
 
 该实现将包含一个外层的 `while` 循环和另一个内层的 `while` 循环，内层循环负责玩一回合。在内层循环结束后，我们询问用户是否想再玩一次。如果用户想再玩，外层循环再次运行，游戏重新开始。
@@ -840,8 +791,7 @@ print('感谢游玩。')
 
 让我们构建第二个版本。我们将所有处理一回合的代码移到一个名为 `playOneRound` 的函数中：
 
-```
-
+```python
 # 猜数字游戏（版本 4）
 import random
 MAX_GUESSES = 5  # 允许的最大猜测次数
@@ -853,64 +803,63 @@ print('猜一个介于 1 到', MAX_RANGE, '之间的数字')
 print('你将有', MAX_GUESSES, '次猜测机会。')
 def playOneRound():
 
-# 选择随机目标
-target = random.randrange(1, MAX_RANGE + 1)
+    # 选择随机目标
+    target = random.randrange(1, MAX_RANGE + 1)
 
-# 初始化猜测计数器
-guessCounter = 0
+    # 初始化猜测计数器
+    guessCounter = 0
 
-# 无限循环
-while True:
+    # 无限循环
+    while True:
 
-# 请用户输入一个猜测
-userGuess = input('猜一个数字：')
-userGuess = int(userGuess)
+        # 请用户输入一个猜测
+        userGuess = input('猜一个数字：')
+        userGuess = int(userGuess)
 
-# 递增猜测计数器
-guessCounter = guessCounter + 1
+        # 递增猜测计数器
+        guessCounter = guessCounter + 1
 
-# 如果用户猜对了，祝贺用户，游戏结束
-if userGuess == target:
-print('你猜对了！')
-print('你只用了', guessCounter, '次就猜中了。')
-break
+        # 如果用户猜对了，祝贺用户，游戏结束
+        if userGuess == target:
+            print('你猜对了！')
+            print('你只用了', guessCounter, '次就猜中了。')
+            break
 
-# 如果用户猜的数字太低，告知用户
-elif userGuess < target:
-print('你猜的数字太低了。')
+        # 如果用户猜的数字太低，告知用户
+        elif userGuess < target:
+            print('你猜的数字太低了。')
 
-# 如果用户猜的数字太高，告知用户
-else:
-print('你猜的数字太高了。')
+        # 如果用户猜的数字太高，告知用户
+        else:
+            print('你猜的数字太高了。')
 
-# 如果达到最大猜测次数，告知正确答案，游戏结束
-if guessCounter == MAX_GUESSES:
-print('抱歉，你在', MAX_GUESSES, '次猜测内没有猜中。')
-print('数字是：', target)
-break
+        # 如果达到最大猜测次数，告知正确答案，游戏结束
+        if guessCounter == MAX_GUESSES:
+            print('抱歉，你在', MAX_GUESSES, '次猜测内没有猜中。')
+            print('数字是：', target)
+            break
 
 # 主代码
 while True:
-playOneRound()  # 调用函数来玩一局游戏
-goAgain = input('再玩一次？（按 ENTER 键继续，或按 q 键退出）：')
-if goAgain == 'q':
-break
+    playOneRound()  # 调用函数来玩一局游戏
+    goAgain = input('再玩一次？（按 ENTER 键继续，或按 q 键退出）：')
+    if goAgain == 'q':
+        break
 print('感谢游玩。')
 ```
 
 我们已经将玩一局游戏的所有代码移到了一个函数内部（使用“格式 ➤ 缩进区域”来缩进所有这些代码）。然后我们构建了主代码，它由一个循环组成，该循环调用函数来玩一局游戏，并询问用户是否想再玩一次。这种方法生成的代码非常简单清晰。
 
-## 使用 try/except 进行错误检测
+## 使用 `try/except` 进行错误检测
 
 在任何要求用户输入数字的程序中，用户都有可能犯错。例如，当要求输入数字（整数或浮点数）时，用户可能会输入一个或多个字母。如果用户输入了非数字内容，而你的程序随后尝试使用内置函数 `int` 或 `float` 将用户输入转换为数字，Python 就会生成错误。以下是在 Shell 中执行的一个简单示例：
 
-```
+```python
 >>> userInput = input('Please enter a number: ')
 Please enter an integer: xyz
 >>> userInput = int(userInput)    # 将用户输入转换为整数
 Traceback (most recent call last):
-File "", line 1, in 
-userInput = int(userInput)
+  File "<stdin>", line 1, in <module>
 ValueError: invalid literal for int() with base 10: 'xyz'
 ```
 
@@ -920,49 +869,47 @@ Python 提供了一种进行此类错误检查的机制，但需要一点时间�
 
 错误检查在 Python 中通过 `try/except` 块实现。其结构如下：
 
-```
+```python
 try:
-
+    # 可能出错的代码
 except:
-
+    # 出错时执行的代码
 else:    # 可选，通常不需要
-
+    # 没有出错时执行的代码
 ```
 
 在我们的“猜数字”程序中，如果要确保用户输入了有效的数字，可以使用如下 `try/except` 块：
 
-```
+```python
 userGuess = input(' Take a guess: ')
 try:
-userInput = int(userInput)
+    userInput = int(userInput)
 except:
-print('The number you entered was not an integer')
+    print('The number you entered was not an integer')
 ```
 
 作为一般规则，`try` 块应尽可能覆盖最少的语句。如示例所示，理想情况下，`try` 块应只包含一条语句。
 
 让我们修改程序，用上述代码替换对 `input` 的单次调用，看看效果如何。好消息是，我们的代码现在能够检测（或*捕获*）用户的错误，并输出适当的错误信息。坏消息是，输出错误信息后，代码会继续执行，并尝试将变量 `userInput` 的值当作整数使用，稍后便会失败。具体来说，当尝试将随机选择的目标整数与用户输入的字符串进行比较时，就会失败。因此，我们需要再添加一条语句来进行错误修正。
 
-## continue 语句
+## `continue` 语句
 
 当我们在循环中检测到某些错误条件时，通常希望将控制权转移回循环顶部的 `while` 语句，而不执行循环内剩余的代码。为此，我们可以执行一条名为 `continue` 的新语句，如图 6-4 所示。
 
 ![images/371269_2_En_6_Fig4_HTML.jpg](img/371269_2_En_6_Fig4_HTML.jpg)
 
-图 6-4
-
-使用 `break` 和 `continue` 语句的循环流程图
+图 6-4 使用 `break` 和 `continue` 语句的循环流程图
 
 示例如下：
 
-```
+```python
 while True:  # 无限循环
-line = input("Type anything, type 'done' to exit: ")
-if line == 'done':
-break  # 将控制权转移出循环
-if line == 'skip':
-continue  # 将控制权转移回 while 语句
-print 'You entered:', line
+    line = input("Type anything, type 'done' to exit: ")
+    if line == 'done':
+        break  # 将控制权转移出循环
+    if line == 'skip':
+        continue  # 将控制权转移回 while 语句
+    print 'You entered:', line
 print 'Finished'
 ```
 
@@ -974,8 +921,7 @@ print 'Finished'
 
 添加 `try/except` 块后，将能够检测并修正潜在的用户错误：
 
-```
-
+```python
 # 猜数字（版本 5 - 最终版）
 import random
 MAX_GUESSES = 5  # 允许的最大猜测次数
@@ -987,54 +933,54 @@ print 'Guess my number between 1 and', MAX_RANGE
 print 'You will have', MAX_GUESSES, 'guesses.'
 def playOneRound():
 
-# 选择随机目标
-target = random.randrange(1, MAX_RANGE + 1)
+    # 选择随机目标
+    target = random.randrange(1, MAX_RANGE + 1)
 
-# 初始化猜测计数器
-guessCounter = 0
+    # 初始化猜测计数器
+    guessCounter = 0
 
-# 无限循环
-while True:
+    # 无限循环
+    while True:
 
-# 要求用户进行猜测
-userGuess = input('Take a guess: ')
+        # 要求用户进行猜测
+        userGuess = input('Take a guess: ')
 
-# 检查潜在错误
-try:
-userGuess = int(userGuess)
-except:
-print 'Hey, that was NOT an integer!'
-continue  # 将控制权转移回 while
+        # 检查潜在错误
+        try:
+            userGuess = int(userGuess)
+        except:
+            print 'Hey, that was NOT an integer!'
+            continue  # 将控制权转移回 while
 
-# 增加猜测计数器
-guessCounter = guessCounter + 1
+        # 增加猜测计数器
+        guessCounter = guessCounter + 1
 
-# 如果用户猜对了，祝贺用户，游戏结束
-if userGuess == target:
-print 'You got it!'
-print 'It only took you', guessCounter, 'guess(es).'
-break
+        # 如果用户猜对了，祝贺用户，游戏结束
+        if userGuess == target:
+            print 'You got it!'
+            print 'It only took you', guessCounter, 'guess(es).'
+            break
 
-# 如果用户猜得太低，告知用户
-elif userGuess < target:
-print 'Your guess was too low.'
+        # 如果用户猜得太低，告知用户
+        elif userGuess < target:
+            print 'Your guess was too low.'
 
-# 如果用户猜得太高，告知用户
-else:
-print 'Your guess was too high.'
+        # 如果用户猜得太高，告知用户
+        else:
+            print 'Your guess was too high.'
 
-# 如果达到最大猜测次数，告知正确答案，游戏结束
-if guessCounter == MAX_GUESSES:
-print 'Sorry, you did not get it in', MAX_GUESSES, 'guesses.'
-print 'The number was:', target
-break
+        # 如果达到最大猜测次数，告知正确答案，游戏结束
+        if guessCounter == MAX_GUESSES:
+            print 'Sorry, you did not get it in', MAX_GUESSES, 'guesses.'
+            print 'The number was:', target
+            break
 
 # 主代码
 while True:
-playOneRound()  # 调用函数进行一轮游戏
-goAgain = input('Play again? (Press ENTER to continue, or q to quit): ')
-if goAgain == 'q':
-break
+    playOneRound()  # 调用函数进行一轮游戏
+    goAgain = input('Play again? (Press ENTER to continue, or q to quit): ')
+    if goAgain == 'q':
+        break
 print 'Thanks for playing.'
 ```
 
@@ -1044,29 +990,31 @@ print 'Thanks for playing.'
 
 利用 `try/except`，我们可以构建一组可重用的工具函数，用于从用户处获取数字。其思路是创建两个函数（一个用于整数，一个用于浮点数），它们会要求用户输入数字，确保用户输入了有效的数字，然后将该数字返回给调用者。如果用户输入了非数字内容，则显示错误并再次要求用户输入数字。当用户输入有效数字时，函数返回用户输入的数字：
 
-```
+```python
 def getIntegerFromUser(prompt):
-while True:
-number = input(prompt)
-try:
-number = int(number)
-except:
-print('That is not an integer, please try again.')
-continue
+    while True:
+        number = input(prompt)
+        try:
+            number = int(number)
+        except:
+            print('That is not an integer, please try again.')
+            continue
 
-# 一切正常
-return number
+        # 一切正常
+        return number
+
 def getFloatFromUser(prompt):
-while True:
-number = input(prompt)
-try:
-number = float(number)
-except:
-print('That is not a float, please try again.')
-continue
+    while True:
+        number = input(prompt)
+        try:
+            number = float(number)
+        except:
+            print('That is not a float, please try again.')
+            continue
 
-# 一切正常
-return number
+        # 一切正常
+        return number
+
 myInteger = getIntegerFromUser('Please enter an integer: ')
 print(myInteger)
 myFloat = getFloatFromUser('Please enter a float: ')
@@ -1085,8 +1033,7 @@ print(myFloat)
 
 以下是解决方案：
 
-```
-
+```python
 # 要求用户输入一个给定范围内的整数
 def getIntegerInRange(prompt, lowEnd, includedHighEnd):
     while True:
@@ -1141,4 +1088,3 @@ print('您输入的数字是：', myInteger)
 我们最终完成了构建游戏的过程。我们从算法的伪代码描述开始，然后逐步构建并测试了游戏的各个部分。
 
 最后，我讨论了如何使用 `try/except` 块来捕获用户错误。然后，我们通过构建一些可重用的函数来确保用户输入有效数字，从而推广了这一概念。
-
