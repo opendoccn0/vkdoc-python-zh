@@ -1,5 +1,4 @@
 +   [Code Angel 游戏编程](README.md)
-+   [关于作者与技术审校者](game-programming-with-code-angel_00.md)
 +   [1. 引言](game-programming-with-code-angel_01.md)
 +   [2. 森林轰炸机 第一部分：第一关](game-programming-with-code-angel_02.md)
 +   [3. Forest Bomber 第二部分：是鸟吗……？](game-programming-with-code-angel_03.md)
