@@ -1,4 +1,4 @@
-# 15. 使用尺寸器
+# 15. 使用尺寸器
 
 ## 配方 15-1：如何从尺寸器中获取子控件
 
@@ -6,9 +6,7 @@
 
 ![A459092_1_En_15_Fig1_HTML.jpg](img/A459092_1_En_15_Fig1_HTML.jpg)
 
-图 15-1
-
-从尺寸器中获取子控件
+图 15-1 从尺寸器中获取子控件
 
 在本节中，我们将学习如何从尺寸器对象中获取子控件。在 wxPython 中，你可能会期望调用尺寸器的`GetChildren()`方法。然而，该方法返回的是`SizerItem`对象的列表，而非实际控件本身的列表。如果你调用`wx.Panel`的`GetChildren()`方法，就能看出区别，因为后者会返回一个控件列表。
 
@@ -16,39 +14,41 @@
 
 解决这类问题的最佳方法是通过代码实验。当然，由于这是一本书，你可能不想看到我为了最终找到解决方案而经历的所有迭代过程，所以我将直接展示最终结果。
 
-```
+```python
 import wx
 class MyApp(wx.Frame):
-""""""
-def __init__(self):
-"""构造函数"""
-title = '从尺寸器获取子控件'
-wx.Frame.__init__(self, None, title=title)
-panel = wx.Panel(self)
-lbl = wx.StaticText(panel, label="我是一个标签！")
-txt = wx.TextCtrl(panel, value="blah blah")
-btn = wx.Button(panel, label="清除")
-btn.Bind(wx.EVT_BUTTON, self.onClear)
-self.sizer = wx.BoxSizer(wx.VERTICAL)
-self.sizer.Add(lbl, 0, wx.ALL, 5)
-self.sizer.Add(txt, 0, wx.ALL, 5)
-self.sizer.Add(btn, 0, wx.ALL, 5)
-panel.SetSizer(self.sizer)
-def onClear(self, event):
-"""
-清除 TextCtrl 控件的按钮事件处理程序
-"""
-children = self.sizer.GetChildren()
-for child in children:
-widget = child.GetWindow()
-print(widget)
-if isinstance(widget, wx.TextCtrl):
-widget.Clear()
+    """"""
+    def __init__(self):
+        """构造函数"""
+        title = '从尺寸器获取子控件'
+        wx.Frame.__init__(self, None, title=title)
+        panel = wx.Panel(self)
+        lbl = wx.StaticText(panel, label="我是一个标签！")
+        txt = wx.TextCtrl(panel, value="blah blah")
+        btn = wx.Button(panel, label="清除")
+        btn.Bind(wx.EVT_BUTTON, self.onClear)
+        self.sizer = wx.BoxSizer(wx.VERTICAL)
+        self.sizer.Add(lbl, 0, wx.ALL, 5)
+        self.sizer.Add(txt, 0, wx.ALL, 5)
+        self.sizer.Add(btn, 0, wx.ALL, 5)
+        panel.SetSizer(self.sizer)
+
+    def onClear(self, event):
+        """
+        清除 TextCtrl 控件的按钮事件处理程序
+        """
+        children = self.sizer.GetChildren()
+        for child in children:
+            widget = child.GetWindow()
+            print(widget)
+            if isinstance(widget, wx.TextCtrl):
+                widget.Clear()
+
 if __name__ == "__main__":
-app = wx.App(False)
-frame = MyApp()
-frame.Show()
-app.MainLoop()
+    app = wx.App(False)
+    frame = MyApp()
+    frame.Show()
+    app.MainLoop()
 ```
 
 ### 工作原理
@@ -67,33 +67,32 @@ app.MainLoop()
 
 ![A459092_1_En_15_Fig2_HTML.jpg](img/A459092_1_En_15_Fig2_HTML.jpg)
 
-图 15-2
-
-使用伪间隔器居中按钮
+图 15-2 使用伪间隔器居中按钮
 
 我第一次学习如何居中控件时，被告知可以使用元组作为间隔器。语法看起来有点奇怪，但它是有效的。
 
-```
+```python
 import wx
 class MainFrame(wx.Frame):
-""""""
-def __init__(self):
-"""构造函数"""
-wx.Frame.__init__(self, None, title="居中按钮")
-panel = wx.Panel(self)
-h_sizer = wx.BoxSizer(wx.HORIZONTAL)
-main_sizer = wx.BoxSizer(wx.VERTICAL)
-btn = wx.Button(panel, label="已居中")
-h_sizer.Add(btn, 0, wx.CENTER)
-main_sizer.Add((0,0), 1, wx.EXPAND)
-main_sizer.Add(h_sizer, 0, wx.CENTER)
-main_sizer.Add((0,0), 1, wx.EXPAND)
-panel.SetSizer(main_sizer)
-self.Show()
+    """"""
+    def __init__(self):
+        """构造函数"""
+        wx.Frame.__init__(self, None, title="居中按钮")
+        panel = wx.Panel(self)
+        h_sizer = wx.BoxSizer(wx.HORIZONTAL)
+        main_sizer = wx.BoxSizer(wx.VERTICAL)
+        btn = wx.Button(panel, label="已居中")
+        h_sizer.Add(btn, 0, wx.CENTER)
+        main_sizer.Add((0,0), 1, wx.EXPAND)
+        main_sizer.Add(h_sizer, 0, wx.CENTER)
+        main_sizer.Add((0,0), 1, wx.EXPAND)
+        panel.SetSizer(main_sizer)
+        self.Show()
+
 if __name__ == "__main__":
-app = wx.App(False)
-frame = MainFrame()
-app.MainLoop()
+    app = wx.App(False)
+    frame = MainFrame()
+    app.MainLoop()
 ```
 
 ### 工作原理
@@ -104,27 +103,28 @@ app.MainLoop()
 
 wxPython 的尺寸器包含`AddStretchSpacer`方法，这是一个方便的方法，其功能与前面的示例基本相同。让我们来看一下。
 
-```
+```python
 import wx
 class MainFrame(wx.Frame):
-""""""
-def __init__(self):
-"""构造函数"""
-wx.Frame.__init__(self, None, title="居中按钮")
-panel = wx.Panel(self)
-h_sizer = wx.BoxSizer(wx.HORIZONTAL)
-main_sizer = wx.BoxSizer(wx.VERTICAL)
-btn = wx.Button(panel, label="已居中")
-h_sizer.Add(btn, 0, wx.CENTER)
-main_sizer.AddStretchSpacer(prop=1)
-main_sizer.Add(h_sizer, 0, wx.CENTER)
-main_sizer.AddStretchSpacer(prop=1)
-panel.SetSizer(main_sizer)
-self.Show()
+    """"""
+    def __init__(self):
+        """构造函数"""
+        wx.Frame.__init__(self, None, title="居中按钮")
+        panel = wx.Panel(self)
+        h_sizer = wx.BoxSizer(wx.HORIZONTAL)
+        main_sizer = wx.BoxSizer(wx.VERTICAL)
+        btn = wx.Button(panel, label="已居中")
+        h_sizer.Add(btn, 0, wx.CENTER)
+        main_sizer.AddStretchSpacer(prop=1)
+        main_sizer.Add(h_sizer, 0, wx.CENTER)
+        main_sizer.AddStretchSpacer(prop=1)
+        panel.SetSizer(main_sizer)
+        self.Show()
+
 if __name__ == "__main__":
-app = wx.App(False)
-frame = MainFrame()
-app.MainLoop()
+    app = wx.App(False)
+    frame = MainFrame()
+    app.MainLoop()
 ```
 
 ### 工作原理
@@ -135,25 +135,26 @@ app.MainLoop()
 
 我的一位敏锐的博客读者提到了第三种居中控件的方法，该方法不需要嵌套尺寸器。让我们来看看他们的想法。
 
-```
+```python
 import wx
 class MainFrame(wx.Frame):
-""""""
-def __init__(self):
-"""构造函数"""
-wx.Frame.__init__(self, None, title="居中按钮")
-panel = wx.Panel(self)
-main_sizer = wx.BoxSizer(wx.VERTICAL)
-btn = wx.Button(panel, label="已居中")
-main_sizer.AddStretchSpacer()
-main_sizer.Add(btn, 0, wx.CENTER)
-main_sizer.AddStretchSpacer()
-panel.SetSizer(main_sizer)
-self.Show()
+    """"""
+    def __init__(self):
+        """构造函数"""
+        wx.Frame.__init__(self, None, title="居中按钮")
+        panel = wx.Panel(self)
+        main_sizer = wx.BoxSizer(wx.VERTICAL)
+        btn = wx.Button(panel, label="已居中")
+        main_sizer.AddStretchSpacer()
+        main_sizer.Add(btn, 0, wx.CENTER)
+        main_sizer.AddStretchSpacer()
+        panel.SetSizer(main_sizer)
+        self.Show()
+
 if __name__ == "__main__":
-app = wx.App(False)
-frame = MainFrame()
-app.MainLoop()
+    app = wx.App(False)
+    frame = MainFrame()
+    app.MainLoop()
 ```
 
 这里我们只创建了一个垂直尺寸器，添加了一个可拉伸间隔器，然后告诉按钮居中，接着再添加另一个可拉伸间隔器。代码与前面的示例非常相似，只是我们完全没有使用水平尺寸器。特别感谢一位名叫 Yoriz 的朋友向我提及了这一点。
@@ -170,43 +171,44 @@ app.MainLoop()
 
 ![A459092_1_En_15_Fig3_HTML.jpg](img/A459092_1_En_15_Fig3_HTML.jpg)
 
-图 15-3
-
-使用 wx.WrapSizer
+图 15-3 使用 wx.WrapSizer
 
 `wx.WrapSizer`控件的工作方式与`wx.BoxSizer`非常相似。要使用它，你只需实例化它并向其中添加控件即可。让我们来看一个简单的程序。
 
-```
+```python
 import random
 import wx
 from wx.lib.buttons import GenButton
+
 class MyPanel(wx.Panel):
-""""""
-def __init__(self, parent):
-"""构造函数"""
-wx.Panel.__init__(self, parent)
-text = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-sizer = wx.WrapSizer()
-for letter in text:
-btn = GenButton(self, label=letter)
-r = random.randint(128, 255)
-g = random.randint(128, 255)
-b = random.randint(128, 255)
-btn.SetBackgroundColour(wx.Colour(r,g,b))
-btn.Refresh()
-sizer.Add(btn, 0, wx.ALL, 5)
-self.SetSizer(sizer)
+    """"""
+    def __init__(self, parent):
+        """构造函数"""
+        wx.Panel.__init__(self, parent)
+        text = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        sizer = wx.WrapSizer()
+        for letter in text:
+            btn = GenButton(self, label=letter)
+            r = random.randint(128, 255)
+            g = random.randint(128, 255)
+            b = random.randint(128, 255)
+            btn.SetBackgroundColour(wx.Colour(r,g,b))
+            btn.Refresh()
+            sizer.Add(btn, 0, wx.ALL, 5)
+        self.SetSizer(sizer)
+
 class MyFrame(wx.Frame):
-""""""
-def __init__(self):
-"""构造函数"""
-wx.Frame.__init__(self, None, title="WrapSizers", size=(400,500))
-panel = MyPanel(self)
-self.Show()
+    """"""
+    def __init__(self):
+        """构造函数"""
+        wx.Frame.__init__(self, None, title="WrapSizers", size=(400,500))
+        panel = MyPanel(self)
+        self.Show()
+
 if __name__ == "__main__":
-app = wx.App(False)
-frame = MyFrame()
-app.MainLoop()
+    app = wx.App(False)
+    frame = MyFrame()
+    app.MainLoop()
 ```
 
 ### 工作原理
@@ -217,83 +219,79 @@ app.MainLoop()
 
 至此，你应该已经掌握了足够的知识，可以在自己的应用程序中开始使用 `wx.WrapSizer`。它确实是一个方便的 sizer，尽管你可能创建的需要这种功能的应用程序并不多。但对于那些需要的情况，这个 sizer 非常棒！
 
-## 配方 15-4\. 动态添加/移除控件
+# 配方 15-4. 动态添加/移除控件
 
-### 问题
+## 问题
 
 ![A459092_1_En_15_Fig4_HTML.jpg](img/A459092_1_En_15_Fig4_HTML.jpg)
 
-图 15-4
-
-添加/移除按钮
+图 15-4 添加/移除按钮
 
 许多开发者最终都会遇到的一个相当常见的任务是，在运行时创建或移除控件。使用 wxPython 实现这一点其实非常简单。我自己也时不时需要做这类事情，具体取决于访问我程序的用户类型，以便显示略有不同的选项。例如，管理员可能会获得普通用户无法访问的额外控件。因此，你可能需要动态添加或移除一个包含管理员控件的面板。
 
-### 解决方案
+## 解决方案
 
 对于这个示例，我决定让它非常简单。这个应用程序所做的就是允许用户添加或移除按钮。以下脚本将创建一个类似于本配方开头所示的窗口。如果你按下“添加”按钮几次，你应该会看到类似图 15-5 中的屏幕。
 
 ![A459092_1_En_15_Fig5_HTML.jpg](img/A459092_1_En_15_Fig5_HTML.jpg)
 
-图 15-5
-
-动态添加控件的演示
+图 15-5 动态添加控件的演示
 
 如你所见，最终你会得到更多的按钮！现在让我们花点时间阅读代码。读完代码后我会立即解释。
 
-```
+```python
 import wx
 class MyPanel(wx.Panel):
-""""""
-def __init__(self, parent):
-"""构造函数"""
-wx.Panel.__init__(self, parent)
-self.number_of_buttons = 0
-self.frame = parent
-self.mainSizer = wx.BoxSizer(wx.VERTICAL)
-controlSizer = wx.BoxSizer(wx.HORIZONTAL)
-self.widgetSizer = wx.BoxSizer(wx.VERTICAL)
-self.addButton = wx.Button(self, label="添加")
-self.addButton.Bind(wx.EVT_BUTTON, self.onAddWidget)
-controlSizer.Add(self.addButton, 0, wx.CENTER|wx.ALL, 5)
-self.removeButton = wx.Button(self, label="移除")
-self.removeButton.Bind(wx.EVT_BUTTON, self.onRemoveWidget)
-controlSizer.Add(self.removeButton, 0, wx.CENTER|wx.ALL, 5)
-self.mainSizer.Add(controlSizer, 0, wx.CENTER)
-self.mainSizer.Add(self.widgetSizer, 0, wx.CENTER|wx.ALL, 10)
-self.SetSizer(self.mainSizer)
-def onAddWidget(self, event):
-""""""
-self.number_of_buttons += 1
-label = "按钮 %s" %  self.number_of_buttons
-name = "button%s" % self.number_of_buttons
-new_button = wx.Button(self, label=label, name=name)
-self.widgetSizer.Add(new_button, 0, wx.ALL, 5)
-self.frame.fSizer.Layout()
-self.frame.Fit()
-def onRemoveWidget(self, event):
-""""""
-if self.widgetSizer.GetChildren():
-self.widgetSizer.Hide(self.number_of_buttons-1)
-self.widgetSizer.Remove(self.number_of_buttons-1)
-self.number_of_buttons -= 1
-self.frame.fSizer.Layout()
-self.frame.Fit()
+    """"""
+    def __init__(self, parent):
+        """构造函数"""
+        wx.Panel.__init__(self, parent)
+        self.number_of_buttons = 0
+        self.frame = parent
+        self.mainSizer = wx.BoxSizer(wx.VERTICAL)
+        controlSizer = wx.BoxSizer(wx.HORIZONTAL)
+        self.widgetSizer = wx.BoxSizer(wx.VERTICAL)
+        self.addButton = wx.Button(self, label="添加")
+        self.addButton.Bind(wx.EVT_BUTTON, self.onAddWidget)
+        controlSizer.Add(self.addButton, 0, wx.CENTER|wx.ALL, 5)
+        self.removeButton = wx.Button(self, label="移除")
+        self.removeButton.Bind(wx.EVT_BUTTON, self.onRemoveWidget)
+        controlSizer.Add(self.removeButton, 0, wx.CENTER|wx.ALL, 5)
+        self.mainSizer.Add(controlSizer, 0, wx.CENTER)
+        self.mainSizer.Add(self.widgetSizer, 0, wx.CENTER|wx.ALL, 10)
+        self.SetSizer(self.mainSizer)
+    def onAddWidget(self, event):
+        """"""
+        self.number_of_buttons += 1
+        label = "按钮 %s" %  self.number_of_buttons
+        name = "button%s" % self.number_of_buttons
+        new_button = wx.Button(self, label=label, name=name)
+        self.widgetSizer.Add(new_button, 0, wx.ALL, 5)
+        self.frame.fSizer.Layout()
+        self.frame.Fit()
+    def onRemoveWidget(self, event):
+        """"""
+        if self.widgetSizer.GetChildren():
+            self.widgetSizer.Hide(self.number_of_buttons-1)
+            self.widgetSizer.Remove(self.number_of_buttons-1)
+            self.number_of_buttons -= 1
+            self.frame.fSizer.Layout()
+            self.frame.Fit()
 class MyFrame(wx.Frame):
-""""""
-def __init__(self):
-"""构造函数"""
-wx.Frame.__init__(self, parent=None, title="添加 / 移除按钮")
-self.fSizer = wx.BoxSizer(wx.VERTICAL)
-panel = MyPanel(self)
-self.fSizer.Add(panel, 1, wx.EXPAND)
-self.SetSizer(self.fSizer)
-self.Fit()
-self.Show()
+    """"""
+    def __init__(self):
+        """构造函数"""
+        wx.Frame.__init__(self, parent=None, title="添加 / 移除按钮")
+        self.fSizer = wx.BoxSizer(wx.VERTICAL)
+        panel = MyPanel(self)
+        self.fSizer.Add(panel, 1, wx.EXPAND)
+        self.SetSizer(self.fSizer)
+        self.Fit()
+        self.Show()
 if __name__ == "__main__":
-app = wx.App(False)
-frame = MyFrame()
-app.MainLoop()
+    app = wx.App(False)
+    frame = MyFrame()
+    app.MainLoop()
 ```
 
 我认为这段代码非常直接，所以我们只关注重点部分。我要指出的第一点是，在显示窗口之前，我调用了窗口的 `Fit()` 方法。我通常避免使用 `Fit`，但在添加或移除按钮时，我遇到了窗口无法正确调整大小的问题，而 `Fit` 解决了这个问题。我应该指出，`Fit` 总是试图让控件适应容器，有时它最终会以我不喜欢的方式来实现。
@@ -303,4 +301,3 @@ app.MainLoop()
 最后，作为补充说明，有时你也会在 `Freeze`/`Thaw` 更新结束时使用 `Layout()`。
 
 至此，你应该已经掌握了动态添加和移除控件的基础知识。一旦你理解了所有概念，这实际上非常简单。我认为你会发现这是非常有用的知识之一，因为多年来我已经多次使用了本章中的技术。
-
