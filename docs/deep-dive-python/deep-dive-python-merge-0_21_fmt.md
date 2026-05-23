@@ -1,19 +1,17 @@
+
 # 21. 依赖管理
 
 在前一章中，我们探讨了 Python 打包——如何准备我们的代码以便分发，以便其他人可以轻松安装和使用它。
 
-在此基础上，本章重点介绍 *依赖管理*——处理项目所依赖的外部库和包的过程。这些依赖项在添加功能和提高开发速度方面发挥着关键作用，而无需重新发明轮子。
+在此基础上，本章重点介绍 **依赖管理**——处理项目所依赖的外部库和包的过程。这些依赖项在添加功能和提高开发速度方面发挥着关键作用，而无需重新发明轮子。
 
 尽管其重要性不言而喻，但依赖管理往往是在出现问题后才被考虑。管理不善可能导致版本冲突、安全漏洞以及跨环境的不确定行为。另一方面，适当的依赖管理使我们的项目保持稳定、安全且易于维护。
 
 但管理依赖项并不总是那么简单。我们经常面临以下挑战：
 
 *   跟踪多个包版本
-
 *   解决不兼容包之间的冲突
-
 *   确保与特定 Python 版本的兼容性
-
 *   保持开发和生产环境之间的一致性
 
 在本章中，我们将深入探讨 Python 的依赖管理生态系统。我们将介绍虚拟环境、版本指定符、确定性构建以及使依赖管理更具预测性和减少痛苦的工具。
@@ -26,8 +24,7 @@
 
 让我们看看如何使用 Python 内置的 `venv` 模块创建和使用虚拟环境：
 
-```
-
+```python
 # 创建一个新的虚拟环境
 python -m venv myproject_env
 
@@ -61,8 +58,7 @@ deactivate
 
 以下是 `pyenv` 几个命令的简要概述：
 
-```
-
+```shell
 # 安装特定的 Python 版本
 pyenv install 3.13.0
 
@@ -108,7 +104,7 @@ pyenv versions
 
 ### 依赖指定符
 
-依赖指定符允许我们定义项目可以使用哪些版本的包。通过在需求中指定版本范围，我们可以在确保兼容性的同时，仍然允许更新有一定的灵活性。依赖指定符遵循最初在 PEP 440 中设定的指南。目前，该标准由 Python 打包权威机构（PyPA）维护，并在 Python 打包用户指南中在线提供（[`https://packaging.python.org/en/latest/specifications/dependency-specifiers/`](https://packaging.python.org/en/latest/specifications/dependency-specifiers/))。这种标准化确保所有 Python 打包工具对版本号和约束的解释是一致的。
+依赖指定符允许我们定义项目可以使用哪些版本的包。通过在需求中指定版本范围，我们可以在确保兼容性的同时，仍然允许更新有一定的灵活性。依赖指定符遵循最初在 PEP 440 中设定的指南。目前，该标准由 Python 打包权威机构（PyPA）维护，并在 Python 打包用户指南中在线提供（[https://packaging.python.org/en/latest/specifications/dependency-specifiers/](https://packaging.python.org/en/latest/specifications/dependency-specifiers/))。这种标准化确保所有 Python 打包工具对版本号和约束的解释是一致的。
 
 让我们分析一些常见的版本指定符格式：
 
@@ -183,8 +179,7 @@ requests>=2.20.0,<3.0.0
 
 让我们看看一些基本的 pip 命令：
 
-```
-
+```shell
 # 安装一个包
 pip install package_name
 
@@ -221,7 +216,7 @@ pip install -r requirements.txt
 
 此过程有时可能导致冲突，尤其是在具有许多依赖项的复杂项目中。这就是`pip check`命令派上用场的地方：
 
-```
+```shell
 pip check
 ```
 
@@ -231,7 +226,7 @@ pip check
 
 如果我们需要手动将当前安装的包复制到另一个环境，我们可以使用 pip freeze 生成一个冻结的 requirements.txt 文件。`pip freeze`给我们提供了当前环境中安装的精确版本的需求。我们可以使用`pip freeze > requirements.txt`将其写入文件以生成带版本的需求，例如：
 
-```
+```shell
 pip install flask
 pip install django
 pip freeze > requirements.txt
@@ -256,21 +251,22 @@ Werkzeug==3.1.1
 ```
 
 我们可以使用此需求文件在新的环境中安装完全相同的依赖项。这种方法通常用于较小的项目，以创建确定性构建。
+```
 
-### **pip-tools**
+
+# pip-tools
 
 pip-tools 是一组命令行工具，它扩展了 pip 的功能，主要专注于生成和管理需求文件。它特别适用于创建确定性的构建。
 
-*pip-tools 的关键命令*：
+## pip-tools 的关键命令
 
-1.  *pip-compile*：`pip-compile` 命令允许您从在 `pyproject.toml`、`setup.cfg`、`setup.py` 或 `requirements.in` 中指定的依赖项编译 `requirements.txt` 文件。
+1. `pip-compile`：`pip-compile` 命令允许您从在 `pyproject.toml`、`setup.cfg`、`setup.py` 或 `requirements.in` 中指定的依赖项编译 `requirements.txt` 文件。
 
-2.  *pip-sync*：确保虚拟环境与 `requirements.txt` 中指定的内容完全匹配。此命令安装编译的需求文件中指定的必要软件包。
+2. `pip-sync`：确保虚拟环境与 `requirements.txt` 中指定的内容完全匹配。此命令安装编译的需求文件中指定的必要软件包。
 
 以下是使用 pip-tools 的方法：
 
-```
-
+```bash
 # 安装 pip-tools
 pip install pip-tools
 
@@ -296,7 +292,6 @@ requests
 当使用 `pip-compile` 编译时，它将生成以下 `requirements.txt` 文件：
 
 ```
-
 #
 
 # 此文件由 pip-compile 使用 Python 3.11 自动生成
@@ -309,48 +304,31 @@ requests
 
 #
 blinker==1.8.2
-
 # via flask
 certifi==2024.8.30
-
 # via requests
 charset-normalizer==3.4.0
-
 # via requests
 click==8.1.7
-
 # via flask
 colorama==0.4.6
-
 # via click
 flask==3.0.3
-
 # via -r requirements.in
 idna==3.10
-
 # via requests
 itsdangerous==2.2.0
-
 # via flask
 jinja2==3.1.4
-
 # via flask
 markupsafe==3.0.2
-
-# via
-
-#   jinja2
-
-#   werkzeug
+# via jinja2
+werkzeug==3.1.1
+# via flask
 requests==2.32.3
-
 # via -r requirements.in
 urllib3==2.2.3
-
 # via requests
-werkzeug==3.1.1
-
-# via flask
 ```
 
 编译后的需求指定了我们的依赖项和传递依赖项的确切版本。这将帮助我们创建确定性的环境。
@@ -359,7 +337,7 @@ werkzeug==3.1.1
 
 以下是从 Microsoft 的 responsible-ai-toolbox 库中提取的 GitHub 动作工作流程文件，展示了在 CI/CD 环境中使用 pip-tools 的用法：
 
-```
+```yaml
 name: CI rai_core_flask
 on:
 push:
@@ -367,9 +345,7 @@ branches: [main]
 jobs:
 ci-rai-core-flask:
 strategy:
-
 # 在一个任务失败时继续运行剩余的矩阵任务
-
 # 以避免多次重新运行所有任务
 fail-fast: false
 matrix:
@@ -416,25 +392,25 @@ working-directory: rai_core_flask
 
 在此，工作流程使用 `pip-tools`：
 
-1.  为不同的 Python 版本（3.8-3.11）生成精确的依赖项。
+1. 为不同的 Python 版本（3.8-3.11）生成精确的依赖项。
 
-2.  在多个操作系统上测试软件包。
+2. 在多个操作系统上测试软件包。
 
-3.  确保构建和测试的可重复性。
+3. 确保构建和测试的可重复性。
 
-### **pipenv**
+## pipenv
 
 `pipenv` 是一个结合了 `pip` 和 `virtualenv` 的工具，提供了一种无缝管理依赖和虚拟环境的方法。它简化了创建和管理虚拟环境的过程，并自动生成 `Pipfile` 和 `Pipfile.lock` 以锁定依赖。
 
-*Pipenv 的关键特性*：
+### Pipenv 的关键特性
 
-1.  自动虚拟环境管理
+1. 自动虚拟环境管理
 
-2.  依赖解析和锁文件生成 (`Pipfile.lock`)
+2. 依赖解析和锁文件生成 (`Pipfile.lock`)
 
-3.  安全漏洞检查 (`pipenv check` 命令)
+3. 安全漏洞检查 (`pipenv check` 命令)
 
-```
+```bash
     # 安装 Pipenv
     pip install pipenv
     # 初始化新项目
@@ -445,13 +421,13 @@ working-directory: rai_core_flask
     pipenv shell
     # 在虚拟环境中运行脚本
     pipenv run python my_script.py
-    ```
+```
 
 Pipenv 的 `Pipfile` 和 `Pipfile.lock` 提供了一种比传统的 `requirements.txt` 文件更现代和全面的依赖管理方法。
 
 以下是一个使用 `pipenv` 安装包的示例：
 
-```
+```bash
 (3.11venv) > pipenv install requests
 通知：
 Pipenv 发现自己在虚拟环境中运行，因此它将自动使用该环境，而不是为任何项目创建自己的环境。您可以将
@@ -480,7 +456,7 @@ PIPENV_IGNORE_VIRTUALENVS=1 设置为强制 pipenv 忽略该环境并创建自�
 
 上面的输出将生成一个 `Pipfile`，如下所示：
 
-```
+```toml
 [[source]]
 url = "https://pypi.org/simple"
 verify_ssl = true
@@ -496,7 +472,7 @@ python_version = "3.11"
 
 以下是安装 `requests` 库时生成的 `Pipfile.lock`：
 
-```
+```json
 {
 "_meta": {
 "hash": {
@@ -550,8 +526,7 @@ sha256:bec941d2aa8195e248a60b31ff9f0558284cf01a52591ceda73ea9afffd69fd9
 
 以下是来自 JQ 的一个工作流程文件，JQ 是一个命令行 JSON 处理库，展示了在 CI/CD 环境中 Pipenv 的使用：
 
-```
-
+```yaml
 # 文件：jq/.github/workflows/website.yml
 name: 更新网站
 on:
@@ -596,22 +571,21 @@ fi
 
 在此，`pipenv` 使用 `sync` 命令来复制推送的环境依赖。
 
+
+
 ### `pdm`
 
 `PDM` 是一款提供现代且易于管理依赖项和项目的工具。
 
-*PDM 的关键特性*：
+**PDM 的关键特性**：
 
-*   支持 PEP 621 项目元数据 (pyproject.toml)
-
+*   支持 PEP 621 项目元数据 (`pyproject.toml`)
 *   生成锁定文件以实现确定性构建
-
 *   支持虚拟环境管理
 
-*PDM 基本用法*：
+**PDM 基本用法**：
 
-```
-
+```bash
 # 安装 PDM
 pip install pdm
 
@@ -632,13 +606,13 @@ pdm run python my_script.py
 
 以下是 `pdm-init` 生成的 `pyproject.toml`：
 
-```
+```toml
 [project]
 name = "pdm-project"
 version = "0.1.0"
 description = "PDM 软件包的默认模板"
 authors = [
-{name = "Adarsh D", email = "adarshdevamritham@gmail.com"},
+  {name = "Adarsh D", email = "adarshdevamritham@gmail.com"},
 ]
 dependencies = ["requests>=2.32.3"]
 requires-python = "==3.11.*"
@@ -650,8 +624,7 @@ distribution = false
 
 安装 requests 库会生成以下 `pdm.lock` 文件。
 
-```
-
+```toml
 # 此文件由 PDM 自动生成。
 
 # 不建议手动编辑。
@@ -669,8 +642,8 @@ requires_python = ">=3.6"
 summary = "提供 Mozilla 的 CA Bundle 的 Python 包。"
 groups = ["default"]
 files = [
-{file = "certifi-2024.8.30-py3-none-any.whl", hash = "sha256:922820b53db7a7257ffbda3f597266d435245903d80737e34f8a45ff3e3230d8"},
-{file = "certifi-2024.8.30.tar.gz", hash = "sha256:bec941d2aa8195e248a60b31ff9f0558284cf01a52591ceda73ea9afffd69fd9"},
+  {file = "certifi-2024.8.30-py3-none-any.whl", hash = "sha256:922820b53db7a7257ffbda3f597266d435245903d80737e34f8a45ff3e3230d8"},
+  {file = "certifi-2024.8.30.tar.gz", hash = "sha256:bec941d2aa8195e248a60b31ff9f0558284cf01a52591ceda73ea9afffd69fd9"},
 ]
 ...
 [[package]]
@@ -680,14 +653,14 @@ requires_python = ">=3.8"
 summary = "面向人类的 Python HTTP 库。"
 groups = ["default"]
 dependencies = [
-"certifi>=2017.4.17",
-"charset-normalizer=2",
-"idna=2.5",
-"urllib3=1.21.1",
+  "certifi>=2017.4.17",
+  "charset-normalizer=2",
+  "idna=2.5",
+  "urllib3=1.21.1",
 ]
 files = [
-{file = "requests-2.32.3-py3-none-any.whl", hash = "sha256:70761cfe03c773ceb22aa2f671b4757976145175cdfca038c02654d061d6dcc6"},
-{file = "requests-2.32.3.tar.gz", hash = "sha256:55365417734eb18255590a9ff9eb97e9e1da868d4ccd6402399eaf68af20a760"},
+  {file = "requests-2.32.3-py3-none-any.whl", hash = "sha256:70761cfe03c773ceb22aa2f671b4757976145175cdfca038c02654d061d6dcc6"},
+  {file = "requests-2.32.3.tar.gz", hash = "sha256:55365417734eb18255590a9ff9eb97e9e1da868d4ccd6402399eaf68af20a760"},
 ]
 [[package]]
 name = "urllib3"
@@ -696,8 +669,8 @@ requires_python = ">=3.8"
 summary = "具有线程安全连接池、文件上传等功能的 HTTP 库。"
 groups = ["default"]
 files = [
-{file = "urllib3-2.2.3-py3-none-any.whl", hash = "sha256:ca899ca043dcb1bafa3e262d73aa25c465bfb49e0bd9dd5d59f1d0acba2f8fac"},
-{file = "urllib3-2.2.3.tar.gz", hash = "sha256:e7d814a81dad81e6caf2ec9fdedb284ecc9c73076b62654547cc64ccdcae26e9"},
+  {file = "urllib3-2.2.3-py3-none-any.whl", hash = "sha256:ca899ca043dcb1bafa3e262d73aa25c465bfb49e0bd9dd5d59f1d0acba2f8fac"},
+  {file = "urllib3-2.2.3.tar.gz", hash = "sha256:e7d814a81dad81e6caf2ec9fdedb284ecc9c73076b62654547cc64ccdcae26e9"},
 ]
 ```
 
@@ -707,7 +680,7 @@ PDM 通过其依赖项分组功能支持将依赖项组织到逻辑组中。我�
 
 考虑以下 `pyproject.toml` 文件：
 
-```
+```toml
 [project]
 dependencies = ["requests"]  # 生产依赖项
 [project.optional-dependencies]
@@ -721,16 +694,13 @@ dev2 = ["mkdocs"]            # 开发依赖项组 2
 以下命令安装了依赖项，如所示：
 
 *   `pdm install`：安装锁定文件中锁定的所有组
-
 *   `pdm install -G extra1`：安装生产依赖项、开发依赖项和“extra1”可选组
-
 *   `pdm install -G dev1`：安装生产依赖项和仅“dev1”开发组
-
 *   `pdm install --prod`：仅安装生产依赖项
 
 以下来自 *xiaomusic* 的 dockerfile 展示了在构建应用程序时使用 PDM 的示例：
 
-```
+```Dockerfile
 FROM hanxi/xiaomusic:builder AS builder
 ENV DEBIAN_FRONTEND=noninteractive
 RUN pip install -U pdm
@@ -759,24 +729,23 @@ ENTRYPOINT [".venv/bin/python3","xiaomusic.py"]
 
 在 dockerfile 中，命令 `pdm install --prod --no-editable` 以非可编辑模式仅安装生产依赖项（不包括开发依赖项），这使得它非常适合不需要开发工具的部署环境。
 
-### **uv**
+
+
+### uv
 
 `uv` 是一个相对较新的、极快的用 Rust 编写的 Python 包安装器和解析器。它旨在通过提供相同的功能以及最小更改来替换大多数当前的依赖项管理工具，通过 Rust 提供的良好速度提升。它也可以用作 pip 的替代品，提供显著的速度提升。
 
-`uv` 可以使用官方 uv 网站上提供的安装程序（[`https://docs.astral.sh/uv/getting-started/installation/`](https://docs.astral.sh/uv/getting-started/installation/)）或通过 pip (`pip install uv`) 全局安装。
+`uv` 可以使用官方 uv 网站上提供的安装程序（[https://docs.astral.sh/uv/getting-started/installation/](https://docs.astral.sh/uv/getting-started/installation/)）或通过 pip (`pip install uv`) 全局安装。
 
-*uv 的关键特性*：
+**uv 的关键特性**：
 
 *   极快的包安装和解析
-
 *   与现有的 requirements.txt 和 pyproject.toml 文件兼容
-
 *   可以生成锁定文件以实现确定性构建
 
 以下命令显示了 `uv` 作为 `pip` 替代品的用法：
 
-```
-
+```bash
 # 安装 uv
 pip install uv
 
@@ -794,22 +763,17 @@ uv pip compile requirements.txt -o requirements.lock
 
 除了作为 pip 替代品之外，`uv` 还提供了一套全面的 Python 环境管理、依赖项处理和软件包分发的工具。
 
-它可以
+它可以：
 
 *   安装 Python。
-
 *   生成 pyproject.toml 文件。
-
 *   管理依赖项。
-
 *   生成锁定文件。
-
 *   构建和发布软件包。
 
 以下是其他 `uv` 命令：
 
-```
-
+```bash
 # 安装 Python 并创建虚拟环境
 uv python 3.11.5
 uv venv
@@ -825,193 +789,159 @@ uv sync                     # 从锁定文件安装
 
 以下是安装 requests 库后生成的 `uv.lock` 文件：
 
+```json
+{
+  "metadata": {
+    "groups": ["default"],
+    "strategy": ["inherit_metadata"],
+    "lock_version": "4.5.0",
+    "content_hash": "sha256:18ae299931cbf788151c0ca0553315b61b22f5a01443a26471fe89e196127a7c"
+  },
+  "metadata.targets": [
+    {
+      "requires_python": "==3.11.*"
+    }
+  ],
+  "package": [
+    {
+      "name": "certifi",
+      "version": "2024.8.30",
+      "requires_python": ">=3.6",
+      "summary": "提供 Mozilla 的 CA Bundle 的 Python 包。",
+      "groups": ["default"],
+      "files": [
+        {
+          "file": "certifi-2024.8.30-py3-none-any.whl",
+          "hash": "sha256:922820b53db7a7257ffbda3f597266d435245903d80737e34f8a45ff3e3230d8"
+        },
+        {
+          "file": "certifi-2024.8.30.tar.gz",
+          "hash": "sha256:bec941d2aa8195e248a60b31ff9f0558284cf01a52591ceda73ea9afffd69fd9"
+        }
+      ]
+    },
+    {
+      "name": "requests",
+      "version": "2.32.3",
+      "requires_python": ">=3.8",
+      "summary": "面向人类的 Python HTTP 库。",
+      "groups": ["default"],
+      "dependencies": [
+        "certifi>=2017.4.17",
+        "charset-normalizer=2",
+        "idna=2.5",
+        "urllib3=1.21.1"
+      ],
+      "files": [
+        {
+          "file": "requests-2.32.3-py3-none-any.whl",
+          "hash": "sha256:70761cfe03c773ceb22aa2f671b4757976145175cdfca038c02654d061d6dcc6"
+        },
+        {
+          "file": "requests-2.32.3.tar.gz",
+          "hash": "sha256:55365417734eb18255590a9ff9eb97e9e1da868d4ccd6402399eaf68af20a760"
+        }
+      ]
+    },
+    {
+      "name": "urllib3",
+      "version": "2.2.3",
+      "requires_python": ">=3.8",
+      "summary": "具有线程安全连接池、文件上传等功能的 HTTP 库。",
+      "groups": ["default"],
+      "files": [
+        {
+          "file": "urllib3-2.2.3-py3-none-any.whl",
+          "hash": "sha256:ca899ca043dcb1bafa3e262d73aa25c465bfb49e0bd9dd5d59f1d0acba2f8fac"
+        },
+        {
+          "file": "urllib3-2.2.3.tar.gz",
+          "hash": "sha256:e7d814a81dad81e6caf2ec9fdedb284ecc9c73076b62654547cc64ccdcae26e9"
+        }
+      ]
+    }
+  ]
+}
 ```
 
-# 此文件由 PDM 自动生成。
-
-# 不建议手动编辑。
-[metadata]
-groups = ["default"]
-strategy = ["inherit_metadata"]
-lock_version = "4.5.0"
-content_hash = "sha256:18ae299931cbf788151c0ca0553315b61b22f5a01443a26471fe89e196127a7c"
-[[metadata.targets]]
-requires_python = "==3.11.*"
-[[package]]
-name = "certifi"
-version = "2024.8.30"
-requires_python = ">=3.6"
-summary = "提供 Mozilla 的 CA Bundle 的 Python 包。"
-groups = ["default"]
-files = [
-{file = "certifi-2024.8.30-py3-none-any.whl", hash = "sha256:922820b53db7a7257ffbda3f597266d435245903d80737e34f8a45ff3e3230d8"},
-{file = "certifi-2024.8.30.tar.gz", hash = "sha256:bec941d2aa8195e248a60b31ff9f0558284cf01a52591ceda73ea9afffd69fd9"},
-]
-...
-[[package]]
-name = "requests"
-version = "2.32.3"
-requires_python = ">=3.8"
-summary = "面向人类的 Python HTTP 库。"
-groups = ["default"]
-dependencies = [
-"certifi>=2017.4.17",
-"charset-normalizer=2",
-"idna=2.5",
-"urllib3=1.21.1",
-]
-files = [
-{file = "requests-2.32.3-py3-none-any.whl", hash = "sha256:70761cfe03c773ceb22aa2f671b4757976145175cdfca038c02654d061d6dcc6"},
-{file = "requests-2.32.3.tar.gz", hash = "sha256:55365417734eb18255590a9ff9eb97e9e1da868d4ccd6402399eaf68af20a760"},
-]
-[[package]]
-name = "urllib3"
-version = "2.2.3"
-requires_python = ">=3.8"
-summary = "具有线程安全连接池、文件上传等功能的 HTTP 库。"
-groups = ["default"]
-files = [
-{file = "urllib3-2.2.3-py3-none-any.whl", hash = "sha256:ca899ca043dcb1bafa3e262d73aa25c465bfb49e0bd9dd5d59f1d0acba2f8fac"},
-{file = "urllib3-2.2.3.tar.gz", hash = "sha256:e7d814a81dad81e6caf2ec9fdedb284ecc9c73076b62654547cc64ccdcae26e9"},
-]
-```
-
-```
-version = 1
-requires-python = ">=3.11"
-[[package]]
-name = "certifi"
-version = "2024.8.30"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/b0/ee/9b19140fe824b367c04c5e1b369942dd754c4c5462d5674002f75c4dedc1/certifi-2024.8.30.tar.gz", hash = "sha256:bec941d2aa8195e248a60b31ff9f0558284cf01a52591ceda73ea9afffd69fd9", size = 168507 }
-wheels = [
-{ url = "https://files.pythonhosted.org/packages/12/90/3c9ff0512038035f59d279fddeb79f5f1eccd8859f06d6163c58798b9487/certifi-2024.8.30-py3-none-any.whl", hash = "sha256:922820b53db7a7257ffbda3f597266d435245903d80737e34f8a45ff3e3230d8", size = 167321 },
-]
-...
-[[package]]
-name = "idna"
-version = "3.10"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/f1/70/7703c29685631f5a7590aa73f1f1d3fa9a380e654b86af429e0934a32f7d/idna-3.10.tar.gz", hash = "sha256:12f65c9b470abda6dc35cf8e63cc574b1c52b11df2c86030af0ac09b01b13ea9", size = 190490 }
-wheels = [
-{ url = "https://files.pythonhosted.org/packages/76/c6/c88e154df9c4e1a2a66ccf0005a88dfb2650c1dffb6f5ce603dfbd452ce3/idna-3.10-py3-none-any.whl", hash = "sha256:946d195a0d259cbba61165e88e65941f16e9b36ea6ddb97f00452bae8b1287d3", size = 70442 },
-]
-[[package]]
-name = "requests"
-version = "2.32.3"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-{ name = "certifi" },
-{ name = "charset-normalizer" },
-{ name = "idna" },
-{ name = "urllib3" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/63/70/2bf7780ad2d390a8d301ad0b550f1581eadbd9a20f896afe06353c2a2913/requests-2.32.3.tar.gz", hash = "sha256:55365417734eb18255590a9ff9eb97e9e1da868d4ccd6402399eaf68af20a760", size = 131218 }
-wheels = [
-{ url = "https://files.pythonhosted.org/packages/f9/9b/335f9764261e915ed497fcdeb11df5dfd6f7bf257d4a6a2a686d80da4d54/requests-2.32.3-py3-none-any.whl", hash = "sha256:70761cfe03c773ceb22aa2f671b4757976145175cdfca038c02654d061d6dcc6", size = 64928 },
-]
-[[package]]
-name = "urllib3"
-version = "2.2.3"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/ed/63/22ba4ebfe7430b76388e7cd448d5478814d3032121827c12a2cc287e2260/urllib3-2.2.3.tar.gz", hash = "sha256:e7d814a81dad81e6caf2ec9fdedb284ecc9c73076b62654547cc64ccdcae26e9", size = 300677 }
-wheels = [
-{ url = "https://files.pythonhosted.org/packages/ce/d9/5f4c13cecde62396b0d3fe530a50ccea91e7dfc1ccf0e09c228841bb5ba8/urllib3-2.2.3-py3-none-any.whl", hash = "sha256:ca899ca043dcb1bafa3e262d73aa25c465bfb49e0bd9dd5d59f1d0acba2f8fac", size = 126338 },
-]
-[[package]]
-name = "uv-demo"
-version = "0.1.0"
-source = { virtual = "." }
-dependencies = [
-{ name = "requests" },
-]
-[package.metadata]
-requires-dist = [{ name = "requests", specifier = ">=2.32.3" }]
-```
-它也可以使用以下命令作为`pip-tools`的替代品：
+它也可以使用以下命令作为 `pip-tools` 的替代品：
 
 *   `uv pip compile`：将需求编译到锁文件中。
-
 *   `uv pip sync`：将环境与锁文件同步。
 
-来自*Jurigged*的工作流程文件展示了在 CI 环境中使用`uv`的方法：
+来自 *Jurigged* 的工作流程文件展示了在 CI 环境中使用 `uv` 的方法：
 
-```
+```yaml
 name: Python 包
 on:
-push:
-branches: [ master ]
-pull_request:
-branches: [ master ]
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
 jobs:
-lint:
-runs-on: ubuntu-latest
-strategy:
-matrix:
-python-version: ['3.12']
-steps:
-- name: 检出代码
-uses: actions/checkout@v3
-- name: 设置 uv
-uses: hynek/setup-cached-uv@v2
-with:
-cache-dependency-path: uv.lock
-- name: 锁定 Python 版本
-run: uv python pin ${{ matrix.python-version }}
-- name: 代码检查
-run: uvx ruff check
-- name: 检查格式
-run: uvx ruff format --check
-test:
-runs-on: ubuntu-latest
-strategy:
-matrix:
-settings:
-- python: '3.9'
-coverage: false
-- python: '3.10'
-coverage: false
-- python: '3.11'
-coverage: false
-- python: '3.12'
-coverage: true
-steps:
-- name: 检出代码
-uses: actions/checkout@v3
-- name: 设置 uv
-uses: hynek/setup-cached-uv@v2
-with:
-cache-dependency-path: uv.lock
-- name: 锁定 Python 版本
-run: uv python pin ${{ matrix.settings.python }}
-- name: 同步依赖项
-run: uv sync --all-extras
-- name: 使用 pytest 测试
-if: ${{ !matrix.settings.coverage }}
-run: uv run pytest tests/
-- name: 使用 pytest 和覆盖率测试
-if: ${{ matrix.settings.coverage }}
-run: uv run pytest --cov=src --cov-report term-missing tests/
-- name: 验证覆盖率
-if: ${{ matrix.settings.coverage }}
-run: uv run coverage report | tail -1 | egrep "TOTAL +[0-9]+ +0 +100%"
+  lint:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.12']
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v3
+      - name: 设置 uv
+        uses: hynek/setup-cached-uv@v2
+        with:
+          cache-dependency-path: uv.lock
+      - name: 锁定 Python 版本
+        run: uv python pin ${{ matrix.python-version }}
+      - name: 代码检查
+        run: uvx ruff check
+      - name: 检查格式
+        run: uvx ruff format --check
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        settings:
+          - python: '3.9'
+            coverage: false
+          - python: '3.10'
+            coverage: false
+          - python: '3.11'
+            coverage: false
+          - python: '3.12'
+            coverage: true
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v3
+      - name: 设置 uv
+        uses: hynek/setup-cached-uv@v2
+        with:
+          cache-dependency-path: uv.lock
+      - name: 锁定 Python 版本
+        run: uv python pin ${{ matrix.settings.python }}
+      - name: 同步依赖项
+        run: uv sync --all-extras
+      - name: 使用 pytest 测试
+        if: ${{ !matrix.settings.coverage }}
+        run: uv run pytest tests/
+      - name: 使用 pytest 和覆盖率测试
+        if: ${{ matrix.settings.coverage }}
+        run: uv run pytest --cov=src --cov-report term-missing tests/
+      - name: 验证覆盖率
+        if: ${{ matrix.settings.coverage }}
+        run: uv run coverage report | tail -1 | egrep "TOTAL +[0-9]+ +0 +100%"
 ```
-在文件中
+
+在文件中：
 
 *   `uv python pin <version>`：为环境设置特定的 Python 版本
-
-*   `uvx ruff check`：使用 Ruff 进行代码检查（`uv run ruff check`的缩写）
-
+*   `uvx ruff check`：使用 Ruff 进行代码检查（`uv run ruff check` 的缩写）
 *   `uvx ruff format`：使用 Ruff 检查代码格式
-
 *   `uv sync --all-extras`：安装所有依赖项，包括来自锁文件的可选额外依赖项
-
 *   `uv run pytest`：在 uv 环境中执行 pytest
-
 *   `uv run coverage`：在 uv 环境中运行覆盖率命令
 
-虽然像 Pipenv 和 pip-tools 这样的工具很好地完成了它们的目的，但`uv`为 Python 项目管理提供了一个有吸引力的替代方案。它在包安装和依赖项解析方面的显著性能改进，以及直观的命令接口，使其在构建时间重要的项目中非常有价值。
-```
+虽然像 Pipenv 和 pip-tools 这样的工具很好地完成了它们的目的，但 `uv` 为 Python 项目管理提供了一个有吸引力的替代方案。它在包安装和依赖项解析方面的显著性能改进，以及直观的命令接口，使其在构建时间重要的项目中非常有价值。
 
 ## 依赖冲突
 
@@ -1019,20 +949,16 @@ run: uv run coverage report | tail -1 | egrep "TOTAL +[0-9]+ +0 +100%"
 
 要深入了解依赖问题，我们可以利用 `pipdeptree` 库。这是一个帮助我们可视化项目依赖树的工具。它提供了所有依赖及其版本的清晰概述，使得识别和解决冲突变得更加容易。
 
-`pipdeptree` 的*主要功能*：
+`pipdeptree` 的 **主要功能**：
 
 1.  以树形格式显示依赖项
-
 2.  突出显示冲突依赖项
-
 3.  可以生成 JSON 格式的输出以供进一步处理
-
 4.  可以使用 Graphviz 将依赖项可视化为真实图表
 
 以下是使用 pipdeptree 的方法：
 
-```
-
+```bash
 # 安装 pipdeptree
 pip install pipdeptree
 
@@ -1041,25 +967,33 @@ pipdeptree
 
 # 仅显示冲突依赖项
 pipdeptree --warn silence
+```
+
+
 
 # 生成 JSON 输出
+```bash
 pipdeptree --json-tree
 ```
 
 以下要求在安装时可能会生成冲突：
 
-```
+```bash
 flask==3.0.3
 jinja2==2.11.3
 ```
 
 `pip` 成功安装了这两个包，并警告依赖项存在冲突。
 
-可以使用 `pip check` 命令来检测依赖冲突，它会产生以下输出 `flask 3.0.3 需要 Jinja2>=3.1.2，但你安装的是 jinja2 2.11.3`。
+可以使用 `pip check` 命令来检测依赖冲突，它会产生以下输出：
+
+```bash
+flask 3.0.3 需要 Jinja2>=3.1.2，但你安装的是 jinja2 2.11.3
+```
 
 在相同的环境中运行 `pipdeptree` 会生成以下输出，它更为详细：
 
-```
+```bash
 Warning!!! 可能存在冲突的依赖项：
 * Flask==3.0.3
 - Jinja2 [所需版本：>=3.1.2，已安装版本：2.11.3]
@@ -1081,7 +1015,7 @@ setuptools==65.5.0
 
 Pipenv 也提供了一条命令来检测冲突。运行 `pipenv graph --json` 会生成以下输出：
 
-```
+```json
 [
 {
 "package": {
@@ -1120,7 +1054,7 @@ Pipenv 也提供了一条命令来检测冲突。运行 `pipenv graph --json` �
 "installed_version": "3.1.1",
 "required_version": ">=3.0.0"
 }
-]
+}
 },
 ...
 ]
@@ -1168,8 +1102,7 @@ Pipenv 也提供了一条命令来检测冲突。运行 `pipenv graph --json` �
 
 由 Python 包管理权威机构（PyPA）维护的 `pip-audit` 工具，扫描 Python 环境和要求文件以查找已知漏洞。它利用 Python 包管理顾问数据库（PyPI Advisor）来识别已安装包中的安全问题，是一个官方、社区支持的依赖项安全扫描解决方案。
 
-```
-
+```bash
 # 安装 pip-audit
 pip install pip-audit
 
@@ -1179,7 +1112,7 @@ pip-audit
 
 要检查命令，我们可以安装 Django 的旧版本（`pip install django==4.1`）并运行 `pip-audit`。它会产生如下结果：
 
-```
+```bash
 在 1 个包中发现了 9 个已知漏洞
 名称   版本 ID                  修复版本
 ------ ------- ------------------- -------------------
@@ -1202,8 +1135,7 @@ django 4.1     GHSA-rrqc-c2jx-6jgv 4.2.16,5.0.9,5.1.1
 
 初始设置需要注册使用命令，该软件包还附带额外的专有功能。
 
-```
-
+```bash
 # 安装 safety
 pip install safety
 
@@ -1213,7 +1145,7 @@ safety scan
 
 在具有过时 Django 版本的环境中运行 `safety scan` 命令会产生以下输出：
 
-```
+```bash
 检测到依赖项漏洞：
 requirements.txt：
 django==4.1 [发现 19 个漏洞，包括 1 个严重漏洞]
@@ -1230,7 +1162,7 @@ Pip 的哈希校验模式允许我们验证我们安装的包是否被篡改。�
 
 以下是一个包含哈希值的需求示例：
 
-```
+```plaintext
 django==4.1 --hash=sha256:031ccb717782f6af83a0063a1957686e87cb4581ea61b47b3e9addf60687989a
 ```
 
@@ -1240,14 +1172,14 @@ django==4.1 --hash=sha256:031ccb717782f6af83a0063a1957686e87cb4581ea61b47b3e9add
 
 *   **生成包含哈希的需求文件**：
 
-```
+```bash
 pip install pip-tools
 pip-compile --generate-hashes requirements.in
 ```
 
 *   **requirements.txt 现在将包含哈希**：
 
-```
+```plaintext
 requests==2.26.0 \
 --hash=sha256:b8aa58f8cf793ffd8782d3d8cb19e66ef36f7aba4353eec859e74678b01b07a7 \
 --hash=sha256:c6c942b9a55c844f8584d8ba1e481ba4735bfdb0293b76a77eb65f00c3fa77ae
@@ -1255,7 +1187,7 @@ requests==2.26.0 \
 
 *   **使用需求文件安装包**：
 
-```
+```bash
 pip install -r requirements.txt
 ```
 
@@ -1347,151 +1279,48 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
 
 ## C
 
-*   日历版本控制（CalVer）693
-*   可调用对象 269, 270
-*   捕获 BaseException147
-*   原因属性 153
-*   CalVer
-    *   参见日历版本控制（CalVer）
-*   ChainMap93–95
-*   变更日志生成 690
-*   checkout_commit 函数 596
-*   CI/CD
-    *   参见持续集成/持续部署（CI/CD）
-*   类装饰器 350–353
-*   分类器 681
-*   类方法 213, 214
-*   Clear()方法 77
-*   CLI
-    *   参见命令行界面（CLI）
-*   Clone 方法 598
-*   close()方法 398, 400, 401
-*   闭包 192–193, 285
-*   基于云的私有包注册表 681
-*   cmp_to_key 函数 28, 30
-*   协作 710
-*   Collections.abc 模块
-    *   协程 642, 643
-    *   定义 634
-    *   可迭代 639, 640
-    *   迭代器 640, 641
-    *   可变序列 635–639
-*   命令行界面（CLI）7, 656
-*   逗号分隔值（CSV）
-    *   定义 572
-    *   语法和嗅探器 578–581
-    *   DictReader()和 DictWriter()类 573–578
-    *   reader()和 writer()函数 572, 573
-*   组合 253
-*   列表推导式
-    *   字典 71
-    *   生成器 401–404
-    *   列表 11–18
-    *   集合 72, 73
-*   全面测试 690, 696
-*   CompressedState107
-*   并发 439
-*   并发模式
-    *   扇出/扇入 520
-    *   生产者-消费者 521, 522
-    *   工作池 522, 523
-*   条件执行 318, 319
-*   条件过滤 11–13
-*   Conn 方法 461
-*   __contains__ 方法 272
-*   Context 属性 153
-*   contextlib.ExitStack()600–605
-*   contextlib 模块 589
-*   contextlib.suppress
-    *   关闭 606, 607
-    *   OSError 异常 606
-    *   redirect_stdout607, 608
-    *   用法 605
-*   管理上下文 309–311
-*   @contextmanager 装饰器 595, 596
-*   管理上下文
-    *   基类 592–598
-    *   contextlib.suppress605–608
-    *   装饰器 599–605
-    *   dunder591, 592
-    *   资源 589
-    *   标准库 589–591
-    *   用例
-        *   补丁 609
-        *   计时器 608
-*   上下文切换 507
-*   上下文变量
-    *   创建和使用 517, 518
-    *   默认值和令牌管理 519
-    *   需求 517
-    *   和任务层次结构 518, 519
-    *   任务本地存储 517
-*   持续集成/持续部署（CI/CD）
-    *   优点 687, 688
-    *   定义 687
-    *   改进和最佳实践 690, 691
-    *   GitHub 发布事件 688
-    *   集成安全性 703
-    *   工作流程 689
-*   协作式多任务 505, 506
-*   __copy__ 方法 276
-*   复制列表 18–22
-*   协程 507, 508, 515
-*   Counter91–93
-*   CountsDict96
-*   CPU 密集型任务 473
-*   CSV
-    *   参见逗号分隔值（CSV）
-*   自定义异常 148
-*   自定义处理程序 128, 129
-*   自定义迭代器 380
-*   自定义列表
-    *   可变序列 41–44
-    *   要求 31, 32
-    *   SQLAlchemy32–36
-    *   UserList36–41
-*   CustomUnpickler 类 552
 
-## D
 
-*   守护关键字 442, 443, 477
-*   数据类
+# D
+
+*   守护关键字 `guard` 442, 443, 477
+*   数据类 `DataClass`
     *   定义 229
     *   字段 232
     *   冻结 231
     *   后初始化方法 232, 233
     *   原因 230
-    *   __repr__ 方法 230
-*   数据报处理器 124
+    *   `__repr__` 方法 230
+*   数据报处理器 `DataHandler` 124
 *   数据序列化
     *   内置工具 531
-    *   CSV572–581
+    *   CSV 572–581
     *   定义 531
-    *   JSON532–545
-    *   marshalling570
-    *   pickle545–563
+    *   JSON 532–545
+    *   marshalling 570
+    *   pickle 545–563
     *   shelve 模块 563–570
-    *   XML581–587
+    *   XML 581–587
 *   数据共享 478–484
-*   DataTypeSingleton 元类 338
+*   `DataTypeSingleton` 元类 338
 *   死锁 460
 *   调试 710
-*   装饰类 299–302
+*   装饰类 `DecoratorClass` 299–302
 *   装饰器
-    *   @abstractmethod614–617
+    *   `@abstractmethod` 614–617
     *   带参数 293–296
     *   asyncio 支持 306–308
     *   类 302–306, 350–353
     *   类方法 617–620
     *   闭包 192
-    *  上下文管理 309–311
-    *  上下文管理器 599, 600
+    *   上下文管理 309–311
+    *   上下文管理器 599, 600
     *   函数 296
     *   嵌套 290–293
     *   只带可选参数 296–298
     *   实用 288–290
     *   属性方法 622–624
-    *   require_permission295
+    *   `require_permission` 295
     *   静态方法 620–622
     *   语法糖 286, 287
     *   用例
@@ -1503,11 +1332,11 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
         *   定时 312, 313
         *   验证 316–318
     *   包装函数 51
-*   __deepcopy__ 方法 277
+*   `__deepcopy__` 方法 277
 *   深拷贝 22
 *   默认参数 191
-*   DefaultDialect 类 241
-*   Defaultdict86–88
+*   `DefaultDialect` 类 241
+*   `Defaultdict` 86–88
 *   默认值 519
 *   委托 253
 *   依赖管理 662
@@ -1520,16 +1349,16 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
     *   安全 738–742
     *   指定者 710, 711
     *   工具
-        *   PDM724–728
-        *   pip713–715
-        *   pipenv719–724
-        *   pip-tools715–719
-        *   uv729–735
+        *   PDM 724–728
+        *   pip 713–715
+        *   pipenv 719–724
+        *   pip-tools 715–719
+        *   uv 729–735
     *   虚拟环境 707, 708
 *   依赖解析 713
 *   部署 710
-*   内置 dict 类 95, 96
-*   DictConfig112, 114
+*   内置 `dict` 类 95, 96
+*   `DictConfig` 112, 114
 *   字典
     *   访问值 68
     *   检查键 70
@@ -1551,15 +1380,15 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
     *   变体 86–95
     *   视图对象 80, 81
 *   字典键 58, 60
-*   Difference_update() 方法 78
+*   `Difference_update()` 方法 78
 *   并查集 76
-*   Distutils649, 651
-*   Django56, 86
-*   docs 目录 678
-*   Doctests699
+*   Distutils 649, 651
+*   Django 56, 86
+*   `docs` 目录 678
+*   Doctests 699
 *   DOM
     *   参见文档对象模型 (DOM)
-*   文档对象模型 (DOM)582
+*   文档对象模型 (DOM) 582
 *   Dropwhile 函数 422, 423
 *   双下划线方法 591
     *   加法和减法操作 263, 264
@@ -1571,14 +1400,14 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
     *   等于检查和比较 264–267
     *   功能 283
     *   可哈希性和哈希计算 270, 271
-    *   __init__ 方法 261
+    *   `__init__` 方法 261
     *   实例和子类 278–282
     *   长度计算 268, 269
     *   成员检查和项目访问 272, 273
     *   缺失键 276
     *   对象行为 282
     *   设置属性 275, 276
-    *   str 和 repr261–263
+    *   str 和 repr 261–263
 
 ## E
 
@@ -1591,11 +1420,11 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
     *   索引 2, 3
     *   语法 1
 *   EmptyQuerySet 类 339
-*   Enum340–347
+*   Enum 340–347
 *   使用 tox 进行环境测试 699–701
 *   环境变量 691
 *   错误处理
-    *   asyncio.CancelledError525, 526
+    *   asyncio.CancelledError 525, 526
     *   最佳实践 526
     *   异常 524, 525
     *   try/except 块 523, 524
@@ -1612,7 +1441,7 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
     *   继承 147
     *   多进程 161
     *   在 Python 中 141, 142
-    *   raise155–158
+    *   raise 155–158
     *   重新抛出 147
     *   sys 模块 178–182
     *   在任务中 524, 525
@@ -1623,66 +1452,70 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
 
 ## F
 
-*   FastAPI517
-*   FileConfig114, 115
-*   FileHandler123
+*   FastAPI 517
+*   FileConfig 114, 115
+*   FileHandler 123
 *   文件处理 589
-*   FileNotFoundError142
+*   FileNotFoundError 142
 *   Filterfalse 函数 423, 424
 *   过滤器 131–133
 *   Finally 块 151, 152
 *   findCaller 方法 171
 *   先进先出（FIFO）482
-*   Flit653–656
+*   Flit 653–656
 *   flit 安装命令 653
 *   flit 发布命令 653
 *   格式化程序 121–123
 *   Fromkeys() 方法 80
-*   Frozenset85, 86
+*   Frozenset 85, 86
 *   函数体 362, 363
 *   函数内省
     *   注释 197
     *   属性和文档字符串 197
     *   签名 196, 197
 *   Functools 模块
-    *   cached_property204, 206
-    *   lru_cache202, 204
+    *   cached_property 204, 206
+    *   lru_cache 202, 204
     *   部分函数 198–201
-    *   partialmethod201
+    *   partialmethod 201
     *   reduce 函数 207, 208
-    *   singledispatch208, 210
-    *   @singledispatchmethod210, 212
-    *   total_ordering206, 207
-*   Functools.wraps287, 288
+    *   singledispatch 208, 210
+    *   `@singledispatchmethod` 210, 212
+    *   total_ordering 206, 207
+*   Functools.wraps 287, 288
 *   函数包装器装饰器 306, 308
 
 ## G
 
-*   GeneratorExit146
-*   生成器
-    *   异步 394, 395
-    *   生成器表达式 401–404
-    *   与迭代器的比较 388–390
-    *   方法 396–401
-    *   yield 关键字 390, 391
-    *   yield from 关键字 391–394
-*   __getattr__ 方法 227, 229, 274
-*   __getattribute__ 方法 227, 228, 273
-*   get_format 函数 60
-*   __getitem__ 方法 272
-*   getLogger121
-*   __getstate__() 方法 560
+
+
+# 生成器
+
+*   异步 394, 395
+*   生成器表达式 401–404
+*   与迭代器的比较 388–390
+*   方法 396–401
+*   `yield` 关键字 390, 391
+*   `yield from` 关键字 391–394
+
+*   `__getattr__` 方法 227, 229, 274
+*   `__getattribute__` 方法 227, 228, 273
+*   `get_format` 函数 60
+*   `__getitem__` 方法 272
+*   `getLogger121`
+*   `__getstate__()` 方法 560
 *   Getter 方法 217
 *   GIL
     *   参见全局解释器锁（GIL）
+
 *   全局解释器锁（GIL）439–441, 472, 473, 502, 505
-*   greet() 函数 83
+*   `greet()` 函数 83
 
 ## H
 
 *   处理器流程 138
 *   处理器 123–129
-*   哈希性 270, 271
+*   哈希性
     *   冲突 74, 75
     *   概念 73
     *   自定义对象 75
@@ -1696,7 +1529,7 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
 *   高阶函数
     *   过滤器 195, 196
     *   映射 194, 195
-*   HolidayCalendarMetaClass335
+*   `HolidayCalendarMetaClass335`
 *   HTTP 异常 165
 *   HTTP 处理器 124
 *   HTTP 内部服务器错误异常 156
@@ -1706,8 +1539,8 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
 *   幂等性 691
 *   忽略值 54, 55
 *   不可变性 48, 49, 63
-*   IndexError142
-*   继承 105
+*   `IndexError142`
+*   继承
     *   行为 332–334
     *   类 258
     *   复杂性 253
@@ -1715,8 +1548,8 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
     *   MRO246, 248
     *   内置对象 252
     *   Python 中的继承 233–246
-    *   内置 super248–251
-*   __init__.py 文件
+    *   内置 `super248–251`
+*   `__init__.py` 文件
     *   最佳实践 674, 675
     *   示例 674
     *   目的
@@ -1727,33 +1560,33 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
         *   包特定功能 673
     *   结构 673
 *   内部理解 18
-*   inspect.signature()函数 196
-*   __instancecheck__ 方法 278, 280, 331
-*   InstanceCheckMeta 类 339
+*   `inspect.signature()` 函数 196
+*   `__instancecheck__` 方法 278, 280, 331
+*   `InstanceCheckMeta` 类 339
 *   集成测试 698
 *   内部模块 672
 *   进程间通信 (IPC)472, 478–484
-*   Intersection_update()方法 78
+*   `Intersection_update()` 方法 78
 *   IPC
     *   参见进程间通信 (IPC)
-*   isdisjoint()方法 76
-*   isinstance()函数 278, 624
+*   `isdisjoint()` 方法 76
+*   `isinstance()` 函数 278, 624
 *   隔离 473
-*   issubclass()函数 280, 624
-*   Itemgetter 函数 26, 27
-*   iter()函数 382, 385, 386
-*   __iter__()方法 382
-*   迭代 379
+*   `issubclass()` 函数 280, 624
+*   `Itemgetter` 函数 26, 27
+*   `iter()` 函数 382, 385, 386
+*   `__iter__()` 方法 382
+*   迭代
     *   优点 379
     *   概念 379
     *   指南 404, 405
         *   参见迭代器
 *   迭代器
     *   异步 386–388
-    *   iter()函数 382, 385, 386
-    *   __iter___()魔术方法 382
-    *   next()函数 383, 385
-    *   __next__()魔术方法 383, 385
+    *   `iter()` 函数 382, 385, 386
+    *   `__iter___()` 魔术方法 382
+    *   `next()` 函数 383, 385
+    *   `__next__()` 魔术方法 383, 385
     *   协议 380–382
 *   Itertools
     *   累加 417–419
@@ -1763,36 +1596,36 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
     *   压缩函数 421, 422
     *   计数 407, 408
     *   循环 408, 409
-    *   dropwhile 函数 422, 423
-    *   filterfalse 函数 423, 424
-    *   groupby425, 426
-    *   islice426, 427
-    *   pairwise427, 428
+    *   `dropwhile` 函数 422, 423
+    *   `filterfalse` 函数 423, 424
+    *   `groupby425, 426`
+    *   `islice426, 427`
+    *   `pairwise427, 428`
     *   排列 414, 415
     *   乘积 412, 413
     *   重复 410–412
-    *   starmap428–430
+    *   `starmap428–430`
 
 ## J
 
 *   JavaScript 对象表示法 (JSON)
     *   定义 532
-    *   JSONDecoder 类 543–545
-    *   json.dumps()532–535, 539
-    *   JSONEncoder 类 540–543
-    *   json.loads()536–539
+    *   `JSONDecoder` 类 543–545
+    *   `json.dumps()`532–535, 539
+    *   `JSONEncoder` 类 540–543
+    *   `json.loads()`536–539
 *   Job 装饰器 305
-*   JobIdLoggerAdapter134
+*   `JobIdLoggerAdapter134`
 *   JSON
     *   参见 JavaScript 对象表示法 (JSON)
 
 ## K
 
-*   KeepAliveThread 类 453, 455
-*   KeyboardInterrupt146
-*   KeyError142
+*   `KeepAliveThread` 类 453, 455
+*   `KeyboardInterrupt146`
+*   `KeyError142`
 *   关键字参数 186
-*   **kwargs 语法 82, 84
+*   `**kwargs` 语法 82, 84
 
 ## L
 
@@ -1811,12 +1644,12 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
     *   排序 22–31
     *   与元组 49, 50 的比较
 *   锁 458, 459, 497, 512, 513
-*   LocsEncoder 类 541
-*   LocustBenchmark 类 616
-*   Log_context 函数 311
-*   LoggerAdapter133–135
+*   `LocsEncoder` 类 541
+*   `LocustBenchmark` 类 616
+*   `Log_context` 函数 311
+*   `LoggerAdapter133–135`
 *   Logger flow137
-*   LoggerMessageFilter132
+*   `LoggerMessageFilter132`
 *   Logger propagation138
 *   Loggers120, 121
 *   Logging319, 320
@@ -1827,10 +1660,10 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
     *   级别 115–119
     *   库 139
     *   传播 135, 137
-*   Logging.basicConfig111, 112
-*   Logging.error 与 logging.exception119
-*   Logging.Logger 类 120
-*   LogRecord130, 131
+*   `Logging.basicConfig111, 112`
+*   `Logging.error` 与 `logging.exception119`
+*   `Logging.Logger` 类 120
+*   `LogRecord130, 131`
 *   日志轮转 126–128
 *   先检查后执行（LBYL）182
 *   循环
@@ -1840,10 +1673,10 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
 
 ## M
 
-*   map() 函数 486
-*   Marshal 模块 570
-*   MemoryHandler124
-*   MessageDecoder 类 544
+*   `map()` 函数 486
+*   `Marshal` 模块 570
+*   `MemoryHandler124`
+*   `MessageDecoder` 类 544
 *   消息传递
     *   通过管道 481, 482
     *   队列 482, 483
@@ -1867,7 +1700,7 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
         *   验证/强制 336, 337
 *   元方法 328, 329
 *   元编程 323
-*   Methodcaller 函数 27, 28
+*   `Methodcaller` 函数 27, 28
 *   方法解析顺序（MRO）246, 248, 323
 *   混合 253–258
 *   MRO
@@ -1877,7 +1710,7 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
 *   多级继承 237–246
 *   多重异常块 147
 *   多重继承 233–237, 625
-    *   super()250, 251
+    *   `super()`250, 251
 *   多重锁获取 460
 *   多进程 527
     *   检查进程信息 478
@@ -1886,10 +1719,10 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
     *   定义 471
     *   GIL472, 473
     *   IPC 和数据共享 478–484
-    *   join()475, 476
-    *   Process 类 474, 475
+    *   `join()`475, 476
+    *   `Process` 类 474, 475
     *   进程与线程 471, 472
-    *   start() 方法 475
+    *   `start()` 方法 475
     *   使用 473, 474
 *   多线程 437, 527
     *   挑战 469
@@ -1899,12 +1732,12 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
 *   可变序列 41–44
 *   可变集合 101, 102
 *   Mypy356
-*   MySQLDialect244, 246
+*   `MySQLDialect244, 246`
 
 ## N
 
-*   Namedtuple60–63
-*   NameError142
+*   `Namedtuple60–63`
+*   `NameError142`
 *   Name mangling221–224
 *   Namespace dictionary216, 217
 *   Nebuly366, 367
@@ -1913,12 +1746,12 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
 *   Nested lock acquisition460
 *   Nested loops16
 *   Nesting decorators290–293
-*   next() function383, 385
-*   NitpickFileIgnorer class131
+*   `next()` function383, 385
+*   `NitpickFileIgnorer` class131
 *   Nonlocal keyword192, 193
-*   NoPublicConstructor metaclass337
-*   NTEventLogHandler124
-*   NullHandler123
+*   `NoPublicConstructor` metaclass337
+*   `NTEventLogHandler124`
+*   `NullHandler123`
 
 ## O
 
@@ -1932,14 +1765,14 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
     *   installing packages with extras685, 686
     *   pyproject.toml683, 684
     *   unnecessary overhead683
-*   OrderedDict89–91
-*   OrderedSet102
-*   OrderingList32, 35
-*   os.walk function54
+*   `OrderedDict89–91`
+*   `OrderedSet102`
+*   `OrderingList32, 35`
+*   `os.walk` function54
 *   Outer comprehension17
 *   Outer function296
 *   OverflowBarier281
-*   Override class600
+*   `Override` class600
 
 ## P
 
@@ -1964,23 +1797,23 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
 *   传递不可变对象 187
 *   传递可变对象 187
 *   PEP 487347–350, 353
-*   PermissionRequiredMixin256
+*   `PermissionRequiredMixin256`
 *   排列 414, 415
 *   持久性 531
     *   参见数据序列化
 *   可序列化性 554–556
-*   Pickle 模块 556
+*   `Pickle` 模块 556
     *   定义 545
     *   函数
-        *   loads()547–550
-        *   pickle.dumps546
+        *   `loads()`547–550
+        *   `pickle.dumps546`
     *   与 JSON 的比较
         *   人类可读性 561
         *   互操作性 561
         *   性能 562, 563
         *   安全性 562
         *   类型支持 562
-    *   Pickler 和 Unpickler 类 550–554
+    *   `Pickler` 和 `Unpickler` 类 550–554
     *   安全问题 545, 546
         *   参见序列化
 *   序列化 545, 550
@@ -1988,9 +1821,9 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
     *   构造函数行为 558, 559
     *   函数限制 559
     *   有状态对象 560, 561
-*   pip-compile715
-*   pipdeptree 库 735
-*   pip-sync715
+*   `pip-compile715`
+*   `pipdeptree` 库 735
+*   `pip-sync715`
 *   Poetry656–662
 *   Pop 方法 77
 *   Popitem() 方法 79
@@ -1998,7 +1831,7 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
 *   实用装饰器 288–290
 *   带前缀的日志适配器 133
 *   预发布检查 690
-*   print_exc() 函数 174
+*   `print_exc()` 函数 174
 *   私有属性 220, 221
 *   私有 Python 包
     *   托管选项 679–681
@@ -2006,306 +1839,298 @@ Pip 现在将检查每个下载的包的哈希值与提供的哈希值是否匹�
     *   pyproject.toml681, 682
 *   私有仓库 679, 704
 *   进程与线程 471, 472
-*   ProcessPoolExecutor161, 488, 489
+*   `ProcessPoolExecutor161, 488, 489`
 *   进程池
-    *   apply_async()486
-    *   concurrent.futures.ProcessPoolExecutor487, 489
+    *   `apply_async()`486
+    *   `concurrent.futures.ProcessPoolExecutor487, 489`
     *   定义 484
     *   处理结果和异常 489
-    *   map_async()486
-    *   multiprocessing.Pool 类 485, 486
+    *   `map_async()`486
+    *   `multiprocessing.Pool` 类 485, 486
 *   ProgressAuto 类型 631
 *   传播 135, 137
 *   属性 217, 218, 220
 *   基于属性的测试 699
 *   协议 357–359
 *   Pydantic 模型 367–372
-*   pyenv 命令 709
+*   `pyenv` 命令 709
 *   PyPA
     *   参见 Python 打包权威机构 (PyPA)
 *   PyPI
     *   参见 Python 包索引 (PyPI)
-*   pyproject.toml 文件 650–652, 657, 681–684, 727
-*   Python 包索引 (PyPI)647
-*   Python 打包权威机构 (PyPA)710, 739
+*   pyproject.toml 文件 650–652, 65
 
-## Q
 
-*   QueueHandler124
+# S
 
-## R
-
-*   Ratio_resolve 函数 358
-*   递归 190, 191
-*   register() 方法 626–631
-*   可重现性 710
-*   请求上下文参数 361
-*   丰富的可渲染协议 634
+*   Ratio_resolve 函数 `358`
+*   递归 `190, 191`
+*   register() 方法 `626–631`
+*   可重现性 `710`
+*   请求上下文参数 `361`
+*   丰富的可渲染协议 `634`
 *   RLock460, 461, 497
-*   回滚策略 690
+*   回滚策略 `690`
 *   RotatingFileHandler126, 127
-*   运行时类型检查 364–366
+*   运行时类型检查 `364–366`
 
-## S
-
-*   密码管理 691
-*   安全
-    *   使用安全审计依赖 702，703
-    *   最佳实践 703，704
-    *   扫描 690
-    *   漏洞 704，705
-*   自托管 PyPI 服务器 680
-*   语义发布 694
-*   语义版本控制 (SemVer)690，692，693
-*   信号量 462，463，498，513，514
-*   send() 方法 396–398
-*   SerializationError281
-*   Setdefault() 方法 79
-*   __setitem__ 方法 272
+## 密码管理 `691`
+*   使用安全审计依赖 `702, 703`
+*   最佳实践 `703, 704`
+*   扫描 `690`
+*   漏洞 `704, 705`
+*   自托管 PyPI 服务器 `680`
+*   语义发布 `694`
+*   语义版本控制 (SemVer) `690, 692, 693`
+*   信号量 `462, 463, 498, 513, 514`
+*   send() 方法 `396–398`
+*   SerializationError `281`
+*   Setdefault() 方法 `79`
+*   __setitem__ 方法 `272`
 *   集合
-    *   特征 67
-    *   生成器 72，73
-    *   自定义类 101，102
-    *   定义 65
-    *   可哈希性 74
-    *   操作 76–78
+    *   特征 `67`
+    *   生成器 `72, 73`
+    *   自定义类 `101, 102`
+    *   定义 `65`
+    *   可哈希性 `74`
+    *   操作 `76–78`
     *   在 Python 中
-        *   添加和删除元素 66
-        *   检查成员资格 66
-        *   初始化 65
-        *   操作 67
-    *   要求 109
-    *   理论 65
-    *   类型 103
-    *   变体 85，86
-*   __setstate__() 方法 560，561
-*   setup.cfg 方法 651
-*   setup.py 方法 651
-*   Setuptools651，652
-*   浅拷贝 19–21
+        *   添加和删除元素 `66`
+        *   检查成员资格 `66`
+        *   初始化 `65`
+        *   操作 `67`
+    *   要求 `109`
+    *   理论 `65`
+    *   类型 `103`
+    *   变体 `85, 86`
+*   __setstate__() 方法 `560, 561`
+*   setup.cfg 方法 `651`
+*   setup.py 方法 `651`
+*   Setuptools `651, 652`
+*   浅拷贝 `19–21`
 *   共享内存
-    *   隔离效应 479
-    *   multiprocessing.Value 和 multiprocessing.Array479–481
-*   共享对象 483，484
-*   共享状态 *与* 消息传递 502
+    *   隔离效应 `479`
+    *   multiprocessing.Value 和 multiprocessing.Array `479–481`
+*   共享对象 `483, 484`
+*   共享状态 *与* 消息传递 `502`
 *   Shelve 模块
-    *   定义 563
-    *   功能 563，564
-    *   方法 564
-    *   对象方法 565–569
+    *   定义 `563`
+    *   功能 `563, 564`
+    *   方法 `564`
+    *   对象方法 `565–569`
     *   与 pickle 的比较
-        *   优点 569，570
-        *   缺点 570
-*   简单邮件传输协议 (SMTP)124
-*   单个 except 块 148，149
+        *   优点 `569, 570`
+        *   缺点 `570`
+*   简单邮件传输协议 (SMTP) `124`
+*   单个 except 块 `148, 149`
 *   切片
-    *   定义 3
-    *   定义 5
+    *   定义 `3`
+    *   定义 `5`
     *   动态切片
-        *   IPython7，9
-        *   scikit-learn5，7
+        *   IPython `7, 9`
+        *   scikit-learn `5, 7`
     *   完整切片
-        *   Pandas9，11
-    *   符号 3
-    *   Python 文档 3
-    *   序列 4
-*   带槽的类 224–226
-*   SMTPHandler124，125
-*   SocketHandler124
+        *   Pandas `9, 11`
+    *   符号 `3`
+    *   Python 文档 `3`
+    *   序列 `4`
+*   带槽的类 `224–226`
+*   SMTPHandler `124, 125`
+*   SocketHandler `124`
 *   排序
-    *   注释 23
-    *   定义 22
-    *   键函数 24
-    *   lambda 表达式 24–30
-    *   稳定性 30，31
-    *   元组 57
-*   排序键 56，57
-*   源分布 (sdist)652
-*   SQLAlchemy32–36，237
-*   SQLAlchemy ORM372
-*   sqlite3 模块 590
-*   SQLite 数据库连接管理 590
-*   SQLModel372–375
-*   src 布局 676，677
-*   Starlette517
-*   Starmap428–430
-*   启动方法 215，216
-    *   代码设置 495，496
-    *   定义 491
-    *   fork492
-    *   forkserver492，493
-    *   平台依赖 493，494
-    *   spawn491
-*   静态安全分析 703
-*   静态类型检查 360–364
-*   StopIteration 异常 381，383，384，640
-*   StreamHandler125，126
-*   Strip 方法 27
-*   结构子类型 357
-*   __subclasscheck__ 方法 280，281
-*   __subclasshook__() 方法 632–634
-*   子集 76
-*   超集 76
-*   供应链攻击 739
-*   Suppress_context 属性 154
-*   Suppress_logs 函数 133
-*   对称差集() 方法 76
-*   对称差集更新() 方法 78
+    *   注释 `23`
+    *   定义 `22`
+    *   键函数 `24`
+    *   lambda 表达式 `24–30`
+    *   稳定性 `30, 31`
+    *   元组 `57`
+*   排序键 `56, 57`
+*   源分布 (sdist) `652`
+*   SQLAlchemy `32–36, 237`
+*   SQLAlchemy ORM `372`
+*   sqlite3 模块 `590`
+*   SQLite 数据库连接管理 `590`
+*   SQLModel `372–375`
+*   src 布局 `676, 677`
+*   Starlette `517`
+*   Starmap `428–430`
+*   启动方法 `215, 216`
+    *   代码设置 `495, 496`
+    *   定义 `491`
+    *   fork `492`
+    *   forkserver `492, 493`
+    *   平台依赖 `493, 494`
+    *   spawn `491`
+*   静态安全分析 `703`
+*   静态类型检查 `360–364`
+*   StopIteration 异常 `381, 383, 384, 640`
+*   StreamHandler `125, 126`
+*   Strip 方法 `27`
+*   结构子类型 `357`
+*   __subclasscheck__ 方法 `280, 281`
+*   __subclasshook__() 方法 `632–634`
+*   子集 `76`
+*   超集 `76`
+*   供应链攻击 `739`
+*   Suppress_context 属性 `154`
+*   Suppress_logs 函数 `133`
+*   对称差集() 方法 `76`
+*   对称差集更新() 方法 `78`
 *   同步
-    *   屏障 500
-    *   条件 499
-    *  上下文管理器 501
-    *   事件 498
-    *   锁和 RLocks497
-    *   multiprocessing496，497
-    *   原语 512–516
-    *   信号量 498
-    *   共享锁 501
-    *   共享状态 *与* 消息传递 502
-    *   工具 496
-*   sys.excepthook180，182
-*   sys.exc_info()178，180
-*   SysLogHandler124
-*   SystemExit146
+    *   屏障 `500`
+    *   条件 `499`
+    *   上下文管理器 `501`
+    *   事件 `498`
+    *   锁和 RLocks `497`
+    *   multiprocessing `496, 497`
+    *   原语 `512–516`
+    *   信号量 `498`
+    *   共享锁 `501`
+    *   共享状态 *与* 消息传递 `502`
+    *   工具 `496`
+*   sys.excepthook `180, 182`
+*   sys.exc_info() `178, 180`
+*   SysLogHandler `124`
+*   SystemExit `146`
 
 ## T
 
-*   takewhile430, 431
-    *   tee432, 433
-    *   zip_longest433–435
-*   任务取消 511, 512, 525
-*   任务层次 518, 519
-*   TensorFlow55
-*   TestPyPI647
-*   测试目录 677
-*   ThreadPoolExecutor159–161, 447–451
-*   线程池 590
-*   线程 158
-    *   概念 437
-    *   条件等待 466–469
-    *   创建 437–439
-    *   自定义类 453–455
-    *   守护线程 442, 443
-    *   死锁 460
-    *   事件信号 463–466
-    *   异常处理 451–453
-    *   影响 439–441
-    *   本地数据 443–445
-    *   锁 458, 459
-    *   池和执行器 490
-    *   进程 *与*.471, 472
-    *   竞态条件 456, 457
-    *   RLock460, 461
-    *   安全性 456–457
-    *   信号量 462, 463
-    *   Timer 类 445, 447
-*   ThreadSafeDatabaseMetadata445
-*   线程安全 590
-*   throw()方法 398, 400
-*   定时文件处理器 126–128
-*   定时轮转文件处理器 127, 128
-*   令牌化 92
-*   令牌管理 519
-*   traceback.extract_stack169
-*   traceback.format_exc174, 175
-*   traceback.format_exception_only 函数 175–178
-*   traceback.format_stack169
-*   traceback.print_exc171, 174
-*   traceback.print_stack169–171
-*   追踪回溯 141–143, 169–178
-*   Transformers92
-*   传递依赖 710
-*   try 块 146–152
-*   Try/except 块 523, 524
+*   takewhile `430, 431`
+    *   tee `432, 433`
+    *   zip_longest `433–435`
+*   任务取消 `511, 512, 525`
+*   任务层次 `518, 519`
+*   TensorFlow `55`
+*   TestPyPI `647`
+*   测试目录 `677`
+*   ThreadPoolExecutor `159–161, 447–451`
+*   线程池 `590`
+*   线程 `158`
+    *   概念 `437`
+    *   条件等待 `466–469`
+    *   创建 `437–439`
+    *   自定义类 `453–455`
+    *   守护线程 `442, 443`
+    *   死锁 `460`
+    *   事件信号 `463–466`
+    *   异常处理 `451–453`
+    *   影响 `439–441`
+    *   本地数据 `443–445`
+    *   锁 `458, 459`
+    *   池和执行器 `490`
+    *   进程 *与*. `471, 472`
+    *   竞态条件 `456, 457`
+    *   RLock `460, 461`
+    *   安全性 `456–457`
+    *   信号量 `462, 463`
+    *   Timer 类 `445, 447`
+*   ThreadSafeDatabaseMetadata `445`
+*   线程安全 `590`
+*   throw()方法 `398, 400`
+*   定时文件处理器 `126–128`
+*   定时轮转文件处理器 `127, 128`
+*   令牌化 `92`
+*   令牌管理 `519`
+*   traceback.extract_stack `169`
+*   traceback.format_exc `174, 175`
+*   traceback.format_exception_only 函数 `175–178`
+*   traceback.format_stack `169`
+*   traceback.print_exc `171, 174`
+*   traceback.print_stack `169–171`
+*   追踪回溯 `141–143, 169–178`
+*   Transformers `92`
+*   传递依赖 `710`
+*   try 块 `146–152`
+*   Try/except 块 `523, 524`
 *   元组
-    *   比较和排序 55–58
-    *   字典键 58, 60
-    *   enumerate 函数 47
-    *   不可变性 48, 49
-    *   初始化 47, 48
-    *   *与* 列表 49, 50
-    *   namedtuple60–63
-    *   打包 50, 51
-    *   解包 52–55
-*   元组解包 13, 14
-*   Twine667–671
-*   类型检查 355
-    *   运行时 364–366
-    *   静态 360–364
-*   TypedDict104–107
-*   TypeError142
-*   类型变量 (typevars)359, 360
+    *   比较和排序 `55–58`
+    *   字典键 `58, 60`
+    *   enumerate 函数 `47`
+    *   不可变性 `48, 49`
+    *   初始化 `47, 48`
+    *   *与* 列表 `49, 50`
+    *   namedtuple `60–63`
+    *   打包 `50, 51`
+    *   解包 `52–55`
+*   元组解包 `13, 14`
+*   Twine `667–671`
+*   类型检查 `355`
+    *   运行时 `364–366`
+    *   静态 `360–364`
+*   TypedDict `104–107`
+*   TypeError `142`
+*   类型变量 (typevars) `359, 360`
 *   类型提示
-    *   注释 355, 377
-    *   字典 103
-    *   提示 355
-    *   库 367–375
-    *   集合 103
-    *   错误查找 355
-    *   模板 376, 377
-    *   变量 356–360
+    *   注释 `355, 377`
+    *   字典 `103`
+    *   提示 `355`
+    *   库 `367–375`
+    *   集合 `103`
+    *   错误查找 `355`
+    *   模板 `376, 377`
+    *   变量 `356–360`
         *   参见也参见类型检查
-*   typing.NamedTuple61, 63
-*   拉丁化攻击 738
+*   typing.NamedTuple `61, 63`
+*   拉丁化攻击 `738`
 
 ## U
 
-*   单元测试 697
-*   反序列化 545
-*   Update()方法 77, 80
-*   urllib3361–364
-*   UserDict100, 101
-*   UserList44
-    *   Androguard37
-    *   定义 36
-    *   示例 37
-    *   OpenMMLab mmrazor38–41
-*   工具函数 215
+*   单元测试 `697`
+*   反序列化 `545`
+*   Update()方法 `77, 80`
+*   urllib3 `361–364`
+*   UserDict `100, 101`
+*   UserList `44`
+    *   Androguard `37`
+    *   定义 `36`
+    *   示例 `37`
+    *   OpenMMLab mmrazor `38–41`
+*   工具函数 `215`
 
 ## V
 
-*   Validate_model 函数 369
-*   ValueError142
-*   可变长度赋值 52, 53
-*   版本检查 55, 56
-*   版本管理 690
-    *   替代版本控制方案 693
-    *   优点 691, 692
-    *   增量场景 693
-    *   定义 691
-    *   SemVer692, 693
-    *   工具 694, 695
-*   VersionTransformation 类 267
-*   视图对象 80, 81
-*   虚拟环境 657, 703, 707, 708
+*   Validate_model 函数 `369`
+*   ValueError `142`
+*   可变长度赋值 `52, 53`
+*   版本检查 `55, 56`
+*   版本管理 `690`
+    *   替代版本控制方案 `693`
+    *   优点 `691, 692`
+    *   增量场景 `693`
+    *   定义 `691`
+    *   SemVer `692, 693`
+    *   工具 `694, 695`
+*   VersionTransformation 类 `267`
+*   视图对象 `80, 81`
+*   虚拟环境 `657, 703, 707, 708`
 
 ## W
 
-*   WatchedFileHandler124
-*   Wheel distribution652
-*   Wheel format649, 650
-*   Worker functions489
-*   Worker pool522, 523
-*   Wrapper function296
+*   WatchedFileHandler `124`
+*   Wheel distribution `652`
+*   Wheel format `649, 650`
+*   Worker functions `489`
+*   Worker pool `522, 523`
+*   Wrapper function `296`
 
 ## X
 
 *   XML
-    *   xml.dom582
-    *   xml.etree.ElementTree (etree)581–587
-    *   xml.sax582
-*   XML external entity (XXE)582
+    *   xml.dom `582`
+    *   xml.etree.ElementTree (etree) `581–587`
+    *   xml.sax `582`
+*   XML external entity (XXE) `582`
 *   XXE
-    *   SeeXML external entity (XXE)
+    *   See XML external entity (XXE)
 
 ## Y
 
-*   yank command669
-*   Yield keyword390, 391
-*   Yield from keyword391–394
+*   yank command `669`
+*   Yield keyword `390, 391`
+*   Yield from keyword `391–394`
 
 ## Z
 
-*   Zero-cost exceptions182, 183
-*   ZeroDivisionError142
-*   Zero versioning (ZeroVer)693
+*   Zero-cost exceptions `182, 183`
+*   ZeroDivisionError `142`
+*   Zero versioning (ZeroVer) `693`
