@@ -1,2 +1,0 @@
-# via click
-flask==3.0.3

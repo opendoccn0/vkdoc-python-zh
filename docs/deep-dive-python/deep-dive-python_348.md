@@ -1,3 +1,0 @@
-# 临界区
-...
-with semaphore:

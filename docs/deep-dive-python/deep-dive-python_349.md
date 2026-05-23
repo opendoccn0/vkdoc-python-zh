@@ -1,3 +1,0 @@
-# 受限访问区
-...
-with condition:

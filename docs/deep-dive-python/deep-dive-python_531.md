@@ -1,2 +1,0 @@
-#   werkzeug
-requests==2.32.3

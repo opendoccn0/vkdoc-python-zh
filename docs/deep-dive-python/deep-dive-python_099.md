@@ -1,3 +1,0 @@
-# ... 在 initialize()中可能更新为 True，适用于 MariaDB 10.3+
-sequences_optional = False
-supports_for_update_of = False  # MySQL 的默认值 ...

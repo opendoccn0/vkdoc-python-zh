@@ -1,1 +1,0 @@
-# Pydantic BaseModel 类

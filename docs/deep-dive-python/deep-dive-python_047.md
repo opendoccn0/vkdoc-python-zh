@@ -1,3 +1,0 @@
-# 默认为基于 LANGUAGE_CODE 的单个语言
-default_language_code = get_supported_language_variant(settings.LANGUAGE_CODE)
-...
