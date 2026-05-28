@@ -148,10 +148,10 @@ if __name__ == "__main__":
 ```plaintext
 Wireless LAN adapter Wi-Fi:
 Connection-specific DNS Suffix  . : ib-wrb304n.setup.in
-Link-local IPv6 Address . . . . . : fe80::dd10:6074:1eb3:a43a%77
-IPv4 Address. . . . . . . . . . . : 192.168.1.211
-Subnet Mask . . . . . . . . . . . : 255.255.255.0
-Default Gateway . . . . . . . . . : 192.168.1.1
+Link-local IPv6 Address : fe80::dd10:6074:1eb3:a43a%77
+IPv4 Address. : 192.168.1.211
+Subnet Mask . : 255.255.255.0
+Default Gateway . . . . : 192.168.1.1
 ```
 
 在同一网络上的任何其他设备上打开浏览器，并输入前面以粗体显示的 IP 地址（保持端口为 8000，因为它没有更改）。要使用的 URL 是 `http://192.168.1.211:8000`。浏览器会显示与之前相同的 Hello World 消息。

@@ -8238,12 +8238,12 @@ Note that I’ve made a little helper function inside `prettyprint`. I put it th
 ```
 >>> import random
 >>> prettyprint(random.choice(list(queens(8))))
-. . . . . X . .
-. X . . . . . .
-. . . . . . X .
-X . . . . . . .
+X . .
+. X .
+. X .
+X . .
 . . . X . . . .
-. . . . . . . X
+. . X
 . . . . X . . .
 . . X . . . . .
 ```

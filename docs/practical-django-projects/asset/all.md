@@ -226,109 +226,109 @@ The information in this book is distributed on an “as is” basis, without war
 
 Contents at a Glance
 
-About the Author . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [xi](#index_split_019.html#12)
+About the Author . . [xi](#index_split_019.html#12)
 
-About the Technical Reviewer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [xiii](#index_split_019.html#14)
+About the Technical Reviewer . . . . [xiii](#index_split_019.html#14)
 
-Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [xv](#index_split_019.html#16)
+Introduction [xv](#index_split_019.html#16)
 
 ## ChaPtEr 1
 
-Welcome to Django . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [1](#index_split_020.html#19)
+Welcome to Django [1](#index_split_020.html#19)
 
 ## ChaPtEr 2
 
-Your First Django Site: A Simple CMS . . . . . . . . . . . . . . . . . . . . . . . . . . . . [9](#index_split_020.html#27)
+Your First Django Site: A Simple CMS . . . [9](#index_split_020.html#27)
 
 ## ChaPtEr 3
 
-Customizing the Simple CMS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [23](#index_split_020.html#41)
+Customizing the Simple CMS [23](#index_split_020.html#41)
 
 ## ChaPtEr 4
 
-A Django-Powered Weblog . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [43](#index_split_020.html#61)
+A Django-Powered Weblog . . [43](#index_split_020.html#61)
 
 ## ChaPtEr 5
 
-Expanding the Weblog . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [77](#index_split_020.html#95)
+Expanding the Weblog . . [77](#index_split_020.html#95)
 
 ## ChaPtEr 6
 
-Templates for the Weblog . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [97](#index_split_021.html#115)
+Templates for the Weblog . . . [97](#index_split_021.html#115)
 
 ## ChaPtEr 7
 
-Finishing the Weblog . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [123](#index_split_021.html#141)
+Finishing the Weblog . . [123](#index_split_021.html#141)
 
 ## ChaPtEr 8
 
-A Social Code-Sharing Site . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [149](#index_split_022.html#167)
+A Social Code-Sharing Site . [149](#index_split_022.html#167)
 
 ## ChaPtEr 9
 
-Form Processing in the Code-Sharing Application . . . . . . . . . . . . . . . [165](#index_split_022.html#183)
+Form Processing in the Code-Sharing Application [165](#index_split_022.html#183)
 
-**ChaPtEr 10** Finishing the Code-Sharing Application . . . . . . . . . . . . . . . . . . . . . . . . . [187](#index_split_022.html#205)
+**ChaPtEr 10** Finishing the Code-Sharing Application [187](#index_split_022.html#205)
 
-**ChaPtEr 11** Practical Development Techniques . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [205](#index_split_022.html#223)
+**ChaPtEr 11** Practical Development Techniques . . . . [205](#index_split_022.html#223)
 
-**ChaPtEr 12** Writing Reusable Django Applications . . . . . . . . . . . . . . . . . . . . . . . . . . [223](#index_split_023.html#241)
+**ChaPtEr 12** Writing Reusable Django Applications . [223](#index_split_023.html#241)
 
-**INDEX** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [243](#index_split_023.html#261)
+**INDEX** . [243](#index_split_023.html#261)
 
 [**iii**](#index_split_001.html#4)
 
 Contents
 
-About the Author . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [xi](#index_split_019.html#12)
+About the Author . . [xi](#index_split_019.html#12)
 
-About the Technical Reviewer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [xiii](#index_split_019.html#14)
+About the Technical Reviewer . . . . [xiii](#index_split_019.html#14)
 
-Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [xv](#index_split_019.html#16)
+Introduction [xv](#index_split_019.html#16)
 
 ## ChaPtEr 1
 
-**Welcome to Django** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [1](#index_split_020.html#19)
+**Welcome to Django** . . [1](#index_split_020.html#19)
 
-What’s a Web Framework and Why Should I Want One? . . . . . . . . . . . . . . . [1](#index_split_020.html#19)
+What’s a Web Framework and Why Should I Want One? [1](#index_split_020.html#19)
 
-Saying Hello to Django . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [2](#index_split_020.html#20)
+Saying Hello to Django . . . . [2](#index_split_020.html#20)
 
-Saying Hello to Python . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [3](#index_split_020.html#21)
+Saying Hello to Python . . . . [3](#index_split_020.html#21)
 
-Installing Django . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [4](#index_split_020.html#22)
+Installing Django . . . . [4](#index_split_020.html#22)
 
-Taking Your First Steps with Django . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [5](#index_split_020.html#23)
+Taking Your First Steps with Django . . [5](#index_split_020.html#23)
 
-Exploring Your Django Project . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [7](#index_split_020.html#25)
+Exploring Your Django Project . . . [7](#index_split_020.html#25)
 
-Looking Ahead . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [8](#index_split_020.html#26)
+Looking Ahead . [8](#index_split_020.html#26)
 
 ## ChaPtEr 2
 
-**Your First Django Site: a Simple CMS** . . . . . . . . . . . . . . . . . . . . . . [9](#index_split_020.html#27)
+**Your First Django Site: a Simple CMS** . . [9](#index_split_020.html#27)
 
-Configuring Your First Django Project . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [9](#index_split_020.html#27)
+Configuring Your First Django Project . [9](#index_split_020.html#27)
 
-Putting Together the CMS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [12](#index_split_020.html#30)
+Putting Together the CMS [12](#index_split_020.html#30)
 
-Introducing the Django Template System . . . . . . . . . . . . . . . . . . . . . . . . . . . [18](#index_split_020.html#36)
+Introducing the Django Template System . . [18](#index_split_020.html#36)
 
-Looking Ahead . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [22](#index_split_020.html#40)
+Looking Ahead [22](#index_split_020.html#40)
 
 ## ChaPtEr 3
 
-**Customizing the Simple CMS** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [23](#index_split_020.html#41)
+**Customizing the Simple CMS** . [23](#index_split_020.html#41)
 
-Adding Rich-Text Editing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [23](#index_split_020.html#41)
+Adding Rich-Text Editing . [23](#index_split_020.html#41)
 
-Adding a Search System to the CMS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [26](#index_split_020.html#44)
+Adding a Search System to the CMS . [26](#index_split_020.html#44)
 
-Improving the Search View . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [31](#index_split_020.html#49)
+Improving the Search View . . . . [31](#index_split_020.html#49)
 
-Improving the Search Function with Keywords . . . . . . . . . . . . . . . . . . . . . . [33](#index_split_020.html#51)
+Improving the Search Function with Keywords . . [33](#index_split_020.html#51)
 
-Looking Ahead . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [40](#index_split_020.html#58)
+Looking Ahead [40](#index_split_020.html#58)
 
 [**v**](#index_split_010.html#6)
 
@@ -338,65 +338,65 @@ Looking Ahead . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
 
 ## ChaPtEr 4
 
-**a Django-Powered Weblog** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [43](#index_split_020.html#61)
+**a Django-Powered Weblog** . . . [43](#index_split_020.html#61)
 
-Compiling a Feature Checklist . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [43](#index_split_020.html#61)
+Compiling a Feature Checklist . . [43](#index_split_020.html#61)
 
-Writing a Django Application . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [44](#index_split_020.html#62)
+Writing a Django Application . . . [44](#index_split_020.html#62)
 
-Projects vs . Applications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [44](#index_split_020.html#62)
+Projects vs . Applications . . [44](#index_split_020.html#62)
 
-Standalone and Coupled Applications . . . . . . . . . . . . . . . . . . . . . . . . . [45](#index_split_020.html#63)
+Standalone and Coupled Applications [45](#index_split_020.html#63)
 
-Creating the Weblog Application . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [45](#index_split_020.html#63)
+Creating the Weblog Application [45](#index_split_020.html#63)
 
-Designing the Models . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [47](#index_split_020.html#65)
+Designing the Models . . . . [47](#index_split_020.html#65)
 
-Building the Entry Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [52](#index_split_020.html#70)
+Building the Entry Model . [52](#index_split_020.html#70)
 
-Basic Fields . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [53](#index_split_020.html#71)
+Basic Fields . . . [53](#index_split_020.html#71)
 
-Slugs, Useful Defaults, and Uniqueness Constraints . . . . . . . . . . . . . [54](#index_split_020.html#72)
+Slugs, Useful Defaults, and Uniqueness Constraints . . . [54](#index_split_020.html#72)
 
-Authors, Comments, and Featured Entries . . . . . . . . . . . . . . . . . . . . . [55](#index_split_020.html#73)
+Authors, Comments, and Featured Entries . [55](#index_split_020.html#73)
 
-Different Types of Entries . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [57](#index_split_020.html#75)
+Different Types of Entries . [57](#index_split_020.html#75)
 
-Categorizing and Tagging Entries . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [58](#index_split_020.html#76)
+Categorizing and Tagging Entries . . . . [58](#index_split_020.html#76)
 
-Writing Entries Without Writing HTML . . . . . . . . . . . . . . . . . . . . . . . . . [60](#index_split_020.html#78)
+Writing Entries Without Writing HTML [60](#index_split_020.html#78)
 
-Finishing Touches . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [61](#index_split_020.html#79)
+Finishing Touches . . [61](#index_split_020.html#79)
 
-The Weblog Models So Far . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [62](#index_split_020.html#80)
+The Weblog Models So Far . . . . [62](#index_split_020.html#80)
 
-Writing the First Views . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [65](#index_split_020.html#83)
+Writing the First Views . . . [65](#index_split_020.html#83)
 
-Using Django’s Generic Views . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [69](#index_split_020.html#87)
+Using Django’s Generic Views . . [69](#index_split_020.html#87)
 
-Decoupling the URLs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [72](#index_split_020.html#90)
+Decoupling the URLs [72](#index_split_020.html#90)
 
-Looking Ahead . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [75](#index_split_020.html#93)
+Looking Ahead [75](#index_split_020.html#93)
 
 ## ChaPtEr 5
 
-**Expanding the Weblog** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [77](#index_split_020.html#95)
+**Expanding the Weblog** . . . [77](#index_split_020.html#95)
 
-Writing the Link Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [77](#index_split_020.html#95)
+Writing the Link Model . . . [77](#index_split_020.html#95)
 
-Views for the Link Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [83](#index_split_020.html#101)
+Views for the Link Model . [83](#index_split_020.html#101)
 
-Setting Up Views for Categories . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [84](#index_split_020.html#102)
+Setting Up Views for Categories [84](#index_split_020.html#102)
 
-Using Generic Views (Again) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [86](#index_split_021.html#104)
+Using Generic Views (Again) . . . [86](#index_split_021.html#104)
 
-Views for Tags . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [87](#index_split_021.html#105)
+Views for Tags [87](#index_split_021.html#105)
 
-Cleaning Up the URLConf Module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [88](#index_split_021.html#106)
+Cleaning Up the URLConf Module . . . . [88](#index_split_021.html#106)
 
-Handling Live Entries . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [93](#index_split_021.html#111)
+Handling Live Entries . . . . [93](#index_split_021.html#111)
 
-Looking Ahead . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [95](#index_split_021.html#113)
+Looking Ahead [95](#index_split_021.html#113)
 
 ■CONTENTS
 
@@ -404,247 +404,247 @@ Looking Ahead . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
 
 ## ChaPtEr 6
 
-**templates for the Weblog** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [97](#index_split_021.html#115)
+**templates for the Weblog** . . . . [97](#index_split_021.html#115)
 
-Dealing with Repetitive Elements: The Power of Inheritance . . . . . . . . . . . [97](#index_split_021.html#115)
+Dealing with Repetitive Elements: The Power of Inheritance . [97](#index_split_021.html#115)
 
-How Template Inheritance Works . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [99](#index_split_021.html#117)
+How Template Inheritance Works . . . . [99](#index_split_021.html#117)
 
-Limits of Template Inheritance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [100](#index_split_021.html#118)
+Limits of Template Inheritance [100](#index_split_021.html#118)
 
-Defining the Base Template for the Blog . . . . . . . . . . . . . . . . . . . . . . . . . . . [100](#index_split_021.html#118)
+Defining the Base Template for the Blog . . [100](#index_split_021.html#118)
 
-Setting Up Section Templates . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [103](#index_split_021.html#121)
+Setting Up Section Templates . [103](#index_split_021.html#121)
 
-Displaying Archives of Entries . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [104](#index_split_021.html#122)
+Displaying Archives of Entries . [104](#index_split_021.html#122)
 
-Entry Index . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [104](#index_split_021.html#122)
+Entry Index . . [104](#index_split_021.html#122)
 
-Yearly Archive . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [105](#index_split_021.html#123)
+Yearly Archive [105](#index_split_021.html#123)
 
-Monthly and Daily Archives . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [106](#index_split_021.html#124)
+Monthly and Daily Archives . . . [106](#index_split_021.html#124)
 
-Entry Detail . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [107](#index_split_021.html#125)
+Entry Detail . . [107](#index_split_021.html#125)
 
-Defining Templates for Other Types of Content . . . . . . . . . . . . . . . . . . . . . [110](#index_split_021.html#128)
+Defining Templates for Other Types of Content . [110](#index_split_021.html#128)
 
-Extending the Template System with Custom Tags . . . . . . . . . . . . . . . . . [111](#index_split_021.html#129)
+Extending the Template System with Custom Tags . . [111](#index_split_021.html#129)
 
-How a Django Template Works . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [112](#index_split_021.html#130)
+How a Django Template Works [112](#index_split_021.html#130)
 
-A Simple Custom Tag . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [113](#index_split_021.html#131)
+A Simple Custom Tag . . . [113](#index_split_021.html#131)
 
-Writing a More Flexible Tag with Arguments . . . . . . . . . . . . . . . . . . [115](#index_split_021.html#133)
+Writing a More Flexible Tag with Arguments . . . [115](#index_split_021.html#133)
 
-Writing the Compilation Function for the New Tag . . . . . . . . . . . . . . [116](#index_split_021.html#134)
+Writing the Compilation Function for the New Tag . . . . [116](#index_split_021.html#134)
 
-Writing the LatestContentNode . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [119](#index_split_021.html#137)
+Writing the LatestContentNode [119](#index_split_021.html#137)
 
-Registering and Using the New Tag . . . . . . . . . . . . . . . . . . . . . . . . . . [120](#index_split_021.html#138)
+Registering and Using the New Tag . [120](#index_split_021.html#138)
 
-Looking Ahead . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [122](#index_split_021.html#140)
+Looking Ahead . . . . [122](#index_split_021.html#140)
 
 ## ChaPtEr 7
 
-**Finishing the Weblog** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [123](#index_split_021.html#141)
+**Finishing the Weblog** . . . [123](#index_split_021.html#141)
 
-Comments and django .contrib .comments . . . . . . . . . . . . . . . . . . . . . . . . . [123](#index_split_021.html#141)
+Comments and django .contrib .comments [123](#index_split_021.html#141)
 
-Implementing Model Inheritance and Abstract Models . . . . . . . . . . . . . . . [123](#index_split_021.html#141)
+Implementing Model Inheritance and Abstract Models [123](#index_split_021.html#141)
 
-Installing the Comments Application . . . . . . . . . . . . . . . . . . . . . . . . . [124](#index_split_021.html#142)
+Installing the Comments Application [124](#index_split_021.html#142)
 
-Performing Basic Setup . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [125](#index_split_021.html#143)
+Performing Basic Setup . [125](#index_split_021.html#143)
 
-Retrieving Lists of Comments for Display . . . . . . . . . . . . . . . . . . . . . [127](#index_split_021.html#145)
+Retrieving Lists of Comments for Display . [127](#index_split_021.html#145)
 
-Moderating Comments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [129](#index_split_021.html#147)
+Moderating Comments . . [129](#index_split_021.html#147)
 
-Using Signals and the Django Dispatcher . . . . . . . . . . . . . . . . . . . . . [129](#index_split_021.html#147)
+Using Signals and the Django Dispatcher . [129](#index_split_021.html#147)
 
-Building the Automatic Comment Moderator . . . . . . . . . . . . . . . . . . [130](#index_split_021.html#148)
+Building the Automatic Comment Moderator . . . [130](#index_split_021.html#148)
 
-Adding Akismet Support . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [131](#index_split_021.html#149)
+Adding Akismet Support . [131](#index_split_021.html#149)
 
-Sending E-mail Notifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [135](#index_split_021.html#153)
+Sending E-mail Notifications . . [135](#index_split_021.html#153)
 
-Using Django’s CommentModeration Features . . . . . . . . . . . . . . . . [138](#index_split_021.html#156)
+Using Django’s CommentModeration Features . [138](#index_split_021.html#156)
 
 [**viii**](#index_split_015.html#9)
 
 ■CONTENTS
 
-Adding Feeds . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [140](#index_split_021.html#158)
+Adding Feeds [140](#index_split_021.html#158)
 
-Creating the LatestEntriesFeed Class . . . . . . . . . . . . . . . . . . . . . . . . . [140](#index_split_021.html#158)
+Creating the LatestEntriesFeed Class [140](#index_split_021.html#158)
 
 [Generating Entries by Category: A More Complex Feed Example . 144](#index_split_022.html#162)
 
-Looking Ahead . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [147](#index_split_022.html#165)
+Looking Ahead . . . [147](#index_split_022.html#165)
 
 ## ChaPtEr 8
 
-**a Social Code-Sharing Site** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [149](#index_split_022.html#167)
+**a Social Code-Sharing Site** . . [149](#index_split_022.html#167)
 
-Compiling a Feature Checklist . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [149](#index_split_022.html#167)
+Compiling a Feature Checklist . [149](#index_split_022.html#167)
 
-Setting Up the Application . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [150](#index_split_022.html#168)
+Setting Up the Application . . . . [150](#index_split_022.html#168)
 
-Building the Initial Models . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [150](#index_split_022.html#168)
+Building the Initial Models . . . . [150](#index_split_022.html#168)
 
-The Language Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [151](#index_split_022.html#169)
+The Language Model . . . . [151](#index_split_022.html#169)
 
-The Snippet Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [153](#index_split_022.html#171)
+The Snippet Model . [153](#index_split_022.html#171)
 
-Testing the Application . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [156](#index_split_022.html#174)
+Testing the Application . . [156](#index_split_022.html#174)
 
-Building Initial Views for Snippets and Languages . . . . . . . . . . . . . . . . . . [156](#index_split_022.html#174)
+Building Initial Views for Snippets and Languages . . . [156](#index_split_022.html#174)
 
-CSS for pygments Syntax Highlighting . . . . . . . . . . . . . . . . . . . . . . . . [158](#index_split_022.html#176)
+CSS for pygments Syntax Highlighting . . . . [158](#index_split_022.html#176)
 
-Views for Languages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [159](#index_split_022.html#177)
+Views for Languages . . . . [159](#index_split_022.html#177)
 
-An Advanced View: Top Authors . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [160](#index_split_022.html#178)
+An Advanced View: Top Authors . . . . [160](#index_split_022.html#178)
 
-Improving the View of Top Authors . . . . . . . . . . . . . . . . . . . . . . . . . . . [161](#index_split_022.html#179)
+Improving the View of Top Authors . . [161](#index_split_022.html#179)
 
-Adding a top_languages View . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [162](#index_split_022.html#180)
+Adding a top_languages View . [162](#index_split_022.html#180)
 
-Looking Ahead . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [163](#index_split_022.html#181)
+Looking Ahead . . . . [163](#index_split_022.html#181)
 
 ## ChaPtEr 9
 
-**Form Processing in the Code-Sharing application** . . . . . . [165](#index_split_022.html#183)
+**Form Processing in the Code-Sharing application** . [165](#index_split_022.html#183)
 
-A Brief Tour of Django’s Form System . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [165](#index_split_022.html#183)
+A Brief Tour of Django’s Form System . . . . [165](#index_split_022.html#183)
 
-A Simple Example . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [165](#index_split_022.html#183)
+A Simple Example . [165](#index_split_022.html#183)
 
-Validating the Username . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [167](#index_split_022.html#185)
+Validating the Username . [167](#index_split_022.html#185)
 
-Validating the Password . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [168](#index_split_022.html#186)
+Validating the Password . [168](#index_split_022.html#186)
 
-Creating the New User . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [168](#index_split_022.html#186)
+Creating the New User . . [168](#index_split_022.html#186)
 
-How Form Validation Works . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [170](#index_split_022.html#188)
+How Form Validation Works . . . [170](#index_split_022.html#188)
 
-Processing the Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [172](#index_split_022.html#190)
+Processing the Form . . . . [172](#index_split_022.html#190)
 
-Writing a Form for Adding Code Snippets . . . . . . . . . . . . . . . . . . . . . . . . . . [174](#index_split_022.html#192)
+Writing a Form for Adding Code Snippets . [174](#index_split_022.html#192)
 
-Writing a View to Process the Form . . . . . . . . . . . . . . . . . . . . . . . . . . [177](#index_split_022.html#195)
+Writing a View to Process the Form . [177](#index_split_022.html#195)
 
-Writing the Template to Handle the add_snippet View . . . . . . . . . . [178](#index_split_022.html#196)
+Writing the Template to Handle the add_snippet View [178](#index_split_022.html#196)
 
-Automatically Generating the Form from a Model Definition . . . . . . . . . . [179](#index_split_022.html#197)
+Automatically Generating the Form from a Model Definition [179](#index_split_022.html#197)
 
-Simplifying Templates That Display Forms . . . . . . . . . . . . . . . . . . . . . . . . . [182](#index_split_022.html#200)
+Simplifying Templates That Display Forms [182](#index_split_022.html#200)
 
-Editing Snippets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [183](#index_split_022.html#201)
+Editing Snippets . . . [183](#index_split_022.html#201)
 
-Looking Ahead . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [186](#index_split_022.html#204)
+Looking Ahead . . . . [186](#index_split_022.html#204)
 
 ■CONTENTS
 
 [**ix**](#index_split_017.html#10)
 
-**ChaPtEr 10 Finishing the Code-Sharing application** . . . . . . . . . . . . . . . . . . [187](#index_split_022.html#205)
+**ChaPtEr 10 Finishing the Code-Sharing application** . . . [187](#index_split_022.html#205)
 
-Bookmarking Snippets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [187](#index_split_022.html#205)
+Bookmarking Snippets . . [187](#index_split_022.html#205)
 
-Adding Basic Bookmark Views . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [188](#index_split_022.html#206)
+Adding Basic Bookmark Views [188](#index_split_022.html#206)
 
-Creating a New Template Tag: {% if_bookmarked %} . . . . . . . . . . . . . . . [191](#index_split_022.html#209)
+Creating a New Template Tag: {% if_bookmarked %} [191](#index_split_022.html#209)
 
-Parsing Ahead in a Django Template . . . . . . . . . . . . . . . . . . . . . . . . . [192](#index_split_022.html#210)
+Parsing Ahead in a Django Template [192](#index_split_022.html#210)
 
-Resolving Variables Inside a Template Node . . . . . . . . . . . . . . . . . . . [193](#index_split_022.html#211)
+Resolving Variables Inside a Template Node . . . . [193](#index_split_022.html#211)
 
 Using RequestContext to Automatically Populate Template Variables . . . [196](#index_split_022.html#214)
 
-Adding the User Rating System . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [198](#index_split_022.html#216)
+Adding the User Rating System [198](#index_split_022.html#216)
 
-Rating Snippets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [199](#index_split_022.html#217)
+Rating Snippets . . . [199](#index_split_022.html#217)
 
-Adding an {% if_rated %} Template Tag . . . . . . . . . . . . . . . . . . . . . . [200](#index_split_022.html#218)
+Adding an {% if_rated %} Template Tag . . [200](#index_split_022.html#218)
 
-Retrieving a User’s Rating . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [201](#index_split_022.html#219)
+Retrieving a User’s Rating . . . . [201](#index_split_022.html#219)
 
-Looking Ahead . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [202](#index_split_022.html#220)
+Looking Ahead . . . . [202](#index_split_022.html#220)
 
-**ChaPtEr 11 Practical Development techniques** . . . . . . . . . . . . . . . . . . . . . . . [205](#index_split_022.html#223)
+**ChaPtEr 11 Practical Development techniques** . . . [205](#index_split_022.html#223)
 
-Using Version-Control Systems to Track Your Code . . . . . . . . . . . . . . . . . [205](#index_split_022.html#223)
+Using Version-Control Systems to Track Your Code . . [205](#index_split_022.html#223)
 
-A Simple Example . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [206](#index_split_022.html#224)
+A Simple Example . [206](#index_split_022.html#224)
 
-Version-Control Tools and Hosting Options . . . . . . . . . . . . . . . . . . . . [208](#index_split_022.html#226)
+Version-Control Tools and Hosting Options [208](#index_split_022.html#226)
 
-Choosing and Using a VCS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [208](#index_split_022.html#226)
+Choosing and Using a VCS . . . . [208](#index_split_022.html#226)
 
-Using Isolated Python Environments to Manage Software . . . . . . . . . . . . [209](#index_split_022.html#227)
+Using Isolated Python Environments to Manage Software . . [209](#index_split_022.html#227)
 
-Using Build Tools . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [212](#index_split_023.html#230)
+Using Build Tools . . [212](#index_split_023.html#230)
 
-Using a Deployment Tool . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [214](#index_split_023.html#232)
+Using a Deployment Tool [214](#index_split_023.html#232)
 
-Simplifying Your Django Development Process . . . . . . . . . . . . . . . . . . . . . [215](#index_split_023.html#233)
+Simplifying Your Django Development Process . [215](#index_split_023.html#233)
 
-Living Without Projects . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [215](#index_split_023.html#233)
+Living Without Projects . . [215](#index_split_023.html#233)
 
-Using Relative Paths in Settings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [217](#index_split_023.html#235)
+Using Relative Paths in Settings . . . . [217](#index_split_023.html#235)
 
 Dealing with Settings That Change for Different Environments . . . [218](#index_split_023.html#236)
 
-UnitTesting Your Applications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [219](#index_split_023.html#237)
+UnitTesting Your Applications . [219](#index_split_023.html#237)
 
-Looking Ahead . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [222](#index_split_023.html#240)
+Looking Ahead . . . . [222](#index_split_023.html#240)
 
-**ChaPtEr 12 Writing reusable Django applications** . . . . . . . . . . . . . . . . . . . [223](#index_split_023.html#241)
+**ChaPtEr 12 Writing reusable Django applications** . . . . [223](#index_split_023.html#241)
 
-One Thing at a Time . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [224](#index_split_023.html#242)
+One Thing at a Time . . . . [224](#index_split_023.html#242)
 
-Staying Focused . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [224](#index_split_023.html#242)
+Staying Focused . . . [224](#index_split_023.html#242)
 
-Advantages of Tightly Focused Applications . . . . . . . . . . . . . . . . . . . [225](#index_split_023.html#243)
+Advantages of Tightly Focused Applications . . . . [225](#index_split_023.html#243)
 
-Developing Multiple Applications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [226](#index_split_023.html#244)
+Developing Multiple Applications . . . [226](#index_split_023.html#244)
 
-Drawing the Lines Between Applications . . . . . . . . . . . . . . . . . . . . . [. 227](#index_split_023.html#245)
+Drawing the Lines Between Applications . [. 227](#index_split_023.html#245)
 
-Splitting Up the Code-Sharing Application . . . . . . . . . . . . . . . . . . . . . [228](#index_split_023.html#246)
+Splitting Up the Code-Sharing Application . [228](#index_split_023.html#246)
 
 [**x**](#index_split_019.html#11)
 
 ■CONTENTS
 
-Building for Flexibility . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [228](#index_split_023.html#246)
+Building for Flexibility . . . [228](#index_split_023.html#246)
 
-Flexible Form Handling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [229](#index_split_023.html#247)
+Flexible Form Handling . . [229](#index_split_023.html#247)
 
-Flexible Template Handling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [230](#index_split_023.html#248)
+Flexible Template Handling . . . [230](#index_split_023.html#248)
 
-Flexible Post-Form Processing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [231](#index_split_023.html#249)
+Flexible Post-Form Processing [231](#index_split_023.html#249)
 
-Flexible URL Handling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [232](#index_split_023.html#250)
+Flexible URL Handling . . . [232](#index_split_023.html#250)
 
-Taking Advantage of Django’s APIs . . . . . . . . . . . . . . . . . . . . . . . . . . [233](#index_split_023.html#251)
+Taking Advantage of Django’s APIs . [233](#index_split_023.html#251)
 
-Staying Generic . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [233](#index_split_023.html#251)
+Staying Generic . . . [233](#index_split_023.html#251)
 
-Distributing Django Applications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [234](#index_split_023.html#252)
+Distributing Django Applications . . . . [234](#index_split_023.html#252)
 
-Python Packaging Tools . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [234](#index_split_023.html#252)
+Python Packaging Tools . [234](#index_split_023.html#252)
 
-Writing a setup .py Script with distutils . . . . . . . . . . . . . . . . . . . . . . . . [235](#index_split_023.html#253)
+Writing a setup .py Script with distutils . . . . [235](#index_split_023.html#253)
 
-Standard Files to Include in a Package . . . . . . . . . . . . . . . . . . . . . . . [236](#index_split_023.html#254)
+Standard Files to Include in a Package . . . [236](#index_split_023.html#254)
 
-Documenting an Application . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [237](#index_split_023.html#255)
+Documenting an Application . . [237](#index_split_023.html#255)
 
-Looking Ahead . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [241](#index_split_023.html#259)
+Looking Ahead . . . . [241](#index_split_023.html#259)
 
-**INDEX** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [243](#index_split_023.html#261)
+**INDEX** . [243](#index_split_023.html#261)
 
 ![](index-13_1.png)
 

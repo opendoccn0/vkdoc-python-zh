@@ -1057,12 +1057,12 @@ def prettyprint(solution):
 ```
 >>> import random
 >>> prettyprint(random.choice(list(queens(8))))
-. . . . . X . .
-. X . . . . . .
-. . . . . . X .
-X . . . . . . .
+X . .
+. X .
+. X .
+X . .
 . . . X . . . .
-. . . . . . . X
+. . X
 . . . . X . . .
 . . X . . . . .
 ```

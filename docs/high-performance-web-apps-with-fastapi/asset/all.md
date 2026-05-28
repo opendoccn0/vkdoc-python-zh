@@ -836,10 +836,10 @@ The application is now available to any other device on the same network. Howeve
 ```
 Wireless LAN adapter Wi-Fi:
 Connection-specific DNS Suffix  . : ib-wrb304n.setup.in
-Link-local IPv6 Address . . . . . : fe80::dd10:6074:1eb3:a43a%77
-IPv4 Address. . . . . . . . . . . : 192.168.1.211
-Subnet Mask . . . . . . . . . . . : 255.255.255.0
-Default Gateway . . . . . . . . . : 192.168.1.1
+Link-local IPv6 Address : fe80::dd10:6074:1eb3:a43a%77
+IPv4 Address. : 192.168.1.211
+Subnet Mask . : 255.255.255.0
+Default Gateway . . . . : 192.168.1.1
 ```
 
 Open the browser on any other device on the same network, and enter the IP address shown in bold letters earlier (keep the port as 8000 as it hasn’t been changed). The URL to be used is `http://192.168.1.211:8000`. The browser shows the same Hello World message as earlier.

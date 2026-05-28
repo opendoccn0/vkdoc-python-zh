@@ -16982,7 +16982,7 @@ The following is a playfield of size 16 *×* 7 with bombs placed randomly. Bombs
 
 . * * . * . . * . * * . . . . .
 
-. . * . . . . . . . . . * * * *
+. . * . . . . * * * *
 
 . . . * . * * . * * . * * . . .
 
@@ -20196,7 +20196,7 @@ The following is a playfield of size 16 *×* 7 with bombs placed randomly. Bombs
 
 . * * . * . . * . * * . . . . .
 
-. . * . . . . . . . . . * * * *
+. . * . . . . * * * *
 
 . . . * . * * . * * . * * . . .
 
@@ -20500,11 +20500,11 @@ Let’s combine the three functions to experience the functionality in its entir
 
 * . . * . . . * * * . * * . * .
 
-. . * . * . . . . . . * * * . *
+. . * . * . * * * . *
 
 * . . . . * * * . . * . . * * .
 
-* * * . * . * * * * . . . . . *
+* * * . * . * * * * *
 
 >>> solution = calc_bomb_count(bombs)
 

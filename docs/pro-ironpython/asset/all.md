@@ -176,97 +176,97 @@ The source code for this book is available to readers at http://www.apress.com.
 
 Contents at a Glance
 
-About the Author . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .xiii About the Technical Reviewer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xv Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xvi Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xix **CHAPter 1**
+About the Author .xiii About the Technical Reviewer . . . . xv Acknowledgments . . . xvi Introduction xix **CHAPter 1**
 
-Introduction to IronPython . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+Introduction to IronPython . . . . 1
 
 ## CHAPter 2
 
-IronPython Syntax . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+IronPython Syntax . 15
 
 ## CHAPter 3
 
-Advanced IronPython . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+Advanced IronPython . . . 39
 
 ## CHAPter 4
 
-IronPython Studio . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 63
+IronPython Studio . 63
 
 ## CHAPter 5
 
-Mixing and Mingling with the CLR . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 79
+Mixing and Mingling with the CLR . 79
 
 ## CHAPter 6
 
-Advanced Development . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 119
+Advanced Development . . . . 119
 
 ## CHAPter 7
 
-Data Manipulation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 163
+Data Manipulation 163
 
 ## CHAPter 8
 
-Caught in a Web . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 203
+Caught in a Web . 203
 
 ## CHAPter 9
 
-IronPython Recipes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 239
+IronPython Recipes . . . . 239
 
-**Index** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 277
+**Index** . 277
 
 **v**
 
 Contents
 
-About the Author . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .xiii About the Technical Reviewer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xv Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xvii Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xix **CHAPter 1**
+About the Author .xiii About the Technical Reviewer . . . . xv Acknowledgments . . . xvii Introduction xix **CHAPter 1**
 
-**Introduction to IronPython** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+**Introduction to IronPython** . . . . 1
 
-A Humble Beginning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+A Humble Beginning . 1
 
-Jython: A Taste for Java . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+Jython: A Taste for Java . . . 2
 
-IronPython: “Import .NET” . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+IronPython: “Import .NET” . 2
 
-Why Is .NET Important? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+Why Is .NET Important? . . . 3
 
-What Exactly Is IronPython? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+What Exactly Is IronPython? 3
 
-What Can IronPython Do for Me Today? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+What Can IronPython Do for Me Today? . . . . 4
 
-Yes, But Will It Blend? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+Yes, But Will It Blend? 5
 
-What Is a Dynamic Language? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+What Is a Dynamic Language? . . 6
 
-What This Will Book Cover . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+What This Will Book Cover . 8
 
-Who This Book Is For . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+Who This Book Is For 9
 
-For Consenting Adults Only! . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+For Consenting Adults Only! 9
 
-Prerequisites . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+Prerequisites . . 10
 
-IPY and You . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+IPY and You . . . 12
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+Summary 14
 
 ## CHAPter 2
 
-**IronPython Syntax** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+**IronPython Syntax** . . 15
 
-Data Types and Control Structures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+Data Types and Control Structures . . . 15
 
-Strings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+Strings . . 15
 
-Integers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+Integers . 17
 
-Conditional Statements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+Conditional Statements . . . 19
 
-Input() or Raw_Input() . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+Input() or Raw_Input() . . . . 20
 
-Error Handling and Exceptions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+Error Handling and Exceptions . 21
 
-Try-Catch-Finally . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+Try-Catch-Finally . . . 23
 
 **vii**
 
@@ -274,71 +274,71 @@ Try-Catch-Finally . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
 
 ■CONTENTS
 
-Built-In Functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+Built-In Functions . . . 26
 
-abs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+abs 26
 
-chr . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+chr . 26
 
-dict . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+dict 27
 
-dir . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+dir . 27
 
-Files via open . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+Files via open . 28
 
-for (iterations) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+for (iterations) . 29
 
-help . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+help 30
 
-hex . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+hex 30
 
-int . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+int . 31
 
-len . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+len . 32
 
-list . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+list . 32
 
-max and min . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+max and min . . 32
 
-ord . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+ord 33
 
-pow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+pow 33
 
-random . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+random . . 34
 
-randrange . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+randrange . . . . 35
 
-round . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+round . . . 36
 
-uniform . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+uniform . 37
 
-But Wait, There’s More! . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+But Wait, There’s More! . . 37
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+Summary 38
 
 ## CHAPter 3
 
-**Advanced IronPython** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+**Advanced IronPython** . . . . 39
 
-String Operations Revisited . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+String Operations Revisited . . . . 39
 
-A Quick Software Development Detour . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+A Quick Software Development Detour . . . . 43
 
-Back on Track . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+Back on Track 44
 
-Floating-Point Numbers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+Floating-Point Numbers . . 46
 
-Booleans . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+Booleans 48
 
-Classes and OOP . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+Classes and OOP . . . 48
 
-.NET Data Types . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 59
+.NET Data Types . . . . 59
 
-Value and Reference Types . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 60
+Value and Reference Types . . . . 60
 
-Mixing and Matching . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+Mixing and Matching 61
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 62
+Summary 62
 
 ■CONTENTS
 
@@ -346,247 +346,247 @@ Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
 
 ## CHAPter 4
 
-**IronPython Studio** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 63
+**IronPython Studio** . . . 63
 
-Hopping Onto the Steamroller . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 63
+Hopping Onto the Steamroller . . 63
 
-So Much Typing . . .Is There a Better Way? . . . . . . . . . . . . . . . . . . . . . . . . . . 66
+So Much Typing . . .Is There a Better Way? . 66
 
-Forms, from the Ground Up . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 70
+Forms, from the Ground Up . . . . 70
 
-It’s All This Substandard Wiring! . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 72
+It’s All This Substandard Wiring! 72
 
-Clean Code Is Happy Code . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 74
+Clean Code Is Happy Code 74
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 78
+Summary 78
 
 ## CHAPter 5
 
-**Mixing and Mingling with the CLr** . . . . . . . . . . . . . . . . . . . . . . . . . 79
+**Mixing and Mingling with the CLr** 79
 
-“CLR-ance, Clarence .” . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 79
+“CLR-ance, Clarence .” . . . 79
 
-The Plan . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 80
+The Plan 80
 
-The Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 81
+The Design . . . 81
 
-The Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 82
+The Implementation 82
 
-Bad Medicine . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 91
+Bad Medicine . 91
 
-I’d Like to See a Menu . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 97
+I’d Like to See a Menu . . . 97
 
-Reading, Writing, Arithmetic . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 99
+Reading, Writing, Arithmetic . . . 99
 
-Open Sesame . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 101
+Open Sesame 101
 
-I Can’t Even Save Myself . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 106
+I Can’t Even Save Myself 106
 
-Print, Please . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 110
+Print, Please . 110
 
-A Touch of OOP . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 112
+A Touch of OOP . . . 112
 
-Exit Strategy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 116
+Exit Strategy . 116
 
-Beautification . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 116
+Beautification 116
 
-Project Postmortem . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 117
+Project Postmortem 117
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 118
+Summary . . . . 118
 
 ## CHAPter 6
 
-**Advanced development** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 119
+**Advanced development** . 119
 
 Base Classes for Fun and Profit (aka “The LEGOs on the Bottom
 
-Don’t Really Exist”) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 119
+Don’t Really Exist”) . . . 119
 
-Plug and Play . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 130
+Plug and Play 130
 
-Architecting Flexibility . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 131
+Architecting Flexibility . . . 131
 
-Calling IronPython Code . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 134
+Calling IronPython Code . 134
 
-Creating a Plug-in Base . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 140
+Creating a Plug-in Base . 140
 
-Choices, Choices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 147
+Choices, Choices . . 147
 
-Supporting Healthy Arguments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 148
+Supporting Healthy Arguments 148
 
 **x**
 
 ■CONTENTS
 
-“Somebody’s Watching Me” . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 151
+“Somebody’s Watching Me” . . 151
 
-The Plan . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 151
+The Plan 151
 
-The Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 152
+The Design . . 152
 
-Writing the Basic IronPython Classes . . . . . . . . . . . . . . . . . . . . . . . . . 152
+Writing the Basic IronPython Classes 152
 
-Creating the Parent Application . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 153
+Creating the Parent Application 153
 
-Wiring Things Together . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 155
+Wiring Things Together . . 155
 
-Project Postmortem . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 160
+Project Postmortem 160
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 161
+Summary . . . . 161
 
 ## CHAPter 7
 
-**data Manipulation** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 163
+**data Manipulation** . 163
 
-SQL . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 163
+SQL . . . . 163
 
-A Sample Database . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 165
+A Sample Database 165
 
-Create . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 169
+Create . . 169
 
-Retrieve . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 171
+Retrieve 171
 
-Update . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 172
+Update . 172
 
-Delete . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 173
+Delete . . 173
 
-Preventing SQL Injection Attacks . . . . . . . . . . . . . . . . . . . . . . . . . . . . 174
+Preventing SQL Injection Attacks . . . 174
 
-Parameterized Queries . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 175
+Parameterized Queries . . 175
 
-Stored Procedures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 176
+Stored Procedures . 176
 
-Connection Pooling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 179
+Connection Pooling 179
 
-XML . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 180
+XML . . . 180
 
-Comma-Separated Values . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 184
+Comma-Separated Values . . . . 184
 
-Creating an Effective Data Layer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 186
+Creating an Effective Data Layer . . . . 186
 
-Using the dataManager . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 187
+Using the dataManager . . 187
 
-Business As Usual . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 189
+Business As Usual . 189
 
-Exceptional Handling! . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 191
+Exceptional Handling! . . . 191
 
-Inserting a New Employee . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 193
+Inserting a New Employee . . . . 193
 
-Deleting an Employee . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 195
+Deleting an Employee . . . 195
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 201
+Summary . . . . 201
 
 ## CHAPter 8
 
-**Caught in a Web** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 203
+**Caught in a Web** . . . . 203
 
-.NET, IIS, and the Road to Today . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 203
+.NET, IIS, and the Road to Today . . . . 203
 
-.ASPX and You . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 207
+.ASPX and You . . . . 207
 
-The State of the View . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 213
+The State of the View . . . 213
 
 ■CONTENTS
 
 **xi**
 
-POST . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 216
+POST . . 216
 
-Creating a Simple Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 217
+Creating a Simple Form . 217
 
-Know Your Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 221
+Know Your Limitations . . 221
 
-Cross-Page PostBacks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 222
+Cross-Page PostBacks . . 222
 
-Accessing Cross- Page Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 225
+Accessing Cross- Page Data . . . 225
 
-Validation (for a Reasonable Fee) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 226
+Validation (for a Reasonable Fee) . . . 226
 
-Using the *RequiredFieldValidator* . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 227
+Using the *RequiredFieldValidator* . . . 227
 
-Handling Errors . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 230
+Handling Errors . . . 230
 
-Subtle Security Flaws . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 234
+Subtle Security Flaws . . . 234
 
-Arbitrary Code Execution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 235
+Arbitrary Code Execution 235
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 238
+Summary . . . . 238
 
 ## CHAPter 9
 
-**IronPython recipes** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 239
+**IronPython recipes** 239
 
-How to Use This Chapter . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 239
+How to Use This Chapter 239
 
-Displaying the String Representation of an Object . . . . . . . . . . . . . . . . . . 240
+Displaying the String Representation of an Object . . . 240
 
-Converting Between Two Base Data Types . . . . . . . . . . . . . . . . . . . . . . . . 241
+Converting Between Two Base Data Types . . . . 241
 
-Implementing Your Own *.ToString()* Method . . . . . . . . . . . . . . . . . . . . . . . . 242
+Implementing Your Own *.ToString()* Method . . . . 242
 
-Inheriting from a Base Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 243
+Inheriting from a Base Class . . 243
 
-Getting User Input from the Console . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 244
+Getting User Input from the Console 244
 
-Concatenating Strings Efficiently with the *StringBuilder* . . . . . . . . . . . . . 244
+Concatenating Strings Efficiently with the *StringBuilder* . . . 244
 
-Creating a Set of Enumerations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 245
+Creating a Set of Enumerations 245
 
-Retrieving Command- Line Arguments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 246
+Retrieving Command- Line Arguments . . . . 246
 
-Listing All the Files in a Folder . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 247
+Listing All the Files in a Folder 247
 
-Conveniently Check the State of a String . . . . . . . . . . . . . . . . . . . . . . . . . . 248
+Conveniently Check the State of a String . 248
 
-Implementing the Singleton Design Pattern . . . . . . . . . . . . . . . . . . . . . . . . 249
+Implementing the Singleton Design Pattern . . . . 249
 
-Opening a Connection to a Database . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 251
+Opening a Connection to a Database 251
 
-Performing a Bubble Sort on a Set of Elements . . . . . . . . . . . . . . . . . . . . . 252
+Performing a Bubble Sort on a Set of Elements . 252
 
-Using the **StopWatch** Class to Time Operations . . . . . . . . . . . . . . . . . . . . 253
+Using the **StopWatch** Class to Time Operations 253
 
-Baking Cookies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 254
+Baking Cookies . . . 254
 
-Reading Cookies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 256
+Reading Cookies . . 256
 
-Deleting Cookies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 257
+Deleting Cookies . . 257
 
-Storing Data in Session State . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 257
+Storing Data in Session State . 257
 
-Adding a Web Control Programmatically . . . . . . . . . . . . . . . . . . . . . . . . . . . 258
+Adding a Web Control Programmatically . . 258
 
 Telling .NET to Render XHTML- Compliant Markup Using
 
-*Web.Config* . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 260
+*Web.Config* . . . . 260
 
 **xii**
 
 ■CONTENTS
 
-Custom HTML via the HtmlGenericControl . . . . . . . . . . . . . . . . . . . . . . . . . 261
+Custom HTML via the HtmlGenericControl 261
 
-Passing Information via the *QueryString* . . . . . . . . . . . . . . . . . . . . . . . . . . . 263
+Passing Information via the *QueryString* . . 263
 
-Caching In . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 264
+Caching In . . . 264
 
-Setting HTML Attributes at Runtime . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 265
+Setting HTML Attributes at Runtime . 265
 
-Using JavaScript to Determine Server- Side Operations . . . . . . . . . . . . . . 268
+Using JavaScript to Determine Server- Side Operations . . . . 268
 
-Screen Scraping . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 269
+Screen Scraping . . . 269
 
-Setting the Default Button on a Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 271
+Setting the Default Button on a Form 271
 
-Viewing Tracing Information About Pages . . . . . . . . . . . . . . . . . . . . . . . . . . 272
+Viewing Tracing Information About Pages . 272
 
-Performing SEO- Friendly 301 Redirects . . . . . . . . . . . . . . . . . . . . . . . . . . . 273
+Performing SEO- Friendly 301 Redirects . . 273
 
-Looping Through the Server Variables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 274
+Looping Through the Server Variables . . . . 274
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 275
+Summary . . . . 275
 
-**Index** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 277
+**Index** . 277
 
 ![Image 7](index-14_1.png)
 
