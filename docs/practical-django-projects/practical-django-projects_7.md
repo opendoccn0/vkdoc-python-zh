@@ -1311,8 +1311,7 @@ class Entry(models.Model):
         (HIDDEN_STATUS, 'Hidden'),
 
     )
-
-**64**
+```
 
 第 4 章 ■﻿ 一个基于 Django 的博客
 
