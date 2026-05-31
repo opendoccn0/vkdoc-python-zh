@@ -1,7 +1,0 @@
-# Python 网络自动化入门指南 第二卷
-
-> 原文：[Introduction to Python Network Automation Volume II]()
->
-> 译者：[飞龙](https://github.com/wizardforcel)
->
-> 协议：[CC BY-NC-SA 4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/)
